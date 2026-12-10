@@ -1,0 +1,319 @@
+"""Viri podatkov z dvostopenjskim filtriranjem in predpomnilnikom.
+
+Stopnja 1 (0 kreditov): football-data.co.uk – rezultati (forma, golovi) + fixtures.csv
+          (razpored in kvote 1X2, O/U 2.5) za glavne evropske lige.
+          Dodatne lige (MLS ...): rezultati iz /new/<KODA>.csv, razpored + 1X2/totals
+          iz The Odds API (1 klic na ligo, 2 kredita).
+Stopnja 2 (1 kredit/tekmo): The Odds API /events/{id}/odds?markets=team_totals
+          SAMO za kandidate, ki so prestali statistične pogoje.
+"""
+import csv, io, json, os, time, unicodedata, re
+import urllib.request, urllib.parse
+from datetime import datetime, date, timedelta
+from zoneinfo import ZoneInfo
+
+from . import config as C
+
+UA = {"User-Agent": "GoalCompound/1.0 (+github pages pwa)"}
+
+
+# ------------------------------------------------------------------ http + cache
+def _cache_path(key):
+    os.makedirs(C.CACHE_DIR, exist_ok=True)
+    return os.path.join(C.CACHE_DIR, re.sub(r"[^A-Za-z0-9_.-]", "_", key))
+
+
+def http_get(url, max_age_h=6.0, headers_out=None):
+    """GET z datotečnim predpomnilnikom (GitHub Actions cache ga ohrani med zagoni)."""
+    path = _cache_path(url.split("apiKey=")[0])
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < max_age_h * 3600:
+        with open(path, "rb") as f:
+            return f.read()
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        body = r.read()
+        if headers_out is not None:
+            headers_out.update({k.lower(): v for k, v in r.headers.items()})
+    with open(path, "wb") as f:
+        f.write(body)
+    return body
+
+
+def _decode(b):
+    for enc in ("utf-8-sig", "latin-1"):
+        try:
+            return b.decode(enc)
+        except UnicodeDecodeError:
+            pass
+    return b.decode("utf-8", "replace")
+
+
+def read_csv_bytes(b):
+    rows = list(csv.DictReader(io.StringIO(_decode(b))))
+    return [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in rows]
+
+
+# ------------------------------------------------------------------ helpers
+def norm_team(name):
+    """Normalizirano ime za ujemanje med viri (football-data.co.uk ↔ The Odds API)."""
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b(fc|cf|afc|sc|ac|sv|fk|cd|ud|rc|bk|if|ff|club|de|the|sk|kv|krc|ogc|losc|bsc|vfb|vfl|tsg|ssc|ss|gnk|nk|cfr|rsc|kaa|krc|fsv|sl|as)\b", " ", s)
+    s = re.sub(r"[^a-z0-9]", "", s)
+    return ALIASES.get(s, s)
+
+
+def _load_aliases():
+    p = os.path.join(os.path.dirname(__file__), "aliases.json")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+ALIASES = _load_aliases()
+
+
+def parse_date(s):
+    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def fnum(r, *keys):
+    for k in keys:
+        v = r.get(k, "")
+        try:
+            x = float(v)
+            if x > 1.0:
+                return x
+        except ValueError:
+            pass
+    return None
+
+
+def season_code(d):
+    y = d.year % 100 if d.month >= 7 else (d.year - 1) % 100
+    return f"{y:02d}{(y + 1) % 100:02d}"
+
+
+# ------------------------------------------------------------------ results (stopnja 1)
+def _result_row(league, r, home_k, away_k, hg_k, ag_k):
+    d = parse_date(r.get("Date", ""))
+    if not d or r.get(hg_k, "") == "" or r.get(ag_k, "") == "":
+        return None
+    try:
+        hg, ag = int(float(r[hg_k])), int(float(r[ag_k]))
+    except ValueError:
+        return None
+    return dict(league=league, date=d, home=r[home_k], away=r[away_k], hg=hg, ag=ag,
+                close=dict(h=fnum(r, "AvgCH", "PSCH"), d=fnum(r, "AvgCD", "PSCD"),
+                           a=fnum(r, "AvgCA", "PSCA"), o25=fnum(r, "AvgC>2.5", "PC>2.5")))
+
+
+def load_results(today, offline_dir=None):
+    """Vrne seznam odigranih tekem (trenutna + prejšnja sezona) za vse aktivne lige."""
+    out = []
+    seasons = [season_code(today), season_code(today - timedelta(days=365))]
+    for div in C.MAIN_DIVS:
+        for s in seasons:
+            try:
+                b = _offline(offline_dir, f"{div}.csv") if offline_dir else \
+                    http_get(f"{C.FD_BASE}/mmz4281/{s}/{div}.csv", max_age_h=6 if s == seasons[0] else 24 * 30)
+            except Exception as e:  # liga/sezona morda ne obstaja
+                print(f"[results] {div} {s}: {e}")
+                continue
+            if b is None:
+                continue
+            for r in read_csv_bytes(b):
+                m = _result_row(div, r, "HomeTeam", "AwayTeam", "FTHG", "FTAG")
+                if m:
+                    out.append(m)
+            if offline_dir:
+                break
+    for code in sorted(set(C.ENABLED_EXTRA) | set(C.RESULTS_EXTRA)):
+        code = code.strip()
+        if code not in C.EXTRA_LEAGUES:
+            continue
+        try:
+            b = _offline(offline_dir, f"{code}.csv") if offline_dir else http_get(f"{C.FD_BASE}/new/{code}.csv", max_age_h=12)
+        except Exception as e:
+            print(f"[results] {code}: {e}")
+            continue
+        if b is None:
+            continue
+        for r in read_csv_bytes(b):
+            m = _result_row(code, r, "Home", "Away", "HG", "AG")
+            if m and (today - m["date"]).days < 500:
+                out.append(m)
+    # dvojnike (ista tekma v dveh datotekah) odstranimo
+    seen, uniq = set(), []
+    for m in sorted(out, key=lambda x: x["date"]):
+        k = (m["league"], m["date"], norm_team(m["home"]), norm_team(m["away"]))
+        if k not in seen:
+            seen.add(k)
+            uniq.append(m)
+    return uniq
+
+
+def _offline(d, name):
+    p = os.path.join(d, name)
+    if not os.path.exists(p):
+        return None
+    with open(p, "rb") as f:
+        return f.read()
+
+
+# ------------------------------------------------------------------ fixtures (stopnja 1)
+def load_fixtures(today, offline_dir=None, credits=None):
+    """Tekme na izbrani dan (lokalni čas) s kvotami 1X2 in O/U 2.5 (povprečje trga).
+    Vrne (seznam tekem, datum naslednjega dne s tekmami ali None)."""
+    tz = ZoneInfo(C.TZ)
+    uk = ZoneInfo("Europe/London")
+    fx = []
+    future = set()
+    b = _offline(offline_dir, "fixtures.csv") if offline_dir else http_get(f"{C.FD_BASE}/fixtures.csv", max_age_h=3)
+    for r in read_csv_bytes(b or b""):
+        div = r.get("Div")
+        if div not in C.MAIN_DIVS:
+            continue
+        d = parse_date(r.get("Date", ""))
+        if not d:
+            continue
+        t = r.get("Time") or "15:00"
+        try:
+            ko = datetime.strptime(f"{d} {t}", "%Y-%m-%d %H:%M").replace(tzinfo=uk).astimezone(tz)
+        except ValueError:
+            continue
+        if ko.date() > today:
+            future.add(ko.date())
+        if ko.date() != today:
+            continue
+        fx.append(dict(league=div, kickoff=ko.isoformat(), home=r["HomeTeam"], away=r["AwayTeam"],
+                       odds=dict(h=fnum(r, "AvgH", "B365H"), d=fnum(r, "AvgD", "B365D"), a=fnum(r, "AvgA", "B365A"),
+                                 o25=fnum(r, "Avg>2.5", "B365>2.5"), u25=fnum(r, "Avg<2.5", "B365<2.5"))))
+    # dodatne lige (MLS ...) – razpored in kvote iz The Odds API
+    for code in C.ENABLED_EXTRA:
+        code = code.strip()
+        if code not in C.EXTRA_LEAGUES:
+            continue
+        if offline_dir:
+            b = _offline(offline_dir, f"oddsapi_{code}.json")
+            events = json.loads(b) if b else []
+        else:
+            events = odds_api_featured(C.EXTRA_LEAGUES[code][1], credits)
+        for ev in events:
+            ko = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
+            if ko.date() > today:
+                future.add(ko.date())
+            if ko.date() != today:
+                continue
+            fx.append(dict(league=code, kickoff=ko.isoformat(), home=ev["home_team"], away=ev["away_team"],
+                           odds=_avg_featured(ev), odds_api_id=ev.get("id")))
+    # evropski pokali: najprej brezplačen seznam dogodkov, kvote (2 kredita) samo če je danes tekma
+    for code in C.ENABLED_UEFA:
+        code = code.strip()
+        if code not in C.UEFA:
+            continue
+        sport = C.UEFA[code][1]
+        if offline_dir:
+            b = _offline(offline_dir, f"oddsapi_{code}.json")
+            events = json.loads(b) if b else []
+        else:
+            evs = odds_api_events(sport, credits)
+            days = {datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")).astimezone(tz).date() for e in evs}
+            future.update(d for d in days if d > today)
+            events = odds_api_featured(sport, credits) if today in days else []
+        for ev in events:
+            ko = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
+            if ko.date() > today:
+                future.add(ko.date())
+            if ko.date() != today:
+                continue
+            fx.append(dict(league=code, kickoff=ko.isoformat(), home=ev["home_team"], away=ev["away_team"],
+                           odds=_avg_featured(ev), odds_api_id=ev.get("id")))
+    return fx, (min(future) if future else None)
+
+
+def _avg_featured(ev):
+    acc = {"h": [], "d": [], "a": [], "o25": [], "u25": []}
+    for bk in ev.get("bookmakers", []):
+        for mk in bk.get("markets", []):
+            for o in mk.get("outcomes", []):
+                if mk["key"] == "h2h":
+                    k = "h" if o["name"] == ev["home_team"] else "a" if o["name"] == ev["away_team"] else "d"
+                    acc[k].append(o["price"])
+                elif mk["key"] == "totals" and abs(o.get("point", 0) - 2.5) < 1e-9:
+                    acc["o25" if o["name"] == "Over" else "u25"].append(o["price"])
+    return {k: (round(sum(v) / len(v), 3) if v else None) for k, v in acc.items()}
+
+
+# ------------------------------------------------------------------ The Odds API
+class Credits:
+    """Sledenje porabi brezplačnih kreditov (500/mesec)."""
+    def __init__(self, state):
+        self.state = state  # dict iz data/meta.json
+
+    def can_spend(self, n=1):
+        rem = self.state.get("odds_api_remaining")
+        return bool(C.ODDS_API_KEY) and (rem is None or rem - n >= C.CREDIT_RESERVE)
+
+    def update(self, headers):
+        if "x-requests-remaining" in headers:
+            self.state["odds_api_remaining"] = int(float(headers["x-requests-remaining"]))
+            self.state["odds_api_used"] = int(float(headers.get("x-requests-used", 0)))
+
+
+def _odds_api(path, params, credits, cost):
+    if credits is None or not credits.can_spend(cost):
+        return None
+    q = urllib.parse.urlencode({**params, "apiKey": C.ODDS_API_KEY})
+    h = {}
+    try:
+        body = http_get(f"{C.ODDS_API}{path}?{q}", max_age_h=2, headers_out=h)
+    except Exception as e:
+        print(f"[odds-api] {path}: {e}")
+        return None
+    credits.update(h)
+    return json.loads(body)
+
+
+def odds_api_featured(sport, credits):
+    return _odds_api(f"/sports/{sport}/odds", dict(regions=C.ODDS_REGIONS, markets="h2h,totals",
+                                                   oddsFormat="decimal"), credits, 2) or []
+
+
+def odds_api_events(sport, credits):
+    """Seznam dogodkov – ta klic ne porablja kreditov."""
+    if not C.ODDS_API_KEY:
+        return []
+    q = urllib.parse.urlencode({"apiKey": C.ODDS_API_KEY})
+    try:
+        return json.loads(http_get(f"{C.ODDS_API}/sports/{sport}/events?{q}", max_age_h=6))
+    except Exception as e:
+        print(f"[odds-api events] {sport}: {e}")
+        return []
+
+
+def team_total_odds(sport, event_id, team_name, line, credits):
+    """Najboljša in mediana kvota za 'Team Over <line>' (team_totals) – 1 kredit."""
+    data = _odds_api(f"/sports/{sport}/events/{event_id}/odds",
+                     dict(regions=C.ODDS_REGIONS, markets="team_totals", oddsFormat="decimal"), credits, 1)
+    if not data:
+        return None
+    prices = []
+    for bk in data.get("bookmakers", []):
+        for mk in bk.get("markets", []):
+            if mk["key"] != "team_totals":
+                continue
+            for o in mk.get("outcomes", []):
+                if o.get("name") == "Over" and abs(o.get("point", -1) - line) < 1e-9 \
+                        and norm_team(o.get("description", "")) == norm_team(team_name):
+                    prices.append((o["price"], bk.get("title", bk.get("key"))))
+    if not prices:
+        return None
+    prices.sort(reverse=True)
+    med = sorted(p for p, _ in prices)[len(prices) // 2]
+    return dict(best=prices[0][0], book=prices[0][1], median=med, n_books=len(prices))

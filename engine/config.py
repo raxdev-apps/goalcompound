@@ -1,0 +1,90 @@
+"""GoalCompound – osrednja konfiguracija (vse nastavitve na enem mestu)."""
+import os
+
+# ---------------------------------------------------------------- pravila stav
+MIN_ODDS = 1.50            # najnižja dovoljena kvota
+MAX_PICKS_PER_DAY = 6      # 0–6 single stav na dan, skupaj čez oba trga
+MIN_EDGE = 0.05            # najmanjše odstopanje (EV) za potrjen predlog: p*kvota - 1 >= 5 %
+MAX_EDGE = 0.25            # večji "edge" je sumljiv (napačna linija, zastarela kvota) -> izloči
+MAX_P = 0.78               # nad tem je poštena kvota < 1.28 -> stavnica skoraj nikoli ne ponudi >= 1.50
+
+# ---------------------------------------------------------------- model
+FORM_N = 10                # zadnjih N tekem (skupaj)
+VENUE_N = 8                # zadnjih N tekem doma / v gosteh
+DECAY_DAYS = 120           # razpolovna doba uteži (dni)
+SHRINK_K = 4.0             # "navidezne" povprečne tekme za krčenje proti ligi (Bayes)
+VENUE_WEIGHT = 0.6         # delež doma/v gosteh v kombinaciji z zadnjo skupno formo
+MODEL_WEIGHT = 0.5         # λ = w*model + (1-w)*trg (iz 1X2 in O/U 2.5); brez trga -> samo model
+LAMBDA_MIN, LAMBDA_MAX = 0.20, 3.80
+
+# ---------------------------------------------------------------- statistični pogoji trgov
+TO15 = dict(min_share_2plus=0.50, min_avg_scored=1.55, min_opp_def=0.95)
+UD05 = dict(min_share_scored=0.70, min_fav_conceded_share=0.55, min_dog_win_odds=2.20)
+
+# ---------------------------------------------------------------- varnostni filter
+MIN_MATCHES = 6            # najmanj tekem v vzorcu za vsako ekipo
+MAX_DAYS_SINCE_LAST = 24   # daljši premor (reprezentanca, začetek sezone) -> izloči
+MAX_MODEL_MARKET_GAP = 0.35  # |λ_model - λ_trg| / λ_trg
+MAX_RESULTS_AGE_DAYS = 5   # če rezultati niso osveženi, dan preskočimo (0 predlogov)
+
+# ---------------------------------------------------------------- viri podatkov
+FD_BASE = "https://www.football-data.co.uk"
+# glavne evropske lige (sezonske CSV + fixtures.csv s kvotami 1X2 in O/U 2.5)
+MAIN_DIVS = {
+    "E0": ("Premier League", "soccer_epl"),
+    "E1": ("Championship", "soccer_efl_champ"),
+    "E2": ("League One", "soccer_england_league1"),
+    "E3": ("League Two", "soccer_england_league2"),
+    "SC0": ("Scottish Premiership", "soccer_spl"),
+    "D1": ("Bundesliga", "soccer_germany_bundesliga"),
+    "D2": ("2. Bundesliga", "soccer_germany_bundesliga2"),
+    "I1": ("Serie A", "soccer_italy_serie_a"),
+    "I2": ("Serie B", "soccer_italy_serie_b"),
+    "SP1": ("La Liga", "soccer_spain_la_liga"),
+    "SP2": ("La Liga 2", "soccer_spain_segunda_division"),
+    "F1": ("Ligue 1", "soccer_france_ligue_one"),
+    "F2": ("Ligue 2", "soccer_france_ligue_two"),
+    "N1": ("Eredivisie", "soccer_netherlands_eredivisie"),
+    "B1": ("Jupiler Pro League", "soccer_belgium_first_div"),
+    "P1": ("Primeira Liga", "soccer_portugal_primeira_liga"),
+    "T1": ("Süper Lig", "soccer_turkey_super_league"),
+    "G1": ("Super League Greece", "soccer_greece_super_league"),
+}
+# dodatne lige (en CSV z vsemi sezonami; razpored + kvote prek The Odds API)
+EXTRA_LEAGUES = {
+    "USA": ("MLS", "soccer_usa_mls"),
+    "AUT": ("Austrian Bundesliga", "soccer_austria_bundesliga"),
+    "DNK": ("Superliga", "soccer_denmark_superliga"),
+    "NOR": ("Eliteserien", "soccer_norway_eliteserien"),
+    "SWE": ("Allsvenskan", "soccer_sweden_allsvenskan"),
+    "SWZ": ("Swiss Super League", "soccer_switzerland_superleague"),
+    "POL": ("Ekstraklasa", "soccer_poland_ekstraklasa"),
+    "ROU": ("Liga I", "soccer_romania_liga_1"),
+    "FIN": ("Veikkausliiga", "soccer_finland_veikkausliiga"),
+    "IRL": ("League of Ireland", "soccer_league_of_ireland"),
+}
+# rezultati dodatnih lig (0 kreditov) – za formo ekip v evropskih pokalih
+RESULTS_EXTRA = ["AUT", "DNK", "NOR", "SWE", "SWZ", "POL", "ROU", "FIN", "IRL"]
+
+# evropski pokali: razpored + 1X2/totals iz The Odds API (2 kredita na tekmovanje, samo na dneve s tekmami)
+UEFA = {
+    "UCL": ("Liga prvakov", "soccer_uefa_champs_league"),
+    "UEL": ("Evropska liga", "soccer_uefa_europa_league"),
+    "UECL": ("Konferenčna liga", "soccer_uefa_europa_conference_league"),
+}
+ENABLED_UEFA = [x for x in os.environ.get("GC_UEFA", "UCL,UEL,UECL").split(",") if x.strip()]
+MODEL_WEIGHT_UEFA = 0.3        # ekipe iz različnih lig niso neposredno primerljive -> več teže trgu
+MAX_MODEL_MARKET_GAP_UEFA = 0.60
+ENABLED_EXTRA = [x for x in os.environ.get("GC_EXTRA", "USA").split(",") if x.strip()]   # privzeto samo MLS (varčevanje kreditov)
+FOCUS_LEAGUES = {"N1", "D1", "SP1", "E0", "USA"}               # napadalne lige: +1 % k rangiranju
+
+# ---------------------------------------------------------------- The Odds API (brezplačno: 500 kreditov/mesec)
+ODDS_API = "https://api.the-odds-api.com/v4"
+ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
+ODDS_REGIONS = "eu"
+MAX_TEAM_TOTAL_LOOKUPS = 8       # največ poizvedb team_totals na dan, skupaj čez vse zagone (≈ 240 kreditov/mesec)
+CREDIT_RESERVE = 40              # pod to mejo ne porabimo več kreditov
+
+TZ = "Europe/Ljubljana"
+CACHE_DIR = os.environ.get("GC_CACHE", ".cache")
+DATA_DIR = os.environ.get("GC_DATA", "data")

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="GoalCompound – disciplinirane single stave na gole z 1R mesečnim rebalansom">
+<title>GoalCompound</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#FFB84D"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M9 28c5-1 8-4 11-9s6-8 11-9" fill="none" stroke="#2A1408" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="10" r="4" fill="#2A1408"/></svg>GoalCompound</div>
+    <button class="infobtn" id="guideBtn" aria-label="Kako deluje">?</button>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Tvoj bankroll</div>
+      <div class="bank-r" id="hdrR">100.0R</div>
+      <div class="bank-sub"><span class="pill" id="hdrEur">nastavi bankroll</span><span class="pill">1R = <span id="hdrUnit">—</span></span></div>
+    </div>
+    <div class="ring" id="monthRing" aria-label="Čas do mesečnega rebalansa"><div><b id="countdown">—</b><span>do rebalansa</span></div></div>
+  </div>
+</header>
+
+<main>
+  <section id="tab-today" class="tab active"></section>
+  <section id="tab-calc" class="tab"></section>
+  <section id="tab-bank" class="tab"></section>
+  <section id="tab-hist" class="tab"></section>
+</main>
+
+<div class="sheet" id="guide" hidden role="dialog" aria-label="Kako deluje GoalCompound">
+ <div class="in">
+  <div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" id="guideClose">Zapri</button></div>
+  <p class="muted">Aplikacija išče stave, kjer je kvota stavnice višja, kot bi morala biti, in jih igra z enakim, majhnim vložkom. Dobiček naj pride iz statistike na dolgi rok, ne iz posamezne tekme.</p>
+  <h3>Pravila</h3>
+  <ul><li>Samo posamične (single) stave, nikoli kombinacije.</li>
+   <li>Največ 6 stav na dan, lahko tudi 0.</li>
+   <li>Kvota najmanj 1,50, zgornje meje ni.</li>
+   <li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
+  <h3>Kako nastane predlog</h3>
+  <ol><li><b>Forma.</b> Za vsako ekipo zadnjih 8 tekem doma oz. v gosteh in zadnjih 10 skupaj; novejše tekme štejejo več.</li>
+   <li><b>Pričakovani goli (λ).</b> Napad ekipe × obramba nasprotnika × povprečje lige. Primer: liga v gosteh povprečno 1,3 gola, napad 1,2× povprečja, nasprotnikova obramba 1,1× → λ ≈ 1,7.</li>
+   <li><b>Primerjava s trgom.</b> Iz kvot 1X2 in več/manj 2,5 se izračuna, koliko golov pričakuje trg. Končna ocena je pol model, pol trg.</li>
+   <li><b>Pogoji trga.</b> Team Over 1.5: ekipa redno daje 2+ gola, nasprotnik ni zaprt. Underdog Over 0.5: avtsajder redno zadeva, favorit pogosto prejema.</li>
+   <li><b>Varnostni filter.</b> Izloči tekme s premalo podatki, dolgim premorom ali velikim razkorakom med modelom in trgom (pogosto izostanki).</li>
+   <li><b>Kvota.</b> Stava gre skozi, če je kvota vsaj 5 % nad pošteno in najmanj 1,50. Ostane največ 6 najboljših.</li></ol>
+  <h3>Primer izračuna</h3>
+  <p>λ = 1,31 → verjetnost vsaj 1 gola = 1 − e<sup>−1,31</sup> = 73 % → poštena kvota 1 / 0,73 = 1,37 → zahtevana max(1,50; 1,05 / 0,73) = 1,50. Stavnica ponuja 1,54 → EV = 0,73 × 1,54 − 1 = +12 %.</p>
+  <h3>1R in mesečni rebalans</h3>
+  <p>Bankroll 500 € → 1R = 5 € ves december. Če konec meseca stanje zraste na 540 €, je januarski 1R 5,40 €; če pade na 470 €, je 4,70 €. Tako dobiček raste obrestno-obrestno, izgube pa samodejno zmanjšajo tveganje.</p>
+  <h3>Slovar</h3>
+  <dl><dt>R</dt><dd>En vložek. +6,4R = dobiček v višini 6,4 vložka.</dd>
+   <dt>Verjetnost (p)</dt><dd>Ocena modela, kako pogosto se izid zgodi.</dd>
+   <dt>Poštena kvota</dt><dd>1 / p. Kvota brez marže stavnice.</dd>
+   <dt>Zahtevana kvota</dt><dd>Najnižja kvota za odigranje: 5 % nad pošteno, vsaj 1,50.</dd>
+   <dt>Edge / EV</dt><dd>p × kvota − 1. Povprečni dobiček na vložen 1R.</dd>
+   <dt>λ (lambda)</dt><dd>Pričakovano število golov ekipe na tej tekmi.</dd>
+   <dt>Prag</dt><dd>1 / kvota. Delež zadetkov, pri katerem si na ničli.</dd>
+   <dt>ROI</dt><dd>Skupni R deljen s številom stav.</dd>
+   <dt>CLV</dt><dd>Tvoja kvota / zaključna kvota − 1. Pozitiven CLV pomeni, da si stavil bolje od trga tik pred tekmo.</dd>
+   <dt>POTRJENO / PREVERI KVOTO</dt><dd>Kvoto je našel API / kvoto preveri sam pri svoji stavnici.</dd></dl>
+  <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten; igraj odgovorno.</p>
+ </div>
+</div>
+
+<nav class="bottom" aria-label="Glavna navigacija">
+  <button data-tab="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>Danes</button>
+  <button data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Kalkulator</button>
+  <button data-tab="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v4"/><rect x="3" y="8" width="18" height="12" rx="3.5"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg>Bankroll</button>
+  <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Zgodovina</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

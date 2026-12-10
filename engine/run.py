@@ -1,0 +1,161 @@
+"""Dnevni zagon: python -m engine.run [--date YYYY-MM-DD] [--offline tests/sample]
+
+1. naloži rezultate (forma) in razpored s kvotami 1X2/O-U (0 kreditov)
+2. obračuna včerajšnje predloge v data/history.json
+3. zgradi kandidate (statistični pogoji + varnostni filter)
+4. za najboljše kandidate pridobi kvote team_totals (≤ MAX_TEAM_TOTAL_LOOKUPS kreditov)
+5. zapiše data/daily_picks.json (0–6 predlogov), history.json in meta.json
+"""
+import argparse, json, os
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
+
+from . import config as C
+from .sources import load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team
+from .model import TeamTable
+from .select import build_candidates, attach_odds, rank_and_pick
+from .settle import settle
+
+MODEL_VERSION = "1.0.0"
+
+
+def jload(name, default):
+    p = os.path.join(C.DATA_DIR, name)
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def jsave(name, obj):
+    os.makedirs(C.DATA_DIR, exist_ok=True)
+    with open(os.path.join(C.DATA_DIR, name), "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1, default=str)
+
+
+def _lg(league):
+    return C.MAIN_DIVS.get(league) or C.EXTRA_LEAGUES.get(league) or C.UEFA.get(league)
+
+
+def sport_key(league):
+    return _lg(league)[1]
+
+
+def league_name(league):
+    return _lg(league)[0]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date")
+    ap.add_argument("--offline", help="mapa z vzorčnimi CSV/JSON (brez omrežja)")
+    a = ap.parse_args()
+    tz = ZoneInfo(C.TZ)
+    today = date.fromisoformat(a.date) if a.date else datetime.now(tz).date()
+
+    meta = jload("meta.json", {})
+    month = today.strftime("%Y-%m")
+    if meta.get("credits_month") != month:            # krediti se ponastavijo 1. v mesecu
+        meta.update(credits_month=month, odds_api_remaining=None)
+    credits = Credits(meta)
+
+    results = load_results(today, a.offline)
+    history = jload("history.json", [])
+    if meta.pop("demo", False) and not a.offline:      # prvi pravi zagon: zavrži DEMO zgodovino
+        history = []
+    n_settled = settle(history, results, today)
+
+    last_result = max((m["date"] for m in results), default=None)
+    stale = last_result is None or (today - last_result).days > C.MAX_RESULTS_AGE_DAYS
+    fixtures, next_date = load_fixtures(today, a.offline, credits)
+    now = datetime.now(tz)
+    if not a.date:                                    # samo tekme, ki se še niso začele
+        fixtures = [f for f in fixtures if datetime.fromisoformat(f["kickoff"]) > now]
+    table = TeamTable(results, today)
+
+    cands, excluded = [], []
+    if not stale:
+        for fx in fixtures:
+            cs, why = build_candidates(fx, table)
+            if why:
+                excluded.append(dict(match=f"{fx['home']} – {fx['away']}", reasons=why))
+            cands.extend(cs)
+
+    # stopnja 2: kvote team_totals samo za najbolj obetavne kandidate
+    cands.sort(key=lambda c: (c["min_odds"]))
+    if meta.get("lookups_date") != today.isoformat():   # dnevna meja čez vse zagone
+        meta.update(lookups_date=today.isoformat(), lookups_n=0)
+    lookups, events_cache = meta["lookups_n"], {}
+    offline_tt = jload_offline(a.offline, "team_totals.json")
+    for c in cands:
+        if lookups >= C.MAX_TEAM_TOTAL_LOOKUPS:
+            break
+        if offline_tt is not None:
+            q = offline_tt.get(c["id"]) or simulated_quote(c, offline_tt.get("simulate_seed"))
+        else:
+            sk = sport_key(c["league"])
+            ev_id = c.get("odds_api_id") or find_event(sk, c, events_cache, credits)
+            q = team_total_odds(sk, ev_id, c["team"], c["line"], credits) if ev_id else None
+            lookups += 1 if ev_id else 0
+        attach_odds(c, q)
+    meta["lookups_n"] = lookups
+
+    picks = rank_and_pick(cands)
+    for p in picks:
+        p["league_name"] = league_name(p["league"])
+        p.pop("focus_bonus", None)
+
+    status = "stale_data" if stale else ("ok" if picks else "no_picks")
+    jsave("daily_picks.json", dict(
+        date=today.isoformat(), generated_at=datetime.now(tz).isoformat(timespec="seconds"),
+        model_version=MODEL_VERSION, status=status, rules=dict(min_odds=C.MIN_ODDS, max_picks=C.MAX_PICKS_PER_DAY,
+                                                                min_edge=C.MIN_EDGE),
+        scanned=len(fixtures), candidates=len(cands), picks=picks, excluded=excluded[:30],
+        last_results_date=str(last_result) if last_result else None,
+        next_date=str(next_date) if next_date else None,
+        credits_remaining=meta.get("odds_api_remaining")))
+
+    known = {h["id"] for h in history}
+    for p in picks:
+        if p["id"] not in known:
+            history.append({**p, "result": "pending", "r": None,
+                            "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
+    jsave("history.json", history)
+    meta.update(last_run=datetime.now(tz).isoformat(timespec="seconds"), settled_last_run=n_settled)
+    jsave("meta.json", meta)
+    print(f"{today}: tekem {len(fixtures)}, kandidatov {len(cands)}, predlogov {len(picks)}, "
+          f"obračunano {n_settled}, status {status}, krediti {meta.get('odds_api_remaining')}")
+
+
+def jload_offline(d, name):
+    if not d:
+        return None
+    p = os.path.join(d, name)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def simulated_quote(c, seed):
+    """Samo za demo/teste brez omrežja: stavnica ponudi pošteno kvoto × naključni faktor."""
+    if seed is None:
+        return None
+    import random, zlib
+    rnd = random.Random(zlib.crc32(f"{seed}{c['id']}".encode()))
+    best = round(c["fair_odds"] * rnd.uniform(0.86, 1.16), 2)
+    return dict(best=best, book="Demo", median=round(best * 0.98, 2), n_books=5)
+
+
+def find_event(sport, c, cache, credits):
+    if sport not in cache:
+        cache[sport] = odds_api_events(sport, credits)
+    h, a = norm_team(c["home"]), norm_team(c["away"])
+    for ev in cache[sport]:
+        if norm_team(ev["home_team"]) == h and norm_team(ev["away_team"]) == a:
+            return ev["id"]
+    return None
+
+
+if __name__ == "__main__":
+    main()

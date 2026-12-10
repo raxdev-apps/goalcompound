@@ -1,0 +1,63 @@
+name: dailypicks
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Datum (YYYY-MM-DD), prazno = danes"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dailypicks
+  cancel-in-progress: false
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Predpomnilnik CSV/API odgovorov
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: gc-cache-${{ github.run_id }}
+          restore-keys: gc-cache-
+
+      - name: Testi
+        run: python -m unittest discover tests
+
+      - name: Izračun dnevnih predlogov
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GC_EXTRA: ${{ vars.GC_EXTRA || 'USA' }}
+          GC_UEFA: ${{ vars.GC_UEFA || 'UCL,UEL,UECL' }}
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            python -m engine.run --date "${{ github.event.inputs.date }}"
+          else
+            python -m engine.run
+          fi
+
+      - name: Shrani data/*.json
+        run: |
+          git config user.name "goalcompound-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily_picks.json data/history.json data/meta.json
+          if git diff --cached --quiet; then
+            echo "Ni sprememb."
+          else
+            git commit -m "picks: $(date -u +%Y-%m-%d)"
+            git push
+          fi

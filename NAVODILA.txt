@@ -1,0 +1,24 @@
+GoalCompound v1.0 - objava na GitHub
+====================================
+
+PRVA OBJAVA (nov repozitorij)
+1. github.com -> New repository -> ime: goalcompound -> Public -> Create.
+2. Razpakiraj goalcompound-v1.0.zip. V repozitoriju: Add file -> Upload files.
+   Povleci VSE mape in datoteke iz mape goalcompound (.github, data, engine, icons, screenshots, tests
+   in datoteke index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.md, NAVODILA.txt).
+   Commit changes.
+3. Settings -> Actions -> General -> Workflow permissions -> Read and write -> Save.
+4. Settings -> Pages -> Deploy from a branch -> main -> / (root) -> Save.
+5. Settings -> Secrets and variables -> Actions -> New repository secret:
+   ime ODDS_API_KEY, vrednost = tvoj kljuc s the-odds-api.com (neobvezno, a priporoceno).
+6. Actions -> dailypicks -> Run workflow (datum prazen).
+7. Odpri https://raxdev-apps.github.io/goalcompound/
+
+POSODOBITEV OBSTOJECEGA REPOZITORIJA (iz prejsnje verzije)
+Nalozi cez obstojece samo:
+  index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.md, NAVODILA.txt,
+  mapi icons in screenshots ter datoteko data/demo.json
+NE nalagaj data/daily_picks.json, data/history.json, data/meta.json
+(v njih so tvoji pravi podatki, ki jih pise GitHub Actions).
+
+Po nalaganju stran enkrat osvezi (na telefonu zapri in ponovno odpri).

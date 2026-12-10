@@ -1,4 +1,6 @@
-# GoalCompound
+# GoalCompound v1.0 · by RAXDEV
+
+![GoalCompound](screenshots/showcase.png)
 
 Mobilna PWA za disciplinirane **single** stave na gole: najmanjša kvota **1.50**, **0–6** stav na dan, vložek **1R**
 z **mesečnim rebalansom** (1R = 1 % bankrolla na začetku meseca). Infrastruktura: GitHub Pages + GitHub Actions, **0 €/mesec**.
@@ -46,3 +48,11 @@ tests/
 * Model ne zagotavlja dobička; kvote team_totals so v brezplačnem API-ju za evropski nogomet lahko redke – takrat je predlog
   označen **»preveri kvoto ≥ X«** in ga potrdiš sam z vnosom kvote.
 * Stave samo, če je to v tvoji državi zakonito in si polnoleten. Igraj odgovorno.
+
+## v1.0.0 (december 2026)
+- Predstran s predogledom aplikacije v telefonu, animiranim ozadjem (igrišče + borzni graf) in trakom kvot; vstop v aplikacijo z gumbom »Odpri aplikacijo«.
+- Aplikacija: Domov, Stave, Bankroll, Rast, Rezultati; vodič po korakih; SL/EN.
+- Preklop LIVE / DEMO (demo podatki v `data/demo.json`).
+- Trije dizajni (Stadion – privzet temno zelen, Terminal, Champions), temen/svetel način.
+- Bankroll v brskalniku, 1R mesečni rebalans, CLV, izvoz/uvoz.
+- Nameščena PWA (`?app=1`) se odpre neposredno v aplikaciji brez predstrani.

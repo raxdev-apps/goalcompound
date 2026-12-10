@@ -3,81 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14110F">
+<meta name="theme-color" content="#020D07">
+<script>try{var u=JSON.parse(localStorage.getItem("gc.ui3"))||{};document.documentElement.dataset.theme=u.theme||"stadion";var m=u.mode||"dark";document.documentElement.dataset.mode=m==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m}catch(e){document.documentElement.dataset.theme="stadion";document.documentElement.dataset.mode="dark"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<meta name="description" content="GoalCompound – disciplinirane single stave na gole z 1R mesečnim rebalansom">
-<title>GoalCompound</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta name="description" content="GoalCompound by RAXDEV – disciplinirane single stave na gole z 1R mesečnim rebalansom">
+<title>GoalCompound · by RAXDEV</title>
+<meta property="og:title" content="GoalCompound · by RAXDEV">
+<meta property="og:description" content="Football as an investment. A daily selection of goal bets, a 1R stake and a monthly rebalance.">
+<meta property="og:image" content="https://raxdev-apps.github.io/goalcompound/icons/og.png">
+<meta property="og:url" content="https://raxdev-apps.github.io/goalcompound/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- ozadje: reflektorji + aurora + vgravirano igrišče in borzni graf -->
+<div class="bgfx" aria-hidden="true">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="beam b1"></div><div class="beam b2"></div>
+  <svg class="engrave" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="gridp" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="currentColor" stroke-width=".6"/></pattern>
+      <linearGradient id="cg" x1="0" x2="1"><stop offset="0" class="stopA" stop-opacity="0"/><stop offset=".55" class="stopA"/><stop offset="1" class="stopB"/></linearGradient>
+      <linearGradient id="fadeY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+      <mask id="fm"><rect width="1600" height="1000" fill="url(#fadeY)"/></mask>
+    </defs>
+    <g mask="url(#fm)">
+      <rect width="1600" height="1000" fill="url(#gridp)" class="gridl"/>
+      <g class="pitchl">
+        <path class="draw" pathLength="1" d="M160 120H1440V880H160Z"/>
+        <path class="draw" pathLength="1" d="M800 120V880"/>
+        <circle class="draw" pathLength="1" cx="800" cy="500" r="110"/>
+        <circle cx="800" cy="500" r="5" style="fill:var(--pitch);stroke:none"/>
+        <path class="draw" pathLength="1" d="M160 290H380V710H160M1440 290H1220V710H1440"/>
+        <path class="draw" pathLength="1" d="M160 400H240V600H160M1440 400H1360V600H1440"/>
+        <path class="draw" pathLength="1" d="M380 430A90 90 0 0 1 380 570M1220 430A90 90 0 0 0 1220 570"/>
+        <path d="M160 455H130V545H160M1440 455H1470V545H1440" stroke-width="3"/>
+        <circle cx="310" cy="500" r="4" style="fill:var(--pitch);stroke:none"/><circle cx="1290" cy="500" r="4" style="fill:var(--pitch);stroke:none"/>
+      </g>
+      <g id="candles" class="candles"></g>
+      <path class="curve ghost" d="M0 880 C 380 860 640 820 860 720 S 1250 420 1600 90"/>
+      <path class="curve main" pathLength="1" d="M0 900 C 380 880 640 840 860 740 S 1250 440 1600 110"/>
+      <circle r="5" style="fill:var(--gold);stroke:none"><animateMotion dur="14s" repeatCount="indefinite" path="M0 900 C 380 880 640 840 860 740 S 1250 440 1600 110"/></circle>
+    </g>
+  </svg>
+</div>
+<div id="landing"></div>
+<div id="cursorBall" aria-hidden="true"><canvas width="68" height="68"></canvas></div>
+
 <header class="top">
   <div class="bar">
-    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#FFB84D"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M9 28c5-1 8-4 11-9s6-8 11-9" fill="none" stroke="#2A1408" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="10" r="4" fill="#2A1408"/></svg>GoalCompound</div>
-    <button class="infobtn" id="guideBtn" aria-label="Kako deluje">?</button>
-  </div>
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Tvoj bankroll</div>
-      <div class="bank-r" id="hdrR">100.0R</div>
-      <div class="bank-sub"><span class="pill" id="hdrEur">nastavi bankroll</span><span class="pill">1R = <span id="hdrUnit">—</span></span></div>
+    <button class="brand" id="homeBtn" aria-label="GoalCompound – domov">
+      <span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 29c6 0 10-2 13.5-6.5S28 13 32 11" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M26.5 10.2 32.4 10.6 31.2 16.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="28.5" r="4.2" fill="#fff"/><path d="M11 25.6l1.6 1.2-.6 1.9h-2l-.6-1.9z" fill="#0C6B55"/></svg></span>
+      <span class="bt"><b>GoalCompound</b><small>by RAXDEV</small></span>
+    </button>
+    <div class="acts">
+      <button class="ib" id="setBtn" aria-label="Videz / Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.6-1.7 0-.9-.6-1.3-.6-2.1 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor"/><circle cx="15" cy="7.6" r="1.2" fill="currentColor"/></svg></button>
+      <button class="ib" id="langBtn" aria-label="Language">EN</button>
+      <button class="ib" id="guideBtn" aria-label="?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5"/><circle cx="12" cy="16.9" r=".6" fill="currentColor"/></svg></button>
     </div>
-    <div class="ring" id="monthRing" aria-label="Čas do mesečnega rebalansa"><div><b id="countdown">—</b><span>do rebalansa</span></div></div>
   </div>
 </header>
 
+<nav class="nav" aria-label="Glavna navigacija">
+  <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="nav.home"></span></button>
+  <button data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/></svg><span data-t="nav.today"></span><i class="badge" id="navBadge" hidden></i></button>
+  <button data-tab="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v4"/><rect x="3" y="8" width="18" height="12" rx="3.5"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg><span data-t="nav.bank"></span></button>
+  <button data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 13l4 3 8-10"/><path d="M15 6h6v6"/></svg><span data-t="nav.calc"></span></button>
+  <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-t="nav.hist"></span></button>
+</nav>
+
 <main>
-  <section id="tab-today" class="tab active"></section>
-  <section id="tab-calc" class="tab"></section>
+  <section id="tab-home" class="tab active"></section>
+  <section id="tab-today" class="tab"></section>
   <section id="tab-bank" class="tab"></section>
+  <section id="tab-calc" class="tab"></section>
   <section id="tab-hist" class="tab"></section>
 </main>
 
-<div class="sheet" id="guide" hidden role="dialog" aria-label="Kako deluje GoalCompound">
- <div class="in">
-  <div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" id="guideClose">Zapri</button></div>
-  <p class="muted">Aplikacija išče stave, kjer je kvota stavnice višja, kot bi morala biti, in jih igra z enakim, majhnim vložkom. Dobiček naj pride iz statistike na dolgi rok, ne iz posamezne tekme.</p>
-  <h3>Pravila</h3>
-  <ul><li>Samo posamične (single) stave, nikoli kombinacije.</li>
-   <li>Največ 6 stav na dan, lahko tudi 0.</li>
-   <li>Kvota najmanj 1,50, zgornje meje ni.</li>
-   <li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
-  <h3>Kako nastane predlog</h3>
-  <ol><li><b>Forma.</b> Za vsako ekipo zadnjih 8 tekem doma oz. v gosteh in zadnjih 10 skupaj; novejše tekme štejejo več.</li>
-   <li><b>Pričakovani goli (λ).</b> Napad ekipe × obramba nasprotnika × povprečje lige. Primer: liga v gosteh povprečno 1,3 gola, napad 1,2× povprečja, nasprotnikova obramba 1,1× → λ ≈ 1,7.</li>
-   <li><b>Primerjava s trgom.</b> Iz kvot 1X2 in več/manj 2,5 se izračuna, koliko golov pričakuje trg. Končna ocena je pol model, pol trg.</li>
-   <li><b>Pogoji trga.</b> Team Over 1.5: ekipa redno daje 2+ gola, nasprotnik ni zaprt. Underdog Over 0.5: avtsajder redno zadeva, favorit pogosto prejema.</li>
-   <li><b>Varnostni filter.</b> Izloči tekme s premalo podatki, dolgim premorom ali velikim razkorakom med modelom in trgom (pogosto izostanki).</li>
-   <li><b>Kvota.</b> Stava gre skozi, če je kvota vsaj 5 % nad pošteno in najmanj 1,50. Ostane največ 6 najboljših.</li></ol>
-  <h3>Primer izračuna</h3>
-  <p>λ = 1,31 → verjetnost vsaj 1 gola = 1 − e<sup>−1,31</sup> = 73 % → poštena kvota 1 / 0,73 = 1,37 → zahtevana max(1,50; 1,05 / 0,73) = 1,50. Stavnica ponuja 1,54 → EV = 0,73 × 1,54 − 1 = +12 %.</p>
-  <h3>1R in mesečni rebalans</h3>
-  <p>Bankroll 500 € → 1R = 5 € ves december. Če konec meseca stanje zraste na 540 €, je januarski 1R 5,40 €; če pade na 470 €, je 4,70 €. Tako dobiček raste obrestno-obrestno, izgube pa samodejno zmanjšajo tveganje.</p>
-  <h3>Slovar</h3>
-  <dl><dt>R</dt><dd>En vložek. +6,4R = dobiček v višini 6,4 vložka.</dd>
-   <dt>Verjetnost (p)</dt><dd>Ocena modela, kako pogosto se izid zgodi.</dd>
-   <dt>Poštena kvota</dt><dd>1 / p. Kvota brez marže stavnice.</dd>
-   <dt>Zahtevana kvota</dt><dd>Najnižja kvota za odigranje: 5 % nad pošteno, vsaj 1,50.</dd>
-   <dt>Edge / EV</dt><dd>p × kvota − 1. Povprečni dobiček na vložen 1R.</dd>
-   <dt>λ (lambda)</dt><dd>Pričakovano število golov ekipe na tej tekmi.</dd>
-   <dt>Prag</dt><dd>1 / kvota. Delež zadetkov, pri katerem si na ničli.</dd>
-   <dt>ROI</dt><dd>Skupni R deljen s številom stav.</dd>
-   <dt>CLV</dt><dd>Tvoja kvota / zaključna kvota − 1. Pozitiven CLV pomeni, da si stavil bolje od trga tik pred tekmo.</dd>
-   <dt>POTRJENO / PREVERI KVOTO</dt><dd>Kvoto je našel API / kvoto preveri sam pri svoji stavnici.</dd></dl>
-  <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten; igraj odgovorno.</p>
- </div>
-</div>
+<div class="sheet" id="guide" hidden role="dialog"><div class="in" id="guideIn"></div></div>
+<div class="sheet" id="settings" hidden role="dialog"><div class="in" id="setIn"></div></div>
+<div id="tour" hidden><div class="spot"></div><div class="tip"></div></div>
+<div id="toastBox"></div>
 
-<nav class="bottom" aria-label="Glavna navigacija">
-  <button data-tab="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>Danes</button>
-  <button data-tab="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>Kalkulator</button>
-  <button data-tab="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v4"/><rect x="3" y="8" width="18" height="12" rx="3.5"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg>Bankroll</button>
-  <button data-tab="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Zgodovina</button>
-</nav>
 <script src="app.js"></script>
 </body>
 </html>

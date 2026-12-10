@@ -1,52 +1,287 @@
-/* GoalCompound PWA – brez ogrodij, brez strežnika. Podatki: data/*.json (GitHub Actions),
-   osebni bankroll: localStorage (ostane samo v tem brskalniku). */
+/* GoalCompound by RAXDEV – PWA brez ogrodij, brez strežnika.
+   Podatki: data/*.json (GitHub Actions), osebni bankroll: localStorage (samo v tem brskalniku).
+   Jezik: SL / EN (gumb v glavi). */
 "use strict";
 
-const LS_KEY = "gc.bank.v1";
+const LS_KEY = "gc.bank.v1", LS_LANG = "gc.lang";
 const MIN_ODDS = 1.5;
+const RAX_URL = "https://raxdev-apps.github.io/";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const eur = x => (x ?? 0).toLocaleString("sl-SI", { style: "currency", currency: "EUR" });
 const fx = (x, d = 2) => (x == null || isNaN(x) ? "—" : Number(x).toFixed(d));
 const sgn = (x, d = 2) => (x > 0 ? "+" : "") + fx(x, d);
 const pct = (x, d = 1) => (x == null || isNaN(x) ? "—" : (x * 100).toFixed(d) + " %");
 const monthKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const localDate = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+const round2 = x => Math.round(x * 100) / 100;
 
+/* ================================================================== JEZIK */
+let LANG = (() => { try { return localStorage.getItem(LS_LANG); } catch { return null; } })()
+  || ((navigator.language || "sl").toLowerCase().startsWith("sl") ? "sl" : "en");
+const LOC = () => (LANG === "sl" ? "sl-SI" : "en-GB");
+const eur = x => (x ?? 0).toLocaleString(LOC(), { style: "currency", currency: "EUR" });
+const dLong = d => { const s = new Date(d + "T12:00:00").toLocaleDateString(LOC(), { weekday: "long", day: "numeric", month: "long" }); return s.charAt(0).toUpperCase() + s.slice(1); };
+const dShort = d => new Date(d + "T12:00:00").toLocaleDateString(LOC(), { weekday: "short", day: "numeric", month: "numeric" });
+
+const T = {
+  sl: {
+    "nav.home": "Domov", "nav.today": "Stave", "nav.bank": "Bankroll", "nav.calc": "Rast", "nav.hist": "Rezultati",
+    live: "V živo · model", demoTag: "DEMO", demoTxt: "Testni način: prava imena klubov, izmišljeni podatki. Za prave stave preklopi na LIVE.", liveTxt: "Pravi podatki z dnevnim izborom programa (GitHub Actions).", liveErrT: "Live podatki niso dosegljivi", liveErrS: "Live podatkov ni bilo mogoče naložiti. V tem predogledu preklopi na DEMO; na tvoji GitHub strani se naložijo pravi.", toDemo: "Preklopi na DEMO",
+    h1a: "Disciplina, ki se", h1b: "obrestuje.",
+    lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
+    ctaToday: n => n ? `Poglej današnje stave (${n})` : "Poglej današnji izbor", ctaHow: "Kako deluje",
+    trust1: "Single stave, min. kvota 1,50", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
+    modelRes: "Rezultat modela", bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
+    startTitle: "Začni v treh korakih",
+    s1t: "Nastavi bankroll", s1p: "Vpiši začetni znesek. 1R postane 1 % in ostane enak ves mesec.", s1go: "Nastavi →", s1done: b => `Nastavljeno · 1R = ${b}`,
+    s2t: "Odigraj dnevne predloge", s2p: "Preveri kvoto pri svoji stavnici. Ko je dovolj visoka, klikni »Odigraj 1R«.", s2go: "Na stave →",
+    s3t: "Pusti, da se obrestuje", s3p: "1. v mesecu se 1R preračuna. Dobiček poveča vložke, izguba jih zmanjša.", s3go: "Izračun rasti →",
+    todayPrev: "Današnji izbor", allPicks: "Vse stave →", noPicksPrev: "Danes ni stave, ki bi prestala filtre. Tudi to je disciplina.",
+    yourBank: "Tvoj bankroll", toRebal: "do rebalansa", unit: "1R", setBankCta: "Nastavi bankroll",
+    rax: "Ideas that come alive on screen.", raxBy: "Ustvarjeno pri", raxP: "Vsi projekti, igre in spletne strani", raxCta: "Obišči RAXDEV →", noTrack: "Brez sledenja in piškotkov", foot: "Model ne zagotavlja dobička. Samo za polnoletne; stavi odgovorno.",
+    // stave
+    todayH: "Današnji izbor", pickH: d => `Izbor · ${d}`, of: (a, b) => `${a} od ${b}`,
+    scanned: (s, c, k) => `pregledanih ${s} tekem · ${c} kandidatov · kvota od ${k}`,
+    notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan ob 8:17 in 15:17.`,
+    needBank: `Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.`,
+    loading: "Nalagam predloge …", staleT: "Rezultati niso osveženi", staleS: "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.",
+    zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
+    nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: (d, v) => `Posodobljeno ${d} · model ${v}`,
+    confirmed: "Potrjeno", checkOdds: "Preveri kvoto", bet: "Stava", g2: "2+ gola", g1: "vsaj 1 gol",
+    fair: "poštena kvota", offered: "ponujena", required: "zahtevana", edge: "prednost", last5: "Zadnjih 5:", lamTxt: "Pričakovani goli λ",
+    model: "model", market: "trg", prob: "verjetnost", enterOdds: "Vpiši kvoto svoje stavnice.",
+    evAt: (k, e, ok, min) => `Pri kvoti ${k} je pričakovani donos <b class="${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b> na stavo${ok ? "." : ` · potrebuješ vsaj ${min}`}`,
+    play: "Odigraj 1R", added: "Dodano ✓", myOdds: o => `kvota ≥ ${o}`, why: "Zakaj ta predlog?",
+    whyTO: (t, l, p) => `Za dobitek mora <b>${t}</b> doseči vsaj 2 gola. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
+    whyUD: (t, l, p) => `<b>${t}</b> je avtsajder in mora zadeti vsaj enkrat. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
+    whyMix: (m, k) => `Ocena združuje model (${m}) in pričakovanje trga${k}.`,
+    formTO: s => `Na zadnjih tekmah na tem prizorišču je dala 2+ gola v ${s} tekem, nasprotnikova obramba ni nadpovprečno zaprta.`,
+    formUD: s => `Zadela je na ${s} zadnjih tekem, favorit pa pogosto prejema gole.`,
+    priceC: (o, b, e) => `Najboljša najdena kvota je ${o} (${b}), kar je ${e} % nad pošteno – toliko povprečnega dobička na vsak vložen 1R.`,
+    priceX: (m, f) => `API kvote ni našel. Odigraj jo le, če tvoja stavnica ponuja vsaj <b>${m}</b> (5 % nad pošteno ${f} in najmanj 1,50).`,
+    fairIs: (p, f) => `Poštena kvota je 1 / ${p} % = ${f}.`, loseToo: p => `Tudi dobra stava izgubi v približno ${p} % primerov; prednost se pokaže šele na stotinah stav.`,
+    // kalkulator
+    calcH: "Kalkulator rasti", calcS: "Koliko lahko zraste bankroll pri disciplini 1R in mesečnem rebalansu.",
+    cBank: "Začetni bankroll", cN: "Stav na mesec", cWin: "Uspešnost zadetkov", cOdds: "Povprečna kvota", cMon: "Obdobje", mo: "mes.",
+    after: m => `Čez ${m} mes. z rebalansom 1R`, vsFixed: "proti fiksnemu", fixedStake: "fiksni vložek", monthly: "mesečni donos", roiBet: "ROI na stavo",
+    breakeven: "prag (1/kvota)", above: "nad pragom", total: "stav skupaj", lgComp: "Rebalans 1R", lgFix: "Fiksni vložek",
+    inEur: x => `V evrih: ${x}`, setForEur: "Nastavi bankroll, da vidiš znesek v evrih.", start: "začetek", nMonth: n => `${n}. mesec`,
+    formula: "Končni bankroll = B₀ × (1 + 0,01 × N × (p·(k−1) − (1−p)))<sup>meseci</sup>. Izračun pričakovane vrednosti, ne napoved.",
+    // bankroll
+    bankH: "Bankroll", bankS0: "Začni s 100R in pusti, da disciplina dela zate.", bankS: "Tvoje stave, 1R in mesečni rebalans.",
+    bankIntro: "Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.",
+    eg: "npr. 500", startBtn: "Začni", localOnly: "Podatki ostanejo samo v tem brskalniku. Varnostno kopijo lahko kasneje izvoziš.",
+    badAmt: "Vpiši pozitiven znesek", balance: "Stanje", total2: "skupaj", unitIn: m => `1R v ${m}`, totalR: "skupaj R", thisMonth: "ta mesec",
+    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", months: "Meseci (rebalans 1R)",
+    month: "Mesec", startCol: "Začetek", closed: "Zaključene", noClosed: "Še ni zaključenih stav.", exp: "Izvozi JSON", imp: "Uvozi", rst: "Ponastavi",
+    sure: "Res izbrišem?", rstQ: "Izbrišem bankroll in vse stave v tem brskalniku?", badFile: "Datoteka ni veljaven izvoz GoalCompound.",
+    closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
+    // zgodovina
+    histH: "Rezultati modela", histS: "Vsak objavljen predlog z rezultatom – javna sled, ki je ni mogoče popraviti.",
+    totalModel: "Skupni rezultat modela", settled: "obračunanih", confN: "potrjenih", avgOdds: "povp. kvota", be: "prag",
+    confNote: (n, r) => `Samo potrjeni (kvota iz API): ${n} stav · ${r}R. Predlogi »preveri kvoto« se obračunajo po zahtevani minimalni kvoti.`,
+    byMarket: "Po trgih", byMonth: "Po mesecih", recent: "Zadnji predlogi", mkt: "Trg", hitsCol: "Zadetki", openTag: "odprto", noData: "Ni podatkov.",
+    whatHere: "Kaj vidim tukaj?", close: "Zapri",
+    setH: "Videz", setSrc: "Podatki", setDesign: "Dizajn", th_terminal: "Terminal", thd_terminal: "Smaragd in zlato", th_stadion: "Stadion", thd_stadion: "Reflektorji in trava", th_champions: "Champions", thd_champions: "Nočna modra",
+    setMode: "Način", dark: "Temno", light: "Svetlo", auto: "Samodejno", setLang: "Jezik", setBall: "3D žoga namesto miške", on: "Vklop", off: "Izklop",
+    setBallNote: "Deluje na računalniku z miško. Na telefonu je izklopljena.",
+    tourCtaT: "Vodič po korakih", tourCtaS: "11 kratkih korakov, 1 minuta", startTour: "Začni vodič",
+    tourStep: (a, b) => `Korak ${a} od ${b}`, tourSkip: "Preskoči", tourBack: "Nazaj", tourNext: "Naprej →", tourDone: "Končaj ✓",
+    toastT: "Prvič tukaj?", toastS: "Pokažem ti, kako deluje – v 1 minuti.",
+    bandOdds: "Kvote danes", bandLast: "Zadnje kvote", bandRes: "Rezultati", dragHint: "zavrti me ↻", stepN: n => `Korak ${n}`,
+    playLbl: "Vpiši kvoto svoje stavnice in odigraj", chModel: "Rezultat modela", chToday: "Današnji izbor", chBank: "Tvoj bankroll",
+    tour: {
+      t1: ["Dobrodošel v GoalCompound", "Vsak dan program pregleda tekme in izbere 0–6 stav na gole z matematično prednostjo. V nekaj korakih ti pokažem, kako ga uporabljaš."],
+      t2: ["Trak z ekipami in kvotami", "Zgornja vrsta: današnje tekme, stava, kvota in verjetnost. Spodnja: zadnji rezultati modela. Klikni katerokoli za podrobnosti."],
+      t3: ["Rezultat modela", "Skupni dobiček vseh objavljenih predlogov, merjen v R (vložkih), in krivulja rasti skozi čas."],
+      t4: ["1. korak: nastavi bankroll", "Vpiši znesek, ki ga namenjaš stavam. 1R = 1 % tega zneska in ostane enak ves mesec."],
+      t5: ["2. korak: preberi predlog", "Krog kaže verjetnost po modelu. Oznaka pove, ali je kvota potrjena ali jo moraš preveriti pri svoji stavnici."],
+      t6: ["Kvote na kratko", "Poštena kvota = 1 / verjetnost. Stavi samo, če tvoja stavnica ponuja več od zahtevane kvote."],
+      t7: ["3. korak: vpiši kvoto in odigraj", "Vpiši kvoto svoje stavnice. Ko je dovolj visoka, se odklene gumb »Odigraj 1R« in stava se zabeleži v bankroll."],
+      t8: ["4. korak: spremljaj in obračunaj", "Stave iz predlogov se obračunajo samodejno. 1. v mesecu se 1R preračuna – to je rebalans."],
+      t9: ["Rast na dolgi rok", "Z drsniki preveri, kako bi rastel bankroll pri izbrani uspešnosti in kvotah."],
+      t10: ["Javna sled rezultatov", "Vsak predlog z rezultatom. Model se presoja šele po nekaj sto stavah."],
+      t11: ["Videz po tvoje", "Tukaj izbereš enega od treh dizajnov, svetel ali temen način in 3D žogo kot kazalec. Pomoč je vedno pod gumbom ?."],
+    },
+  },
+  en: {
+    "nav.home": "Home", "nav.today": "Picks", "nav.bank": "Bankroll", "nav.calc": "Growth", "nav.hist": "Results",
+    live: "Live · model", demoTag: "DEMO", demoTxt: "Test mode: real club names, made-up data. Switch to LIVE for real picks.", liveTxt: "Real data with the program's daily selection (GitHub Actions).", liveErrT: "Live data unavailable", liveErrS: "Live data couldn't be loaded. In this preview switch to DEMO; on your GitHub page the real data loads.", toDemo: "Switch to DEMO",
+    h1a: "Discipline that", h1b: "compounds.",
+    lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
+    ctaToday: n => n ? `See today's picks (${n})` : "See today's selection", ctaHow: "How it works",
+    trust1: "Singles only, min. odds 1.50", trust2: "Stake = 1% of bankroll", trust3: "Every pick publicly logged",
+    modelRes: "Model performance", bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
+    startTitle: "Get started in three steps",
+    s1t: "Set your bankroll", s1p: "Enter a starting amount. 1R becomes 1% and stays fixed all month.", s1go: "Set up →", s1done: b => `Done · 1R = ${b}`,
+    s2t: "Play the daily picks", s2p: "Check the price at your bookmaker. When it's high enough, tap \"Play 1R\".", s2go: "To picks →",
+    s3t: "Let it compound", s3p: "On the 1st of each month 1R is recalculated. Profit grows stakes, losses shrink them.", s3go: "Growth calculator →",
+    todayPrev: "Today's selection", allPicks: "All picks →", noPicksPrev: "No bet passed the filters today. That's discipline too.",
+    yourBank: "Your bankroll", toRebal: "to rebalance", unit: "1R", setBankCta: "Set bankroll",
+    rax: "Ideas that come alive on screen.", raxBy: "Made at", raxP: "All projects, games and websites", raxCta: "Visit RAXDEV →", noTrack: "No tracking or cookies", foot: "The model does not guarantee profit. Adults only; bet responsibly.",
+    todayH: "Today's selection", pickH: d => `Selection · ${d}`, of: (a, b) => `${a} of ${b}`,
+    scanned: (s, c, k) => `${s} matches scanned · ${c} candidates · odds from ${k}`,
+    notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs daily at 8:17 and 15:17 CET.`,
+    needBank: `Set your starting bankroll in the <b>Bankroll</b> tab to track bets in R and €.`,
+    loading: "Loading picks …", staleT: "Results not refreshed", staleS: "The safety filter stopped the selection. No fresh data, no bets.",
+    zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
+    nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: (d, v) => `Updated ${d} · model ${v}`,
+    confirmed: "Confirmed", checkOdds: "Check odds", bet: "Bet", g2: "2+ goals", g1: "at least 1 goal",
+    fair: "fair odds", offered: "offered", required: "required", edge: "edge", last5: "Last 5:", lamTxt: "Expected goals λ",
+    model: "model", market: "market", prob: "probability", enterOdds: "Enter your bookmaker's odds.",
+    evAt: (k, e, ok, min) => `At odds ${k} the expected return is <b class="${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)}%</b> per bet${ok ? "." : ` · you need at least ${min}`}`,
+    play: "Play 1R", added: "Added ✓", myOdds: o => `odds ≥ ${o}`, why: "Why this pick?",
+    whyTO: (t, l, p) => `<b>${t}</b> must score at least 2 goals. With ${l} expected goals this happens in about ${p}% of matches.`,
+    whyUD: (t, l, p) => `<b>${t}</b> is the underdog and must score at least once. With ${l} expected goals this happens in about ${p}% of matches.`,
+    whyMix: (m, k) => `The estimate blends the model (${m}) with the market's expectation${k}.`,
+    formTO: s => `In recent matches at this venue they scored 2+ in ${s} of games, and the opponent's defence isn't above average.`,
+    formUD: s => `They scored in ${s} of recent matches, and the favourite often concedes.`,
+    priceC: (o, b, e) => `Best price found is ${o} (${b}), ${e}% above fair – the average profit per 1R staked.`,
+    priceX: (m, f) => `The API found no price. Only play it if your bookmaker offers at least <b>${m}</b> (5% above fair ${f}, minimum 1.50).`,
+    fairIs: (p, f) => `Fair odds are 1 / ${p}% = ${f}.`, loseToo: p => `Even a good bet loses about ${p}% of the time; the edge only shows over hundreds of bets.`,
+    calcH: "Growth calculator", calcS: "How far a bankroll can grow with 1R discipline and a monthly rebalance.",
+    cBank: "Starting bankroll", cN: "Bets per month", cWin: "Hit rate", cOdds: "Average odds", cMon: "Period", mo: "mo",
+    after: m => `After ${m} mo with 1R rebalance`, vsFixed: "vs fixed", fixedStake: "fixed stake", monthly: "monthly return", roiBet: "ROI per bet",
+    breakeven: "break-even (1/odds)", above: "above break-even", total: "total bets", lgComp: "1R rebalance", lgFix: "Fixed stake",
+    inEur: x => `In euros: ${x}`, setForEur: "Set your bankroll to see the amount in euros.", start: "start", nMonth: n => `month ${n}`,
+    formula: "Final bankroll = B₀ × (1 + 0.01 × N × (p·(k−1) − (1−p)))<sup>months</sup>. An expected-value calculation, not a forecast.",
+    bankH: "Bankroll", bankS0: "Start with 100R and let discipline work for you.", bankS: "Your bets, 1R and the monthly rebalance.",
+    bankIntro: "Enter your starting amount in euros. <b>1R</b> will be 1% of it and stays fixed until the end of the month.",
+    eg: "e.g. 500", startBtn: "Start", localOnly: "Data stays in this browser only. You can export a backup later.",
+    badAmt: "Enter a positive amount", balance: "Balance", total2: "total", unitIn: m => `1R in ${m}`, totalR: "total R", thisMonth: "this month",
+    hits: n => `hits (${n})`, avgClv: "avg CLV", open: n => `Open bets (${n})`, noOpen: "No open bets.", months: "Months (1R rebalance)",
+    month: "Month", startCol: "Start", closed: "Settled", noClosed: "No settled bets yet.", exp: "Export JSON", imp: "Import", rst: "Reset",
+    sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
+    closing: "Closing odds (CLV)", manual: "Manual bet",
+    histH: "Model results", histS: "Every published pick with its result – a public track record that can't be edited.",
+    totalModel: "Total model result", settled: "settled", confN: "confirmed", avgOdds: "avg odds", be: "break-even",
+    confNote: (n, r) => `Confirmed only (API odds): ${n} bets · ${r}R. "Check odds" picks are settled at the required minimum odds.`,
+    byMarket: "By market", byMonth: "By month", recent: "Latest picks", mkt: "Market", hitsCol: "Hits", openTag: "open", noData: "No data.",
+    whatHere: "What am I looking at?", close: "Close",
+    setH: "Appearance", setSrc: "Data", setDesign: "Design", th_terminal: "Terminal", thd_terminal: "Emerald and gold", th_stadion: "Stadium", thd_stadion: "Floodlights and grass", th_champions: "Champions", thd_champions: "Midnight blue",
+    setMode: "Mode", dark: "Dark", light: "Light", auto: "Auto", setLang: "Language", setBall: "3D ball instead of the mouse", on: "On", off: "Off",
+    setBallNote: "Works on computers with a mouse. Off on phones.",
+    tourCtaT: "Step-by-step guide", tourCtaS: "11 short steps, 1 minute", startTour: "Start guide",
+    tourStep: (a, b) => `Step ${a} of ${b}`, tourSkip: "Skip", tourBack: "Back", tourNext: "Next →", tourDone: "Finish ✓",
+    toastT: "First time here?", toastS: "Let me show you how it works – in 1 minute.",
+    bandOdds: "Odds today", bandLast: "Latest odds", bandRes: "Results", dragHint: "spin me ↻", stepN: n => `Step ${n}`,
+    playLbl: "Enter your bookmaker's odds and play", chModel: "Model performance", chToday: "Today's selection", chBank: "Your bankroll",
+    tour: {
+      t1: ["Welcome to GoalCompound", "Every day the program scans the fixtures and picks 0–6 goal bets with a mathematical edge. Here's how to use it in a few steps."],
+      t2: ["Teams and odds ticker", "Top row: today's matches, bet, odds and probability. Bottom row: the model's latest results. Tap any item for details."],
+      t3: ["Model performance", "Total profit of all published picks, measured in R (stakes), and its growth curve over time."],
+      t4: ["Step 1: set your bankroll", "Enter the amount you set aside for betting. 1R = 1% of it and stays fixed all month."],
+      t5: ["Step 2: read the pick", "The ring shows the model's probability. The tag tells you whether the price is confirmed or you need to check it at your bookmaker."],
+      t6: ["Odds at a glance", "Fair odds = 1 / probability. Only bet if your bookmaker pays more than the required odds."],
+      t7: ["Step 3: enter odds and play", "Type your bookmaker's odds. When they're high enough, \"Play 1R\" unlocks and the bet is logged in your bankroll."],
+      t8: ["Step 4: track and settle", "Bets from picks settle automatically. On the 1st of each month 1R is recalculated – the rebalance."],
+      t9: ["Long-term growth", "Use the sliders to see how a bankroll would grow at a given hit rate and odds."],
+      t10: ["Public track record", "Every pick with its result. Judge the model only after several hundred bets."],
+      t11: ["Make it yours", "Pick one of three designs, light or dark mode and the 3D ball cursor here. Help is always under the ? button."],
+    },
+  },
+};
+const t = (k, ...a) => { const v = (T[LANG] && T[LANG][k]) ?? T.sl[k] ?? k; return typeof v === "function" ? v(...a) : v; };
+
+const HELP = {
+  sl: {
+    today: `<ul><li><b>Verjetnost</b> – kako pogosto se po modelu izid zgodi (60 % = 6 od 10 takšnih tekem).</li>
+      <li><b>Poštena kvota</b> = 1 / verjetnost. Če stavnica ponuja več, je stava v tvoj prid.</li>
+      <li><b>Zahtevana kvota</b> – najnižja, pri kateri stavo odigraš: 5 % nad pošteno, nikoli pod 1,50.</li>
+      <li><b>POTRJENO</b> – kvoto je našel API. <b>PREVERI KVOTO</b> – preveri jo pri svoji stavnici in vpiši.</li>
+      <li>»Odigraj 1R« se odklene šele pri dovolj visoki kvoti.</li></ul>`,
+    calc: `<ul><li><b>ROI na stavo</b> = uspešnost × (kvota − 1) − neuspešnost. Pri 58 % in 1,85: +7,3 % na 1R.</li>
+      <li><b>Mesečni donos</b> = 1 % × število stav × ROI. 60 stav × 7,3 % × 1 % = +4,4 % na mesec.</li>
+      <li><b>Prag</b> = 1 / kvota – uspešnost, pri kateri si na ničli.</li>
+      <li><b>Zelena krivulja</b>: vsak mesec 1R = 1 % novega bankrolla (obrestno-obrestno). <b>Črtkana</b>: ves čas enak vložek.</li></ul>`,
+    bank: `<ul><li><b>1R</b> = 1 % bankrolla na začetku meseca, ves mesec enak.</li>
+      <li><b>Rebalans</b>: v novem mesecu se 1R izračuna znova.</li>
+      <li><b>R in €</b>: R meri uspešnost neodvisno od velikosti vložka, € je dejanski denar.</li>
+      <li><b>CLV</b>: vpiši kvoto tik pred tekmo. Pozitiven CLV je najboljši zgodnji znak, da model najde vrednost.</li></ul>`,
+    hist: `<ul><li>Dobljena stava prinese (kvota − 1)R, izgubljena −1R, neveljavna 0.</li>
+      <li><b>ROI</b> = skupni R / število stav. <b>Prag</b> = 1 / povprečna kvota.</li>
+      <li>Ocena modela je smiselna šele po nekaj sto stavah.</li></ul>`,
+  },
+  en: {
+    today: `<ul><li><b>Probability</b> – how often the model expects the outcome (60% = 6 of 10 such matches).</li>
+      <li><b>Fair odds</b> = 1 / probability. If the bookmaker pays more, the bet is in your favour.</li>
+      <li><b>Required odds</b> – the lowest price to play: 5% above fair, never below 1.50.</li>
+      <li><b>CONFIRMED</b> – the API found a price. <b>CHECK ODDS</b> – check it at your bookmaker and enter it.</li>
+      <li>"Play 1R" unlocks only when the price is high enough.</li></ul>`,
+    calc: `<ul><li><b>ROI per bet</b> = hit rate × (odds − 1) − miss rate. At 58% and 1.85: +7.3% per 1R.</li>
+      <li><b>Monthly return</b> = 1% × bets × ROI. 60 bets × 7.3% × 1% = +4.4% per month.</li>
+      <li><b>Break-even</b> = 1 / odds – the hit rate where you're at zero.</li>
+      <li><b>Green curve</b>: each month 1R = 1% of the new bankroll (compounding). <b>Dashed</b>: a fixed stake.</li></ul>`,
+    bank: `<ul><li><b>1R</b> = 1% of the bankroll at the start of the month, fixed all month.</li>
+      <li><b>Rebalance</b>: 1R is recalculated each new month.</li>
+      <li><b>R and €</b>: R measures performance independent of stake size; € is real money.</li>
+      <li><b>CLV</b>: enter the price just before kick-off. Positive CLV is the best early sign the model finds value.</li></ul>`,
+    hist: `<ul><li>A win pays (odds − 1)R, a loss −1R, a void 0.</li>
+      <li><b>ROI</b> = total R / number of bets. <b>Break-even</b> = 1 / average odds.</li>
+      <li>The model can only be judged after several hundred bets.</li></ul>`,
+  },
+};
+const helpBox = k => `<details class="help"><summary>${t("whatHere")}</summary><div>${HELP[LANG][k]}</div></details>`;
+
+const GUIDE = {
+  sl: `<div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" data-close>Zapri</button></div>
+  <div class="tourCta"><div><b>Vodič po korakih</b><span>11 kratkih korakov, 1 minuta</span></div><button class="btn sm" data-tour>Začni vodič</button></div>
+  <p class="muted">Aplikacija išče stave, kjer je kvota stavnice višja, kot bi morala biti, in jih igra z enakim, majhnim vložkom. Dobiček pride iz statistike na dolgi rok, ne iz posamezne tekme.</p>
+  <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 6 stav na dan, lahko tudi 0.</li><li>Kvota najmanj 1,50, zgornje meje ni.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
+  <h3>Kako nastane predlog</h3><ol><li><b>Forma.</b> Zadnje tekme doma oz. v gosteh; novejše štejejo več.</li>
+  <li><b>Pričakovani goli (λ).</b> Napad ekipe × obramba nasprotnika × povprečje lige.</li>
+  <li><b>Primerjava s trgom.</b> Iz kvot 1X2 in več/manj 2,5 se izračuna, koliko golov pričakuje trg. Končna ocena je pol model, pol trg.</li>
+  <li><b>Varnostni filter.</b> Izloči tekme s premalo podatki ali velikim razkorakom med modelom in trgom.</li>
+  <li><b>Kvota.</b> Stava gre skozi, če je kvota vsaj 5 % nad pošteno in najmanj 1,50. Ostane največ 6 najboljših.</li></ol>
+  <h3>Primer</h3><p>λ = 1,31 → verjetnost vsaj 1 gola = 1 − e<sup>−1,31</sup> = 73 % → poštena kvota 1,37 → zahtevana 1,50. Stavnica ponuja 1,54 → EV = 0,73 × 1,54 − 1 = +12 %.</p>
+  <h3>1R in mesečni rebalans</h3><p>Bankroll 500 € → 1R = 5 € ves mesec. Če stanje zraste na 540 €, je naslednji 1R 5,40 €; če pade na 470 €, je 4,70 €.</p>
+  <h3>Slovar</h3><dl><dt>R</dt><dd>En vložek. +6,4R = dobiček 6,4 vložka.</dd><dt>EV</dt><dd>p × kvota − 1. Povprečni dobiček na 1R.</dd>
+  <dt>λ</dt><dd>Pričakovano število golov ekipe.</dd><dt>Prag</dt><dd>1 / kvota. Delež zadetkov za ničlo.</dd><dt>ROI</dt><dd>Skupni R / število stav.</dd>
+  <dt>CLV</dt><dd>Tvoja kvota / zaključna kvota − 1.</dd></dl>
+  <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten.</p>`,
+  en: `<div class="row"><h2>How GoalCompound works</h2><button class="btn ghost sm" data-close>Close</button></div>
+  <div class="tourCta"><div><b>Step-by-step guide</b><span>11 short steps, 1 minute</span></div><button class="btn sm" data-tour>Start guide</button></div>
+  <p class="muted">The app looks for bets where the bookmaker's price is higher than it should be, and plays them with the same small stake. Profit comes from long-run statistics, not any single match.</p>
+  <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 6 bets a day, possibly 0.</li><li>Minimum odds 1.50, no upper limit.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
+  <h3>How a pick is made</h3><ol><li><b>Form.</b> Recent home/away matches; newer ones weigh more.</li>
+  <li><b>Expected goals (λ).</b> Team attack × opponent defence × league average.</li>
+  <li><b>Market check.</b> The market's expected goals are derived from 1X2 and over/under 2.5 odds. The final estimate is half model, half market.</li>
+  <li><b>Safety filter.</b> Drops matches with too little data or a big model/market gap.</li>
+  <li><b>Price.</b> A bet passes if the odds are at least 5% above fair and at least 1.50. The best 6 remain.</li></ol>
+  <h3>Example</h3><p>λ = 1.31 → P(at least 1 goal) = 1 − e<sup>−1.31</sup> = 73% → fair odds 1.37 → required 1.50. Bookmaker pays 1.54 → EV = 0.73 × 1.54 − 1 = +12%.</p>
+  <h3>1R and the monthly rebalance</h3><p>Bankroll €500 → 1R = €5 all month. If it grows to €540, next month's 1R is €5.40; if it drops to €470, it's €4.70.</p>
+  <h3>Glossary</h3><dl><dt>R</dt><dd>One stake. +6.4R = profit of 6.4 stakes.</dd><dt>EV</dt><dd>p × odds − 1. Average profit per 1R.</dd>
+  <dt>λ</dt><dd>A team's expected goals.</dd><dt>Break-even</dt><dd>1 / odds. Hit rate needed to be at zero.</dd><dt>ROI</dt><dd>Total R / number of bets.</dd>
+  <dt>CLV</dt><dd>Your odds / closing odds − 1.</dd></dl>
+  <p class="muted small" style="margin-top:22px">The model does not guarantee profit. Only bet where legal and if you are an adult.</p>`,
+};
+
+/* ================================================================== STANJE */
 const S = { picks: null, history: [], meta: {} };
-
-/* ------------------------------------------------------------------ bankroll (localStorage) */
-function loadBank() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY)) || null; } catch { return null; }
-}
-function saveBank(b) { try { localStorage.setItem(LS_KEY, JSON.stringify(b)); } catch (e) { alert("Shranjevanje ni uspelo: " + e.message); } }
-
-let bank = loadBank();
-
-function balance(b = bank) {
-  return b.startEur + b.bets.reduce((s, x) => s + (x.pl ?? 0), 0);
-}
-/* Mesečni rebalans: ob prvem odprtju v novem mesecu se zaključi prejšnji mesec in
-   1R = 1 % skupnega bankrolla (odprte stave se štejejo po vložku, rezultat gre v mesec obračuna). */
+let bank = (() => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || null; } catch { return null; } })();
+function saveBank(b) { try { localStorage.setItem(LS_KEY, JSON.stringify(b)); } catch (e) { console.warn(e); } }
+const balance = (b = bank) => b.startEur + b.bets.reduce((s, x) => s + (x.pl ?? 0), 0);
+/* Mesečni rebalans: ob prvem odprtju v novem mesecu 1R = 1 % skupnega bankrolla. */
 function ensureMonth() {
   if (!bank) return;
   const cur = monthKey();
   if (!bank.months[cur]) {
-    const start = balance();
-    bank.months[cur] = { startEur: round2(start), unitEur: round2(start * 0.01), opened: new Date().toISOString() };
+    const st = balance();
+    bank.months[cur] = { startEur: round2(st), unitEur: round2(st * 0.01), opened: new Date().toISOString() };
     saveBank(bank);
   }
 }
-const round2 = x => Math.round(x * 100) / 100;
 const unitNow = () => bank?.months[monthKey()]?.unitEur ?? 0;
 const baseUnit = () => bank ? bank.startEur / 100 : 1;
+const already = id => !!bank?.bets.some(b => b.pickId === id);
 
 function addBet(pick, odds) {
   ensureMonth();
   const u = unitNow();
   bank.bets.push({
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-    pickId: pick?.id || null, date: pick?.date || new Date().toISOString().slice(0, 10),
-    label: pick ? `${pick.home} – ${pick.away}` : "Ročna stava",
+    pickId: pick?.id || null, date: pick?.date || localDate(),
+    label: pick ? `${pick.home} – ${pick.away}` : t("manual"),
     sel: pick ? `${pick.team} · ${pick.market_label}` : "",
     market: pick?.market || "", p: pick?.p ?? null, odds: +odds, closing: null,
     stakeEur: u, unitEur: u, month: monthKey(), status: "pending", pl: null, settledMonth: null,
@@ -59,123 +294,148 @@ function settleBet(bet, status) {
   bet.settledMonth = monthKey();
   saveBank(bank);
 }
-/* samodejni obračun iz data/history.json */
 function autoSettle() {
   if (!bank) return;
   const byId = new Map(S.history.map(h => [h.id, h]));
-  let n = 0;
   for (const b of bank.bets) {
     if (b.status !== "pending" || !b.pickId) continue;
     const h = byId.get(b.pickId);
-    if (h && ["won", "lost", "void"].includes(h.result)) { settleBet(b, h.result); n++; }
+    if (h && ["won", "lost", "void"].includes(h.result)) settleBet(b, h.result);
   }
-  return n;
 }
 
-/* ------------------------------------------------------------------ header */
-function renderHeader() {
+/* ================================================================== SKUPNI GRADNIKI */
+const isDemo = () => UI.src === "demo";
+const demoStrip = () => `<div class="srcbar${isDemo() ? " demo" : ""}"><div class="seg two"><button data-src="live" class="${isDemo() ? "" : "on"}"><i></i>LIVE</button><button data-src="demo" class="${isDemo() ? "on" : ""}">DEMO</button></div>
+  <span>${isDemo() ? t("demoTxt") : S.liveErr ? t("liveErrS") : t("liveTxt")}</span></div>`;
+const mkName = m => (m === "TO15" ? "Team Over 1.5" : "Underdog Over 0.5");
+const initials = n => { const w = String(n).replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
+const hue = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
+const av = (name, cls = "") => `<span class="av ${cls}" style="--h:${hue(name)}">${esc(initials(name))}</span>`;
+const team = (name, me) => `<div class="tm${me ? " me" : ""}">${av(name)}<b>${esc(name)}</b></div>`;
+const ICON = {
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  pie: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg>`,
+  log: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
+  alert: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>`,
+  calm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  wallet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v4"/><rect x="3" y="8" width="18" height="12" rx="3.5"/><circle cx="16.5" cy="14" r="1.4" fill="currentColor"/></svg>`,
+  ball: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 3.3 2.4-1.3 3.9h-4l-1.3-3.9z"/><path d="M12 7V3.5M15.3 9.4l3.3-1.2M14 13.3l2 3M10 13.3l-2 3M8.7 9.4 5.4 8.2"/></svg>`,
+  play: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 9 13l4 3 8-10"/><path d="M15 6h6v6"/></svg>`,
+  sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>`,
+  chev: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`,
+};
+const emptyCard = (ic, ti, s) => `<div class="card empty"><div class="big">${ICON[ic]}</div><b>${ti}</b><p class="muted small">${s}</p></div>`;
+const modelStats = () => {
+  const done = S.history.filter(h => h.result === "won" || h.result === "lost");
+  const w = done.filter(h => h.result === "won").length, R = done.reduce((s, h) => s + (h.r || 0), 0);
+  const cum = done.reduce((a, h) => (a.push((a.at(-1) || 0) + (h.r || 0)), a), [0]);
+  return { n: done.length, hit: done.length ? w / done.length : null, R, roi: done.length ? R / done.length : null, cum, first: done[0]?.date };
+};
+
+/* ================================================================== DOMOV */
+function band(d) {
+  const picks = d?.picks || [];
+  const res = S.history.filter(h => h.result === "won" || h.result === "lost").slice(-18);
+  const oddsSrc = picks.length ? picks : S.history.slice(-8);
+  const fill = arr => { let o = arr.slice(); while (o.length && o.length < 8) o = o.concat(arr); return o; };
+  const tkO = p => `<div class="tk" data-go="${picks.length ? "today" : "hist"}"><span class="lg">${esc(p.league)}</span>${av(p.home, "xs")}<span class="mt">${esc(p.home)}</span><span class="vs2">vs</span><span class="mt">${esc(p.away)}</span>${av(p.away, "xs")}
+     <span class="mk2">${esc(p.team)} · ${p.market === "TO15" ? "TO 1.5" : "UD 0.5"}</span><span class="od">${fx(p.odds || p.ref_odds || p.min_odds)}</span><span class="pr">${Math.round(p.p * 100)}%</span></div>`;
+  const tkR = h => { const w = h.result === "won"; return `<div class="tk" data-go="hist">${av(h.team, "xs")}<span class="mt">${esc(h.team)}</span><span class="mk2">${esc(h.home)} – ${esc(h.away)}${h.score ? " · " + esc(h.score) : ""}</span>
+     <span class="od">${fx(h.ref_odds)}</span><span class="rs ${w ? "w" : "l"}">${w ? "▲ " + sgn(h.r, 2) : "▼ −1.00"}R</span></div>`; };
+  if (!oddsSrc.length && !res.length) return "";
+  const lane = (cls, lbl, items) => items.length ? `<div class="lane ${cls}"><div class="lbl2"><i></i>${lbl}</div><div class="track"><div class="tr">${items}${items}</div></div></div>` : "";
+  return `<div class="band">${lane("odds", picks.length ? t("bandOdds") : t("bandLast"), fill(oddsSrc).map(tkO).join(""))}${lane("res", t("bandRes"), fill(res.slice().reverse()).map(tkR).join(""))}</div>`;
+}
+const ch = (ic, title, extra = "") => `<div class="ch"><span class="ic">${ICON[ic]}</span><b>${title}</b>${extra}</div>`;
+function renderHome() {
+  const el = $("#tab-home"), d = S.picks, ms = modelStats();
+  const picks = d?.picks || [];
+  const step = (n, ti, p, go, tab, done) => `<button class="card step-c${done ? " done" : ""}" style="--i:${n}" data-go="${tab}">
+     <div class="n"><span>${done ? "✓" : n}</span>${t("stepN", n)}</div><b>${ti}</b><p>${p}</p><div class="go">${go}</div></button>`;
+  const prev = picks.slice(0, 4).map(p => `<div class="prev" data-go="today">${av(p.team, "sm")}
+     <div class="t"><b>${esc(p.team)} · ${p.market === "TO15" ? t("g2") : t("g1")}</b><span>${esc(p.home)} – ${esc(p.away)} · ${esc(p.league_name || p.league)}</span></div>
+     <div class="o"><b>${fx(p.odds || p.min_odds)}</b><span>${Math.round(p.p * 100)} % · ${p.odds ? sgn(p.edge_best * 100, 1) + " %" : t("checkOdds")}</span></div></div>`).join("");
+  let bankCard;
   if (bank) {
     ensureMonth();
     const bal = balance();
-    $("#hdrR").textContent = fx(bal / baseUnit(), 1) + "R";
-    $("#hdrEur").textContent = eur(bal);
-    $("#hdrUnit").textContent = eur(unitNow());
-  } else {
-    $("#hdrR").textContent = "100.0R";
-    $("#hdrEur").textContent = "nastavi v zavihku Bankroll";
-    $("#hdrUnit").textContent = "—";
-  }
+    bankCard = `<div class="card act" style="--i:3">${ch("wallet", t("chBank"))}<div class="bankHero"><div>
+       <div class="bigN num">${eur(bal)}</div><div class="pills"><span class="chip">${fx(bal / baseUnit(), 1)}R</span><span class="chip ok">1R = ${eur(unitNow())}</span></div></div>
+       <div class="ring gold cdRing"><div><b class="cd">—</b><span>${t("toRebal")}</span></div></div></div></div>`;
+  } else bankCard = `<div class="card act" style="--i:3">${ch("wallet", t("chBank"))}<div class="bigN num" style="font-size:40px;font-weight:700;margin:2px 0 6px">100.0R</div>
+       <p class="muted small">${t("bankIntro")}</p><button class="btn" data-go="bank">${t("setBankCta")} ${ICON.arrow}</button></div>`;
+  el.innerHTML = `
+   <div class="hero">
+    <div>
+     ${demoStrip()}
+     <span class="chip ${isDemo() ? "warn" : "ok live"} eyebrow">${isDemo() ? "DEMO" : t("live")} · ${esc(d?.model_version || "1.0")}</span>
+     <h1 class="h1">${t("h1a")} <em>${t("h1b")}</em></h1>
+     <p class="lead">${t("lead")}</p>
+     <div class="ctas"><button class="btn lg" data-go="today">${t("ctaToday", picks.length)} ${ICON.arrow}</button>
+       <button class="btn ghost lg" data-tour>${ICON.play}${t("ctaHow")}</button></div>
+     <div class="trust"><span>${ICON.shield}${t("trust1")}</span><span>${ICON.pie}${t("trust2")}</span><span>${ICON.log}${t("trust3")}</span></div>
+    </div>
+    <div class="heroWrap">
+     <div class="card heroCard act" style="--i:1">
+      <div class="hdr"><div><div class="lbl">${t("modelRes")}</div><div class="bigN" id="cntR">${sgn(ms.R, 1)}R</div></div></div>
+      ${spark(ms.cum, 150, true)}
+      <div class="mini"><div><b>${ms.n}</b><span>${t("bets")}</span></div><div><b>${pct(ms.hit, 0)}</b><span>${t("hit")}</span></div>
+        <div><b class="${(ms.roi ?? 0) >= 0 ? "pos" : "neg"}">${ms.roi == null ? "—" : sgn(ms.roi * 100, 1) + " %"}</b><span>${t("roi")}${ms.first ? " · " + t("since", ms.first) : ""}</span></div></div>
+     </div>
+    </div>
+   </div>
+   ${band(d)}
+   <h3 class="sec">${t("startTitle")}</h3>
+   <div class="steps">
+     ${step(1, t("s1t"), bank ? t("s1done", eur(unitNow())) : t("s1p"), t("s1go"), "bank", !!bank)}
+     ${step(2, t("s2t"), t("s2p"), t("s2go"), "today")}
+     ${step(3, t("s3t"), t("s3p"), t("s3go"), "calc")}
+   </div>
+   <div class="split" style="margin-top:14px">
+     <div class="card act" style="--i:2">${ch("ball", t("chToday"), `<span class="chip mk">${t("of", picks.length, d?.rules?.max_picks ?? 6)}</span>`)}
+       <div>${prev || `<p class="muted small">${d?.status === "stale_data" ? t("staleS") : t("noPicksPrev")}</p>`}</div>
+       ${picks.length ? `<button class="btn ghost sm" data-go="today" style="margin-top:10px">${t("allPicks")}</button>` : ""}</div>
+     ${bankCard}
+   </div>
+   ${raxBanner()}
+   <p class="foot"><b>GoalCompound v${APP_VERSION}</b> · © 2026 RAXDEV · ${t("noTrack")}<br>${t("foot")}</p>`;
+  countUp($("#cntR"), ms.R);
+  tickCountdown();
 }
-function tickCountdown() {
-  const now = new Date();
-  const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-  let s = Math.max(0, (end - now) / 1000);
-  const d = Math.floor(s / 86400); s -= d * 86400;
-  const h = Math.floor(s / 3600); s -= h * 3600;
-  const m = Math.floor(s / 60);
-  $("#countdown").textContent = d > 0 ? `${d} d ${h} h` : `${h} h ${m} min`;
-  const start = new Date(now.getFullYear(), now.getMonth(), 1);
-  $("#monthRing").style.setProperty("--p", Math.round((now - start) / (end - start) * 100));
-}
-
-
-/* ------------------------------------------------------------------ razlage */
-const HELP = {
-  today: `<p>Vsak dan model pregleda vse tekme in izbere <b>0–6</b> single stav. Če nobena tekma ne izpolni pogojev, je predlogov 0 — tudi to je del discipline.</p>
-    <ul><li><b>Verjetnost</b> — kako pogosto se po modelu ta izid zgodi (npr. 60 % = 6 od 10 takšnih tekem).</li>
-    <li><b>Poštena kvota</b> = 1 / verjetnost. Če stavnica ponuja več, je stava v tvoj prid.</li>
-    <li><b>Zahtevana kvota</b> — najnižja kvota, pri kateri stavo odigraš: vsaj 5 % nad pošteno in nikoli pod 1,50.</li>
-    <li><b>POTRJENO</b> — kvoto je našel API in je dovolj visoka. <b>PREVERI KVOTO</b> — API kvote ni imel; preveri jo pri svoji stavnici in vpiši.</li>
-    <li>Ko vpišeš kvoto, vidiš <b>EV</b> (pričakovani donos na stavo). Gumb »Odigraj 1R« se odklene šele pri dovolj visoki kvoti.</li></ul>
-    <p>Odpri »Zakaj ta predlog?« na kartici za razlago v enem odstavku.</p>`,
-  calc: `<p>Kalkulator pokaže, kaj bi se zgodilo z bankrollom, <b>če</b> bi dolgoročno dosegal izbrano uspešnost pri izbrani povprečni kvoti.</p>
-    <ul><li><b>ROI na stavo</b> = uspešnost × (kvota − 1) − neuspešnost. Pri 58 % in kvoti 1,85: 0,58 × 0,85 − 0,42 = +7,3 % na vsak vložen 1R.</li>
-    <li><b>Mesečni donos</b> = 1 % × število stav × ROI. 60 stav × 7,3 % × 1 % = +4,4 % bankrolla na mesec.</li>
-    <li><b>Prag</b> = 1 / kvota — uspešnost, pri kateri si na ničli. Pri kvoti 1,85 je to 54,1 %.</li>
-    <li><b>Zelena krivulja</b> (rebalans): vsak mesec 1R = 1 % novega bankrolla, zato dobiček raste obrestno-obrestno, izguba pa samodejno zmanjša vložke. <b>Rumena</b>: ves čas enak vložek.</li></ul>
-    <p>To je izračun pričakovane vrednosti, ne napoved: v resnici so meseci boljši in slabši od povprečja.</p>`,
-  bank: `<p>Tukaj vodiš svoj dejanski bankroll. Podatki ostanejo samo v tem brskalniku.</p>
-    <ul><li><b>1R</b> = 1 % bankrolla na začetku meseca. Ves mesec je vložek enak, tudi če bankroll vmes niha.</li>
-    <li><b>Rebalans</b>: ob prehodu v nov mesec se 1R izračuna znova. Po dobrem mesecu so vložki večji, po slabem manjši.</li>
-    <li><b>R in €</b>: R pokaže uspešnost neodvisno od velikosti vložka (+6,4R = 6,4 vložka dobička), € pa dejanski denar.</li>
-    <li><b>CLV</b>: vpiši kvoto tik pred začetkom tekme. Če si stavil višjo kvoto od zaključne, je CLV pozitiven — najboljši zgodnji znak, da model res najde vrednost.</li>
-    <li>Stave iz predlogov se zaključijo samodejno, ko je rezultat znan; ✓ / ✗ / 0 so za ročni obračun.</li></ul>`,
-  hist: `<p>Uradna sled modela: vsak objavljen predlog z rezultatom, ne glede na to, ali si ga odigral.</p>
-    <ul><li><b>R</b>: dobljena stava prinese (kvota − 1)R, izgubljena −1R, neveljavna 0.</li>
-    <li><b>ROI</b> = skupni R / število stav. <b>Prag</b> = 1 / povprečna kvota — zadetki morajo biti nad njim.</li>
-    <li>Predlogi »preveri kvoto« se obračunajo po zahtevani minimalni kvoti, potrjeni po kvoti iz API.</li>
-    <li>Ocena modela je smiselna šele po nekaj sto stavah; 30 stav je še vedno večinoma sreča.</li></ul>`,
-};
-const helpBox = k => `<details class="help"><summary>Kaj vidim tukaj?</summary>${HELP[k]}</details>`;
-
-function whyBox(p) {
-  const pc = Math.round(p.p * 100), lm = p.lam_market != null ? ` (${fx(p.lam_market)})` : "";
-  const goal = p.market === "TO15"
-    ? `Za dobitek mora <b>${esc(p.team)}</b> doseči vsaj 2 gola. Pri pričakovanih ${fx(p.lam)} golih se to zgodi v približno ${pc} % tekem.`
-    : `<b>${esc(p.team)}</b> je avtsajder in mora zadeti vsaj enkrat. Pri pričakovanih ${fx(p.lam)} golih se to zgodi v približno ${pc} % tekem.`;
-  const form = p.market === "TO15"
-    ? `Na zadnjih tekmah na tem prizorišču je dala 2+ gola v ${pct(p.form?.share_2plus, 0)} tekem, nasprotnikova obramba pa ni nadpovprečno zaprta.`
-    : `Zadela je na ${pct(p.form?.share_scored, 0)} zadnjih tekem, favorit pa pogosto prejema gole.`;
-  const price = p.status === "confirmed"
-    ? `Najboljša najdena kvota je ${fx(p.odds)} (${esc(p.book || "stavnica")}), kar je ${sgn(p.edge_best * 100, 1)} % nad pošteno — v povprečju toliko dobička na vsak vložen 1R.`
-    : `API kvote ni našel. Odigraj jo le, če tvoja stavnica ponuja vsaj <b>${fx(p.min_odds)}</b> (5 % nad pošteno ${fx(p.fair_odds)} in najmanj 1,50).`;
-  return `<details class="why"><summary>Zakaj ta predlog?</summary>
-    <p>${goal} Ocena je povprečje modela (${fx(p.lam_model)}) in tega, kar kažejo kvote trga${lm}.</p>
-    <p>${form}</p><p>Poštena kvota je 1 / ${pc} % = ${fx(p.fair_odds)}. ${price}</p>
-    <p class="muted">Tudi dobra stava izgubi v približno ${100 - pc} % primerov; prednost se pokaže šele na stotinah stav.</p></details>`;
+function countUp(el, to) {
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const t0 = performance.now(), dur = 1400;
+  const f = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = sgn(to * e, 1) + "R"; if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
 }
 
-/* ------------------------------------------------------------------ DANES */
+/* ================================================================== STAVE */
 function renderToday() {
-  const el = $("#tab-today");
-  const d = S.picks;
-  if (!d) { el.innerHTML = `<div class="card empty"><div class="big">⏳</div>Nalagam današnje predloge …</div>`; return; }
-  let html = "";
-  if (d.demo) html += `<div class="banner">DEMO podatki (sintetične lige). Prvi zagon GitHub Actions jih zamenja z resničnimi.</div>`;
-  const dt = new Date(d.date + "T12:00:00").toLocaleDateString("sl-SI", { weekday: "long", day: "numeric", month: "long" });
+  const el = $("#tab-today"), d = S.picks;
+  if (!d) { el.innerHTML = emptyCard("calm", t("loading"), ""); return; }
   const isToday = d.date === localDate();
-  const dtShort = new Date(d.date + "T12:00:00").toLocaleDateString("sl-SI", { weekday: "long", day: "numeric", month: "numeric" });
-  if (!isToday) html += `<div class="banner"><b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${esc(dtShort)}. Program se zažene vsak dan ob 8:17 in 15:17 (ali ročno v GitHub Actions).</div>`;
-  html += `<div class="row"><h2>${isToday ? "Današnji izbor" : "Izbor · " + esc(dtShort)}</h2><span class="chip mk">${d.picks.length} od ${d.rules?.max_picks ?? 6}</span></div>
-    <p class="sub">${isToday ? esc(dt.charAt(0).toUpperCase() + dt.slice(1)) + " · " : ""}pregledanih ${d.scanned} tekem, ${d.candidates} kandidatov · kvota od ${fx(d.rules?.min_odds ?? 1.5)}</p>`;
+  let html = demoStrip();
+  if (!isToday) html += `<div class="banner">${t("notReady", esc(dShort(d.date)))}</div>`;
+  html += `<div class="row"><h2>${isToday ? t("todayH") : t("pickH", esc(dShort(d.date)))}</h2><span class="chip mk">${t("of", d.picks.length, d.rules?.max_picks ?? 6)}</span></div>
+    <p class="sub">${isToday ? esc(dLong(d.date)) + " · " : ""}${t("scanned", d.scanned, d.candidates, fx(d.rules?.min_odds ?? 1.5))}</p>`;
   html += helpBox("today");
-  if (!bank) html += `<div class="banner">Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.</div>`;
-  if (d.status === "stale_data") html += emptyCard("⚠️", "Rezultati niso osveženi", "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.");
-  else if (!d.picks.length) {
-    const nx = d.next_date ? new Date(d.next_date + "T12:00:00").toLocaleDateString("sl-SI", { weekday: "long", day: "numeric", month: "numeric" }) : null;
-    html += emptyCard("🧘", `${isToday ? "Danes" : "Ta dan"} 0 predlogov`, `Pregledanih ${d.scanned} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.${nx ? `<br>Naslednje tekme v razporedu: <b>${esc(nx)}</b>.` : ""}`);
-  }
-  d.picks.forEach((p, i) => html += pickCard(p, i));
-  html += `<p class="muted small">Posodobljeno: ${esc(new Date(d.generated_at).toLocaleString("sl-SI"))} · model ${esc(d.model_version)}</p>`;
+  if (!bank) html += `<div class="banner">${t("needBank")}</div>`;
+  if (S.liveErr) html += emptyCard("alert", t("liveErrT"), t("liveErrS") + `<br><br><button class="btn sm" data-src="demo">${t("toDemo")}</button>`);
+  else if (d.status === "stale_data") html += emptyCard("alert", t("staleT"), t("staleS"));
+  else if (!d.picks.length) html += emptyCard("calm", t("zeroT", isToday), t("zeroS", d.scanned) + (d.next_date ? "<br>" + t("nextFx", esc(dShort(d.next_date))) : ""));
+  html += `<div class="picks">${d.picks.map((p, i) => pickCard(p, i)).join("")}</div>`;
+  html += `<p class="muted small" style="margin-top:14px">${t("updated", esc(new Date(d.generated_at).toLocaleString(LOC())), esc(d.model_version))}</p>`;
   el.innerHTML = html;
   el.querySelectorAll("[data-pick]").forEach(card => {
     const p = d.picks.find(x => x.id === card.dataset.pick);
     const inp = $("input", card), btn = $(".play", card), ev = $(".liveedge", card);
     const upd = () => {
       const k = parseFloat(String(inp.value).replace(",", "."));
-      const e = p.p * k - 1;
-      const ok = k >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
-      ev.innerHTML = isNaN(k) ? "Vpiši kvoto svoje stavnice." : `Pri kvoti ${fx(k)} je pričakovani donos <b class="${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b> na stavo${ok ? "." : ` · potrebuješ vsaj ${fx(p.min_odds)}`}`;
+      const e = p.p * k - 1, ok = k >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
+      ev.innerHTML = isNaN(k) ? t("enterOdds") : t("evAt", fx(k), e, ok, fx(p.min_odds));
       btn.disabled = !bank || !ok || already(p.id);
     };
     inp.addEventListener("input", upd); upd();
@@ -183,145 +443,133 @@ function renderToday() {
       const k = parseFloat(String(inp.value).replace(",", ".")) || p.min_odds;
       inp.value = Math.max(1.01, k + parseFloat(s.dataset.d)).toFixed(2); upd();
     }));
-    btn.addEventListener("click", () => { addBet(p, parseFloat(inp.value.replace(",", "."))); renderAll(); });
+    btn.addEventListener("click", () => { const r = btn.getBoundingClientRect(); addBet(p, parseFloat(inp.value.replace(",", "."))); confetti(r.left + r.width / 2, r.top + r.height / 2); renderAll(); });
   });
 }
-const localDate = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
-const already = id => !!bank?.bets.some(b => b.pickId === id);
-const emptyCard = (ic, t, s) => `<div class="card empty"><div class="big">${ic}</div><b>${t}</b><p class="muted small">${s}</p></div>`;
-
-const initials = n => String(n).replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean).slice(-2).map(w => w[0]).join("").toUpperCase() || "?";
-const hue = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
-function team(name, me) {
-  return `<div class="tm${me ? " me" : ""}"><span class="av" style="--h:${hue(name)}">${esc(initials(name))}</span><b>${esc(name)}</b></div>`;
+function whyBox(p) {
+  const pc = Math.round(p.p * 100), lm = p.lam_market != null ? ` (${fx(p.lam_market)})` : "";
+  const goal = p.market === "TO15" ? t("whyTO", esc(p.team), fx(p.lam), pc) : t("whyUD", esc(p.team), fx(p.lam), pc);
+  const form = p.market === "TO15" ? t("formTO", pct(p.form?.share_2plus, 0)) : t("formUD", pct(p.form?.share_scored, 0));
+  const price = p.status === "confirmed" ? t("priceC", fx(p.odds), esc(p.book || "—"), sgn(p.edge_best * 100, 1)) : t("priceX", fx(p.min_odds), fx(p.fair_odds));
+  return `<details class="why"><summary>${t("why")}</summary><div>
+    <p>${goal} ${t("whyMix", fx(p.lam_model), lm)}</p><p>${form}</p><p>${t("fairIs", pc, fx(p.fair_odds))} ${price}</p>
+    <p class="muted">${t("loseToo", 100 - pc)}</p></div></details>`;
 }
 function pickCard(p, i = 0) {
-  const ko = new Date(p.kickoff).toLocaleTimeString("sl-SI", { hour: "2-digit", minute: "2-digit" });
+  const ko = new Date(p.kickoff).toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" });
   const need = p.market === "TO15" ? 2 : 1;
-  const st = p.status === "confirmed"
-    ? `<span class="chip ok">● Potrjeno · ${esc(p.book || "")}</span>`
-    : `<span class="chip warn">● Preveri kvoto</span>`;
-  const dots = (p.form?.team || []).map(sc => { const g = parseInt(sc, 10); return `<span class="dot${g >= need ? " hit" : ""}">${esc(sc)}</span>`; }).join("");
-  const lamTxt = p.lam_market != null ? `model ${fx(p.lam_model)} · trg ${fx(p.lam_market)}` : `model ${fx(p.lam_model)}`;
-  return `<article class="card" style="--i:${i}" data-pick="${esc(p.id)}">
-    <div class="pk-top"><span>${esc(p.league_name || p.league)} · ${ko}</span><span class="chip mk">${p.market === "TO15" ? "Team Over 1.5" : "Underdog Over 0.5"}</span></div>
-    <div class="teams">${team(p.home, p.side === "H")}<span class="vs">vs</span>${team(p.away, p.side === "A")}</div>
+  const st = p.status === "confirmed" ? `<span class="chip ok">● ${t("confirmed")}${p.book ? " · " + esc(p.book) : ""}</span>` : `<span class="chip warn">● ${t("checkOdds")}</span>`;
+  const dots = (p.form?.team || []).map(sc => `<span class="dot${parseInt(sc, 10) >= need ? " hit" : ""}">${esc(sc)}</span>`).join("");
+  const lamTxt = p.lam_market != null ? `${t("model")} ${fx(p.lam_model)} · ${t("market")} ${fx(p.lam_market)}` : `${t("model")} ${fx(p.lam_model)}`;
+  return `<article class="card act" style="--i:${i}" data-pick="${esc(p.id)}">
+    <div class="pk-top"><span>${esc(p.league_name || p.league)} · <span class="mono">${ko}</span></span><span class="chip mk">${mkName(p.market)}</span></div>
+    <div class="teams">${team(p.home, p.side === "H")}<span class="vs">VS</span>${team(p.away, p.side === "A")}</div>
     <div class="pk-main">
-      <div class="ring sm pos" style="--p:${Math.round(p.p * 100)}"><div><b>${Math.round(p.p * 100)}%</b><span>verjetnost</span></div></div>
-      <div class="pk-sel"><span class="small muted">Stava</span><b>${esc(p.team)} · ${p.market === "TO15" ? "2+ gola" : "vsaj 1 gol"}</b>${st}</div>
+      <div class="ring sm" style="--p:${Math.round(p.p * 100)}"><div><b>${Math.round(p.p * 100)}%</b><span>${t("prob")}</span></div></div>
+      <div class="pk-sel"><span class="small muted">${t("bet")}</span><b>${esc(p.team)} · ${p.market === "TO15" ? t("g2") : t("g1")}</b>${st}</div>
     </div>
     <div class="grid3">
-      <div class="kpi"><b>${fx(p.fair_odds)}</b><span>poštena kvota</span></div>
-      <div class="kpi"><b>${p.odds ? fx(p.odds) : fx(p.min_odds)}</b><span>${p.odds ? "ponujena" : "zahtevana"}</span></div>
-      <div class="kpi"><b class="${p.odds ? (p.edge_best >= 0 ? "pos" : "neg") : ""}">${p.odds ? sgn(p.edge_best * 100, 1) + "%" : "—"}</b><span>prednost</span></div>
+      <div class="kpi"><b>${fx(p.fair_odds)}</b><span>${t("fair")}</span></div>
+      <div class="kpi"><b class="gold">${p.odds ? fx(p.odds) : fx(p.min_odds)}</b><span>${p.odds ? t("offered") : t("required")}</span></div>
+      <div class="kpi"><b class="${p.odds ? (p.edge_best >= 0 ? "pos" : "neg") : ""}">${p.odds ? sgn(p.edge_best * 100, 1) + "%" : "—"}</b><span>${t("edge")}</span></div>
     </div>
-    <div class="dots"><span>Zadnjih 5:</span>${dots}</div>
-    <div class="small muted" style="margin-top:6px">Pričakovani goli λ = ${fx(p.lam)} (${lamTxt})</div>
+    <div class="dots"><span>${t("last5")}</span>${dots}</div>
+    <div class="small muted" style="margin-top:6px">${t("lamTxt")} = <span class="mono">${fx(p.lam)}</span> (${lamTxt})</div>
     ${whyBox(p)}
+    <div class="playbox"><div class="lb"><span>${ICON.play}</span>${t("playLbl")}</div>
     <div class="oddsrow">
-      <button class="step" data-d="-0.05" aria-label="Zmanjšaj kvoto">−</button>
-      <input inputmode="decimal" value="${p.odds ? fx(p.odds) : ""}" placeholder="kvota ≥ ${fx(p.min_odds)}" aria-label="Moja kvota">
-      <button class="step" data-d="0.05" aria-label="Povečaj kvoto">+</button>
-      <button class="btn play">${already(p.id) ? "Dodano ✓" : "Odigraj 1R"}</button>
+      <button class="step" data-d="-0.05" aria-label="−">−</button>
+      <input inputmode="decimal" value="${p.odds ? fx(p.odds) : ""}" placeholder="${t("myOdds", fx(p.min_odds))}">
+      <button class="step" data-d="0.05" aria-label="+">+</button>
+      <button class="btn play">${already(p.id) ? t("added") : t("play")}</button>
     </div>
-    <div class="liveedge"></div>
+    <div class="liveedge"></div></div>
   </article>`;
 }
 
-/* ------------------------------------------------------------------ KALKULATOR 1R */
+/* ================================================================== RAST (kalkulator) */
 const CALC = { bank: 100, n: 60, win: 58, odds: 1.85, months: 12 };
+const CFMT = { bank: v => v + "R", n: v => v, win: v => v + " %", odds: v => Number(v).toFixed(2), months: v => v + " " + t("mo") };
 function renderCalc() {
   const el = $("#tab-calc");
-  const sl = (k, label, min, max, step, fmt) =>
-    `<div class="slider"><div class="row"><span>${label}</span><b id="v-${k}">${fmt(CALC[k])}</b></div>
+  const sl = (k, label, min, max, step) => `<div class="slider"><div class="row"><span>${label}</span><b id="v-${k}">${CFMT[k](CALC[k])}</b></div>
      <input type="range" min="${min}" max="${max}" step="${step}" value="${CALC[k]}" data-k="${k}" aria-label="${label}"></div>`;
-  el.innerHTML = `<h2>Kalkulator 1R</h2><p class="sub">Koliko lahko zraste bankroll pri disciplini 1R.</p>${helpBox("calc")}
-   <div class="card">
-    ${sl("bank", "Začetni bankroll", 50, 1000, 10, v => v + "R")}
-    ${sl("n", "Stav na mesec", 10, 180, 1, v => v)}
-    ${sl("win", "Uspešnost zadetkov", 30, 90, 0.5, v => v + " %")}
-    ${sl("odds", "Povprečna kvota", 1.5, 4, 0.01, v => Number(v).toFixed(2))}
-    ${sl("months", "Obdobje", 1, 36, 1, v => v + " mes.")}
-   </div>
-   <div class="card" id="calcOut"></div>
-   <p class="muted small">Končni bankroll = B₀ × (1 + 0,01 × N × (p·(k−1) − (1−p)))<sup>meseci</sup>. Model predpostavlja, da se dolgoročna uspešnost uresniči; dejanski rezultati nihajo.</p>`;
+  el.innerHTML = `${demoStrip()}<h2>${t("calcH")}</h2><p class="sub">${t("calcS")}</p>${helpBox("calc")}
+   <div class="split"><div class="card act" id="calcOut"></div>
+   <div class="card">${ch("sliders", t("calcH"))}${sl("bank", t("cBank"), 50, 1000, 10)}${sl("n", t("cN"), 10, 180, 1)}${sl("win", t("cWin"), 30, 90, 0.5)}${sl("odds", t("cOdds"), 1.5, 4, 0.01)}${sl("months", t("cMon"), 1, 36, 1)}</div></div>
+   <p class="muted small">${t("formula")}</p>`;
   el.querySelectorAll("input[type=range]").forEach(r => r.addEventListener("input", () => {
-    CALC[r.dataset.k] = parseFloat(r.value);
-    $("#v-" + r.dataset.k).textContent = r.dataset.k === "odds" ? CALC.odds.toFixed(2) : r.dataset.k === "win" ? CALC.win + " %" :
-      r.dataset.k === "bank" ? CALC.bank + "R" : r.dataset.k === "months" ? CALC.months + " mes." : CALC.n;
-    calcOut();
+    CALC[r.dataset.k] = parseFloat(r.value); $("#v-" + r.dataset.k).textContent = CFMT[r.dataset.k](CALC[r.dataset.k]); calcOut();
   }));
   calcOut();
 }
 function simulate({ bank: B, n, win, odds, months }) {
-  const p = win / 100, ev = p * (odds - 1) - (1 - p), r = 0.01 * n * ev;
-  const comp = [B], fixed = [B];
-  for (let m = 1; m <= months; m++) {
-    comp.push(Math.max(0, comp[m - 1] * (1 + r)));
-    fixed.push(Math.max(0, B * (1 + m * r)));
-  }
+  const p = win / 100, ev = p * (odds - 1) - (1 - p), r = 0.01 * n * ev, comp = [B], fixed = [B];
+  for (let m = 1; m <= months; m++) { comp.push(Math.max(0, comp[m - 1] * (1 + r))); fixed.push(Math.max(0, B * (1 + m * r))); }
   return { p, ev, r, comp, fixed, be: 1 / odds };
 }
 function calcOut() {
-  const s = simulate(CALC);
-  const fin = s.comp.at(-1), finF = s.fixed.at(-1);
-  const eurNote = bank ? ` · ${eur(fin * baseUnit())}` : "";
+  const s = simulate(CALC), fin = s.comp.at(-1), finF = s.fixed.at(-1);
   $("#calcOut").innerHTML = `
-   <div class="big-result"><div><div class="eyebrow">Čez ${CALC.months} mes. z rebalansom 1R</div><b class="${fin >= CALC.bank ? "pos" : "neg"}">${fx(fin, 1)}R</b></div>
-     <span class="chip ${fin >= finF ? "ok" : "bad"}">${sgn(fin - finF, 1)}R proti fiksnemu</span></div>
+   <div class="big-result"><div><div class="lbl">${t("after", CALC.months)}</div><b class="bigN ${fin >= CALC.bank ? "pos" : "neg"} num">${fx(fin, 1)}R</b></div>
+     <span class="chip ${fin >= finF ? "ok" : "bad"}">${sgn(fin - finF, 1)}R ${t("vsFixed")}</span></div>
+   ${chart(s.comp, s.fixed)}
+   <div class="legend"><span><i style="background:var(--grad)"></i>${t("lgComp")}</span><span><i style="background:var(--mut)"></i>${t("lgFix")}</span></div>
    <div class="grid3">
-    <div class="kpi"><b>${fx(finF, 1)}R</b><span>fiksni vložek</span></div>
-    <div class="kpi"><b class="${s.r >= 0 ? "pos" : "neg"}">${sgn(s.r * 100, 1)} %</b><span>mesečni donos</span></div>
-    <div class="kpi"><b>${sgn(s.ev * 100, 1)} %</b><span>ROI na stavo</span></div>
-    <div class="kpi"><b>${pct(s.be)}</b><span>prag (1/kvota)</span></div>
-    <div class="kpi"><b>${sgn((CALC.win / 100 - s.be) * 100, 1)} pp</b><span>nad pragom</span></div>
-    <div class="kpi"><b>${CALC.n * CALC.months}</b><span>stav skupaj</span></div>
-   </div>${chart(s.comp, s.fixed)}
-   <div class="legend"><span><i style="background:var(--grad)"></i>Rebalans 1R</span><span><i style="background:var(--mut)"></i>Fiksni vložek</span></div>
-   <p class="small muted">${eurNote ? "V evrih: " + eurNote.slice(3) : "Nastavi bankroll, da vidiš znesek v evrih."}</p>`;
+    <div class="kpi"><b>${fx(finF, 1)}R</b><span>${t("fixedStake")}</span></div>
+    <div class="kpi"><b class="${s.r >= 0 ? "pos" : "neg"}">${sgn(s.r * 100, 1)}%</b><span>${t("monthly")}</span></div>
+    <div class="kpi"><b>${sgn(s.ev * 100, 1)}%</b><span>${t("roiBet")}</span></div>
+    <div class="kpi"><b>${pct(s.be)}</b><span>${t("breakeven")}</span></div>
+    <div class="kpi"><b>${sgn((CALC.win / 100 - s.be) * 100, 1)}pp</b><span>${t("above")}</span></div>
+    <div class="kpi"><b>${CALC.n * CALC.months}</b><span>${t("total")}</span></div>
+   </div>
+   <p class="small muted">${bank ? t("inEur", eur(fin * baseUnit())) : t("setForEur")}</p>`;
 }
 function chart(a, b) {
-  const W = 600, H = 230, P = 38, all = a.concat(b), max = Math.max(...all) * 1.06, min = Math.min(...all, 0);
+  const W = 600, H = 240, P = 40, all = a.concat(b), max = Math.max(...all) * 1.06, min = Math.min(...all, 0);
   const X = i => P + (i / (a.length - 1 || 1)) * (W - P - 10), Y = v => H - 24 - ((v - min) / (max - min || 1)) * (H - 40);
   const path = arr => arr.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
   const area = path(a) + ` L${X(a.length - 1).toFixed(1)} ${Y(min).toFixed(1)} L${X(0)} ${Y(min).toFixed(1)} Z`;
-  const ticks = [min, (min + max) / 2, max].map(v => `<text x="2" y="${Y(v) + 4}" font-size="12" style="fill:var(--mut)">${Math.round(v)}</text>
-     <line x1="${P}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)" stroke-dasharray="2 4"/>`).join("");
-  const lx = X(a.length - 1), ly = Y(a.at(-1));
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Krivulja rasti bankrolla">
-    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".35"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></linearGradient>
-    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#FFB84D"/></linearGradient></defs>
+  const ticks = [min, (min + max) / 2, max].map(v => `<text x="2" y="${Y(v) + 4}" font-size="12" class="axt">${Math.round(v)}</text>
+     <line x1="${P}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" class="gridln" stroke-dasharray="2 4"/>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stopA" stop-opacity=".32"/><stop offset="1" class="stopA" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="stopA"/><stop offset="1" class="stopB"/></linearGradient></defs>
     ${ticks}<path d="${area}" fill="url(#ga)"/>
-    <path d="${path(b)}" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="${path(b)}" fill="none" class="fixl" stroke-width="2" stroke-dasharray="5 5"/>
     <path d="${path(a)}" fill="none" stroke="url(#gl)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="${lx}" cy="${ly}" r="6" fill="#FFB84D" style="stroke:var(--panel)" stroke-width="3"/>
-    <text x="${P}" y="${H - 4}" font-size="12" style="fill:var(--mut)">začetek</text>
-    <text x="${W - 10}" y="${H - 4}" font-size="12" text-anchor="end" style="fill:var(--mut)">${a.length - 1}. mesec</text></svg>`;
+    <circle cx="${X(a.length - 1)}" cy="${Y(a.at(-1))}" r="6" class="enddot" stroke-width="3"/>
+    <text x="${P}" y="${H - 4}" font-size="12" class="axt">${t("start")}</text>
+    <text x="${W - 10}" y="${H - 4}" font-size="12" text-anchor="end" class="axt">${t("nMonth", a.length - 1)}</text></svg>`;
 }
-function spark(vals) {
+let sparkN = 0;
+function spark(vals, H = 100, area = false) {
   if (vals.length < 2) return "";
-  const W = 600, H = 90, min = Math.min(0, ...vals), max = Math.max(0, ...vals);
-  const X = i => 4 + i / (vals.length - 1) * (W - 8), Y = v => H - 6 - (v - min) / (max - min || 1) * (H - 12);
+  const id = "sp" + (++sparkN), W = 600, min = Math.min(0, ...vals), max = Math.max(0, ...vals);
+  const X = i => 4 + i / (vals.length - 1) * (W - 12), Y = v => H - 8 - (v - min) / (max - min || 1) * (H - 18);
   const d = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Kumulativni R modela">
-    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" style="stroke:var(--line)" stroke-dasharray="2 4"/>
-    <path d="${d}" fill="none" stroke="url(#gs)" stroke-width="3" stroke-linejoin="round"/>
-    <defs><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#FF7A45"/><stop offset="1" stop-color="#FFB84D"/></linearGradient></defs></svg>`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+    <defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" class="stopA"/><stop offset="1" class="stopB"/></linearGradient>
+    <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stopA" stop-opacity=".28"/><stop offset="1" class="stopA" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" class="gridln" stroke-dasharray="2 4"/>
+    ${area ? `<path d="${d} L${X(vals.length - 1)} ${H} L${X(0)} ${H} Z" fill="url(#${id}a)"/>` : ""}
+    <path d="${d}" fill="none" stroke="url(#${id})" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease .3s forwards"/>
+    <circle cx="${X(vals.length - 1)}" cy="${Y(vals.at(-1))}" r="5" class="enddot" stroke-width="2"/></svg>`;
 }
 
-/* ------------------------------------------------------------------ BANKROLL */
+/* ================================================================== BANKROLL */
 function renderBank() {
   const el = $("#tab-bank");
   if (!bank) {
-    el.innerHTML = `<h2>Bankroll</h2><p class="sub">Začni s 100R in pusti, da disciplina dela zate.</p>${helpBox("bank")}<div class="card">
-      <p>Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.</p>
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0">${[100, 250, 500, 1000].map(v => `<button class="btn ghost sm" data-preset="${v}">${v} €</button>`).join("")}</div>
-      <div class="inline"><input id="startEur" inputmode="decimal" placeholder="npr. 500"><button class="btn" id="startBtn">Začni</button></div>
-      <p class="small muted">Podatki ostanejo samo v tem brskalniku (localStorage). Varnostno kopijo lahko kasneje izvoziš.</p></div>`;
+    el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS0")}</p>${helpBox("bank")}<div class="card act">${ch("wallet", t("s1t"))}
+      <p>${t("bankIntro")}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:12px 0">${[100, 250, 500, 1000].map(v => `<button class="btn ghost sm" data-preset="${v}">${eur(v)}</button>`).join("")}</div>
+      <div class="inline"><input id="startEur" inputmode="decimal" placeholder="${t("eg")}"><button class="btn" id="startBtn">${t("startBtn")}</button></div>
+      <p class="small muted">${t("localOnly")}</p></div>`;
     el.querySelectorAll("[data-preset]").forEach(x => x.onclick = () => { $("#startEur").value = x.dataset.preset; });
     $("#startBtn").onclick = () => {
       const v = parseFloat($("#startEur").value.replace(",", "."));
-      if (!(v > 0)) return alert("Vpiši pozitiven znesek.");
+      if (!(v > 0)) { $("#startEur").style.borderColor = "var(--bad)"; $("#startEur").value = ""; $("#startEur").placeholder = t("badAmt"); return; }
       bank = { v: 1, startEur: v, created: new Date().toISOString(), months: {}, bets: [] };
       ensureMonth(); saveBank(bank); renderAll();
     };
@@ -338,30 +586,31 @@ function renderBank() {
   const avgClv = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
   const pending = bank.bets.filter(b => b.status === "pending");
   const recent = bank.bets.filter(b => b.status !== "pending").slice(-30).reverse();
-
-  el.innerHTML = `<h2>Bankroll</h2><p class="sub">Tvoje stave, 1R in mesečni rebalans.</p>${helpBox("bank")}
-   <div class="card"><div class="grid3">
-     <div class="kpi"><b>${eur(bal)}</b><span>skupaj</span></div>
-     <div class="kpi"><b>${eur(mo.unitEur)}</b><span>1R v ${mk}</span></div>
-     <div class="kpi"><b class="${totR >= 0 ? "pos" : "neg"}">${sgn(totR, 1)}R</b><span>skupaj R</span></div>
-     <div class="kpi"><b class="${monR >= 0 ? "pos" : "neg"}">${sgn(monR, 1)}R</b><span>ta mesec · ${eur(monEur)}</span></div>
-     <div class="kpi"><b>${settled.length ? pct(wins / settled.length, 0) : "—"}</b><span>zadetki (${settled.length})</span></div>
-     <div class="kpi"><b class="${(avgClv ?? 0) >= 0 ? "pos" : "neg"}">${avgClv == null ? "—" : sgn(avgClv * 100, 1) + " %"}</b><span>povp. CLV</span></div>
-   </div></div>
-   <h3>Odprte stave (${pending.length})</h3>
-   <div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">Ni odprtih stav.</p>`}</div>
-   <h3>Meseci (rebalans 1R)</h3>
-   <div class="card"><table><tr><th>Mesec</th><th>Začetek</th><th>1R</th><th>R</th></tr>
+  el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS")}</p>${helpBox("bank")}
+   <div class="card act"><div class="bankHero"><div><div class="lbl">${t("balance")}</div><div class="bigN num">${eur(bal)}</div>
+     <div class="pills"><span class="chip">${fx(bal / baseUnit(), 1)}R</span><span class="chip ok">1R = ${eur(mo.unitEur)}</span></div></div>
+     <div class="ring gold cdRing"><div><b class="cd">—</b><span>${t("toRebal")}</span></div></div></div>
+    <div class="grid3">
+     <div class="kpi"><b class="${totR >= 0 ? "pos" : "neg"}">${sgn(totR, 1)}R</b><span>${t("totalR")}</span></div>
+     <div class="kpi"><b class="${monR >= 0 ? "pos" : "neg"}">${sgn(monR, 1)}R</b><span>${t("thisMonth")} · ${eur(monEur)}</span></div>
+     <div class="kpi"><b>${settled.length ? pct(wins / settled.length, 0) : "—"}</b><span>${t("hits", settled.length)}</span></div>
+     <div class="kpi"><b>${eur(mo.unitEur)}</b><span>${t("unitIn", mk)}</span></div>
+     <div class="kpi"><b>${eur(bal)}</b><span>${t("total2")}</span></div>
+     <div class="kpi"><b class="${(avgClv ?? 0) >= 0 ? "pos" : "neg"}">${avgClv == null ? "—" : sgn(avgClv * 100, 1) + "%"}</b><span>${t("avgClv")}</span></div>
+    </div></div>
+   <h3 class="sec">${t("open", pending.length)}</h3>
+   <div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">${t("noOpen")}</p>`}</div>
+   <h3 class="sec">${t("months")}</h3>
+   <div class="card"><table><tr><th>${t("month")}</th><th>${t("startCol")}</th><th>1R</th><th>R</th></tr>
      ${Object.entries(bank.months).sort().reverse().map(([k, m]) => {
        const r = bank.bets.filter(b => b.settledMonth === k).reduce((s, b) => s + (b.pl ?? 0) / b.unitEur, 0);
        return `<tr><td>${k}</td><td>${eur(m.startEur)}</td><td>${eur(m.unitEur)}</td><td class="${r >= 0 ? "pos" : "neg"}">${sgn(r, 1)}</td></tr>`; }).join("")}
    </table></div>
-   <h3>Zaključene</h3>
-   <div class="card list">${recent.length ? recent.map(betRow).join("") : `<p class="muted small">Še ni zaključenih stav.</p>`}</div>
-   <div class="card"><div class="row"><button class="btn ghost sm" id="exp">Izvozi JSON</button>
-     <label class="btn ghost sm" style="cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px">Uvozi<input type="file" id="imp" accept="application/json" hidden></label>
-     <button class="btn ghost sm" id="rst">Ponastavi</button></div></div>`;
-
+   <h3 class="sec">${t("closed")}</h3>
+   <div class="card list">${recent.length ? recent.map(betRow).join("") : `<p class="muted small">${t("noClosed")}</p>`}</div>
+   <div class="card"><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost sm" id="exp">${t("exp")}</button>
+     <label class="btn ghost sm" style="cursor:pointer">${t("imp")}<input type="file" id="imp" accept="application/json" hidden></label>
+     <button class="btn ghost sm" id="rst">${t("rst")}</button></div></div>`;
   el.querySelectorAll("[data-bet]").forEach(row => {
     const b = bank.bets.find(x => x.id === row.dataset.bet);
     row.querySelectorAll("[data-st]").forEach(btn => btn.onclick = () => { settleBet(b, btn.dataset.st); renderAll(); });
@@ -371,28 +620,32 @@ function renderBank() {
   $("#exp").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(bank, null, 1)], { type: "application/json" }));
-    a.download = `goalcompound-bankroll-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+    a.download = `goalcompound-bankroll-${localDate()}.json`; a.click();
   };
   $("#imp").onchange = async e => {
     try { const b = JSON.parse(await e.target.files[0].text()); if (!b.bets || !b.months) throw 0; bank = b; saveBank(bank); renderAll(); }
-    catch { alert("Datoteka ni veljaven izvoz GoalCompound."); }
+    catch { e.target.parentElement.textContent = t("badFile"); }
   };
-  $("#rst").onclick = () => { if (confirm("Izbrišem bankroll in vse stave v tem brskalniku?")) { localStorage.removeItem(LS_KEY); bank = null; renderAll(); } };
+  $("#rst").onclick = e => {
+    const b = e.currentTarget;
+    if (b.dataset.sure) { try { localStorage.removeItem(LS_KEY); } catch {} bank = null; renderAll(); }
+    else { b.dataset.sure = 1; b.textContent = t("sure"); }
+  };
+  tickCountdown();
 }
 function betRow(b) {
   const r = b.pl != null ? b.pl / b.unitEur : null;
   const right = b.status === "pending"
-    ? `<span style="display:flex;gap:6px;flex-shrink:0"><button class="btn sm" data-st="won">✓</button> <button class="btn ghost sm" data-st="lost">✗</button> <button class="btn ghost sm" data-st="void">0</button></span>`
-    : `<b class="${r >= 0 ? "pos" : "neg"}">${sgn(r, 2)}R</b>`;
-  return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(b.sel)} · ${fx(b.odds)} · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div>
-    <div class="inline small"><span class="muted">Zaključna kvota (CLV)</span><input style="max-width:110px;padding:6px" inputmode="decimal" value="${b.closing ?? ""}" placeholder="—">
-    ${b.closing > 1 ? `<span class="${b.odds / b.closing - 1 >= 0 ? "pos" : "neg"}">${sgn((b.odds / b.closing - 1) * 100, 1)} %</span>` : ""}</div></div>`;
+    ? `<span style="display:flex;gap:6px;flex-shrink:0"><button class="btn sm" data-st="won">✓</button><button class="btn ghost sm" data-st="lost">✗</button><button class="btn ghost sm" data-st="void">0</button></span>`
+    : `<b class="mono ${r >= 0 ? "pos" : "neg"}">${sgn(r, 2)}R</b>`;
+  return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(b.sel)} · <span class="mono">${fx(b.odds)}</span> · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div>
+    <div class="inline small"><span class="muted">${t("closing")}</span><input style="max-width:110px;padding:6px;height:38px" inputmode="decimal" value="${b.closing ?? ""}" placeholder="—">
+    ${b.closing > 1 ? `<span class="mono ${b.odds / b.closing - 1 >= 0 ? "pos" : "neg"}">${sgn((b.odds / b.closing - 1) * 100, 1)}%</span>` : ""}</div></div>`;
 }
 
-/* ------------------------------------------------------------------ ZGODOVINA (uradna sled modela) */
+/* ================================================================== REZULTATI */
 function renderHist() {
-  const el = $("#tab-hist");
-  const H = S.history.slice();
+  const el = $("#tab-hist"), H = S.history.slice();
   const done = H.filter(h => h.result === "won" || h.result === "lost");
   const stat = arr => {
     const w = arr.filter(h => h.result === "won").length, R = arr.reduce((s, h) => s + (h.r || 0), 0);
@@ -402,62 +655,518 @@ function renderHist() {
   const all = stat(done), conf = stat(done.filter(h => h.status === "confirmed"));
   const byM = {}; for (const h of done) (byM[h.date.slice(0, 7)] ||= []).push(h);
   const byMk = { TO15: stat(done.filter(h => h.market === "TO15")), UD05: stat(done.filter(h => h.market === "UD05")) };
-  el.innerHTML = `<h2>Zgodovina modela</h2><p class="sub">Vsak objavljen predlog z rezultatom.</p>${helpBox("hist")}
-   ${S.picks?.demo ? `<div class="banner">DEMO zgodovina na sintetičnih podatkih.</div>` : ""}
-   <div class="card"><div class="big-result"><div><div class="eyebrow">Skupni rezultat modela</div><b class="${all.R >= 0 ? "pos" : "neg"}">${sgn(all.R, 1)}R</b></div><span class="chip">${all.n} stav</span></div>
-   ${spark(done.reduce((acc, h) => (acc.push((acc.at(-1) || 0) + (h.r || 0)), acc), [0]))}
+  const roi = s => (s.roi == null ? "—" : sgn(s.roi * 100, 1) + "%");
+  el.innerHTML = `${demoStrip()}<h2>${t("histH")}</h2><p class="sub">${t("histS")}</p>${helpBox("hist")}
+   <div class="card act"><div class="big-result"><div><div class="lbl">${t("totalModel")}</div><b class="bigN num ${all.R >= 0 ? "pos" : "neg"}">${sgn(all.R, 1)}R</b></div><span class="chip">${all.n} ${t("bets")}</span></div>
+   ${spark(done.reduce((acc, h) => (acc.push((acc.at(-1) || 0) + (h.r || 0)), acc), [0]), 120, true)}
    <div class="grid3">
-    <div class="kpi"><b>${all.n}</b><span>obračunanih</span></div>
-    <div class="kpi"><b>${pct(all.hit, 0)}</b><span>zadetkov</span></div>
-    <div class="kpi"><b>${conf.n}</b><span>potrjenih</span></div>
-    <div class="kpi"><b>${all.roi == null ? "—" : sgn(all.roi * 100, 1) + " %"}</b><span>ROI</span></div>
-    <div class="kpi"><b>${fx(all.odds)}</b><span>povp. kvota</span></div>
-    <div class="kpi"><b>${all.odds ? pct(1 / all.odds, 0) : "—"}</b><span>prag</span></div>
-   </div><p class="small muted">Samo potrjeni (kvota iz API): ${conf.n} stav · ${sgn(conf.R, 1)}R. Predlogi "preveri kvoto" se obračunajo po zahtevani minimalni kvoti.</p></div>
-   <h3>Po trgih</h3><div class="card"><table><tr><th>Trg</th><th>Stave</th><th>Zadetki</th><th>R</th><th>ROI</th></tr>
-    ${Object.entries(byMk).map(([k, s]) => `<tr><td>${k === "TO15" ? "Team Over 1.5" : "Underdog Over 0.5"}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td><td>${s.roi == null ? "—" : sgn(s.roi * 100, 1) + " %"}</td></tr>`).join("")}
-   </table></div>
-   <h3>Po mesecih</h3><div class="card"><table><tr><th>Mesec</th><th>Stave</th><th>Zadetki</th><th>R</th></tr>
+    <div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div><div class="kpi"><b>${pct(all.hit, 0)}</b><span>${t("hit")}</span></div>
+    <div class="kpi"><b>${conf.n}</b><span>${t("confN")}</span></div><div class="kpi"><b>${roi(all)}</b><span>ROI</span></div>
+    <div class="kpi"><b>${fx(all.odds)}</b><span>${t("avgOdds")}</span></div><div class="kpi"><b>${all.odds ? pct(1 / all.odds, 0) : "—"}</b><span>${t("be")}</span></div>
+   </div><p class="small muted">${t("confNote", conf.n, sgn(conf.R, 1))}</p></div>
+   <div class="split">
+   <div><h3 class="sec">${t("byMarket")}</h3><div class="card"><table><tr><th>${t("mkt")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th><th>ROI</th></tr>
+    ${Object.entries(byMk).map(([k, s]) => `<tr><td>${mkName(k)}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td><td>${roi(s)}</td></tr>`).join("")}
+   </table></div></div>
+   <div><h3 class="sec">${t("byMonth")}</h3><div class="card"><table><tr><th>${t("month")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th></tr>
     ${Object.entries(byM).sort().reverse().map(([m, a]) => { const s = stat(a); return `<tr><td>${m}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td></tr>`; }).join("")}
-   </table></div>
-   <h3>Zadnji predlogi</h3><div class="card list">
-    ${H.slice(-40).reverse().map(h => `<div class="item"><div class="row"><div><b>${esc(h.home)} – ${esc(h.away)}</b>
-      <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "TO 1.5" : "UD 0.5"} · @${fx(h.ref_odds)}${h.score ? " · " + esc(h.score) : ""}</div></div>
-      ${h.result === "pending" ? `<span class="chip">odprto</span>` : h.result === "void" ? `<span class="chip">void</span>` :
-        `<b class="${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b>`}</div></div>`).join("") || `<p class="muted small">Ni podatkov.</p>`}
+   </table></div></div></div>
+   <h3 class="sec">${t("recent")}</h3><div class="card list">
+    ${H.slice(-40).reverse().map(h => `<div class="item"><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
+      <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "TO 1.5" : "UD 0.5"} · <span class="mono">@${fx(h.ref_odds)}</span>${h.score ? " · " + esc(h.score) : ""}</div></div></div>
+      ${h.result === "pending" ? `<span class="chip">${t("openTag")}</span>` : h.result === "void" ? `<span class="chip">void</span>` :
+        `<b class="mono ${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b>`}</div></div>`).join("") || `<p class="muted small">${t("noData")}</p>`}
    </div>`;
 }
 
-/* ------------------------------------------------------------------ zagon */
-function renderAll() { renderHeader(); renderToday(); renderCalc(); renderBank(); renderHist(); }
+/* ================================================================== OZADJE: vgravirane sveče */
+function drawCandles() {
+  const g = $("#candles"); if (!g) return;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let y = 860, out = "";
+  for (let i = 0; i < 46; i++) {
+    const x = 20 + i * 34, trend = -9 - i * .35, o = y, c = y + trend + (rnd() - .45) * 46;
+    const hi = Math.min(o, c) - rnd() * 26, lo = Math.max(o, c) + rnd() * 26, up = c < o;
+    out += `<line x1="${x + 7}" x2="${x + 7}" y1="${hi.toFixed(0)}" y2="${lo.toFixed(0)}"/><rect class="${up ? "up" : "dn"}" x="${x}" y="${Math.min(o, c).toFixed(0)}" width="14" height="${Math.max(3, Math.abs(c - o)).toFixed(0)}"/>`;
+    y = c;
+  }
+  g.innerHTML = out;
+}
+
+
+/* ================================================================== VIDEZ (tema, način, kazalec) */
+const LS_UI = "gc.ui3";
+let UI = Object.assign({ theme: "stadion", mode: "dark", src: window.GC_DEFAULT_SRC || "live" }, (() => { try { return JSON.parse(localStorage.getItem(LS_UI)) || {}; } catch { return {}; } })());
+const THEMES = {
+  stadion: { bg: "#020D07", a: "#86C26E", b: "#4E9E78", c: "#E8E2C8" },
+  terminal: { bg: "#05080E", a: "#4DB894", b: "#4C93B3", c: "#D4B067" },
+  champions: { bg: "#04061F", a: "#7394D6", b: "#8C7DCB", c: "#C9B57A" },
+};
+function applyUI() {
+  const h = document.documentElement;
+  h.dataset.theme = UI.theme;
+  h.dataset.mode = UI.mode === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : UI.mode;
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = getComputedStyle(h).getPropertyValue("--bg").trim() || "#05080E";
+  try { localStorage.setItem(LS_UI, JSON.stringify(UI)); } catch {}
+  Cursor.toggle(false);
+  Fx.recolor?.();
+}
+matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => UI.mode === "auto" && applyUI());
+function renderSettings() {
+  const pv = k => { const c = THEMES[k]; return `<div class="pv" style="background:${c.bg}"><i style="width:60px;height:60px;left:-14px;top:-18px;background:${c.a};filter:blur(16px);opacity:.7"></i><i style="width:46px;height:46px;right:-8px;top:10px;background:${c.b};filter:blur(14px);opacity:.6"></i><i style="width:14px;height:14px;left:12px;bottom:10px;background:${c.c}"></i><i style="width:34px;height:8px;border-radius:4px;left:32px;bottom:13px;background:linear-gradient(90deg,${c.a},${c.b})"></i></div>`; };
+  const seg = (key, opts, two) => `<div class="seg${two ? " two" : ""}">${opts.map(([v, l]) => `<button data-set="${key}" data-v="${v}" class="${String(UI[key] ?? (key === "lang" ? LANG : "")) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  $("#setIn").innerHTML = `<div class="row"><h2>${t("setH")}</h2><button class="btn ghost sm" data-close>${t("close")}</button></div>
+    <div class="setrow"><span class="lbl">${t("setDesign")}</span><div class="themes">${Object.keys(THEMES).map(k => `<button class="th${UI.theme === k ? " on" : ""}" data-th="${k}">${pv(k)}<b>${t("th_" + k)}</b><span>${t("thd_" + k)}</span></button>`).join("")}</div></div>
+    <div class="setrow"><span class="lbl">${t("setSrc")}</span><div class="seg two">${[["live", "LIVE"], ["demo", "DEMO"]].map(([v, l]) => `<button data-src="${v}" class="${UI.src === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <div class="setrow"><span class="lbl">${t("setMode")}</span>${seg("mode", [["dark", t("dark")], ["light", t("light")], ["auto", t("auto")]])}</div>
+    <div class="setrow"><span class="lbl">${t("setLang")}</span><div class="seg two">${[["sl", "Slovenščina"], ["en", "English"]].map(([v, l]) => `<button data-lang="${v}" class="${LANG === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <div class="tourCta"><div><b>${t("tourCtaT")}</b><span>${t("tourCtaS")}</span></div><button class="btn sm" data-tour>${t("startTour")}</button></div>`;
+  const box = $("#setIn");
+  box.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { UI.theme = b.dataset.th; applyUI(); renderSettings(); });
+  box.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const k = b.dataset.set; UI[k] = k === "ball" ? b.dataset.v === "true" : b.dataset.v; applyUI(); renderSettings(); });
+  box.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); renderSettings(); });
+}
+function openSheet(id) { const g = $("#" + id); g.hidden = false; g.scrollTop = 0; if (id === "settings") renderSettings(); }
+function setLang(l) { LANG = l; try { localStorage.setItem(LS_LANG, LANG); } catch {} renderAll(); }
+
+/* ================================================================== 3D NOGOMETNA ŽOGA (prisekan ikozaeder na krogli) */
+const Ball = (() => {
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const V = [[0, 1, phi], [0, 1, -phi], [0, -1, phi], [0, -1, -phi], [1, phi, 0], [1, -phi, 0], [-1, phi, 0], [-1, -phi, 0], [phi, 0, 1], [phi, 0, -1], [-phi, 0, 1], [-phi, 0, -1]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+  const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  const adj = (i, j) => Math.abs(d2(V[i], V[j]) - 4) < 1e-6;
+  const polys = [];
+  V.forEach((v, i) => {
+    const n = norm(v), u = norm(cross(n, Math.abs(n[0]) < .9 ? [1, 0, 0] : [0, 1, 0])), w = cross(n, u);
+    const pts = V.map((_, j) => j).filter(j => j !== i && adj(i, j)).map(j => lerp(v, V[j], 1 / 3));
+    pts.sort((a, b) => Math.atan2(dot(a, w), dot(a, u)) - Math.atan2(dot(b, w), dot(b, u)));
+    polys.push({ pent: true, pts });
+  });
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) {
+    if (!(adj(i, j) && adj(j, k) && adj(i, k))) continue;
+    const [a, b, c] = [V[i], V[j], V[k]];
+    polys.push({ pent: false, pts: [lerp(a, b, 1 / 3), lerp(a, b, 2 / 3), lerp(b, c, 1 / 3), lerp(b, c, 2 / 3), lerp(c, a, 1 / 3), lerp(c, a, 2 / 3)] });
+  }
+  const SUB = 4;
+  const faces = polys.map(f => {
+    const ring = [];
+    f.pts.forEach((p, i) => { const q = f.pts[(i + 1) % f.pts.length]; for (let s = 0; s < SUB; s++) ring.push(norm(lerp(p, q, s / SUB))); });
+    return { pent: f.pent, ring, c: norm(f.pts.reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0])) };
+  });
+  const L = norm([-.45, .6, .7]);
+  const mul = (M, p) => [M[0] * p[0] + M[1] * p[1] + M[2] * p[2], M[3] * p[0] + M[4] * p[1] + M[5] * p[2], M[6] * p[0] + M[7] * p[1] + M[8] * p[2]];
+  function rotate(M, axis, ang) {
+    if (!ang) return M;
+    const [x, y, z] = norm(axis), c = Math.cos(ang), s = Math.sin(ang), C = 1 - c;
+    const R = [c + x * x * C, x * y * C - z * s, x * z * C + y * s, y * x * C + z * s, c + y * y * C, y * z * C - x * s, z * x * C - y * s, z * y * C + x * s, c + z * z * C];
+    const o = new Array(9);
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 3; q++) o[r * 3 + q] = R[r * 3] * M[q] + R[r * 3 + 1] * M[3 + q] + R[r * 3 + 2] * M[6 + q];
+    return o;
+  }
+  function draw(cv, M) {
+    const ctx = cv.getContext("2d"), S = cv.width, r = S / 2 * .9, cx = S / 2, cy = S / 2;
+    ctx.clearRect(0, 0, S, S);
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.clip();
+    ctx.fillStyle = "#cfd5dd"; ctx.fillRect(0, 0, S, S);
+    const vis = [];
+    for (const f of faces) { const c = mul(M, f.c); if (c[2] > -.45) vis.push([c, f]); }
+    vis.sort((a, b) => a[0][2] - b[0][2]);
+    ctx.lineJoin = "round"; ctx.lineWidth = Math.max(.6, r * .03); ctx.strokeStyle = "rgba(20,24,30,.35)";
+    for (const [c, f] of vis) {
+      const sh = .38 + .62 * Math.max(0, dot(c, L));
+      ctx.beginPath();
+      f.ring.forEach((p, i) => { const q = mul(M, p); const X = cx + r * q[0], Y = cy - r * q[1]; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+      ctx.closePath();
+      const v = f.pent ? Math.round(14 + 40 * sh) : Math.round(150 + 105 * sh);
+      ctx.fillStyle = f.pent ? `rgb(${v},${v + 2},${v + 6})` : `rgb(${v},${v},${Math.min(255, v + 3)})`;
+      ctx.fill(); ctx.stroke();
+    }
+    let g = ctx.createRadialGradient(cx - r * .38, cy - r * .42, r * .05, cx - r * .3, cy - r * .35, r * .75);
+    g.addColorStop(0, "rgba(255,255,255,.75)"); g.addColorStop(.35, "rgba(255,255,255,.12)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    g = ctx.createRadialGradient(cx - r * .2, cy - r * .2, r * .45, cx, cy, r * 1.02);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,8,20,.55)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    ctx.restore();
+  }
+  return { draw, rotate, I: () => [1, 0, 0, 0, 1, 0, 0, 0, 1] };
+})();
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* kazalec */
+const Cursor = (() => {
+  const fine = matchMedia("(pointer: fine)").matches;
+  let on = false, M = Ball.rotate(Ball.I(), [1, .4, 0], .6), x = -100, y = -100, dirty = true, el, cv;
+  const R = 17;
+  function move(e) {
+    const dx = e.clientX - x, dy = e.clientY - y, dist = Math.hypot(dx, dy);
+    if (x > -50 && dist > 0 && dist < 300) { M = Ball.rotate(M, [dy, dx, 0], dist / R); dirty = true; }
+    x = e.clientX; y = e.clientY;
+    el.style.transform = `translate(${x - R}px,${y - R}px)`;
+    el.classList.add("on");
+    const tg = e.target.closest?.("button,a,label,summary,[data-go],.tk,input[type=range]");
+    el.classList.toggle("hov", !!tg);
+    el.style.visibility = e.target.closest?.("input:not([type=range])") ? "hidden" : "visible";
+  }
+  function down(e) { el.classList.add("down"); const r = document.createElement("div"); r.className = "ripple"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; document.body.appendChild(r); setTimeout(() => r.remove(), 650); }
+  function up() { el.classList.remove("down"); }
+  function leave() { el.classList.remove("on"); }
+  function toggle(v) {
+    el = el || $("#cursorBall"); cv = cv || $("#cursorBall canvas");
+    const want = fine && v;
+    if (want === on) return; on = want;
+    document.documentElement.classList.toggle("ballcur", on);
+    const f = on ? "addEventListener" : "removeEventListener";
+    window[f]("mousemove", move, { passive: true }); window[f]("mousedown", down); window[f]("mouseup", up);
+    document.documentElement[f]("mouseleave", leave);
+    if (!on) el.classList.remove("on");
+  }
+  function frame(dt) { if (!on) return; if (!RM) { M = Ball.rotate(M, [.25, 1, .15], dt * .9); dirty = true; } if (dirty) { Ball.draw(cv, M); dirty = false; } }
+  return { toggle, frame };
+})();
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  Cursor.frame(dt);
+  landingFrame(dt);
+  requestAnimationFrame(loop);
+}
+
+/* ================================================================== KONFETI ob odigrani stavi */
+function confetti(x, y) {
+  if (RM) return;
+  const cs = getComputedStyle(document.documentElement), cols = ["--acc", "--acc2", "--gold", "--txt"].map(v => cs.getPropertyValue(v).trim());
+  for (let i = 0; i < 28; i++) {
+    const d = document.createElement("i"), a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 140;
+    d.className = "cf";
+    d.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % 4]};--dx:${Math.cos(a) * s}px;--dy:${Math.sin(a) * s - 60}px;--r:${Math.random() * 720 - 360}deg;${i % 3 ? "" : "border-radius:50%;width:9px;height:9px;"}`;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1200);
+  }
+}
+
+/* ================================================================== VODIČ PO KORAKIH */
+const TOUR = [
+  { tab: "home", sel: ".h1", k: "t1" }, { tab: "home", sel: ".band", k: "t2" }, { tab: "home", sel: ".heroWrap", k: "t3" },
+  { tab: "bank", sel: "#tab-bank .card", k: "t4" }, { tab: "today", sel: ".picks .pk-main|#tab-today .empty", k: "t5" },
+  { tab: "today", sel: ".picks .grid3", k: "t6" }, { tab: "today", sel: ".picks .playbox", k: "t7" },
+  { tab: "bank", sel: "#tab-bank h3.sec|#tab-bank .card", k: "t8" }, { tab: "calc", sel: "#calcOut", k: "t9" },
+  { tab: "hist", sel: "#tab-hist .card", k: "t10" }, { tab: "home", sel: "#setBtn", k: "t11" },
+];
+let tourI = -1;
+function startTour() {
+  if (isLanding()) { document.body.classList.remove("onland"); try { sessionStorage.setItem("gc.in", "1"); } catch {} }
+  ["guide", "settings"].forEach(id => $("#" + id).hidden = true);
+  $("#toastBox").innerHTML = "";
+  try { localStorage.setItem("gc.tour", "1"); } catch {}
+  tourI = 0; $("#tour").hidden = false; showStep();
+}
+function endTour() { tourI = -1; $("#tour").hidden = true; go("home", true); }
+function tourTarget(st) { for (const s of st.sel.split("|")) { const e = document.querySelector(s); if (e && e.offsetParent !== null) return e; } return null; }
+function showStep() {
+  const st = TOUR[tourI]; if (!st) return endTour();
+  go(st.tab, true);
+  setTimeout(() => {
+    const el = tourTarget(st);
+    if (!el) { tourI++; return showStep(); }
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    setTimeout(() => placeStep(el), 80);
+  }, 60);
+}
+function placeStep(el) {
+  const st = TOUR[tourI], tp = T[LANG].tour[st.k], n = TOUR.length;
+  const tip = $("#tour .tip"), spot = $("#tour .spot"), r = el.getBoundingClientRect(), pad = 8;
+  Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: Math.min(r.height + pad * 2, innerHeight - 20) + "px" });
+  tip.innerHTML = `<div class="k"><span>${tourI + 1}</span>${t("tourStep", tourI + 1, n)}</div><h4>${tp[0]}</h4><p>${tp[1]}</p>
+    <div class="bar2">${TOUR.map((_, i) => `<i class="${i <= tourI ? "on" : ""}"></i>`).join("")}</div>
+    <div class="row"><button class="btn ghost sm" data-tq>${t("tourSkip")}</button><span style="display:flex;gap:8px">${tourI ? `<button class="btn ghost sm" data-tb>${t("tourBack")}</button>` : ""}<button class="btn sm" data-tn>${tourI === n - 1 ? t("tourDone") : t("tourNext")}</button></span></div>`;
+  const th = tip.offsetHeight, tw = tip.offsetWidth, vh = innerHeight, vw = innerWidth;
+  let top = r.bottom + pad + 14;
+  if (top + th > vh - 90) top = r.top - pad - 14 - th;
+  if (top < 12) top = Math.max(12, vh - th - 100);
+  tip.style.top = top + "px";
+  tip.style.left = Math.max(12, Math.min(vw - tw - 12, r.left + r.width / 2 - tw / 2)) + "px";
+  tip.querySelector("[data-tn]").onclick = () => { tourI++; tourI >= n ? endTour() : showStep(); };
+  const b = tip.querySelector("[data-tb]"); if (b) b.onclick = () => { tourI--; showStep(); };
+  tip.querySelector("[data-tq]").onclick = endTour;
+}
+window.addEventListener("resize", () => { if (tourI >= 0) { const el = tourTarget(TOUR[tourI]); if (el) placeStep(el); } });
+function maybeToast() {
+  let seen = false; try { seen = !!localStorage.getItem("gc.tour"); } catch {}
+  if (seen) return;
+  setTimeout(() => {
+    if (tourI >= 0) return;
+    $("#toastBox").innerHTML = `<div class="toast"><div class="logo" style="width:38px;height:38px;border-radius:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9.5 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5"/><circle cx="12" cy="17" r=".6" fill="#fff"/></svg></div>
+      <div style="flex:1"><b>${t("toastT")}</b><span>${t("toastS")}</span></div><button class="btn sm" data-tour>${t("startTour")}</button><button class="x" aria-label="×">×</button></div>`;
+    $("#toastBox .x").onclick = () => { $("#toastBox").innerHTML = ""; try { localStorage.setItem("gc.tour", "1"); } catch {} };
+  }, 1800);
+}
+
+
+/* ================================================================== PREDSTRAN (landing) */
+const APP_VERSION = "1.0.0";
+const LT = {
+  sl: {
+    badge: "Novo · v1.0 · by RAXDEV", h1a: "Nogomet kot", h1b: "naložba.",
+    lead: "GoalCompound vsak dan s statističnim modelom izbere 0–6 stav na gole z merljivo prednostjo. Fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.",
+    open: "Odpri aplikacijo", demo: "Poglej demo", s1: "rezultat modela", s2: "zadetkov", s3: "cena", s4: "stav na dan",
+    howK: "Kako deluje", howH: "Od tekme do stave v treh korakih",
+    h1t: "Model izračuna verjetnost", h1p: "Poissonov model iz forme ekip, napada in obrambe izračuna pričakovane gole in jih primerja s pričakovanjem trga.",
+    h2t: "Najde podcenjeno kvoto", h2p: "Stava pride v izbor le, če je kvota vsaj 5 % nad pošteno in najmanj 1,50. Varnostni filter izloči sumljive tekme.",
+    h3t: "Ti odigraš 1R", h3p: "Vsaka stava je 1 % bankrolla. 1. v mesecu se vložek preračuna – dobiček se obrestuje, izguba samodejno zmanjša tveganje.",
+    fK: "Zakaj GoalCompound", fH: "Zgrajeno za disciplino, ne za srečo",
+    f: [["Statistični model", "Poisson + časovno uteževanje forme + primerjava s trgom."], ["Samo single stave", "Brez kombinacij. Največ 6 na dan, pogosto tudi 0."],
+        ["1R in rebalans", "Fiksen vložek 1 % in mesečni preračun za obrestno rast."], ["Javna sled", "Vsak predlog je zabeležen z rezultatom – nič se ne skrije."],
+        ["0 € in zasebno", "Brez računa, reklam in sledenja. Bankroll ostane v tvojem brskalniku."], ["Po tvoje", "Trije dizajni, svetel/temen način, SL in EN, vodič po korakih."]],
+    gK: "Moč obrestovanja", gH: "Majhna prednost, dolg rok",
+    gP: (a, b) => `Pri 60 stavah na mesec, 58 % zadetkih in povprečni kvoti 1,85 zraste 100R v 12 mesecih na <b>${a}R</b> z rebalansom – proti ${b}R s fiksnim vložkom.`,
+    gNote: "Izračun pričakovane vrednosti, ne obljuba. Dejanski meseci nihajo.", gCta: "Preizkusi kalkulator",
+    cH: "Pripravljen na prvi matchday?", cP: "Odpri aplikacijo, nastavi bankroll in poglej današnji izbor. Vodič po korakih te popelje skozi vse v eni minuti.",
+    card1: "današnja stava", card3: "do rebalansa", fallbackPick: "Danes brez stave – tudi to je disciplina.",
+  },
+  en: {
+    badge: "New · v1.0 · by RAXDEV", h1a: "Football as an", h1b: "investment.",
+    lead: "Every day GoalCompound's statistical model picks 0–6 goal bets with a measurable edge. A fixed 1R stake, a monthly rebalance and a public record of every pick.",
+    open: "Open the app", demo: "See the demo", s1: "model result", s2: "hit rate", s3: "price", s4: "bets a day",
+    howK: "How it works", howH: "From fixture to bet in three steps",
+    h1t: "The model prices the match", h1p: "A Poisson model turns team form, attack and defence into expected goals and checks them against the market.",
+    h2t: "It finds underpriced odds", h2p: "A bet makes the cut only if the odds are at least 5% above fair and at least 1.50. A safety filter drops suspicious matches.",
+    h3t: "You play 1R", h3p: "Every bet is 1% of the bankroll. On the 1st of each month the stake is recalculated – profit compounds, losses shrink risk automatically.",
+    fK: "Why GoalCompound", fH: "Built for discipline, not luck",
+    f: [["Statistical model", "Poisson + time-weighted form + market comparison."], ["Singles only", "No accumulators. At most 6 a day, often 0."],
+        ["1R and rebalance", "A fixed 1% stake and a monthly recalculation for compound growth."], ["Public record", "Every pick is logged with its result – nothing is hidden."],
+        ["€0 and private", "No account, ads or tracking. Your bankroll stays in your browser."], ["Your way", "Three designs, light/dark mode, SL and EN, a step-by-step guide."]],
+    gK: "The power of compounding", gH: "A small edge, a long horizon",
+    gP: (a, b) => `With 60 bets a month, a 58% hit rate and average odds of 1.85, 100R grows to <b>${a}R</b> in 12 months with the rebalance – versus ${b}R with a fixed stake.`,
+    gNote: "An expected-value calculation, not a promise. Real months vary.", gCta: "Try the calculator",
+    cH: "Ready for your first matchday?", cP: "Open the app, set your bankroll and see today's selection. The step-by-step guide walks you through everything in a minute.",
+    card1: "today's pick", card3: "to rebalance", fallbackPick: "No bet today – that's discipline too.",
+  },
+};
+const lt = k => LT[LANG][k];
+const FICON = ["chart", "ball", "pie", "log", "shield", "sliders"];
+const isLanding = () => document.body.classList.contains("onland");
+function renderLanding() {
+  const el = $("#landing"); if (!el) return;
+  const d = S.picks, ms = modelStats(), p0 = d?.picks?.[0];
+  const sim = simulate({ bank: 100, n: 60, win: 58, odds: 1.85, months: 12 });
+  el.innerHTML = `
+  <div class="ln-fx"><canvas id="lnFx"></canvas></div>
+  <header class="ln-top"><div class="bar">
+    <div class="brand"><span class="logo">${$(".logo").innerHTML}</span><span class="bt"><b>GoalCompound</b><small>by RAXDEV</small></span></div>
+    <div class="acts"><button class="ib" data-lnlang>${LANG === "sl" ? "EN" : "SL"}</button><button class="btn sm" data-enter>${lt("open")} ${ICON.arrow}</button></div>
+  </div></header>
+  <div class="ln-hero">
+    <div class="ln-copy">
+      <span class="chip ok live">${lt("badge")}</span>
+      <h1 class="ln-h1"><span class="w">${lt("h1a")}</span> <em>${lt("h1b")}</em></h1>
+      <p class="ln-lead">${lt("lead")}</p>
+      <div class="ctas"><button class="btn lg" data-enter>${lt("open")} ${ICON.arrow}</button><button class="btn ghost lg" data-enter="demo">${ICON.play}${lt("demo")}</button></div>
+      <div class="ln-stats">
+        <div><b class="num" data-count="${ms.R}" data-fmt="R">${sgn(ms.R, 1)}R</b><span>${lt("s1")}</span></div>
+        <div><b class="num" data-count="${(ms.hit ?? 0) * 100}" data-fmt="%">${pct(ms.hit, 0)}</b><span>${lt("s2")}</span></div>
+        <div><b class="num">0 €</b><span>${lt("s3")}</span></div>
+        <div><b class="num">0–6</b><span>${lt("s4")}</span></div>
+      </div>
+    </div>
+    <div class="ln-stage" id="lnStage">
+      <div class="orbit o-a"></div><div class="orbit o-b"></div><div class="orbit o-c"></div>
+      <div class="phone" data-depth="10">${phoneScreen(d, ms)}</div>
+      <div class="fcard fc1" data-depth="34">${p0 ? `<small>${lt("card1")} · ${esc(p0.league_name || p0.league)}</small><div class="row"><b>${esc(p0.team)} · ${p0.market === "TO15" ? t("g2") : t("g1")}</b><span class="od">${fx(p0.odds || p0.min_odds)}</span></div><span class="small muted">${esc(p0.home)} – ${esc(p0.away)} · ${Math.round(p0.p * 100)} %</span>` : `<small>${lt("card1")}</small><b>${lt("fallbackPick")}</b>`}</div>
+      <div class="fcard fc2" data-depth="22"><small>${t("modelRes")}</small><b class="num big">${sgn(ms.R, 1)}R</b>${spark(ms.cum, 70)}</div>
+      <div class="fcard fc3" data-depth="46"><div class="ring sm gold cdRing"><div><b class="cd" style="font-size:12px">—</b></div></div><div><small>1R = 1 %</small><b>${lt("card3")}</b></div></div>
+    </div>
+  </div>
+  ${band(d)}
+  <section class="ln-sec rv"><div class="kick">${lt("howK")}</div><h2 class="ln-h2">${lt("howH")}</h2>
+    <div class="ln-how">${[1, 2, 3].map(i => `<div class="card rv" style="--d:${i}"><div class="hn">0${i}</div><b>${lt("h" + i + "t")}</b><p>${lt("h" + i + "p")}</p></div>`).join("")}</div></section>
+  <section class="ln-sec rv"><div class="kick">${lt("fK")}</div><h2 class="ln-h2">${lt("fH")}</h2>
+    <div class="ln-feat">${lt("f").map(([a, b], i) => `<div class="card rv" style="--d:${i % 3}"><span class="fi">${ICON[FICON[i]]}</span><b>${a}</b><p>${b}</p></div>`).join("")}</div></section>
+  <section class="ln-sec rv"><div class="ln-grow card act">
+    <div><div class="kick">${lt("gK")}</div><h2 class="ln-h2" style="margin-bottom:10px">${lt("gH")}</h2><p class="ln-p">${lt("gP")(fx(sim.comp.at(-1), 0), fx(sim.fixed.at(-1), 0))}</p>
+      <p class="small muted">${lt("gNote")}</p><button class="btn ghost" data-enter="calc">${lt("gCta")} ${ICON.arrow}</button></div>
+    <div>${chart(sim.comp, sim.fixed)}<div class="legend"><span><i style="background:var(--grad)"></i>${t("lgComp")}</span><span><i style="background:var(--mut)"></i>${t("lgFix")}</span></div></div>
+  </div></section>
+  <section class="ln-sec rv"><div class="ln-final">
+    <h2 class="ln-h2">${lt("cH")}</h2><p class="ln-p">${lt("cP")}</p>
+    <div class="ctas" style="justify-content:center"><button class="btn lg" data-enter>${lt("open")} ${ICON.arrow}</button><button class="btn ghost lg" data-enter="tour">${ICON.play}${t("startTour")}</button></div>
+  </div></section>
+  <div class="ln-sec">${raxBanner()}<p class="foot"><b>GoalCompound v${APP_VERSION}</b> · © 2026 RAXDEV · ${t("noTrack")}<br>${t("foot")}</p></div>`;
+  bindLanding();
+}
+function bindLanding() {
+  const el = $("#landing");
+  // parallax
+  const st = $("#lnStage");
+  if (st && !RM) el.onmousemove = e => {
+    const r = st.getBoundingClientRect(), mx = (e.clientX - r.left - r.width / 2) / r.width, my = (e.clientY - r.top - r.height / 2) / r.height;
+    st.querySelectorAll("[data-depth]").forEach(n => { const k = +n.dataset.depth; n.style.transform = `translate(${-mx * k}px,${-my * k}px)`; });
+    st.style.transform = `perspective(1200px) rotateY(${mx * 6}deg) rotateX(${-my * 6}deg)`;
+  };
+  // count-up
+  el.querySelectorAll("[data-count]").forEach(n => {
+    if (RM) return; const to = +n.dataset.count, f = n.dataset.fmt, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 1600), v = to * (1 - Math.pow(1 - k, 3)); n.textContent = f === "R" ? sgn(v, 1) + "R" : Math.round(v) + " %"; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
+  el.querySelectorAll(".rv").forEach(n => io.observe(n));
+  Fx.init($("#lnFx"));
+  tickCountdown();
+}
+function phoneScreen(d, ms) {
+  const ps = (d?.picks || []).slice(0, 3);
+  return `<div class="ph-notch"></div><div class="ph-scr">
+    <div class="ph-bar"><span class="logo">${$(".logo").innerHTML}</span><b>GoalCompound</b><span class="chip ok live" style="margin-left:auto;padding:3px 8px;font-size:10px">LIVE</span></div>
+    <div class="ph-card"><small>${t("modelRes")}</small><b class="num big">${sgn(ms.R, 1)}R</b>${spark(ms.cum, 90, true)}
+      <div class="ph-k"><span><b class="num">${ms.n}</b>${t("bets")}</span><span><b class="num">${pct(ms.hit, 0)}</b>${t("hit")}</span><span><b class="num pos">${ms.roi == null ? "—" : sgn(ms.roi * 100, 1) + "%"}</b>ROI</span></div></div>
+    <div class="ph-h">${t("todayH")}</div>
+    ${ps.map(p => `<div class="ph-pick">${av(p.team, "xs")}<div><b>${esc(p.team)} · ${p.market === "TO15" ? t("g2") : t("g1")}</b><span>${esc(p.home)} – ${esc(p.away)}</span></div><em>${fx(p.odds || p.min_odds)}</em></div>`).join("") || `<div class="ph-pick"><div><b>${lt("fallbackPick")}</b></div></div>`}
+    <div class="ph-btn">${t("play")}</div>
+    <div class="ph-nav"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>`;
+}
+function landingFrame(dt) {
+  if (!isLanding()) return;
+  Fx.frame(dt);
+}
+/* delci v ozadju predstrani – podatkovna mreža, ki reagira na miško */
+const Fx = (() => {
+  let cv, ctx, P = [], W = 0, H = 0, mx = -999, my = -999, col = "#7FBF6A";
+  function init(c) {
+    cv = c; if (!cv) return; ctx = cv.getContext("2d");
+    const rs = () => { const r = cv.parentElement.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    rs(); addEventListener("resize", rs);
+    const n = Math.min(70, Math.round(W / 22));
+    P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: -6 - Math.random() * 14, r: 1 + Math.random() * 1.8 }));
+    cv.parentElement.parentElement.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    col = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim() || col;
+  }
+  function frame(dt) {
+    if (!cv || RM) return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+      if (d < 120) { p.x += dx / d * 30 * dt; p.y += dy / d * 30 * dt; }
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+    }
+    ctx.strokeStyle = col; ctx.fillStyle = col;
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i];
+      for (let j = i + 1; j < P.length; j++) { const b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 110) { ctx.globalAlpha = (1 - d / 110) * .18; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  return { init, frame, recolor: () => { col = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim() || col; } };
+})();
+function showLanding() { document.body.classList.add("onland"); window.scrollTo(0, 0); renderLanding(); }
+function enterApp(where) {
+  document.body.classList.remove("onland");
+  try { sessionStorage.setItem("gc.in", "1"); } catch {}
+  if (where === "demo" && UI.src !== "demo") { UI.src = "demo"; applyUI(); loadData(); }
+  if (where === "tour") { go("home", true); return startTour(); }
+  go(where === "calc" ? "calc" : where === "demo" ? "today" : "home", true);
+  maybeToast();
+}
+function raxBanner() {
+  return `<a class="rax" href="${RAX_URL}" target="_blank" rel="noopener">
+     <svg class="rxlogo" viewBox="0 0 64 44" aria-hidden="true"><defs><linearGradient id="rxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9CDD4"/><stop offset="1" stop-color="#7E848E"/></linearGradient></defs>
+       <path fill="url(#rxg)" d="M4 4h16.5c7.2 0 11.5 3.8 11.5 10 0 4.5-2.4 7.6-6.3 9L33 40h-8.2l-6.6-15.6H11.6V40H4zM11.6 10.4v8h8.2c3 0 4.6-1.4 4.6-4s-1.6-4-4.6-4z"/>
+       <path fill="url(#rxg)" d="M33.5 4h8.6l6.4 10.6L55 4h8.4L52.8 21.4 64 40h-8.6l-6.9-11.6L41.5 40h-8.4L44.3 21.6z"/></svg>
+     <div class="rax-t"><small>${t("raxBy")}</small><b>RAXDEV</b><span>${t("rax")} · ${t("raxP")}</span></div>
+     <span class="rax-cta">${t("raxCta")}</span></a>`;
+}
+
+/* ================================================================== ZAGON */
+function tickCountdown() {
+  const now = new Date(), end = new Date(now.getFullYear(), now.getMonth() + 1, 1), start = new Date(now.getFullYear(), now.getMonth(), 1);
+  let s = Math.max(0, (end - now) / 1000);
+  const d = Math.floor(s / 86400); s -= d * 86400;
+  const h = Math.floor(s / 3600); s -= h * 3600;
+  const txt = d > 0 ? `${d}d ${h}h` : `${h}h ${Math.floor(s / 60)}m`;
+  document.querySelectorAll(".cd").forEach(e => e.textContent = txt);
+  document.querySelectorAll(".cdRing").forEach(e => e.style.setProperty("--p", Math.round((now - start) / (end - start) * 100)));
+}
+function applyLang() {
+  document.documentElement.lang = LANG;
+  $("#langBtn").textContent = LANG === "sl" ? "EN" : "SL";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  $("#guideIn").innerHTML = GUIDE[LANG];
+}
+function renderAll() {
+  applyLang();
+  const n = S.picks?.picks?.length || 0, nb = $("#navBadge");
+  nb.hidden = !n; nb.textContent = n;
+  renderHome(); renderToday(); renderCalc(); renderBank(); renderHist();
+  if (isLanding()) renderLanding();
+}
+function go(tab, instant) {
+  document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
+  document.querySelectorAll(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + tab));
+  window.scrollTo({ top: 0, behavior: instant ? "instant" : "smooth" });
+}
+
 
 async function getJSON(path) {
   const r = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
   if (!r.ok) throw new Error(path + " " + r.status);
   return r.json();
 }
+const LIVE_BASE = window.GC_DATA ? "https://raxdev-apps.github.io/goalcompound/" : "";
+/* demo: predloge prestavi na današnji dan, da je izbor vedno »današnji« */
+function demoShift(p) {
+  const td = localDate(), hh = ["18:30", "19:00", "20:45", "21:00", "21:00", "22:00"];
+  p.date = td; p.demo = true; p.generated_at = new Date().toISOString();
+  p.picks.forEach((k, i) => { k.date = td; k.kickoff = new Date(td + "T" + hh[i % 6] + ":00").toISOString(); });
+  return p;
+}
 async function loadData() {
+  S.liveErr = false;
   try {
-    const [p, h, m] = await Promise.all([getJSON("data/daily_picks.json"), getJSON("data/history.json"), getJSON("data/meta.json").catch(() => ({}))]);
-    S.picks = p; S.history = h; S.meta = m;
-    autoSettle();
+    if (UI.src === "demo") {
+      const D = window.GC_DATA || await getJSON("data/demo.json");
+      S.picks = demoShift(JSON.parse(JSON.stringify(D.picks))); S.history = D.history; S.meta = D.meta || {};
+    } else {
+      const [p, h, m] = await Promise.all([getJSON(LIVE_BASE + "data/daily_picks.json"), getJSON(LIVE_BASE + "data/history.json"), getJSON(LIVE_BASE + "data/meta.json").catch(() => ({}))]);
+      S.picks = p; S.history = h; S.meta = m;
+      autoSettle();
+    }
   } catch (e) {
-    S.picks = { date: new Date().toISOString().slice(0, 10), picks: [], status: "stale_data", scanned: 0, candidates: 0, generated_at: new Date().toISOString(), model_version: "—" };
+    if (UI.src === "live") S.liveErr = true;
+    S.picks = { date: localDate(), picks: [], status: "stale_data", scanned: 0, candidates: 0, generated_at: new Date().toISOString(), model_version: "—" };
+    S.history = [];
     console.warn(e);
   }
   renderAll();
 }
 
-document.querySelectorAll("nav.bottom button").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll("nav.bottom button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.id === "tab-" + b.dataset.tab));
-  window.scrollTo(0, 0);
-}));
-
-const gd = $("#guide");
-$("#guideBtn").addEventListener("click", () => { gd.hidden = false; gd.scrollTop = 0; });
-$("#guideClose").addEventListener("click", () => { gd.hidden = true; });
-document.addEventListener("keydown", e => { if (e.key === "Escape") gd.hidden = true; });
-tickCountdown(); setInterval(tickCountdown, 30000);
-renderAll(); loadData();
+document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g && tourI < 0) go(g.dataset.go);
+  if (e.target.closest("[data-tour]")) startTour();
+  const en = e.target.closest("[data-enter]"); if (en) enterApp(en.dataset.enter);
+  if (e.target.closest("[data-lnlang]")) setLang(LANG === "sl" ? "en" : "sl");
+  const sr = e.target.closest("[data-src]"); if (sr && UI.src !== sr.dataset.src) { UI.src = sr.dataset.src; applyUI(); loadData(); }
+  if (e.target.closest("[data-close]")) e.target.closest(".sheet").hidden = true;
+  if (e.target.classList?.contains("sheet")) e.target.hidden = true;
+});
+$("#homeBtn").addEventListener("click", () => showLanding());
+$("#guideBtn").addEventListener("click", () => openSheet("guide"));
+$("#setBtn").addEventListener("click", () => openSheet("settings"));
+$("#langBtn").addEventListener("click", () => setLang(LANG === "sl" ? "en" : "sl"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".sheet").forEach(x => x.hidden = true); if (tourI >= 0) endTour(); } });
+applyUI();
+drawCandles();
+setInterval(tickCountdown, 30000);
+const startOnLanding = (() => { try { return !sessionStorage.getItem("gc.in") && !/[?&]app\b/.test(location.search); } catch { return true; } })();
+if (startOnLanding) document.body.classList.add("onland");
+renderAll(); loadData(); if (!startOnLanding) maybeToast();
+requestAnimationFrame(loop);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

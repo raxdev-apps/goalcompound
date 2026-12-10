@@ -1,6 +1,6 @@
 {
- "date": "2026-12-12",
- "generated_at": "2026-12-10T10:04:27+01:00",
+ "date": "2026-12-10",
+ "generated_at": "2026-12-10T17:54:27+01:00",
  "model_version": "1.0.0",
  "status": "ok",
  "rules": {
@@ -8,212 +8,352 @@
   "max_picks": 6,
   "min_edge": 0.05
  },
- "scanned": 18,
- "candidates": 10,
+ "scanned": 36,
+ "candidates": 6,
  "picks": [
   {
-   "id": "2026-12-12_N1_N1TeamF_N1TeamA_UD05_H",
-   "date": "2026-12-12",
-   "kickoff": "2026-12-12T19:30:00+01:00",
-   "league": "N1",
-   "home": "N1 Team F",
-   "away": "N1 Team A",
+   "id": "2026-12-10_UEL_ACMilan_Sunderland_TO15_H",
+   "date": "2026-12-10",
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "league": "UEL",
+   "home": "AC Milan",
+   "away": "Sunderland",
+   "market": "TO15",
+   "market_label": "Team Over 1.5",
+   "line": 1.5,
+   "side": "H",
+   "team": "AC Milan",
+   "lam": 1.837,
+   "lam_model": 2.415,
+   "lam_market": 1.59,
+   "p": 0.5482,
+   "fair_odds": 1.82,
+   "min_odds": 1.92,
+   "form": {
+    "team": [
+     "3-1",
+     "2-1",
+     "5-1",
+     "1-0",
+     "1-0"
+    ],
+    "share_2plus": 0.75,
+    "share_scored": 1.0,
+    "avg_scored": 2.3
+   },
+   "odds": 1.99,
+   "edge": 0.0909,
+   "status": "confirmed",
+   "odds_api_id": "53e8fe5cddc0274fa5b093aa1c31b239",
+   "book": "Pinnacle",
+   "odds_median": 1.99,
+   "edge_best": 0.0909,
+   "league_name": "Evropska liga"
+  },
+  {
+   "id": "2026-12-10_UEL_Lyon_UnionSaint-Gilloise_UD05_A",
+   "date": "2026-12-10",
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "league": "UEL",
+   "home": "Lyon",
+   "away": "Union Saint-Gilloise",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Union Saint-Gilloise",
+   "lam": 1.438,
+   "lam_model": 1.805,
+   "lam_market": 1.28,
+   "p": 0.7625,
+   "fair_odds": 1.31,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "5-2",
+     "2-1",
+     "1-0",
+     "1-0",
+     "3-1"
+    ],
+    "share_2plus": 0.62,
+    "share_scored": 1.0,
+    "avg_scored": 2.6
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": "41c7087b2fc732932a7f4fb1fbe9c949",
+   "league_name": "Evropska liga"
+  },
+  {
+   "id": "2026-12-10_UECL_SKBrann_SCBraga_UD05_H",
+   "date": "2026-12-10",
+   "kickoff": "2026-12-10T18:45:00+01:00",
+   "league": "UECL",
+   "home": "SK Brann",
+   "away": "SC Braga",
    "market": "UD05",
    "market_label": "Underdog Team Over 0.5",
    "line": 0.5,
    "side": "H",
-   "team": "N1 Team F",
-   "lam": 1.306,
-   "lam_model": 1.371,
-   "lam_market": 1.24,
-   "p": 0.729,
-   "fair_odds": 1.37,
+   "team": "SK Brann",
+   "lam": 1.265,
+   "lam_model": 1.465,
+   "lam_market": 1.18,
+   "p": 0.7179,
+   "fair_odds": 1.39,
    "min_odds": 1.5,
    "form": {
     "team": [
-     "2-1",
-     "0-5",
-     "1-0",
-     "0-3",
-     "1-4"
+     "3-2",
+     "2-2",
+     "4-3",
+     "2-0",
+     "2-3"
     ],
-    "share_2plus": 0.38,
-    "share_scored": 0.7,
-    "avg_scored": 1.0
+    "share_2plus": 0.75,
+    "share_scored": 0.8,
+    "avg_scored": 1.8
    },
-   "odds": 1.54,
-   "edge": 0.1008,
-   "status": "confirmed",
-   "odds_api_id": null,
-   "book": "Demo",
-   "odds_median": 1.51,
-   "edge_best": 0.1227,
-   "league_name": "Eredivisie"
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": "b7d81ec1a9b52d428c59941a59e294de",
+   "league_name": "Konferenčna liga"
   },
   {
-   "id": "2026-12-12_E0_E0TeamI_E0TeamE_TO15_H",
-   "date": "2026-12-12",
-   "kickoff": "2026-12-12T19:30:00+01:00",
-   "league": "E0",
-   "home": "E0 Team I",
-   "away": "E0 Team E",
-   "market": "TO15",
-   "market_label": "Team Over 1.5",
-   "line": 1.5,
-   "side": "H",
-   "team": "E0 Team I",
-   "lam": 2.417,
-   "lam_model": 2.503,
-   "lam_market": 2.33,
-   "p": 0.6951,
+   "id": "2026-12-10_E2_Leicester_SheffieldWeds_UD05_A",
+   "date": "2026-12-10",
+   "kickoff": "2026-12-10T21:00:00+01:00",
+   "league": "E2",
+   "home": "Leicester",
+   "away": "Sheffield Weds",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Sheffield Weds",
+   "lam": 1.191,
+   "lam_model": 1.172,
+   "lam_market": 1.21,
+   "p": 0.696,
    "fair_odds": 1.44,
    "min_odds": 1.51,
    "form": {
     "team": [
-     "5-2",
-     "1-1",
-     "4-1",
-     "1-1",
-     "4-2"
-    ],
-    "share_2plus": 0.75,
-    "share_scored": 0.9,
-    "avg_scored": 2.3
-   },
-   "odds": 1.61,
-   "edge": 0.0983,
-   "status": "confirmed",
-   "odds_api_id": null,
-   "book": "Demo",
-   "odds_median": 1.58,
-   "edge_best": 0.1191,
-   "league_name": "Premier League"
-  },
-  {
-   "id": "2026-12-12_E0_E0TeamD_E0TeamK_TO15_A",
-   "date": "2026-12-12",
-   "kickoff": "2026-12-12T19:30:00+01:00",
-   "league": "E0",
-   "home": "E0 Team D",
-   "away": "E0 Team K",
-   "market": "TO15",
-   "market_label": "Team Over 1.5",
-   "line": 1.5,
-   "side": "A",
-   "team": "E0 Team K",
-   "lam": 1.484,
-   "lam_model": 1.589,
-   "lam_market": 1.38,
-   "p": 0.4369,
-   "fair_odds": 2.29,
-   "min_odds": 2.4,
-   "form": {
-    "team": [
-     "1-2",
+     "3-0",
+     "2-1",
      "0-0",
-     "1-0",
-     "3-4",
+     "1-4",
      "1-2"
     ],
-    "share_2plus": 0.62,
-    "share_scored": 0.9,
-    "avg_scored": 1.8
+    "share_2plus": 0.5,
+    "share_scored": 0.7,
+    "avg_scored": 1.4
    },
-   "odds": 2.47,
-   "edge": 0.0573,
-   "status": "confirmed",
+   "odds": null,
+   "edge": null,
+   "status": "check",
    "odds_api_id": null,
-   "book": "Demo",
-   "odds_median": 2.42,
-   "edge_best": 0.0791,
-   "league_name": "Premier League"
+   "league_name": "League One"
   },
   {
-   "id": "2026-12-12_E0_E0TeamH_E0TeamJ_TO15_H",
-   "date": "2026-12-12",
-   "kickoff": "2026-12-12T19:30:00+01:00",
-   "league": "E0",
-   "home": "E0 Team H",
-   "away": "E0 Team J",
-   "market": "TO15",
-   "market_label": "Team Over 1.5",
-   "line": 1.5,
-   "side": "H",
-   "team": "E0 Team H",
-   "lam": 2.213,
-   "lam_model": 1.875,
-   "lam_market": 2.55,
-   "p": 0.6485,
-   "fair_odds": 1.54,
-   "min_odds": 1.62,
+   "id": "2026-12-10_UECL_SCFreiburg_PanathinaikosFC_UD05_A",
+   "date": "2026-12-10",
+   "kickoff": "2026-12-10T18:45:00+01:00",
+   "league": "UECL",
+   "home": "SC Freiburg",
+   "away": "Panathinaikos FC",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Panathinaikos FC",
+   "lam": 1.179,
+   "lam_model": 1.526,
+   "lam_market": 1.03,
+   "p": 0.6924,
+   "fair_odds": 1.44,
+   "min_odds": 1.52,
    "form": {
     "team": [
      "2-0",
-     "1-2",
-     "2-2",
      "2-1",
-     "3-0"
+     "2-0",
+     "4-0",
+     "2-0"
     ],
-    "share_2plus": 0.62,
-    "share_scored": 1.0,
-    "avg_scored": 1.9
+    "share_2plus": 0.38,
+    "share_scored": 0.9,
+    "avg_scored": 2.2
    },
-   "odds": 1.64,
-   "edge": 0.0441,
-   "status": "confirmed",
-   "odds_api_id": null,
-   "book": "Demo",
-   "odds_median": 1.61,
-   "edge_best": 0.0635,
-   "league_name": "Premier League"
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": "ff290d105ac20027e8c132d11dda88b3",
+   "league_name": "Konferenčna liga"
   }
  ],
  "excluded": [
   {
-   "match": "E0 Team Q – E0 Team C",
+   "match": "Anderlecht – TSG Hoffenheim",
    "reasons": [
-    "model ≠ trg (morda izostanki): E0 Team Q"
+    "model ≠ trg (morda izostanki): TSG Hoffenheim"
    ]
   },
   {
-   "match": "E0 Team P – E0 Team M",
+   "match": "Marseille – Celta Vigo",
    "reasons": [
-    "model ≠ trg (morda izostanki): E0 Team M"
+    "model ≠ trg (morda izostanki): Marseille"
    ]
   },
   {
-   "match": "N1 Team Q – N1 Team K",
+   "match": "Omonoia FC – Celtic",
    "reasons": [
-    "model ≠ trg (morda izostanki): N1 Team Q",
-    "model ≠ trg (morda izostanki): N1 Team K"
+    "ekipa ni v podatkih o formi (ime ali liga)"
    ]
   },
   {
-   "match": "N1 Team D – N1 Team M",
+   "match": "Jagiellonia Białystok – Crystal Palace",
    "reasons": [
-    "model ≠ trg (morda izostanki): N1 Team M"
+    "ekipa ni v podatkih o formi (ime ali liga)"
    ]
   },
   {
-   "match": "N1 Team I – N1 Team N",
+   "match": "Rennes – Dinamo Zagreb",
    "reasons": [
-    "model ≠ trg (morda izostanki): N1 Team N"
+    "ekipa ni v podatkih o formi (ime ali liga)"
    ]
   },
   {
-   "match": "N1 Team P – N1 Team J",
+   "match": "FC Ararat-Armenia – NEC Nijmegen",
    "reasons": [
-    "model ≠ trg (morda izostanki): N1 Team J"
+    "ekipa ni v podatkih o formi (ime ali liga)"
    ]
   },
   {
-   "match": "N1 Team E – N1 Team R",
+   "match": "Hapoel Be'er Sheva – Juventus",
    "reasons": [
-    "model ≠ trg (morda izostanki): N1 Team E"
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "NK Celje – Olympiakos Piraeus",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Bayer Leverkusen – Besiktas JK",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Bournemouth – Viktoria Plzeň",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Lech Poznań – Ferencváros TC",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "PFC Levski Sofia – Lillestrom",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Real Sociedad – Torreense",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Salzburg – Sparta Prague",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Riga FC – Atalanta BC",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "FC Iberia 1999 – Red Star Belgrade",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Lincoln Red Imps FC – FC Midtjylland",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Trabzonspor – FK Jablonec",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Getafe – Inter Club d'Escaldes",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "KuPS Kuopio – PFC CSKA Sofia",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "AGF Aarhus – FC Twente Enschede",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Sint Truiden – Ajax",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Hajduk Split – FC Nordsjaelland",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Hearts – FK Borac Banja Luka",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "KF Egnatia – FK Kauno Žalgiris",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
+   ]
+  },
+  {
+   "match": "Mjällby AIF – Pafos FC",
+   "reasons": [
+    "ekipa ni v podatkih o formi (ime ali liga)"
    ]
   }
  ],
- "last_results_date": "2026-12-20",
- "credits_remaining": null,
- "demo": true
+ "last_results_date": "2026-12-09",
+ "next_date": "2026-12-13",
+ "credits_remaining": 491
 }

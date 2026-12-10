@@ -1,7 +1,9 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": null,
- "last_run": "2026-12-10T10:04:27+01:00",
+ "odds_api_remaining": 491,
+ "last_run": "2026-12-10T17:54:27+01:00",
  "settled_last_run": 0,
- "demo": true
+ "odds_api_used": 9,
+ "lookups_date": "2026-12-10",
+ "lookups_n": 5
 }

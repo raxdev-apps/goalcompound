@@ -194,6 +194,37 @@ def load_fixtures(start, end, offline_dir=None, credits=None):
         fx.append(dict(league=div, kickoff=ko.isoformat(), home=r["HomeTeam"], away=r["AwayTeam"],
                        odds=dict(h=fnum(r, "AvgH", "B365H"), d=fnum(r, "AvgD", "B365D"), a=fnum(r, "AvgA", "B365A"),
                                  o25=fnum(r, "Avg>2.5", "B365>2.5"), u25=fnum(r, "Avg<2.5", "B365<2.5"))))
+    # rezerva: football-data.co.uk fixtures.csv je včasih zastarel -> za lige brez tekem v oknu
+    # seznam dogodkov (0 kreditov) in kvote iz The Odds API (2 kredita na ligo, samo če so tekme v oknu)
+    if C.FALLBACK_ODDS_API and (offline_dir or C.ODDS_API_KEY):
+        have_divs = {f["league"] for f in fx}
+        order = [d for d in C.MAIN_DIVS if d in C.FOCUS_LEAGUES] + [d for d in C.MAIN_DIVS if d not in C.FOCUS_LEAGUES]
+        used = 0
+        for div in order:
+            if div in have_divs or used >= C.MAX_FALLBACK_LEAGUES:
+                continue
+            sport = C.MAIN_DIVS[div][1]
+            if offline_dir:
+                b = _offline(offline_dir, f"oddsapi_{div}.json")
+                events = json.loads(b) if b else []
+            else:
+                evs = odds_api_events(sport, credits)
+                kos = [datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")).astimezone(tz) for e in evs]
+                future.update(k.date() for k in kos if k >= end)
+                if not any(start <= k < end for k in kos):
+                    continue
+                events = odds_api_featured(sport, credits)
+            added = False
+            for ev in events:
+                ko = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
+                if ko >= end:
+                    future.add(ko.date())
+                if not (start <= ko < end):
+                    continue
+                fx.append(dict(league=div, kickoff=ko.isoformat(), home=ev["home_team"], away=ev["away_team"],
+                               odds=_avg_featured(ev), odds_api_id=ev.get("id")))
+                added = True
+            used += 1 if added else 0
     # dodatne lige (MLS ...) – razpored in kvote iz The Odds API
     for code in C.ENABLED_EXTRA:
         code = code.strip()

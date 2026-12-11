@@ -167,9 +167,9 @@ def _offline(d, name):
 
 
 # ------------------------------------------------------------------ fixtures (stopnja 1)
-def load_fixtures(today, offline_dir=None, credits=None):
-    """Tekme na izbrani dan (lokalni čas) s kvotami 1X2 in O/U 2.5 (povprečje trga).
-    Vrne (seznam tekem, datum naslednjega dne s tekmami ali None)."""
+def load_fixtures(start, end, offline_dir=None, credits=None):
+    """Tekme z začetkom v oknu [start, end) (npr. naslednjih 24 ur) s kvotami 1X2 in O/U 2.5.
+    Vrne (seznam tekem, datum prve tekme po koncu okna ali None)."""
     tz = ZoneInfo(C.TZ)
     uk = ZoneInfo("Europe/London")
     fx = []
@@ -187,9 +187,9 @@ def load_fixtures(today, offline_dir=None, credits=None):
             ko = datetime.strptime(f"{d} {t}", "%Y-%m-%d %H:%M").replace(tzinfo=uk).astimezone(tz)
         except ValueError:
             continue
-        if ko.date() > today:
+        if ko >= end:
             future.add(ko.date())
-        if ko.date() != today:
+        if not (start <= ko < end):
             continue
         fx.append(dict(league=div, kickoff=ko.isoformat(), home=r["HomeTeam"], away=r["AwayTeam"],
                        odds=dict(h=fnum(r, "AvgH", "B365H"), d=fnum(r, "AvgD", "B365D"), a=fnum(r, "AvgA", "B365A"),
@@ -206,9 +206,9 @@ def load_fixtures(today, offline_dir=None, credits=None):
             events = odds_api_featured(C.EXTRA_LEAGUES[code][1], credits)
         for ev in events:
             ko = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
-            if ko.date() > today:
+            if ko >= end:
                 future.add(ko.date())
-            if ko.date() != today:
+            if not (start <= ko < end):
                 continue
             fx.append(dict(league=code, kickoff=ko.isoformat(), home=ev["home_team"], away=ev["away_team"],
                            odds=_avg_featured(ev), odds_api_id=ev.get("id")))
@@ -223,14 +223,14 @@ def load_fixtures(today, offline_dir=None, credits=None):
             events = json.loads(b) if b else []
         else:
             evs = odds_api_events(sport, credits)
-            days = {datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")).astimezone(tz).date() for e in evs}
-            future.update(d for d in days if d > today)
-            events = odds_api_featured(sport, credits) if today in days else []
+            kos = [datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")).astimezone(tz) for e in evs]
+            future.update(k.date() for k in kos if k >= end)
+            events = odds_api_featured(sport, credits) if any(start <= k < end for k in kos) else []
         for ev in events:
             ko = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00")).astimezone(tz)
-            if ko.date() > today:
+            if ko >= end:
                 future.add(ko.date())
-            if ko.date() != today:
+            if not (start <= ko < end):
                 continue
             fx.append(dict(league=code, kickoff=ko.isoformat(), home=ev["home_team"], away=ev["away_team"],
                            odds=_avg_featured(ev), odds_api_id=ev.get("id")))

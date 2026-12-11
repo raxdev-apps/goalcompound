@@ -7,7 +7,7 @@
 5. zapiše data/daily_picks.json (0–6 predlogov), history.json in meta.json
 """
 import argparse, json, os
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
 from . import config as C
@@ -16,7 +16,7 @@ from .model import TeamTable
 from .select import build_candidates, attach_odds, rank_and_pick
 from .settle import settle, results_from_scores
 
-MODEL_VERSION = "1.0.1"
+MODEL_VERSION = "1.0.2"
 
 
 def jload(name, default):
@@ -49,6 +49,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--offline", help="mapa z vzorčnimi CSV/JSON (brez omrežja)")
+    ap.add_argument("--mode", choices=["picks", "settle"], default="picks",
+                    help="picks = obračun + novi predlogi za naslednjih 24 ur; settle = samo obračun končanih tekem")
     a = ap.parse_args()
     tz = ZoneInfo(C.TZ)
     today = date.fromisoformat(a.date) if a.date else datetime.now(tz).date()
@@ -63,16 +65,24 @@ def main():
     history = jload("history.json", [])
     if meta.pop("demo", False) and not a.offline:      # prvi pravi zagon: zavrži DEMO zgodovino
         history = []
+    now = datetime.now(tz)
     extra = [] if a.offline else results_from_scores(
-        history, results, today, lambda sp: odds_api_scores(sp, credits), sport_key)
+        history, results, today, lambda sp: odds_api_scores(sp, credits), sport_key, now)
     n_settled = settle(history, results + extra, today)
+
+    if a.mode == "settle":                           # večerni zagon: samo označi končane tekme
+        jsave("history.json", history)
+        meta.update(last_run=now.isoformat(timespec="seconds"), settled_last_run=n_settled)
+        jsave("meta.json", meta)
+        print(f"{today}: način settle, obračunano {n_settled}, krediti {meta.get('odds_api_remaining')}")
+        return
 
     last_result = max((m["date"] for m in results), default=None)
     stale = last_result is None or (today - last_result).days > C.MAX_RESULTS_AGE_DAYS
-    fixtures, next_date = load_fixtures(today, a.offline, credits)
-    now = datetime.now(tz)
-    if not a.date:                                    # samo tekme, ki se še niso začele
-        fixtures = [f for f in fixtures if datetime.fromisoformat(f["kickoff"]) > now]
+    # okno 24 ur: od zdaj naprej (ali, pri ročnem datumu, od polnoči tistega dne)
+    start = datetime.combine(today, datetime.min.time(), tzinfo=tz) if a.date else now
+    end = start + timedelta(hours=24)
+    fixtures, next_date = load_fixtures(start, end, a.offline, credits)
     table = TeamTable(results, today)
 
     cands, excluded = [], []

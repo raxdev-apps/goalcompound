@@ -11,12 +11,12 @@ from datetime import datetime, date
 from zoneinfo import ZoneInfo
 
 from . import config as C
-from .sources import load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team
+from .sources import load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team, odds_api_scores
 from .model import TeamTable
 from .select import build_candidates, attach_odds, rank_and_pick
-from .settle import settle
+from .settle import settle, results_from_scores
 
-MODEL_VERSION = "1.0.0"
+MODEL_VERSION = "1.0.1"
 
 
 def jload(name, default):
@@ -63,7 +63,9 @@ def main():
     history = jload("history.json", [])
     if meta.pop("demo", False) and not a.offline:      # prvi pravi zagon: zavrži DEMO zgodovino
         history = []
-    n_settled = settle(history, results, today)
+    extra = [] if a.offline else results_from_scores(
+        history, results, today, lambda sp: odds_api_scores(sp, credits), sport_key)
+    n_settled = settle(history, results + extra, today)
 
     last_result = max((m["date"] for m in results), default=None)
     stale = last_result is None or (today - last_result).days > C.MAX_RESULTS_AGE_DAYS

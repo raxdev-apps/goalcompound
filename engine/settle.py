@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 from .sources import norm_team
 
-VOID_AFTER_DAYS = 4
+VOID_AFTER_DAYS = 7   # football-data.co.uk nižje lige včasih osveži šele po nekaj dneh
 
 
 def settle(history, results, today):
@@ -34,3 +34,38 @@ def settle(history, results, today):
         h["r"] = round(h["ref_odds"] - 1, 3) if won else -1.0
         changed += 1
     return changed
+
+
+def score_index_key(h):
+    return (h["league"], norm_team(h["home"]), norm_team(h["away"]))
+
+
+def results_from_scores(history, results, today, fetch_scores, sport_of, max_age_days=3):
+    """Za predloge, ki jih football-data ne pokrije (evropski pokali) ali še ni osvežen,
+    pridobi rezultate iz The Odds API /scores. Vrne dodatne vrstice za settle()."""
+    have = {(m["league"], norm_team(m["home"]), norm_team(m["away"])) for m in results
+            if (today - m["date"]).days <= max_age_days + 1}
+    todo = {}
+    for h in history:
+        if h.get("result") != "pending":
+            continue
+        d = date.fromisoformat(h["date"])
+        if d >= today or (today - d).days > max_age_days or score_index_key(h) in have:
+            continue
+        try:
+            todo.setdefault(sport_of(h["league"]), []).append(h)
+        except Exception:
+            continue
+    extra = []
+    for sport, picks in todo.items():
+        evs = fetch_scores(sport) or []
+        for h in picks:
+            for ev in evs:
+                same_id = h.get("odds_api_id") and ev.get("id") == h["odds_api_id"]
+                same_names = norm_team(ev["home"]) == norm_team(h["home"]) and \
+                    norm_team(ev["away"]) == norm_team(h["away"])
+                if same_id or same_names:
+                    extra.append(dict(league=h["league"], date=date.fromisoformat(h["date"]),
+                                      home=h["home"], away=h["away"], hg=ev["hg"], ag=ev["ag"]))
+                    break
+    return extra

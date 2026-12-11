@@ -297,6 +297,24 @@ def odds_api_events(sport, credits):
         return []
 
 
+def odds_api_scores(sport, credits, days_from=3):
+    """Končni rezultati zadnjih dni (2 kredita na tekmovanje) – za obračun pokalov
+    in rezervo, ko football-data.co.uk še ni osvežen."""
+    data = _odds_api(f"/sports/{sport}/scores", dict(daysFrom=days_from, dateFormat="iso"), credits, 2)
+    out = []
+    for ev in data or []:
+        if not ev.get("completed") or not ev.get("scores"):
+            continue
+        sc = {norm_team(x["name"]): x.get("score") for x in ev["scores"]}
+        try:
+            hg, ag = int(sc[norm_team(ev["home_team"])]), int(sc[norm_team(ev["away_team"])])
+        except (KeyError, TypeError, ValueError):
+            continue
+        out.append(dict(id=ev.get("id"), commence_time=ev["commence_time"],
+                        home=ev["home_team"], away=ev["away_team"], hg=hg, ag=ag))
+    return out
+
+
 def team_total_odds(sport, event_id, team_name, line, credits):
     """Najboljša in mediana kvota za 'Team Over <line>' (team_totals) – 1 kredit."""
     data = _odds_api(f"/sports/{sport}/events/{event_id}/odds",

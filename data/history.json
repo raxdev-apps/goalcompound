@@ -201,5 +201,44 @@
   "r": 0.52,
   "ref_odds": 1.52,
   "score": "2-1"
+ },
+ {
+  "id": "2026-12-11_SP2_Almería_Albacete_UD05_A",
+  "date": "2026-12-11",
+  "kickoff": "2026-12-11T20:30:00+01:00",
+  "league": "SP2",
+  "home": "Almería",
+  "away": "Albacete",
+  "market": "UD05",
+  "market_label": "Underdog Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Albacete",
+  "lam": 0.96,
+  "lam_model": 0.781,
+  "lam_market": 1.14,
+  "p": 0.6173,
+  "fair_odds": 1.62,
+  "min_odds": 1.7,
+  "form": {
+   "team": [
+    "3-1",
+    "1-0",
+    "0-1",
+    "4-0",
+    "0-0"
+   ],
+   "share_2plus": 0.12,
+   "share_scored": 0.7,
+   "avg_scored": 1.4
+  },
+  "odds": null,
+  "edge": null,
+  "status": "check",
+  "odds_api_id": "09aa4e210af3ea2998add303d84af93f",
+  "league_name": "La Liga 2",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.7
  }
 ]

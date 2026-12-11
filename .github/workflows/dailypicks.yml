@@ -2,13 +2,17 @@ name: dailypicks
 
 on:
   schedule:
-    - cron: "17 7 * * *"
-    - cron: "17 14 * * *"
+    - cron: "7 7 * * *"
+    - cron: "7 22 * * *"
   workflow_dispatch:
     inputs:
       date:
         description: "Datum (YYYY-MM-DD), prazno = danes"
         required: false
+      mode:
+        description: "picks = obracun + predlogi, settle = samo obracun"
+        required: false
+        default: picks
 
 permissions:
   contents: write
@@ -44,10 +48,12 @@ jobs:
           GC_EXTRA: ${{ vars.GC_EXTRA || 'USA' }}
           GC_UEFA: ${{ vars.GC_UEFA || 'UCL,UEL,UECL' }}
         run: |
+          MODE="${{ github.event.inputs.mode || 'picks' }}"
+          if [ "${{ github.event.schedule }}" = "7 22 * * *" ]; then MODE="settle"; fi
           if [ -n "${{ github.event.inputs.date }}" ]; then
-            python -m engine.run --date "${{ github.event.inputs.date }}"
+            python -m engine.run --mode "$MODE" --date "${{ github.event.inputs.date }}"
           else
-            python -m engine.run
+            python -m engine.run --mode "$MODE"
           fi
 
       - name: Shrani data/*.json

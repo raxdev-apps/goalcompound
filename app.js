@@ -31,14 +31,14 @@ const T = {
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
     ctaToday: n => n ? `Poglej današnje stave (${n})` : "Poglej današnji izbor", ctaHow: "Kako deluje",
     trust1: "Single stave, min. kvota 1,50", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
-    modelRes: "Rezultat modela", bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
+    modelRes: "Rezultat modela (potrjene kvote)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
     startTitle: "Začni v treh korakih",
     s1t: "Nastavi bankroll", s1p: "Vpiši začetni znesek. 1R postane 1 % in ostane enak ves mesec.", s1go: "Nastavi →", s1done: b => `Nastavljeno · 1R = ${b}`,
     s2t: "Odigraj dnevne predloge", s2p: "Preveri kvoto pri svoji stavnici. Ko je dovolj visoka, klikni »Odigraj 1R«.", s2go: "Na stave →",
     s3t: "Pusti, da se obrestuje", s3p: "1. v mesecu se 1R preračuna. Dobiček poveča vložke, izguba jih zmanjša.", s3go: "Izračun rasti →",
     todayPrev: "Današnji izbor", allPicks: "Vse stave →", noPicksPrev: "Danes ni stave, ki bi prestala filtre. Tudi to je disciplina.",
     yourBank: "Tvoj bankroll", toRebal: "do rebalansa", unit: "1R", setBankCta: "Nastavi bankroll",
-    rax: "Ideas that come alive on screen.", raxBy: "Ustvarjeno pri", raxP: "Vsi projekti, igre in spletne strani", raxCta: "Obišči RAXDEV →", noTrack: "Brez sledenja in piškotkov", foot: "Model ne zagotavlja dobička. Samo za polnoletne; stavi odgovorno.",
+    rax: "Ideje, ki zaživijo na zaslonu.", raxBy: "Ustvarjeno pri", raxP: "Vsi projekti, igre in spletne strani", raxCta: "Obišči RAXDEV →", noTrack: "Brez sledenja in piškotkov", foot: "Model ne zagotavlja dobička. Samo za polnoletne; stavi odgovorno.",
     // stave
     todayH: "Današnji izbor", pickH: d => `Izbor · ${d}`, of: (a, b) => `${a} od ${b}`,
     scanned: (s, c, k) => `pregledanih ${s} tekem · ${c} kandidatov · kvota od ${k}`,
@@ -51,7 +51,13 @@ const T = {
     fair: "poštena kvota", offered: "ponujena", required: "zahtevana", edge: "prednost", last5: "Zadnjih 5:", lamTxt: "Pričakovani goli λ",
     model: "model", market: "trg", prob: "verjetnost", enterOdds: "Vpiši kvoto svoje stavnice.",
     evAt: (k, e, ok, min) => `Pri kvoti ${k} je pričakovani donos <b class="${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b> na stavo${ok ? "." : ` · potrebuješ vsaj ${min}`}`,
-    play: "Odigraj 1R", added: "Dodano ✓", myOdds: o => `kvota ≥ ${o}`, why: "Zakaj ta predlog?",
+    play: "Odigraj 1R", added: "Dodano ✓", howH: "Kako uporabljam predloge – korak za korakom", howSteps: [
+      "<b>Preglej današnje tekme.</b> Vsak predlog kaže tekmo, verjetnost in <b>zahtevano kvoto</b> (najnižjo, pri kateri se stava izplača). Predlogi se osvežijo vsako jutro, drugi zagon zvečer samo obračuna rezultate.",
+      "<b>Odpri svojo stavnico</b> in poišči isti trg (npr. »Albacete – vsaj 1 gol«). Kvoto, ki jo ponuja, vpiši v polje na kartici predloga.",
+      "<b>Kvota je enaka zahtevani ali višja</b> (donos je zelen): pritisni <b>»Odigraj 1R«</b> in odigraj stavo pri stavnici z zneskom 1R.",
+      "<b>Kvota je pod zahtevano</b> (donos je rdeč): stave <b>ne igraj</b> za pravi denar. Pritisni <b>»Samo spremljaj«</b> – kvota se zabeleži samo za statistiko.",
+      "<b>Rezultati se obračunajo sami.</b> Konec meseca v zavihku Zgodovina poglej kartico »Spremljane stave«: tako vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto."],
+    playedTag: "Igrano", observe: "Samo spremljaj (ne igram)", observed: "Spremljano ✓", observeHint: "Zabeleži kvoto in sledi rezultatu brez stave – za statistiko predlogov, kjer kvota ni dosegla zahtevane.", shadowH: "Spremljane stave (brez denarja)", shadowS: "Predlogi, ki si jih vpisal s svojo kvoto, pa jih nisi igral. Obračunajo se po tvoji kvoti, 1R na stavo – tako po mesecu vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto.", shadowBelow: "pod zahtevano kvoto", shadowBelowR: "R teh stav", shadowReq: "zahtevana", myOdds: o => `kvota ≥ ${o}`, why: "Zakaj ta predlog?",
     whyTO: (t, l, p) => `Za dobitek mora <b>${t}</b> doseči vsaj 2 gola. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
     whyUD: (t, l, p) => `<b>${t}</b> je avtsajder in mora zadeti vsaj enkrat. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
     whyMix: (m, k) => `Ocena združuje model (${m}) in pričakovanje trga${k}.`,
@@ -78,11 +84,11 @@ const T = {
     closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
     // zgodovina
     histH: "Rezultati modela", histS: "Vsak objavljen predlog z rezultatom – javna sled, ki je ni mogoče popraviti.",
-    totalModel: "Skupni rezultat modela", settled: "obračunanih", confN: "potrjenih", avgOdds: "povp. kvota", be: "prag",
-    confNote: (n, r) => `Samo potrjeni (kvota iz API): ${n} stav · ${r}R. Predlogi »preveri kvoto« se obračunajo po zahtevani minimalni kvoti.`,
+    totalModel: "Rezultat potrjenih kvot", settled: "obračunanih", confN: "potrjenih", avgOdds: "povp. kvota", be: "prag",
+    confNote: (n, r) => `V rezultat štejejo samo predlogi s potrjeno kvoto (API). ${n} obračunanih predlogov brez potrjene kvote ni všteto; po zahtevani minimalni kvoti bi prispevali ${r}R.`,
     byMarket: "Po trgih", byMonth: "Po mesecih", recent: "Zadnji predlogi", mkt: "Trg", hitsCol: "Zadetki", openTag: "odprto", noData: "Ni podatkov.",
     whatHere: "Kaj vidim tukaj?", close: "Zapri",
-    setH: "Videz", setSrc: "Podatki", setDesign: "Dizajn", th_terminal: "Terminal", thd_terminal: "Smaragd in zlato", th_stadion: "Stadion", thd_stadion: "Reflektorji in trava", th_champions: "Champions", thd_champions: "Nočna modra",
+    setH: "Videz", glowT: "Osvetli kvote", instBar: "Namesti GoalCompound na začetni zaslon", instLater: "Kasneje", instH: "Namesti aplikacijo", instS: "Dodaj GoalCompound na začetni zaslon – odpre se kot prava aplikacija, brez brskalnika.", instBtn: "Namesti", instDone: "Aplikacija je nameščena ✓", instIos: "Na iPhonu: tapni <b>Deli</b> (kvadrat s puščico) → <b>Dodaj na začetni zaslon</b>.", instMan: "V brskalniku odpri meni <b>⋮</b> → <b>Namesti aplikacijo</b> / <b>Dodaj na začetni zaslon</b>.", notH: "Obvestila o rezultatih", notS: "Ko sistem zjutraj objavi nove predloge ali zvečer obračuna tekme, dobiš obvestilo.", notBtn: "Vklopi obvestila", notOn: "Obvestila so vklopljena ✓", notOff: "Obvestila so v brskalniku blokirana. Dovoli jih v nastavitvah strani.", notNo: "Ta brskalnik ne podpira obvestil.", notTest: "Testno obvestilo", notPicksT: "Novi predlogi za danes", notPicksB: "GoalCompound je objavil današnje stave. Preveri kvote.", notSetT: "Rezultati so obračunani", notSetB: "Večerni obračun je končan – poglej, kako so se odrezale stave.", notTip: "Najbolje deluje, ko je aplikacija nameščena na začetni zaslon (Android, Chrome).", th_mat: "Mat črna", th_titan: "Titan", thd_titan: "Antracit in signalno oranžna", thd_mat: "Črna, bela in nogometno zelena", authBtn: "Prijava z Googlom", authH: "RAXDEV račun", authS: "En račun za vse RAXDEV aplikacije.", authSoon: "Prijava in registracija bosta kmalu na voljo. En račun (Google) bo deloval v vseh aplikacijah RAXDEV, tvoji podatki pa se bodo sinhronizirali med napravami. Do takrat vse deluje brez računa.", authOut: "Odjava", authIn: "Prijavljen:", close: "Zapri", th_graphite: "Grafit", thd_graphite: "Srebrna in šampanjec", setSrc: "Podatki", setDesign: "Dizajn", th_terminal: "Terminal", thd_terminal: "Smaragd, modra in jantar",
     setMode: "Način", dark: "Temno", light: "Svetlo", auto: "Samodejno", setLang: "Jezik", setBall: "3D žoga namesto miške", on: "Vklop", off: "Izklop",
     setBallNote: "Deluje na računalniku z miško. Na telefonu je izklopljena.",
     tourCtaT: "Vodič po korakih", tourCtaS: "11 kratkih korakov, 1 minuta", startTour: "Začni vodič",
@@ -111,7 +117,7 @@ const T = {
     lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
     ctaToday: n => n ? `See today's picks (${n})` : "See today's selection", ctaHow: "How it works",
     trust1: "Singles only, min. odds 1.50", trust2: "Stake = 1% of bankroll", trust3: "Every pick publicly logged",
-    modelRes: "Model performance", bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
+    modelRes: "Model performance (confirmed odds)", noQuote: "no price", allAtMin: (n, r) => `All ${n} picks at the required minimum odds would be ${r}R (picks without a confirmed price don't count).`, bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
     startTitle: "Get started in three steps",
     s1t: "Set your bankroll", s1p: "Enter a starting amount. 1R becomes 1% and stays fixed all month.", s1go: "Set up →", s1done: b => `Done · 1R = ${b}`,
     s2t: "Play the daily picks", s2p: "Check the price at your bookmaker. When it's high enough, tap \"Play 1R\".", s2go: "To picks →",
@@ -130,7 +136,13 @@ const T = {
     fair: "fair odds", offered: "offered", required: "required", edge: "edge", last5: "Last 5:", lamTxt: "Expected goals λ",
     model: "model", market: "market", prob: "probability", enterOdds: "Enter your bookmaker's odds.",
     evAt: (k, e, ok, min) => `At odds ${k} the expected return is <b class="${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)}%</b> per bet${ok ? "." : ` · you need at least ${min}`}`,
-    play: "Play 1R", added: "Added ✓", myOdds: o => `odds ≥ ${o}`, why: "Why this pick?",
+    play: "Play 1R", added: "Added ✓", howH: "How to use the picks – step by step", howSteps: [
+      "<b>Check today's matches.</b> Each pick shows the match, its probability and the <b>required odds</b> (the lowest price at which the bet pays off). Picks refresh every morning; the evening run only settles results.",
+      "<b>Open your bookmaker</b> and find the same market (e.g. \"Albacete – at least 1 goal\"). Enter the price it offers in the field on the pick card.",
+      "<b>Odds are at or above the required odds</b> (return is green): tap <b>\"Play 1R\"</b> and place the bet at your bookmaker for 1R.",
+      "<b>Odds are below the required odds</b> (return is red): <b>don't bet</b> real money. Tap <b>\"Track only\"</b> – the price is recorded for statistics only.",
+      "<b>Results settle automatically.</b> At the end of the month open History and read the \"Tracked bets\" card to see what bets below the required odds would have returned."],
+    playedTag: "Played", observe: "Track only (don't play)", observed: "Tracked ✓", observeHint: "Records your odds and follows the result without a bet – for stats on picks where the price fell short of the required odds.", shadowH: "Tracked bets (no money)", shadowS: "Picks you entered with your own odds but didn't play. Settled at your odds, 1R per bet – so after a month you see what bets below the required odds would have returned.", shadowBelow: "below required odds", shadowBelowR: "R of those", shadowReq: "required", myOdds: o => `odds ≥ ${o}`, why: "Why this pick?",
     whyTO: (t, l, p) => `<b>${t}</b> must score at least 2 goals. With ${l} expected goals this happens in about ${p}% of matches.`,
     whyUD: (t, l, p) => `<b>${t}</b> is the underdog and must score at least once. With ${l} expected goals this happens in about ${p}% of matches.`,
     whyMix: (m, k) => `The estimate blends the model (${m}) with the market's expectation${k}.`,
@@ -154,11 +166,11 @@ const T = {
     sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
     closing: "Closing odds (CLV)", manual: "Manual bet",
     histH: "Model results", histS: "Every published pick with its result – a public track record that can't be edited.",
-    totalModel: "Total model result", settled: "settled", confN: "confirmed", avgOdds: "avg odds", be: "break-even",
-    confNote: (n, r) => `Confirmed only (API odds): ${n} bets · ${r}R. "Check odds" picks are settled at the required minimum odds.`,
+    totalModel: "Result at confirmed odds", settled: "settled", confN: "confirmed", avgOdds: "avg odds", be: "break-even",
+    confNote: (n, r) => `Only picks with a confirmed price (API) count. ${n} settled picks without a confirmed price are excluded; at the required minimum odds they would add ${r}R.`,
     byMarket: "By market", byMonth: "By month", recent: "Latest picks", mkt: "Market", hitsCol: "Hits", openTag: "open", noData: "No data.",
     whatHere: "What am I looking at?", close: "Close",
-    setH: "Appearance", setSrc: "Data", setDesign: "Design", th_terminal: "Terminal", thd_terminal: "Emerald and gold", th_stadion: "Stadium", thd_stadion: "Floodlights and grass", th_champions: "Champions", thd_champions: "Midnight blue",
+    setH: "Appearance", glowT: "Light up the odds", instBar: "Install GoalCompound on your home screen", instLater: "Later", instH: "Install the app", instS: "Add GoalCompound to your home screen – it opens like a real app, without the browser.", instBtn: "Install", instDone: "App is installed ✓", instIos: "On iPhone: tap <b>Share</b> (square with arrow) → <b>Add to Home Screen</b>.", instMan: "Open the browser menu <b>⋮</b> → <b>Install app</b> / <b>Add to Home screen</b>.", notH: "Result notifications", notS: "Get a notification when the system publishes new picks in the morning or settles matches in the evening.", notBtn: "Turn on notifications", notOn: "Notifications are on ✓", notOff: "Notifications are blocked in the browser. Allow them in the site settings.", notNo: "This browser doesn't support notifications.", notTest: "Test notification", notPicksT: "New picks for today", notPicksB: "GoalCompound published today's bets. Check the odds.", notSetT: "Results settled", notSetB: "Evening settlement is done – see how the bets went.", notTip: "Works best when the app is installed to the home screen (Android, Chrome).", th_mat: "Matte black", th_titan: "Titan", thd_titan: "Charcoal and signal orange", thd_mat: "Black, white and pitch green", authBtn: "Sign in with Google", authH: "RAXDEV account", authS: "One account for all RAXDEV apps.", authSoon: "Sign-in and sign-up are coming soon. One account (Google) will work across all RAXDEV apps and sync your data between devices. Until then everything works without an account.", authOut: "Sign out", authIn: "Signed in:", close: "Close", th_graphite: "Graphite", thd_graphite: "Silver and champagne", setSrc: "Data", setDesign: "Design", th_terminal: "Terminal", thd_terminal: "Emerald, blue and amber",
     setMode: "Mode", dark: "Dark", light: "Light", auto: "Auto", setLang: "Language", setBall: "3D ball instead of the mouse", on: "On", off: "Off",
     setBallNote: "Works on computers with a mouse. Off on phones.",
     tourCtaT: "Step-by-step guide", tourCtaS: "11 short steps, 1 minute", startTour: "Start guide",
@@ -189,7 +201,7 @@ const HELP = {
       <li><b>Poštena kvota</b> = 1 / verjetnost. Če stavnica ponuja več, je stava v tvoj prid.</li>
       <li><b>Zahtevana kvota</b> – najnižja, pri kateri stavo odigraš: 5 % nad pošteno, nikoli pod 1,50.</li>
       <li><b>POTRJENO</b> – kvoto je našel API. <b>PREVERI KVOTO</b> – preveri jo pri svoji stavnici in vpiši.</li>
-      <li>»Odigraj 1R« se odklene šele pri dovolj visoki kvoti.</li></ul>`,
+      <li>»Odigraj 1R« se odklene šele pri dovolj visoki kvoti. Pri nižji kvoti uporabi »Samo spremljaj« – stava se beleži brez denarja.</li></ul>`,
     calc: `<ul><li><b>ROI na stavo</b> = uspešnost × (kvota − 1) − neuspešnost. Pri 58 % in 1,85: +7,3 % na 1R.</li>
       <li><b>Mesečni donos</b> = 1 % × število stav × ROI. 60 stav × 7,3 % × 1 % = +4,4 % na mesec.</li>
       <li><b>Prag</b> = 1 / kvota – uspešnost, pri kateri si na ničli.</li>
@@ -207,7 +219,7 @@ const HELP = {
       <li><b>Fair odds</b> = 1 / probability. If the bookmaker pays more, the bet is in your favour.</li>
       <li><b>Required odds</b> – the lowest price to play: 5% above fair, never below 1.50.</li>
       <li><b>CONFIRMED</b> – the API found a price. <b>CHECK ODDS</b> – check it at your bookmaker and enter it.</li>
-      <li>"Play 1R" unlocks only when the price is high enough.</li></ul>`,
+      <li>"Play 1R" unlocks only when the price is high enough. At lower odds use "Track only" – the bet is recorded without money.</li></ul>`,
     calc: `<ul><li><b>ROI per bet</b> = hit rate × (odds − 1) − miss rate. At 58% and 1.85: +7.3% per 1R.</li>
       <li><b>Monthly return</b> = 1% × bets × ROI. 60 bets × 7.3% × 1% = +4.4% per month.</li>
       <li><b>Break-even</b> = 1 / odds – the hit rate where you're at zero.</li>
@@ -221,6 +233,7 @@ const HELP = {
       <li>The model can only be judged after several hundred bets.</li></ul>`,
   },
 };
+const howBox = () => `<details class="help" open><summary>${t("howH")}</summary><div><ol style="margin:6px 0 0;padding-left:20px;display:grid;gap:7px">${t("howSteps").map(x => `<li>${x}</li>`).join("")}</ol></div></details>`;
 const helpBox = k => `<details class="help"><summary>${t("whatHere")}</summary><div>${HELP[LANG][k]}</div></details>`;
 
 const GUIDE = {
@@ -259,6 +272,27 @@ const GUIDE = {
 /* ================================================================== STANJE */
 const S = { picks: null, history: [], meta: {} };
 let bank = (() => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || null; } catch { return null; } })();
+let shadow = (() => { try { return JSON.parse(localStorage.getItem("gc.shadow.v1")) || []; } catch { return []; } })();
+const saveShadow = () => { try { localStorage.setItem("gc.shadow.v1", JSON.stringify(shadow)); } catch (e) { console.warn(e); } };
+const shadowHas = id => shadow.some(x => x.pickId === id);
+const shadowRof = h => { const x = shadow.find(y => y.pickId === h.id); if (!x || (h.result !== "won" && h.result !== "lost")) return null; return h.result === "won" ? +(x.odds - 1).toFixed(2) : -1; };
+function addShadow(p, odds) {
+  if (shadowHas(p.id)) return;
+  shadow.push({ pickId: p.id, odds: +odds, minOdds: p.min_odds, date: p.date, label: `${p.home} – ${p.away}`, sel: `${p.team} · ${p.market_label || p.market}`, added: new Date().toISOString() });
+  saveShadow();
+}
+/* Enkratno: včerajšnje neodigrane stave (kvote pod zahtevano) vpisane kot "samo spremljaj". */
+(function seedShadow() {
+  try {
+    if (localStorage.getItem("gc.seed.20261210")) return;
+    [["2026-12-10_UEL_Lyon_UnionSaint-Gilloise_UD05_A", "Lyon – Union Saint-Gilloise", "Union Saint-Gilloise", 1.38, 1.5],
+     ["2026-12-10_UECL_SKBrann_SCBraga_UD05_H", "SK Brann – SC Braga", "SK Brann", 1.42, 1.5],
+     ["2026-12-10_E2_Leicester_SheffieldWeds_UD05_A", "Leicester – Sheffield Weds", "Sheffield Weds", 1.38, 1.51],
+     ["2026-12-10_UECL_SCFreiburg_PanathinaikosFC_UD05_A", "SC Freiburg – Panathinaikos FC", "Panathinaikos FC", 1.45, 1.52]
+    ].forEach(([id, label, team, odds, min]) => { if (!shadowHas(id)) shadow.push({ pickId: id, odds, minOdds: min, date: "2026-12-10", label, sel: `${team} · over 0.5`, added: "2026-12-10T12:00:00.000Z" }); });
+    saveShadow(); localStorage.setItem("gc.seed.20261210", "1");
+  } catch (e) { console.warn(e); }
+})();
 function saveBank(b) { try { localStorage.setItem(LS_KEY, JSON.stringify(b)); } catch (e) { console.warn(e); } }
 const balance = (b = bank) => b.startEur + b.bets.reduce((s, x) => s + (x.pl ?? 0), 0);
 /* Mesečni rebalans: ob prvem odprtju v novem mesecu 1R = 1 % skupnega bankrolla. */
@@ -311,7 +345,43 @@ const demoStrip = () => `<div class="srcbar${isDemo() ? " demo" : ""}"><div clas
 const mkName = m => (m === "TO15" ? "Team Over 1.5" : "Underdog Over 0.5");
 const initials = n => { const w = String(n).replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
 const hue = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
-const av = (name, cls = "") => `<span class="av ${cls}" style="--h:${hue(name)}">${esc(initials(name))}</span>`;
+/* Izmišljeni grbi: ščit z monogramom v barvah kluba (znani klubi iz tabele, ostali iz imena) */
+const CLUB_COLORS = [
+  [/manchester u|man u/, "#DA291C", "#FBE122"], [/manchester c|man c/, "#6CABDD", "#FFFFFF"], [/liverpool/, "#C8102E", "#FFFFFF"], [/arsenal/, "#EF0107", "#FFFFFF"],
+  [/chelsea/, "#034694", "#FFFFFF"], [/tottenham|spurs/, "#132257", "#FFFFFF"], [/newcastle/, "#241F20", "#FFFFFF"], [/aston villa/, "#670E36", "#95BFE5"],
+  [/west ham/, "#7A263A", "#1BB1E7"], [/everton/, "#003399", "#FFFFFF"], [/leeds/, "#FFCD00", "#1D428A"], [/leicester/, "#003090", "#FDBE11"],
+  [/sunderland/, "#EB172B", "#FFFFFF"], [/sheffield w/, "#1C4E9D", "#FFFFFF"], [/sheffield u/, "#EE2737", "#FFFFFF"], [/brighton/, "#0057B8", "#FFFFFF"],
+  [/wolves|wolverhampton/, "#FDB913", "#231F20"], [/forest/, "#DD0000", "#FFFFFF"], [/fulham/, "#FFFFFF", "#111111"], [/palace/, "#1B458F", "#C4122E"],
+  [/brentford/, "#E30613", "#FFFFFF"], [/bournemouth/, "#DA291C", "#111111"], [/inter(?! ?(?:miami|lasa))|internazionale/, "#0068A8", "#111111"], [/milan/, "#FB090B", "#111111"],
+  [/juventus/, "#111111", "#FFFFFF"], [/napoli/, "#12A0D7", "#FFFFFF"], [/roma/, "#8E1F2F", "#F0BC42"], [/lazio/, "#87D8F7", "#FFFFFF"],
+  [/atalanta/, "#1E71B8", "#111111"], [/fiorentina/, "#4B2E83", "#FFFFFF"], [/barcelona/, "#A50044", "#004D98"], [/real madrid/, "#FFFFFF", "#FEBE10"],
+  [/atletico/, "#CB3524", "#272E61"], [/sevilla/, "#FFFFFF", "#D4021D"], [/valencia/, "#FFFFFF", "#EE8707"], [/villarreal/, "#FBE10F", "#005187"],
+  [/betis/, "#0BB363", "#FFFFFF"], [/sociedad/, "#0067B1", "#FFFFFF"], [/athletic|bilbao/, "#EE2523", "#FFFFFF"], [/almeria/, "#EE1119", "#FFFFFF"],
+  [/albacete/, "#FFFFFF", "#C8102E"], [/bayern/, "#DC052D", "#0066B2"], [/dortmund/, "#FDE100", "#111111"], [/leverkusen/, "#E32221", "#111111"],
+  [/leipzig/, "#DD0741", "#FFFFFF"], [/frankfurt/, "#E1000F", "#111111"], [/stuttgart/, "#FFFFFF", "#E32219"], [/freiburg/, "#E2001A", "#111111"],
+  [/union berlin/, "#EB1923", "#FFD700"], [/psg|paris/, "#004170", "#DA291C"], [/marseille/, "#2FAEE0", "#FFFFFF"], [/lyon/, "#1D3C8F", "#DA291C"],
+  [/monaco/, "#E71D2B", "#FFFFFF"], [/lille/, "#E01E13", "#1B2C5B"], [/ajax/, "#D2122E", "#FFFFFF"], [/psv/, "#E2001A", "#FFFFFF"],
+  [/feyenoord/, "#EE1C25", "#FFFFFF"], [/benfica/, "#E30613", "#FFFFFF"], [/porto/, "#003B8E", "#FFFFFF"], [/sporting/, "#00855F", "#FFFFFF"],
+  [/braga/, "#E2001A", "#FFFFFF"], [/celtic/, "#16A34A", "#FFFFFF"], [/rangers/, "#1B458F", "#C4122E"], [/galatasaray/, "#F47920", "#A90432"],
+  [/fenerbahce/, "#FFED00", "#00205B"], [/besiktas/, "#111111", "#FFFFFF"], [/olympiacos/, "#E30613", "#FFFFFF"], [/panathinaikos/, "#0A7D3E", "#FFFFFF"],
+  [/brann/, "#E2001A", "#FFFFFF"], [/gilloise/, "#FFD500", "#1A3C8C"], [/anderlecht/, "#5B2C83", "#FFFFFF"], [/brugge/, "#0A3C8C", "#111111"], [/genk/, "#0A5CB8", "#FFFFFF"],
+];
+const clubColors = n => {
+  const k = String(n).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  for (const [re, a, b] of CLUB_COLORS) if (re.test(k)) return [a, b];
+  const h = hue(n); return [`hsl(${h} 58% 40%)`, `hsl(${(h + 150) % 360} 20% 92%)`];
+};
+let crestN = 0;
+const av = (name, cls = "") => {
+  const [c1, c2] = clubColors(name), id = "cr" + (++crestN), pat = hue(name) % 4;
+  const L = "M16 1 2 5v14c0 9 7 15 14 18z", R = "M16 1l14 4v14c0 9-7 15-14 18z", S = "M16 1 30 5v14c0 9-7 15-14 18C9 34 2 28 2 19V5z";
+  const art = pat === 0 ? `<path d="${L}" fill="${c1}"/><path d="${R}" fill="${c2}"/>`
+    : pat === 1 ? `<path d="${S}" fill="${c1}"/><rect x="0" y="14" width="32" height="9" fill="${c2}" clip-path="url(#${id})"/>`
+    : pat === 2 ? `<path d="${S}" fill="${c1}"/><path d="M0 12l16 9 16-9v8L16 29 0 20z" fill="${c2}" clip-path="url(#${id})"/>`
+    : `<path d="${S}" fill="${c1}"/><rect x="10" y="0" width="6" height="38" fill="${c2}" clip-path="url(#${id})"/><rect x="22" y="0" width="6" height="38" fill="${c2}" clip-path="url(#${id})"/>`;
+  return `<span class="av crest ${cls}"><svg viewBox="0 0 32 38" aria-hidden="true"><defs><clipPath id="${id}"><path d="${S}"/></clipPath></defs>${art}
+    <path d="${S}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/><text x="16" y="25" text-anchor="middle" class="ct">${esc(initials(name))}</text></svg></span>`;
+};
 const team = (name, me) => `<div class="tm${me ? " me" : ""}">${av(name)}<b>${esc(name)}</b></div>`;
 const ICON = {
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>`,
@@ -329,28 +399,40 @@ const ICON = {
 };
 const emptyCard = (ic, ti, s) => `<div class="card empty"><div class="big">${ICON[ic]}</div><b>${ti}</b><p class="muted small">${s}</p></div>`;
 const modelStats = () => {
-  const done = S.history.filter(h => h.result === "won" || h.result === "lost");
+  const settledAll = S.history.filter(h => h.result === "won" || h.result === "lost");
+  const done = settledAll.filter(h => h.status === "confirmed");      // samo kvote, ki jih je API res našel
   const w = done.filter(h => h.result === "won").length, R = done.reduce((s, h) => s + (h.r || 0), 0);
   const cum = done.reduce((a, h) => (a.push((a.at(-1) || 0) + (h.r || 0)), a), [0]);
-  return { n: done.length, hit: done.length ? w / done.length : null, R, roi: done.length ? R / done.length : null, cum, first: done[0]?.date };
+  return { nAll: settledAll.length, RAll: settledAll.reduce((s, h) => s + (h.r || 0), 0), n: done.length, hit: done.length ? w / done.length : null, R, roi: done.length ? R / done.length : null, cum, first: done[0]?.date };
 };
 
 /* ================================================================== DOMOV */
 function band(d) {
   const picks = d?.picks || [];
-  const res = S.history.filter(h => h.result === "won" || h.result === "lost").slice(-18);
+  const res = S.history.filter(h => h.result === "won" || h.result === "lost" || h.result === "void").slice(-18);
   const oddsSrc = picks.length ? picks : S.history.slice(-8);
   const fill = arr => { let o = arr.slice(); while (o.length && o.length < 8) o = o.concat(arr); return o; };
-  const tkO = p => `<div class="tk" data-go="${picks.length ? "today" : "hist"}"><span class="lg">${esc(p.league)}</span>${av(p.home, "xs")}<span class="mt">${esc(p.home)}</span><span class="vs2">vs</span><span class="mt">${esc(p.away)}</span>${av(p.away, "xs")}
-     <span class="mk2">${esc(p.team)} · ${p.market === "TO15" ? "TO 1.5" : "UD 0.5"}</span><span class="od">${fx(p.odds || p.ref_odds || p.min_odds)}</span><span class="pr">${Math.round(p.p * 100)}%</span></div>`;
-  const tkR = h => { const w = h.result === "won"; return `<div class="tk" data-go="hist">${av(h.team, "xs")}<span class="mt">${esc(h.team)}</span><span class="mk2">${esc(h.home)} – ${esc(h.away)}${h.score ? " · " + esc(h.score) : ""}</span>
-     <span class="od">${fx(h.ref_odds)}</span><span class="rs ${w ? "w" : "l"}">${w ? "▲ " + sgn(h.r, 2) : "▼ −1.00"}R</span></div>`; };
+  const tkO = p => `<div class="tk" data-go="${picks.length ? "today" : "hist"}">${av(p.home, "xs")}<span class="mt mtm">${esc(p.home)}</span><span class="vs2">–</span><span class="mt mtm">${esc(p.away)}</span>${av(p.away, "xs")}
+     <span class="mk2 pk">${esc(p.team)} ${p.market === "TO15" ? "over 1.5" : "over 0.5"}</span><span class="od">${fx(p.odds || p.ref_odds || p.min_odds)}</span><span class="pr">${Math.round(p.p * 100)}%</span></div>`;
+  const tkR = h => {
+    const w = h.result === "won", conf = h.status === "confirmed", ov = h.market === "TO15" ? "over 1.5" : "over 0.5";
+    const sc = h.score ? esc(h.score).replace("-", " – ") : "";
+    // odigrane (potrjena kvota): ▲/▼ + R; ostale: samo rezultat v barvi (zeleno zadeto, rdeče zgrešeno, rumeno void)
+    const sr = conf ? null : shadowRof(h);
+    const chip = sr !== null ? `<span class="rs trk ${sr >= 0 ? "w" : "l"}" title="${t("observed")}">${sr >= 0 ? "▲ " + sgn(sr, 2) : "▼ −1.00"}R</span>`
+      : conf && h.result !== "void" ? `<span class="rs pl ${w ? "w" : "l"}">${w ? "▲ " + sgn(h.r, 2) : "▼ −1.00"}R</span>`
+      : `<span class="rs ${w ? "w" : h.result === "lost" ? "l" : "v"}">${h.result === "void" || !sc ? "void" : sc}</span>`;
+    return `<div class="tk" data-go="hist">${av(h.team, "xs")}<span class="mt">${esc(h.team)} ${ov}</span><span class="mk2">${esc(h.home)} – ${esc(h.away)}${(conf || sr !== null) && sc ? " · " + sc : ""}</span>${chip}</div>`; };
   if (!oddsSrc.length && !res.length) return "";
-  const lane = (cls, lbl, items) => items.length ? `<div class="lane ${cls}"><div class="lbl2"><i></i>${lbl}</div><div class="track"><div class="tr">${items}${items}</div></div></div>` : "";
-  return `<div class="band">${lane("odds", picks.length ? t("bandOdds") : t("bandLast"), fill(oddsSrc).map(tkO).join(""))}${lane("res", t("bandRes"), fill(res.slice().reverse()).map(tkR).join(""))}</div>`;
+  const lane = (cls, lbl, items) => items.length ? `<div class="lane ${cls}"><div class="lbl2"><i></i>${lbl}${cls === "odds" ? `<button class="glowbtn${UI.glowOn ? " on" : ""}" data-glow title="${t("glowT")}" aria-pressed="${UI.glowOn}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></button>` : ""}</div><div class="track"><div class="tr">${items}${items}</div></div></div>` : "";
+  return `<div class="band${UI.glowOn ? " glow" : ""}">${lane("odds", picks.length ? t("bandOdds") : t("bandLast"), fill(oddsSrc).map(tkO).join(""))}${lane("res", t("bandRes"), fill(res.slice().reverse()).map(tkR).join(""))}</div>`;
 }
 const ch = (ic, title, extra = "") => `<div class="ch"><span class="ic">${ICON[ic]}</span><b>${title}</b>${extra}</div>`;
 function renderHome() {
+  renderHome0();
+  const el = $("#tab-home"); if (el && !el.querySelector("[data-auth]")) el.insertAdjacentHTML("beforeend", installCard() + notifCard() + authCard());
+}
+function renderHome0() {
   const el = $("#tab-home"), d = S.picks, ms = modelStats();
   const picks = d?.picks || [];
   const step = (n, ti, p, go, tab, done) => `<button class="card step-c${done ? " done" : ""}" style="--i:${n}" data-go="${tab}">
@@ -382,6 +464,7 @@ function renderHome() {
      <div class="card heroCard act" style="--i:1">
       <div class="hdr"><div><div class="lbl">${t("modelRes")}</div><div class="bigN" id="cntR">${sgn(ms.R, 1)}R</div></div></div>
       ${spark(ms.cum, 150, true)}
+      ${ms.nAll > ms.n ? `<p class="small muted" style="margin:6px 0 0">${t("allAtMin", ms.nAll, sgn(ms.RAll, 1))}</p>` : ""}
       <div class="mini"><div><b>${ms.n}</b><span>${t("bets")}</span></div><div><b>${pct(ms.hit, 0)}</b><span>${t("hit")}</span></div>
         <div><b class="${(ms.roi ?? 0) >= 0 ? "pos" : "neg"}">${ms.roi == null ? "—" : sgn(ms.roi * 100, 1) + " %"}</b><span>${t("roi")}${ms.first ? " · " + t("since", ms.first) : ""}</span></div></div>
      </div>
@@ -421,7 +504,7 @@ function renderToday() {
   if (!isToday) html += `<div class="banner">${t("notReady", esc(dShort(d.date)))}</div>`;
   html += `<div class="row"><h2>${isToday ? t("todayH") : t("pickH", esc(dShort(d.date)))}</h2><span class="chip mk">${t("of", d.picks.length, d.rules?.max_picks ?? 6)}</span></div>
     <p class="sub">${isToday ? esc(dLong(d.date)) + " · " : ""}${t("scanned", d.scanned, d.candidates, fx(d.rules?.min_odds ?? 1.5))}</p>`;
-  html += helpBox("today");
+  html += howBox() + helpBox("today");
   if (!bank) html += `<div class="banner">${t("needBank")}</div>`;
   if (S.liveErr) html += emptyCard("alert", t("liveErrT"), t("liveErrS") + `<br><br><button class="btn sm" data-src="demo">${t("toDemo")}</button>`);
   else if (d.status === "stale_data") html += emptyCard("alert", t("staleT"), t("staleS"));
@@ -431,13 +514,15 @@ function renderToday() {
   el.innerHTML = html;
   el.querySelectorAll("[data-pick]").forEach(card => {
     const p = d.picks.find(x => x.id === card.dataset.pick);
-    const inp = $("input", card), btn = $(".play", card), ev = $(".liveedge", card);
+    const inp = $("input", card), btn = $(".play", card), ev = $(".liveedge", card), obs = $(".obs", card);
     const upd = () => {
       const k = parseFloat(String(inp.value).replace(",", "."));
       const e = p.p * k - 1, ok = k >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
       ev.innerHTML = isNaN(k) ? t("enterOdds") : t("evAt", fx(k), e, ok, fx(p.min_odds));
       btn.disabled = !bank || !ok || already(p.id);
+      obs.disabled = isNaN(k) || k < 1.01 || shadowHas(p.id) || already(p.id);
     };
+    obs.addEventListener("click", () => { addShadow(p, parseFloat(inp.value.replace(",", "."))); renderAll(); });
     inp.addEventListener("input", upd); upd();
     card.querySelectorAll(".step").forEach(s => s.addEventListener("click", () => {
       const k = parseFloat(String(inp.value).replace(",", ".")) || p.min_odds;
@@ -483,7 +568,9 @@ function pickCard(p, i = 0) {
       <button class="step" data-d="0.05" aria-label="+">+</button>
       <button class="btn play">${already(p.id) ? t("added") : t("play")}</button>
     </div>
-    <div class="liveedge"></div></div>
+    <div class="liveedge"></div>
+    <button class="btn ghost sm obs" style="margin-top:8px">${shadowHas(p.id) ? t("observed") : t("observe")}</button>
+    <div class="small muted" style="margin-top:4px">${t("observeHint")}</div></div>
   </article>`;
 }
 
@@ -557,8 +644,89 @@ function spark(vals, H = 100, area = false) {
     <circle cx="${X(vals.length - 1)}" cy="${Y(vals.at(-1))}" r="5" class="enddot" stroke-width="2"/></svg>`;
 }
 
+
+
+
+/* ================================================================== NAMESTITEV + OBVESTILA */
+let installEvt = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; document.querySelectorAll("[data-instcard]").forEach(x => x.outerHTML = installCard()); showInstallBar(); });
+function showInstallBar() {
+  if (isStandalone() || document.getElementById("instBar")) return;
+  try { const d = +localStorage.getItem("gc.inst.later") || 0; if (Date.now() - d < 3 * 864e5) return; } catch {}
+  const b = document.createElement("div"); b.id = "instBar"; b.className = "instbar";
+  b.innerHTML = `<img src="icons/icon-192.png" alt=""><div><b>GoalCompound</b><span>${t("instBar")}</span></div><button class="btn sm" data-instgo>${t("instBtn")}</button><button class="x" data-instx aria-label="${t("instLater")}">✕</button>`;
+  document.body.appendChild(b); requestAnimationFrame(() => b.classList.add("in"));
+}
+function hideInstallBar(later) { const b = document.getElementById("instBar"); if (b) b.remove(); if (later) try { localStorage.setItem("gc.inst.later", Date.now()); } catch {} }
+function doInstall() {
+  if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(r => { if (r.outcome === "accepted") hideInstallBar(); }).finally(() => { installEvt = null; refreshAppCards(); }); return; }
+  const m = document.createElement("div"); m.className = "sheet"; m.style.zIndex = 130;
+  m.innerHTML = `<div class="in authbox"><h3 style="margin-top:0;font-size:18px">${t("instH")}</h3><p>${t("instS")}</p><p>${isIOS() ? t("instIos") : t("instMan")}</p><button class="btn ghost" style="width:100%">${t("close")}</button></div>`;
+  document.body.appendChild(m); m.onclick = e => { if (e.target === m || e.target.closest("button")) m.remove(); };
+}
+setTimeout(showInstallBar, 2500);
+window.addEventListener("appinstalled", () => { installEvt = null; hideInstallBar(); document.querySelectorAll("[data-instcard]").forEach(x => x.outerHTML = installCard()); });
+const ICO_DL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+const ICO_BELL = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+function installCard() {
+  const done = isStandalone();
+  const act = done ? `<span class="chip ok">${t("instDone")}</span>` : `<button class="btn sm" data-install>${ICO_DL}${t("instBtn")}</button>`;
+  const hint = "";
+  return `<div class="card act appcard" data-instcard><div class="row" style="gap:12px;align-items:center;flex-wrap:wrap"><div class="appico">${ICO_DL}</div><div style="flex:1;min-width:170px"><b>${t("instH")}</b><div class="small muted">${t("instS")}</div></div>${act}</div>${hint}</div>`;
+}
+const notifState = () => !("Notification" in window) || !("serviceWorker" in navigator) ? "no" : Notification.permission;
+function notifCard() {
+  const st = notifState();
+  const act = st === "granted" ? `<span class="chip ok">${t("notOn")}</span><button class="btn ghost sm" data-ntest>${t("notTest")}</button>`
+    : st === "denied" ? `<span class="small muted">${t("notOff")}</span>` : st === "no" ? `<span class="small muted">${t("notNo")}</span>`
+    : `<button class="btn sm" data-notif>${ICO_BELL}${t("notBtn")}</button>`;
+  return `<div class="card act appcard" data-notcard><div class="row" style="gap:12px;align-items:center;flex-wrap:wrap"><div class="appico">${ICO_BELL}</div><div style="flex:1;min-width:170px"><b>${t("notH")}</b><div class="small muted">${t("notS")}</div></div><div class="row" style="gap:8px;flex-wrap:wrap">${act}</div></div><p class="small muted" style="margin:8px 0 0">${t("notTip")}</p></div>`;
+}
+const refreshAppCards = () => { document.querySelectorAll("[data-notcard]").forEach(x => x.outerHTML = notifCard()); document.querySelectorAll("[data-instcard]").forEach(x => x.outerHTML = installCard()); };
+async function swMsg(msg) { try { const r = await navigator.serviceWorker.ready; r.active && r.active.postMessage(msg); } catch {} }
+async function enableNotif() {
+  if (notifState() === "no") return;
+  const p = await Notification.requestPermission();
+  if (p === "granted") {
+    swMsg({ type: "gc-texts", lang: LANG, texts: { picksT: t("notPicksT"), picksB: t("notPicksB"), setT: t("notSetT"), setB: t("notSetB") } });
+    swMsg({ type: "gc-seen", lastRun: (S.meta && S.meta.last_run) || "" });
+    try { const r = await navigator.serviceWorker.ready; if ("periodicSync" in r) await r.periodicSync.register("gc-check", { minInterval: 4 * 3600 * 1000 }); } catch {}
+  }
+  refreshAppCards();
+}
+async function testNotif() { try { const r = await navigator.serviceWorker.ready; r.showNotification(t("notPicksT"), { body: t("notPicksB"), icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "gc-test" }); } catch {} }
+// ob vsakem odprtju: posodobi besedila v SW in preveri, ali so prišli novi podatki
+if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(() => { if (notifState() === "granted") { swMsg({ type: "gc-texts", lang: LANG, texts: { picksT: t("notPicksT"), picksB: t("notPicksB"), setT: t("notSetT"), setB: t("notSetB") } }); swMsg({ type: "gc-check" }); } }).catch(() => {});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && notifState() === "granted") swMsg({ type: "gc-check" }); });
+
+/* ================================================================== RAXDEV ACCOUNT (Supabase kasneje) */
+// Ko bo Supabase pripravljen, v index.html pred app.js dodaš:
+//   window.RAXDEV_AUTH = { url: "https://xxxx.supabase.co", key: "anon-key" };
+// in v authGoogle() pokličeš supabase.auth.signInWithOAuth({ provider: "google" }).
+const GOOGLE_G = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+function authGoogle() { /* TODO: Supabase OAuth (RAXDEV skupni račun) */ }
+function openAuth() {
+  document.getElementById("authSheet")?.remove();
+  const m = document.createElement("div"); m.className = "sheet"; m.id = "authSheet"; m.style.zIndex = 120; m.setAttribute("role", "dialog");
+  m.innerHTML = `<div class="in authbox"><h3 style="margin-top:0;font-size:18px">${t("authH")}</h3><p>${t("authS")}</p>
+    <button class="btn gbtn" id="authG">${GOOGLE_G}<span>${t("authBtn")}</span></button>
+    <p class="small muted" style="margin-top:14px">${t("authSoon")}</p>
+    <button class="btn ghost" id="authX" style="margin-top:6px;width:100%">${t("close")}</button></div>`;
+  document.body.appendChild(m);
+  const x = () => m.remove();
+  m.querySelector("#authX").onclick = x; m.addEventListener("click", e => { if (e.target === m) x(); });
+  m.querySelector("#authG").onclick = () => { if (window.RAXDEV_AUTH) authGoogle(); };
+}
+const authCard = () => `<div class="card act" style="--i:9"><div class="row" style="gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${t("authH")}</b><div class="small muted">${t("authS")}</div></div><button class="btn ghost sm" data-auth>${GOOGLE_G}<span>${t("authBtn")}</span></button></div></div>`;
+
 /* ================================================================== BANKROLL */
 function renderBank() {
+  renderBank0();
+  const el = $("#tab-bank"); if (el && !el.querySelector("[data-auth]")) el.insertAdjacentHTML("beforeend", authCard());
+}
+function renderBank0() {
   const el = $("#tab-bank");
   if (!bank) {
     el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS0")}</p>${helpBox("bank")}<div class="card act">${ch("wallet", t("s1t"))}
@@ -652,18 +820,36 @@ function renderHist() {
     return { n: arr.length, w, R, hit: arr.length ? w / arr.length : null, roi: arr.length ? R / arr.length : null,
       odds: arr.length ? arr.reduce((s, h) => s + h.ref_odds, 0) / arr.length : null };
   };
-  const all = stat(done), conf = stat(done.filter(h => h.status === "confirmed"));
-  const byM = {}; for (const h of done) (byM[h.date.slice(0, 7)] ||= []).push(h);
-  const byMk = { TO15: stat(done.filter(h => h.market === "TO15")), UD05: stat(done.filter(h => h.market === "UD05")) };
+  const all = stat(done), doneC = done.filter(h => h.status === "confirmed"), conf = stat(doneC);
+  const byM = {}; for (const h of doneC) (byM[h.date.slice(0, 7)] ||= []).push(h);
+  const byMk = { TO15: stat(doneC.filter(h => h.market === "TO15")), UD05: stat(doneC.filter(h => h.market === "UD05")) };
   const roi = s => (s.roi == null ? "—" : sgn(s.roi * 100, 1) + "%");
+  const byId = new Map(S.history.map(h => [h.id, h]));
+  const sh = shadow.map(x => ({ x, h: byId.get(x.pickId) })).filter(o => o.h);
+  const shDone = sh.filter(o => o.h.result === "won" || o.h.result === "lost");
+  const shR = o => (o.h.result === "won" ? o.x.odds - 1 : -1);
+  const shSum = shDone.reduce((a, o) => a + shR(o), 0), shW = shDone.filter(o => o.h.result === "won").length;
+  const shBelow = shDone.filter(o => o.x.odds < (o.x.minOdds ?? 0) - 1e-9);
+  const shBelowR = shBelow.reduce((a, o) => a + shR(o), 0);
+  const shadowCard = shadow.length ? `<h3 class="sec">${t("shadowH")}</h3><div class="card"><p class="small muted" style="margin-top:0">${t("shadowS")}</p>
+    <div class="grid3"><div class="kpi"><b>${shDone.length}</b><span>${t("settled")}</span></div>
+     <div class="kpi"><b>${shDone.length ? pct(shW / shDone.length, 0) : "—"}</b><span>${t("hit")}</span></div>
+     <div class="kpi"><b class="${shSum >= 0 ? "pos" : "neg"}">${sgn(shSum, 1)}R</b><span>${t("totalR")}</span></div>
+     <div class="kpi"><b>${shDone.length ? sgn((shSum / shDone.length) * 100, 1) + "%" : "—"}</b><span>ROI</span></div>
+     <div class="kpi"><b>${shBelow.length}</b><span>${t("shadowBelow")}</span></div>
+     <div class="kpi"><b class="${shBelowR >= 0 ? "pos" : "neg"}">${sgn(shBelowR, 1)}R</b><span>${t("shadowBelowR")}</span></div></div>
+    <div class="list" style="margin-top:10px">${sh.slice().reverse().slice(0, 40).map(o => `<div class="item"><div class="row"><div><b>${esc(o.x.label)}</b>
+      <div class="small muted">${esc(o.x.sel)} · <span class="mono">@${fx(o.x.odds)}</span> · ${t("shadowReq")} ${fx(o.x.minOdds)}${o.h.score ? " · " + esc(o.h.score) : ""}</div></div>
+      ${o.h.result === "won" || o.h.result === "lost" ? `<b class="mono ${shR(o) >= 0 ? "pos" : "neg"}">${sgn(shR(o), 2)}R</b>` : `<span class="chip">${t("openTag")}</span>`}</div></div>`).join("")}</div></div>` : "";
   el.innerHTML = `${demoStrip()}<h2>${t("histH")}</h2><p class="sub">${t("histS")}</p>${helpBox("hist")}
-   <div class="card act"><div class="big-result"><div><div class="lbl">${t("totalModel")}</div><b class="bigN num ${all.R >= 0 ? "pos" : "neg"}">${sgn(all.R, 1)}R</b></div><span class="chip">${all.n} ${t("bets")}</span></div>
-   ${spark(done.reduce((acc, h) => (acc.push((acc.at(-1) || 0) + (h.r || 0)), acc), [0]), 120, true)}
+   <div class="card act"><div class="big-result"><div><div class="lbl">${t("totalModel")}</div><b class="bigN num ${conf.R >= 0 ? "pos" : "neg"}">${sgn(conf.R, 1)}R</b></div><span class="chip">${conf.n} ${t("bets")}</span></div>
+   ${spark(doneC.reduce((acc, h) => (acc.push((acc.at(-1) || 0) + (h.r || 0)), acc), [0]), 120, true)}
    <div class="grid3">
-    <div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div><div class="kpi"><b>${pct(all.hit, 0)}</b><span>${t("hit")}</span></div>
-    <div class="kpi"><b>${conf.n}</b><span>${t("confN")}</span></div><div class="kpi"><b>${roi(all)}</b><span>ROI</span></div>
-    <div class="kpi"><b>${fx(all.odds)}</b><span>${t("avgOdds")}</span></div><div class="kpi"><b>${all.odds ? pct(1 / all.odds, 0) : "—"}</b><span>${t("be")}</span></div>
-   </div><p class="small muted">${t("confNote", conf.n, sgn(conf.R, 1))}</p></div>
+    <div class="kpi"><b>${conf.n}</b><span>${t("confN")}</span></div><div class="kpi"><b>${pct(conf.hit, 0)}</b><span>${t("hit")}</span></div>
+    <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${fx(conf.odds)}</b><span>${t("avgOdds")}</span></div>
+    <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
+   </div><p class="small muted">${t("confNote", all.n - conf.n, sgn(all.R - conf.R, 1))}</p></div>
+   ${shadowCard}
    <div class="split">
    <div><h3 class="sec">${t("byMarket")}</h3><div class="card"><table><tr><th>${t("mkt")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th><th>ROI</th></tr>
     ${Object.entries(byMk).map(([k, s]) => `<tr><td>${mkName(k)}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td><td>${roi(s)}</td></tr>`).join("")}
@@ -672,10 +858,12 @@ function renderHist() {
     ${Object.entries(byM).sort().reverse().map(([m, a]) => { const s = stat(a); return `<tr><td>${m}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td></tr>`; }).join("")}
    </table></div></div></div>
    <h3 class="sec">${t("recent")}</h3><div class="card list">
-    ${H.slice(-40).reverse().map(h => `<div class="item"><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
-      <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "TO 1.5" : "UD 0.5"} · <span class="mono">@${fx(h.ref_odds)}</span>${h.score ? " · " + esc(h.score) : ""}</div></div></div>
+    ${H.slice(-40).reverse().map(h => `<div class="item ${h.result === "pending" ? "i-op" : h.status === "confirmed" ? "i-pl" : shadowHas(h.id) ? "i-tr" : "i-nq"}"><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
+      <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "over 1.5" : "over 0.5"} · <span class="mono">@${fx((shadow.find(y => y.pickId === h.id) || {}).odds || h.ref_odds)}</span>${h.score ? ` · <b style="color:var(--${h.result === "won" ? "pos" : h.result === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : ""}</div></div></div>
       ${h.result === "pending" ? `<span class="chip">${t("openTag")}</span>` : h.result === "void" ? `<span class="chip">void</span>` :
-        `<b class="mono ${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b>`}</div></div>`).join("") || `<p class="muted small">${t("noData")}</p>`}
+        h.status !== "confirmed" && shadowRof(h) !== null ? `<span style="text-align:right"><b class="mono ${shadowRof(h) >= 0 ? "pos" : "neg"}">${sgn(shadowRof(h), 2)}R</b><div><span class="tag trk">${t("observed")}</span></div></span>` :
+        h.status !== "confirmed" ? `<span class="chip" title="${t("noQuote")}">${h.result === "won" ? "▲" : "▼"} ${t("noQuote")}</span>` :
+        `<span style="text-align:right"><b class="mono ${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b><div><span class="tag play">● ${t("playedTag")}</span></div></span>`}</div></div>`).join("") || `<p class="muted small">${t("noData")}</p>`}
    </div>`;
 }
 
@@ -696,13 +884,15 @@ function drawCandles() {
 
 /* ================================================================== VIDEZ (tema, način, kazalec) */
 const LS_UI = "gc.ui3";
-let UI = Object.assign({ theme: "stadion", mode: "dark", src: window.GC_DEFAULT_SRC || "live" }, (() => { try { return JSON.parse(localStorage.getItem(LS_UI)) || {}; } catch { return {}; } })());
+let UI = Object.assign({ theme: "mat", mode: "dark", glowOn: true, src: window.GC_DEFAULT_SRC || "live" }, (() => { try { return JSON.parse(localStorage.getItem(LS_UI)) || {}; } catch { return {}; } })());
 const THEMES = {
-  stadion: { bg: "#020D07", a: "#86C26E", b: "#4E9E78", c: "#E8E2C8" },
-  terminal: { bg: "#05080E", a: "#4DB894", b: "#4C93B3", c: "#D4B067" },
-  champions: { bg: "#04061F", a: "#7394D6", b: "#8C7DCB", c: "#C9B57A" },
+  mat: { bg: "#0B0B0B", a: "#1E7A3E", b: "#0B3D1F", c: "#2FBF5B" },
+  titan: { bg: "#111214", a: "#FF7A1A", b: "#3A3D42", c: "#E6E6E6" },
+  graphite: { bg: "#0C0D0F", a: "#E6EAF0", b: "#8E99A8", c: "#D9C08A" },
+  terminal: { bg: "#05080D", a: "#1FD19B", b: "#0EA5E9", c: "#F0B429" },
 };
 function applyUI() {
+  if (!THEMES[UI.theme]) UI.theme = "mat";
   const h = document.documentElement;
   h.dataset.theme = UI.theme;
   h.dataset.mode = UI.mode === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : UI.mode;
@@ -909,10 +1099,10 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.0.0";
+const APP_VERSION = "1.2.0";
 const LT = {
   sl: {
-    badge: "Novo · v1.0 · by RAXDEV", h1a: "Nogomet kot", h1b: "naložba.",
+    badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
     lead: "GoalCompound vsak dan s statističnim modelom izbere 0–6 stav na gole z merljivo prednostjo. Fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.",
     open: "Odpri aplikacijo", demo: "Poglej demo", s1: "rezultat modela", s2: "zadetkov", s3: "cena", s4: "stav na dan",
     howK: "Kako deluje", howH: "Od tekme do stave v treh korakih",
@@ -930,7 +1120,7 @@ const LT = {
     card1: "današnja stava", card3: "do rebalansa", fallbackPick: "Danes brez stave – tudi to je disciplina.",
   },
   en: {
-    badge: "New · v1.0 · by RAXDEV", h1a: "Football as an", h1b: "investment.",
+    badge: "100% free · no sign-up", h1a: "Football as an", h1b: "investment.",
     lead: "Every day GoalCompound's statistical model picks 0–6 goal bets with a measurable edge. A fixed 1R stake, a monthly rebalance and a public record of every pick.",
     open: "Open the app", demo: "See the demo", s1: "model result", s2: "hit rate", s3: "price", s4: "bets a day",
     howK: "How it works", howH: "From fixture to bet in three steps",
@@ -959,7 +1149,7 @@ function renderLanding() {
   <div class="ln-fx"><canvas id="lnFx"></canvas></div>
   <header class="ln-top"><div class="bar">
     <div class="brand"><span class="logo">${$(".logo").innerHTML}</span><span class="bt"><b>GoalCompound</b><small>by RAXDEV</small></span></div>
-    <div class="acts"><button class="ib" data-lnlang>${LANG === "sl" ? "EN" : "SL"}</button><button class="btn sm" data-enter>${lt("open")} ${ICON.arrow}</button></div>
+    <div class="acts">${flagsHTML()}<button class="btn ghost sm gsm" data-auth title="${t("authBtn")}" aria-label="${t("authBtn")}">${GOOGLE_G}</button><button class="btn sm" data-enter>${lt("open")} ${ICON.arrow}</button></div>
   </div></header>
   <div class="ln-hero">
     <div class="ln-copy">
@@ -970,7 +1160,6 @@ function renderLanding() {
       <div class="ln-stats">
         <div><b class="num" data-count="${ms.R}" data-fmt="R">${sgn(ms.R, 1)}R</b><span>${lt("s1")}</span></div>
         <div><b class="num" data-count="${(ms.hit ?? 0) * 100}" data-fmt="%">${pct(ms.hit, 0)}</b><span>${lt("s2")}</span></div>
-        <div><b class="num">0 €</b><span>${lt("s3")}</span></div>
         <div><b class="num">0–6</b><span>${lt("s4")}</span></div>
       </div>
     </div>
@@ -1003,11 +1192,25 @@ function bindLanding() {
   const el = $("#landing");
   // parallax
   const st = $("#lnStage");
-  if (st && !RM) el.onmousemove = e => {
-    const r = st.getBoundingClientRect(), mx = (e.clientX - r.left - r.width / 2) / r.width, my = (e.clientY - r.top - r.height / 2) / r.height;
+  const tilt = (mx, my) => {
     st.querySelectorAll("[data-depth]").forEach(n => { const k = +n.dataset.depth; n.style.transform = `translate(${-mx * k}px,${-my * k}px)`; });
     st.style.transform = `perspective(1200px) rotateY(${mx * 6}deg) rotateX(${-my * 6}deg)`;
   };
+  if (st && !RM) {
+    el.onmousemove = e => { const r = st.getBoundingClientRect(); tilt((e.clientX - r.left - r.width / 2) / r.width, (e.clientY - r.top - r.height / 2) / r.height); };
+    // telefon: nagib s prstom (vleci po zaslonu) ...
+    el.onpointermove = e => { if (e.pointerType === "mouse") return; tilt(Math.max(-.6, Math.min(.6, (e.clientX / innerWidth - .5) * 1.2)), Math.max(-.6, Math.min(.6, (e.clientY / innerHeight - .5) * 1.2))); };
+    // ... in z nagibanjem telefona (žiroskop, Android)
+    if (!matchMedia("(pointer:fine)").matches && "DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function") {
+      let b0 = null, g0 = null;
+      const ori = e => { if (!isLanding() || e.beta == null) return; if (b0 == null) { b0 = e.beta; g0 = e.gamma; }
+        tilt(Math.max(-.5, Math.min(.5, (e.gamma - g0) / 40)), Math.max(-.5, Math.min(.5, (e.beta - b0) / 40))); };
+      window.removeEventListener("deviceorientation", window.__gcOri || (() => {})); window.__gcOri = ori; window.addEventListener("deviceorientation", ori, { passive: true });
+    }
+    st.style.transition = "transform .25s ease-out";
+  }
+  // val ob dotiku (telefon)
+  el.onpointerdown = e => { if (e.pointerType === "mouse" || RM) return; const r = document.createElement("div"); r.className = "ripple tap"; r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; document.body.appendChild(r); setTimeout(() => r.remove(), 800); };
   // count-up
   el.querySelectorAll("[data-count]").forEach(n => {
     if (RM) return; const to = +n.dataset.count, f = n.dataset.fmt, t0 = performance.now();
@@ -1037,14 +1240,20 @@ function landingFrame(dt) {
 }
 /* delci v ozadju predstrani – podatkovna mreža, ki reagira na miško */
 const Fx = (() => {
-  let cv, ctx, P = [], W = 0, H = 0, mx = -999, my = -999, col = "#7FBF6A";
+  let cv, ctx, P = [], W = 0, H = 0, mx = -999, my = -999, col = "#7FBF6A", Q = [], touch = false, tOff = 0;
   function init(c) {
     cv = c; if (!cv) return; ctx = cv.getContext("2d");
     const rs = () => { const r = cv.parentElement.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     rs(); addEventListener("resize", rs);
     const n = Math.min(70, Math.round(W / 22));
     P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 12, vy: -6 - Math.random() * 14, r: 1 + Math.random() * 1.8 }));
-    cv.parentElement.parentElement.addEventListener("mousemove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    const host = cv.parentElement.parentElement, at = e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+    host.addEventListener("mousemove", at);
+    // telefon: dotik premika delce, pusti val in poveže delce s prstom
+    host.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") return; touch = true; clearTimeout(tOff); at(e); Q.push({ x: mx, y: my, t: 0 }); if (Q.length > 6) Q.shift(); }, { passive: true });
+    host.addEventListener("pointermove", e => { if (e.pointerType === "mouse") return; at(e); }, { passive: true });
+    const off = () => { tOff = setTimeout(() => { touch = false; mx = my = -999; }, 900); };
+    host.addEventListener("pointerup", off, { passive: true }); host.addEventListener("pointercancel", off, { passive: true });
     col = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim() || col;
   }
   function frame(dt) {
@@ -1053,7 +1262,8 @@ const Fx = (() => {
     for (const p of P) {
       p.x += p.vx * dt; p.y += p.vy * dt;
       const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-      if (d < 120) { p.x += dx / d * 30 * dt; p.y += dy / d * 30 * dt; }
+      if (d < 120) { const f = touch ? 90 : 30; p.x += dx / d * f * dt; p.y += dy / d * f * dt; }
+      for (const q of Q) { const ex = p.x - q.x, ey = p.y - q.y, dd = Math.hypot(ex, ey) || 1, rr = 8 + q.t / 1.1 * 150; if (Math.abs(dd - rr) < 18) { p.x += ex / dd * 60 * dt; p.y += ey / dd * 60 * dt; } }
       if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
     }
     ctx.strokeStyle = col; ctx.fillStyle = col;
@@ -1062,6 +1272,13 @@ const Fx = (() => {
       for (let j = i + 1; j < P.length; j++) { const b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 110) { ctx.globalAlpha = (1 - d / 110) * .18; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
       ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
     }
+    // povezave do prsta / miške
+    if (mx > -900) for (const a of P) { const d = Math.hypot(a.x - mx, a.y - my); if (d < 150) { ctx.globalAlpha = (1 - d / 150) * .45; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); } }
+    if (touch && mx > -900) { const g = ctx.createRadialGradient(mx, my, 0, mx, my, 70); g.addColorStop(0, col); g.addColorStop(1, "transparent"); ctx.globalAlpha = .18; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, 70, 0, 7); ctx.fill(); ctx.fillStyle = col; }
+    // valovi ob dotiku
+    for (const q of Q) { q.t += dt; const k = q.t / 1.1; if (k >= 1) continue;
+      for (const [o, w] of [[0, 2], [.18, 1.2]]) { const kk = Math.max(0, k - o); ctx.globalAlpha = (1 - kk) * .7; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(q.x, q.y, 8 + kk * 150, 0, 7); ctx.stroke(); } }
+    Q = Q.filter(q => q.t < 1.1); ctx.lineWidth = 1;
     ctx.globalAlpha = 1;
   }
   return { init, frame, recolor: () => { col = getComputedStyle(document.documentElement).getPropertyValue("--acc").trim() || col; } };
@@ -1075,13 +1292,11 @@ function enterApp(where) {
   go(where === "calc" ? "calc" : where === "demo" ? "today" : "home", true);
   maybeToast();
 }
+const rxLogo = (w = 64) => `<svg class="rxlogo" viewBox="0 0 46 32" width="${w}" aria-hidden="true"><defs><linearGradient id="rxs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFB"/><stop offset=".45" stop-color="#C9CDD2"/><stop offset=".55" stop-color="#A9AEB4"/><stop offset="1" stop-color="#E6E7E9"/></linearGradient></defs><g fill="url(#rxs)" stroke="#5B6068" stroke-width=".35"><path d="M2 2h12.2c5.3 0 8.6 2.9 8.6 7.4 0 3.6-2.1 6.1-5.5 7l-2.6-3.9c1.6-.5 2.5-1.6 2.5-3.1 0-2-1.4-3.1-3.6-3.1H7.6V30H2z"/><path d="M19.6 2h6.4l17.6 28h-6.4z"/><path d="M37.6 2H44L30.3 23.8l-3.2-5.1z"/><path d="M12.6 17.2h6.2L26 30h-6.4z" opacity=".92"/></g></svg>`;
 function raxBanner() {
-  return `<a class="rax" href="${RAX_URL}" target="_blank" rel="noopener">
-     <svg class="rxlogo" viewBox="0 0 64 44" aria-hidden="true"><defs><linearGradient id="rxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9CDD4"/><stop offset="1" stop-color="#7E848E"/></linearGradient></defs>
-       <path fill="url(#rxg)" d="M4 4h16.5c7.2 0 11.5 3.8 11.5 10 0 4.5-2.4 7.6-6.3 9L33 40h-8.2l-6.6-15.6H11.6V40H4zM11.6 10.4v8h8.2c3 0 4.6-1.4 4.6-4s-1.6-4-4.6-4z"/>
-       <path fill="url(#rxg)" d="M33.5 4h8.6l6.4 10.6L55 4h8.4L52.8 21.4 64 40h-8.6l-6.9-11.6L41.5 40h-8.4L44.3 21.6z"/></svg>
-     <div class="rax-t"><small>${t("raxBy")}</small><b>RAXDEV</b><span>${t("rax")} · ${t("raxP")}</span></div>
-     <span class="rax-cta">${t("raxCta")}</span></a>`;
+  return `<aside class="rax" aria-label="RAXDEV">${rxLogo(64)}
+    <div class="rxt"><small>${t("raxBy")}</small><b class="rxw">RAXDEV</b><span>${t("rax")} · ${t("raxP")}</span></div>
+    <a href="${RAX_URL}" target="_blank" rel="noopener">${t("raxCta")}</a></aside>`;
 }
 
 /* ================================================================== ZAGON */
@@ -1094,9 +1309,33 @@ function tickCountdown() {
   document.querySelectorAll(".cd").forEach(e => e.textContent = txt);
   document.querySelectorAll(".cdRing").forEach(e => e.style.setProperty("--p", Math.round((now - start) / (end - start) * 100)));
 }
+const FLAG = {
+  sl: `<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#005DA4"/><rect y="13.33" width="30" height="6.67" fill="#ED1C24"/><path d="M6 3h6v5c0 2.6-1.6 4.1-3 4.8C7.6 12.1 6 10.6 6 8z" fill="#005DA4" stroke="#ED1C24" stroke-width=".8"/><path d="M6.9 9.2 8.4 6.6l1 1.4.9-1.4 1 2.6z" fill="#fff"/></svg>`,
+  en: `<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7.5"/></svg>`,
+};
+const flagsHTML = () => `<div class="flags">${[["sl", "SL", "Slovenščina"], ["en", "EN", "English"]].map(([l, c, n]) => `<button class="fl${LANG === l ? " on" : ""}" data-flag="${l}" aria-label="${n}" aria-pressed="${LANG === l}">${FLAG[l]}<small>${c}</small></button>`).join("")}</div>`;
+const SUN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>`;
+const MOON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>`;
+function closeLookMenu() { document.getElementById("lookMenu")?.remove(); $("#setBtn")?.setAttribute("aria-expanded", "false"); }
+function toggleLookMenu() {      // spustni seznam dizajnov
+  if (document.getElementById("lookMenu")) return closeLookMenu();
+  const btn = $("#setBtn"), r = btn.getBoundingClientRect(), m = document.createElement("div");
+  m.id = "lookMenu"; m.className = "lookmenu"; m.setAttribute("role", "menu");
+  m.style.top = Math.round(r.bottom + 8) + "px";
+  m.innerHTML = Object.keys(THEMES).map(k => { const c = THEMES[k];
+    return `<button role="menuitemradio" aria-checked="${UI.theme === k}" data-lk="${k}" class="${UI.theme === k ? "on" : ""}"><i class="sw" style="background:linear-gradient(135deg,${c.a},${c.b});box-shadow:0 0 0 2px ${c.bg},0 0 0 3.5px ${c.c}"></i><span><b>${t("th_" + k)}</b><small>${t("thd_" + k)}</small></span><em>${UI.theme === k ? "✓" : ""}</em></button>`; }).join("");
+  document.body.appendChild(m); btn.setAttribute("aria-expanded", "true");
+  m.querySelectorAll("[data-lk]").forEach(b => b.onclick = () => { UI.theme = b.dataset.lk; applyUI(); applyLook(); closeLookMenu(); });
+}
+function applyLook() {      // gumba videza v glavi: barvna pika = trenutni dizajn, sonce/luna = način
+  const c = THEMES[UI.theme] || THEMES.mat, tb = $("#setBtn"), mb = $("#modeBtn");
+  if (tb) { tb.innerHTML = `<i class="dot" style="background:linear-gradient(135deg,${c.a},${c.b})"></i>`; tb.title = t("th_" + UI.theme); }
+  if (mb) mb.innerHTML = document.documentElement.dataset.mode === "light" ? SUN : MOON;
+}
 function applyLang() {
   document.documentElement.lang = LANG;
-  $("#langBtn").textContent = LANG === "sl" ? "EN" : "SL";
+  const fl = $("#flags"); if (fl) fl.outerHTML = flagsHTML().replace('class="flags"', 'class="flags" id="flags"');
+  applyLook();
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   $("#guideIn").innerHTML = GUIDE[LANG];
 }
@@ -1151,17 +1390,26 @@ document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click"
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g && tourI < 0) go(g.dataset.go);
   if (e.target.closest("[data-tour]")) startTour();
+  if (e.target.closest("[data-glow]")) { e.preventDefault(); e.stopPropagation(); UI.glowOn = !UI.glowOn; try { localStorage.setItem(LS_UI, JSON.stringify(UI)); } catch {} document.querySelectorAll(".band").forEach(b => b.classList.toggle("glow", UI.glowOn)); document.querySelectorAll("[data-glow]").forEach(b => { b.classList.toggle("on", UI.glowOn); b.setAttribute("aria-pressed", UI.glowOn); }); return; }
+  if (e.target.closest("[data-auth]")) { openAuth(); return; }
+  if (e.target.closest("[data-install],[data-instgo]")) { doInstall(); return; }
+  if (e.target.closest("[data-instx]")) { hideInstallBar(true); return; }
+  if (e.target.closest("[data-notif]")) { enableNotif(); return; }
+  if (e.target.closest("[data-ntest]")) { testNotif(); return; }
   const en = e.target.closest("[data-enter]"); if (en) enterApp(en.dataset.enter);
-  if (e.target.closest("[data-lnlang]")) setLang(LANG === "sl" ? "en" : "sl");
   const sr = e.target.closest("[data-src]"); if (sr && UI.src !== sr.dataset.src) { UI.src = sr.dataset.src; applyUI(); loadData(); }
   if (e.target.closest("[data-close]")) e.target.closest(".sheet").hidden = true;
   if (e.target.classList?.contains("sheet")) e.target.hidden = true;
 });
 $("#homeBtn").addEventListener("click", () => showLanding());
 $("#guideBtn").addEventListener("click", () => openSheet("guide"));
-$("#setBtn").addEventListener("click", () => openSheet("settings"));
-$("#langBtn").addEventListener("click", () => setLang(LANG === "sl" ? "en" : "sl"));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".sheet").forEach(x => x.hidden = true); if (tourI >= 0) endTour(); } });
+$("#setBtn").addEventListener("click", e => { e.stopPropagation(); toggleLookMenu(); });
+$("#modeBtn").addEventListener("click", () => {      // en klik = svetlo / temno
+  UI.mode = document.documentElement.dataset.mode === "light" ? "dark" : "light"; applyUI(); applyLook();
+});
+document.addEventListener("click", e => { const f = e.target.closest("[data-flag]"); if (f && f.dataset.flag !== LANG) setLang(f.dataset.flag); });
+document.addEventListener("click", e => { if (!e.target.closest("#lookMenu")) closeLookMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeLookMenu(); document.querySelectorAll(".sheet").forEach(x => x.hidden = true); if (tourI >= 0) endTour(); } });
 applyUI();
 drawCandles();
 setInterval(tickCountdown, 30000);

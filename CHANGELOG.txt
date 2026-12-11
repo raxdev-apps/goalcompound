@@ -1,0 +1,37 @@
+GoalCompound v1.2.0  (11. 12. 2026)  – KONČNA VERZIJA
+====================================================
+Videz
+- Dizajni: Mat črna (privzeta, temna), Titan, Grafit, Terminal – vsak s svetlo in temno različico.
+- Izbira dizajna v spustnem meniju (klik na barvni krog v glavi), ločen gumb za svetlo/temno.
+- Trak "Kvote danes": lučka (privzeto prižgana) – kvote svetijo neonsko zeleno; uporabnik jo lahko ugasne.
+- Rdeča "v živo" ločnica med Kvotami in Rezultati z drsečo iskro in utripajočo piko.
+- Zadnji predlogi: IGRANO (zeleno, svetlo, sij) proti SPREMLJANO (zatemnjeno, črtkano) – z dobičkom v R.
+- Začetna stran: brez okenca "cena", značka "100 % brezplačno · brez registracije", verzija samo v nogi.
+- Začetna stran na telefonu: dotik pusti val, delci se umaknejo in povežejo s prstom; nagib telefona premika telefon in kartice (Android).
+Funkcije
+- Namestitev na začetni zaslon: vrstica "Namesti" se pojavi sama (Android/Chrome), gumb tudi na zavihku Domov; na iPhonu navodila.
+- Obvestila o novih predlogih (zjutraj) in obračunu (zvečer) – gumb "Vklopi obvestila" na Domov.
+- Gumb "Prijava z Googlom" (RAXDEV račun) – pripravljen, deluje ko povežemo Supabase.
+- Spremljane stave 10. 12. (Union SG 1.38, Brann 1.42, Sheffield W. 1.38, Panathinaikos 1.45) vpisane samodejno.
+
+GoalCompound v1.1.1  (11. 12. 2026)
+- Dodanih 6 novih dizajnov za izbiro (Morje, Jantar, Rubin, Grafit, Zlato, Arktika); vsak ima temno in svetlo razlicico.
+  En klik na barvni krog v glavi menja dizajn in za trenutek pokaze ime.
+
+GoalCompound v1.1.0  (11. 12. 2026)
+====================================
+Podatki in obracun
+- Obracun evropskih pokalov in zamujenih rezultatov prek The Odds API (/scores).
+- Okno 24 ur: jutranji zagon (08:07) isce tekme za naslednjih 24 ur; vecerni (23:07) samo obracuna koncane tekme.
+- Rezerva za razpored: manjkajoce lige se dopolnijo iz The Odds API (najvec 6 lig na zagon, 2 kredita na ligo).
+- Dnevni strop poizvedb za kvote: 6 (MAX_TEAM_TOTAL_LOOKUPS).
+Aplikacija
+- Rezultat modela steje samo predloge s potrjeno kvoto; ostali so prikazani nevtralno / z barvnim rezultatom.
+- Gumb "Samo spremljaj (ne igram)" in kartica "Spremljane stave" v Zgodovini.
+- Navodila korak za korakom na zavihku Danes.
+- Trak rezultatov: odigrane stave z ▲/▼ in R, ostalo samo rezultat v barvi (zeleno / rdece / rumeno).
+- Oznake "over 0.5" / "over 1.5" namesto UD/TO; tip krepko, tekma navadno; brez oznake lige.
+- Izmisljeni grbi (scit z monogramom v barvah kluba).
+- RAXDEV pasica enaka kot v Life Path; "by RAXDEV" samo pri logotipu.
+- Glava: en klik za dizajn, en klik za svetlo/temno, jezik z zastavama.
+Posodobitev obstojecega repozitorija: naloži vse razen mape data (v njej so tvoji pravi podatki, ki jih pise GitHub Actions).

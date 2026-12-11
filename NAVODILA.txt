@@ -1,24 +1,103 @@
-GoalCompound v1.0 - objava na GitHub
-====================================
+GoalCompound v1.2.0 – NAVODILA ZA POSODOBITEV NA GITHUBU
+=========================================================
+Repozitorij: github.com/raxdev-apps/goalcompound
+Stran:       https://raxdev-apps.github.io/goalcompound/
 
-PRVA OBJAVA (nov repozitorij)
-1. github.com -> New repository -> ime: goalcompound -> Public -> Create.
-2. Razpakiraj goalcompound-v1.0.zip. V repozitoriju: Add file -> Upload files.
-   Povleci VSE mape in datoteke iz mape goalcompound (.github, data, engine, icons, screenshots, tests
-   in datoteke index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.md, NAVODILA.txt).
-   Commit changes.
-3. Settings -> Actions -> General -> Workflow permissions -> Read and write -> Save.
-4. Settings -> Pages -> Deploy from a branch -> main -> / (root) -> Save.
-5. Settings -> Secrets and variables -> Actions -> New repository secret:
-   ime ODDS_API_KEY, vrednost = tvoj kljuc s the-odds-api.com (neobvezno, a priporoceno).
-6. Actions -> dailypicks -> Run workflow (datum prazen).
-7. Odpri https://raxdev-apps.github.io/goalcompound/
+KAJ JE V ZIPU
+- index.html, app.js, styles.css, sw.js, manifest.webmanifest  -> aplikacija
+- icons/, screenshots/                                         -> slike
+- engine/, tests/                                              -> program, ki išče predloge
+- .github/workflows/dailypicks.yml                             -> samodejni zagon 08:07 in 23:07
+- data/                                                        -> podatki (piše jih bot – NE nalagaj čez)
+- README.md, NAVODILA.txt, CHANGELOG.txt
 
-POSODOBITEV OBSTOJECEGA REPOZITORIJA (iz prejsnje verzije)
-Nalozi cez obstojece samo:
-  index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.md, NAVODILA.txt,
-  mapi icons in screenshots ter datoteko data/demo.json
-NE nalagaj data/daily_picks.json, data/history.json, data/meta.json
-(v njih so tvoji pravi podatki, ki jih pise GitHub Actions).
+-----------------------------------------------------------------
+KORAK 1 – Razpakiraj zip
+-----------------------------------------------------------------
+Na računalniku razpakiraj goalcompound-v1.2.0-kompletno.zip.
+Dobiš mapo "goalcompound". Mapa ".github" je skrita – na Macu Cmd+Shift+.
+(pika), na Windows: Raziskovalec -> Pogled -> Skriti elementi.
 
-Po nalaganju stran enkrat osvezi (na telefonu zapri in ponovno odpri).
+-----------------------------------------------------------------
+KORAK 2 – Naloži datoteke aplikacije (najpomembnejše)
+-----------------------------------------------------------------
+1. Odpri github.com/raxdev-apps/goalcompound
+2. Add file -> Upload files
+3. Iz mape goalcompound povleci TE datoteke:
+     index.html
+     app.js
+     styles.css
+     sw.js
+     manifest.webmanifest
+     README.md
+     NAVODILA.txt
+     CHANGELOG.txt
+4. Spodaj napiši npr. "v1.2.0" in klikni Commit changes.
+
+-----------------------------------------------------------------
+KORAK 3 – Mape (samo če želiš, da je vse 100 % enako)
+-----------------------------------------------------------------
+Mape engine, tests, icons, screenshots so enake kot zadnjič naložene (v1.1.0).
+Če nisi prepričan, jih naloži še enkrat: Add file -> Upload files -> povleci
+mape engine, tests, icons, screenshots -> Commit changes.
+NE nalagaj mape data (razen če je repozitorij prazen).
+
+-----------------------------------------------------------------
+KORAK 4 – Workflow (.github) – samo preveri
+-----------------------------------------------------------------
+Odpri .github/workflows/dailypicks.yml na GitHubu. Na vrhu mora pisati:
+    - cron: "7 7 * * *"
+    - cron: "7 22 * * *"
+Če je tako, ne spreminjaj ničesar (razlika je le v komentarjih).
+Če ni: klikni svinčnik (Edit) -> izberi vse (Ctrl+A) -> prilepi vsebino
+datoteke .github/workflows/dailypicks.yml iz zipa -> Commit changes.
+
+-----------------------------------------------------------------
+KORAK 5 – Počakaj na objavo
+-----------------------------------------------------------------
+Zavihek Actions: počakaj, da "pages build and deployment" postane zelen (1–2 min).
+Nato odpri https://raxdev-apps.github.io/goalcompound/
+
+-----------------------------------------------------------------
+KORAK 6 – Telefon
+-----------------------------------------------------------------
+1. Odpri stran v Chromu. Če vidiš staro verzijo: zapri zavihek in ga odpri
+   znova (ali potegni navzdol za osvežitev). Nova verzija ima privzeto
+   dizajn Mat črna in značko "100 % brezplačno".
+2. Po 2–3 sekundah se spodaj pojavi "Namesti" -> potrdi. Ikona se doda
+   na začetni zaslon. (Če se ne pojavi: meni ⋮ -> Namesti aplikacijo.)
+   iPhone: Deli -> Dodaj na začetni zaslon.
+3. Odpri aplikacijo z ikone -> Domov -> na dnu "Vklopi obvestila" -> Dovoli.
+   Klikni "Testno obvestilo", da preveriš, ali obvestila delujejo.
+   Opomba: brez strežnika Android sam odloča, kdaj preveri nove podatke,
+   zato obvestilo lahko pride z zamudo. Točna obvestila ob 08:07 / 23:07
+   dodamo kasneje skupaj s Supabase.
+4. Preveri: dizajni (krog v glavi), svetlo/temno, lučka pri kvotah,
+   Rezultati -> Zadnji predlogi (IGRANO / SPREMLJANO).
+
+-----------------------------------------------------------------
+ENKRAT LETNO / OB SEZONI
+-----------------------------------------------------------------
+- Poletni čas (konec marca): v dailypicks.yml spremeni
+     "7 7 * * *"  -> "7 6 * * *"
+     "7 22 * * *" -> "7 21 * * *"
+  Konec oktobra vrni nazaj.
+- MLS: Settings -> Secrets and variables -> Actions -> Variables
+  GC_EXTRA = NONE izven sezone (december–februar), USA v sezoni.
+
+-----------------------------------------------------------------
+ČE GRE KAJ NAROBE
+-----------------------------------------------------------------
+- Actions -> dailypicks -> zadnji zagon -> korak "Izračun dnevnih predlogov"
+  -> zadnja vrstica (npr. "tekem 7, kandidatov 2, predlogov 1, status ok, krediti 471").
+- Rdeč zagon: odpri ga in pošlji posnetek napake.
+- Stran ne kaže sprememb: počakaj 2 min, nato zapri in ponovno odpri brskalnik.
+- Za vrnitev na staro verzijo: naloži datoteke iz goalcompound-v1.1.0-kompletno.zip.
+
+NOVA (PRAZNA) OBJAVA – samo če bi začel znova
+1. New repository "goalcompound" (Public) -> Upload files -> VSE mape in datoteke,
+   tudi data in .github.
+2. Settings -> Actions -> General -> Workflow permissions -> Read and write.
+3. Settings -> Pages -> Deploy from a branch -> main -> / (root).
+4. Settings -> Secrets and variables -> Actions -> New secret ODDS_API_KEY.
+5. Actions -> dailypicks -> Run workflow.

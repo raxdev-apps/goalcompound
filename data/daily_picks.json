@@ -1,7 +1,7 @@
 {
  "date": "2026-12-11",
- "generated_at": "2026-12-11T10:28:35+01:00",
- "model_version": "1.0.1",
+ "generated_at": "2026-12-11T10:55:07+01:00",
+ "model_version": "1.0.2",
  "status": "no_picks",
  "rules": {
   "min_odds": 1.5,

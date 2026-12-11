@@ -1,18 +1,95 @@
 {
  "date": "2026-12-11",
- "generated_at": "2026-12-11T10:55:07+01:00",
+ "generated_at": "2026-12-11T11:07:46+01:00",
  "model_version": "1.0.2",
- "status": "no_picks",
+ "status": "ok",
  "rules": {
   "min_odds": 1.5,
   "max_picks": 6,
   "min_edge": 0.05
  },
- "scanned": 0,
- "candidates": 0,
- "picks": [],
- "excluded": [],
+ "scanned": 7,
+ "candidates": 2,
+ "picks": [
+  {
+   "id": "2026-12-11_SP2_Almería_Albacete_UD05_A",
+   "date": "2026-12-11",
+   "kickoff": "2026-12-11T20:30:00+01:00",
+   "league": "SP2",
+   "home": "Almería",
+   "away": "Albacete",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Albacete",
+   "lam": 0.96,
+   "lam_model": 0.781,
+   "lam_market": 1.14,
+   "p": 0.6173,
+   "fair_odds": 1.62,
+   "min_odds": 1.7,
+   "form": {
+    "team": [
+     "3-1",
+     "1-0",
+     "0-1",
+     "4-0",
+     "0-0"
+    ],
+    "share_2plus": 0.12,
+    "share_scored": 0.7,
+    "avg_scored": 1.4
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": "09aa4e210af3ea2998add303d84af93f",
+   "league_name": "La Liga 2"
+  }
+ ],
+ "excluded": [
+  {
+   "match": "Hamburger SV – FC Schalke 04",
+   "reasons": [
+    "premalo tekem: Hamburger SV",
+    "dolg premor / manjkajoči podatki: Hamburger SV",
+    "model ≠ trg (morda izostanki): Hamburger SV"
+   ]
+  },
+  {
+   "match": "Elche CF – Sevilla",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Sevilla"
+   ]
+  },
+  {
+   "match": "Bolton Wanderers – Wrexham AFC",
+   "reasons": [
+    "premalo tekem: Bolton Wanderers",
+    "dolg premor / manjkajoči podatki: Bolton Wanderers"
+   ]
+  },
+  {
+   "match": "Arminia Bielefeld – 1. FC Kaiserslautern",
+   "reasons": [
+    "premalo tekem: Arminia Bielefeld",
+    "dolg premor / manjkajoči podatki: Arminia Bielefeld",
+    "premalo tekem: 1. FC Kaiserslautern",
+    "dolg premor / manjkajoči podatki: 1. FC Kaiserslautern"
+   ]
+  },
+  {
+   "match": "1. FC Magdeburg – 1. FC Nürnberg",
+   "reasons": [
+    "premalo tekem: 1. FC Magdeburg",
+    "dolg premor / manjkajoči podatki: 1. FC Magdeburg",
+    "premalo tekem: 1. FC Nürnberg",
+    "dolg premor / manjkajoči podatki: 1. FC Nürnberg"
+   ]
+  }
+ ],
  "last_results_date": "2026-12-09",
- "next_date": "2026-12-13",
- "credits_remaining": 483
+ "next_date": "2026-12-12",
+ "credits_remaining": 471
 }

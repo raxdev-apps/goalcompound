@@ -2,11 +2,11 @@
 import os
 
 # ---------------------------------------------------------------- pravila stav
-MIN_ODDS = 1.50            # najnižja dovoljena kvota
+MIN_ODDS = 1.35            # najnižja dovoljena kvota za igrano stavo
 MAX_PICKS_PER_DAY = 12     # 0–6 single stav na dan, skupaj čez oba trga
-MIN_EDGE = 0.05            # najmanjše odstopanje (EV) za potrjen predlog: p*kvota - 1 >= 5 %
+MIN_EDGE = 0.03            # najmanjša prednost (EV) za igrano stavo: p*kvota - 1 >= 3 %
 MAX_EDGE = 0.25            # večji "edge" je sumljiv (napačna linija, zastarela kvota) -> izloči
-MAX_P = 0.78               # nad tem je poštena kvota < 1.28 -> stavnica skoraj nikoli ne ponudi >= 1.50
+MAX_P = 0.80               # nad tem je poštena kvota < 1.25 -> stavnica skoraj nikoli ne ponudi dovolj
 
 # ---------------------------------------------------------------- model
 FORM_N = 10                # zadnjih N tekem (skupaj)

@@ -9,7 +9,7 @@ MARKETS = {
 
 
 def required_odds(p):
-    """Najnižja kvota, pri kateri stava še izpolni pogoj odstopanja in ≥ 1.50."""
+    """Najnižja kvota, pri kateri stava še izpolni pogoj odstopanja in ≥ MIN_ODDS."""
     return round(max(C.MIN_ODDS, (1 + C.MIN_EDGE) / p), 2)
 
 

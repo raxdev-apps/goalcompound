@@ -4,7 +4,7 @@
 "use strict";
 
 const LS_KEY = "gc.bank.v1", LS_LANG = "gc.lang";
-const MIN_ODDS = 1.5;
+const MIN_ODDS = 1.35;
 const RAX_URL = "https://raxdev-apps.github.io/";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -26,11 +26,11 @@ const dShort = d => new Date(d + "T12:00:00").toLocaleDateString(LOC(), { weekda
 const T = {
   sl: {
     "nav.home": "Domov", "nav.today": "Stave", "nav.bank": "Bankroll", "nav.calc": "Rast", "nav.hist": "Rezultati",
-    live: "V živo · model", demoTag: "DEMO", demoTxt: "Testni način: prava imena klubov, izmišljeni podatki. Za prave stave preklopi na LIVE.", liveTxt: "Pravi podatki z dnevnim izborom programa (GitHub Actions).", liveErrT: "Live podatki niso dosegljivi", liveErrS: "Live podatkov ni bilo mogoče naložiti. V tem predogledu preklopi na DEMO; na tvoji GitHub strani se naložijo pravi.", toDemo: "Preklopi na DEMO",
+    live: "V živo · model", liveAria: "V živo", demoTag: "DEMO", demoTxt: "Testni način: prava imena klubov, izmišljeni podatki. Za prave stave preklopi na LIVE.", liveTxt: "Pravi podatki z dnevnim izborom modela.", liveErrT: "Live podatki niso dosegljivi", liveErrS: "Live podatkov ni bilo mogoče naložiti. V tem predogledu preklopi na DEMO; na tvoji GitHub strani se naložijo pravi.", toDemo: "Preklopi na DEMO",
     h1a: "Disciplina, ki se", h1b: "obrestuje.",
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
     ctaToday: n => n ? `Poglej današnje stave (${n})` : "Poglej današnji izbor", ctaHow: "Kako deluje",
-    trust1: "Single stave, min. kvota 1,50", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
+    trust1: "Samo single stave", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
     modelRes: "Rezultat modela (potrjene kvote)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
     startTitle: "Začni v treh korakih",
     s1t: "Nastavi bankroll", s1p: "Vpiši začetni znesek. 1R postane 1 % in ostane enak ves mesec.", s1go: "Nastavi →", s1done: b => `Nastavljeno · 1R = ${b}`,
@@ -41,12 +41,12 @@ const T = {
     rax: "Ideje, ki zaživijo na zaslonu.", raxBy: "Ustvarjeno pri", raxP: "Vsi projekti, igre in spletne strani", raxCta: "Obišči RAXDEV →", noTrack: "Brez sledenja in piškotkov", foot: "Model ne zagotavlja dobička. Samo za polnoletne; stavi odgovorno.",
     // stave
     todayH: "Današnji izbor", pickH: d => `Izbor · ${d}`, of: (a, b) => `${a} od ${b}`,
-    scanned: (s, c, k) => `pregledanih ${s} tekem · ${c} kandidatov · kvota od ${k}`,
-    notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan ob 8:17 in 15:17.`,
+    scanned: s => `pregledanih ${s} tekem`,
+    notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan zjutraj in zvečer.`,
     needBank: `Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.`,
     loading: "Nalagam predloge …", staleT: "Rezultati niso osveženi", staleS: "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.",
     zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
-    nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: (d, v) => `Posodobljeno ${d} · model ${v}`,
+    nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: d => `Posodobljeno ${d}`,
     confirmed: "Potrjeno", checkOdds: "Preveri kvoto", bet: "Stava", g2: "2+ gola", g1: "vsaj 1 gol",
     fair: "poštena kvota", offered: "ponujena", required: "zahtevana", edge: "prednost", last5: "Zadnjih 5:", lamTxt: "Pričakovani goli λ",
     model: "model", market: "trg", prob: "verjetnost", enterOdds: "Vpiši kvoto svoje stavnice.",
@@ -64,7 +64,7 @@ const T = {
     formTO: s => `Na zadnjih tekmah na tem prizorišču je dala 2+ gola v ${s} tekem, nasprotnikova obramba ni nadpovprečno zaprta.`,
     formUD: s => `Zadela je na ${s} zadnjih tekem, favorit pa pogosto prejema gole.`,
     priceC: (o, b, e) => `Najboljša najdena kvota je ${o} (${b}), kar je ${e} % nad pošteno – toliko povprečnega dobička na vsak vložen 1R.`,
-    priceX: (m, f) => `API kvote ni našel. Odigraj jo le, če tvoja stavnica ponuja vsaj <b>${m}</b> (5 % nad pošteno ${f} in najmanj 1,50).`,
+    priceX: (m, f) => `API kvote ni našel. Odigraj jo le, če tvoja stavnica ponuja vsaj <b>${m}</b> – to je najnižja kvota, pri kateri se stava po modelu splača.`,
     fairIs: (p, f) => `Poštena kvota je 1 / ${p} % = ${f}.`, loseToo: p => `Tudi dobra stava izgubi v približno ${p} % primerov; prednost se pokaže šele na stotinah stav.`,
     // kalkulator
     calcH: "Kalkulator rasti", calcS: "Koliko lahko zraste bankroll pri disciplini 1R in mesečnem rebalansu.",
@@ -86,9 +86,13 @@ const T = {
     histH: "Rezultati modela", histS: "Vsak objavljen predlog z rezultatom – javna sled, ki je ni mogoče popraviti.",
     totalModel: "Rezultat potrjenih kvot", settled: "obračunanih", confN: "potrjenih", avgOdds: "povp. kvota", be: "prag",
     confNote: (n, r) => `V rezultat štejejo samo predlogi s potrjeno kvoto (API). ${n} obračunanih predlogov brez potrjene kvote ni všteto; po zahtevani minimalni kvoti bi prispevali ${r}R.`,
-    byMarket: "Po trgih", byMonth: "Po mesecih", recent: "Zadnji predlogi", mkt: "Trg", hitsCol: "Zadetki", openTag: "odprto", noData: "Ni podatkov.",
+    byMarket: "Po trgih", byMonth: "Po mesecih", recent: "Zadnji predlogi", perToday: "Danes", perWeek: "Ta teden", perMonth: "Ta mesec", perYear: "Letos", perAll: "Vsi", pStav: "Obračunanih", pHit: "Zadetki", pR: "R igrano", pOpen: "Odprte", pTrkR: "R spremljano", more: n => `Pokaži več (${n})`, noPer: "V tem obdobju ni predlogov.", mkt: "Trg", hitsCol: "Zadetki", openTag: "odprto", noData: "Ni podatkov.",
     whatHere: "Kaj vidim tukaj?", close: "Zapri",
-    setH: "Videz", glowT: "Osvetli kvote", instBar: "Namesti GoalCompound na začetni zaslon", instLater: "Kasneje", instH: "Namesti aplikacijo", instS: "Dodaj GoalCompound na začetni zaslon – odpre se kot prava aplikacija, brez brskalnika.", instBtn: "Namesti", instDone: "Aplikacija je nameščena ✓", instIos: "Na iPhonu: tapni <b>Deli</b> (kvadrat s puščico) → <b>Dodaj na začetni zaslon</b>.", instMan: "V brskalniku odpri meni <b>⋮</b> → <b>Namesti aplikacijo</b> / <b>Dodaj na začetni zaslon</b>.", notH: "Obvestila o rezultatih", notS: "Ko sistem zjutraj objavi nove predloge ali zvečer obračuna tekme, dobiš obvestilo.", notBtn: "Vklopi obvestila", notOn: "Obvestila so vklopljena ✓", notOff: "Obvestila so v brskalniku blokirana. Dovoli jih v nastavitvah strani.", notNo: "Ta brskalnik ne podpira obvestil.", notTest: "Testno obvestilo", notPicksT: "Novi predlogi za danes", notPicksB: "GoalCompound je objavil današnje stave. Preveri kvote.", notSetT: "Rezultati so obračunani", notSetB: "Večerni obračun je končan – poglej, kako so se odrezale stave.", notTip: "Najbolje deluje, ko je aplikacija nameščena na začetni zaslon (Android, Chrome).", th_mat: "Mat črna", th_titan: "Titan", thd_titan: "Antracit in signalno oranžna", thd_mat: "Črna, bela in nogometno zelena", authBtn: "Prijava z Googlom", authH: "RAXDEV račun", authS: "En račun za vse RAXDEV aplikacije.", authSoon: "Prijava in registracija bosta kmalu na voljo. En račun (Google) bo deloval v vseh aplikacijah RAXDEV, tvoji podatki pa se bodo sinhronizirali med napravami. Do takrat vse deluje brez računa.", authOut: "Odjava", authIn: "Prijavljen:", close: "Zapri", th_graphite: "Grafit", thd_graphite: "Srebrna in šampanjec", setSrc: "Podatki", setDesign: "Dizajn", th_terminal: "Terminal", thd_terminal: "Smaragd, modra in jantar",
+    updH: "Zadnja posodobitev", updAuto: "samodejno", updManual: "ročno", updOld: "zastarelo",
+    updAt: d => d, updCand: n => `${n} kandidatov`, updPicks: n => `${n} predlogov`, updSettled: (n, w, l) => `zaključenih ${n} (${w} ✓ / ${l} ✗)`, updOpen: n => `${n} odprtih`, updNone: "Model še ni zabeležil zagona.",
+    bandsH: "Uspešnost po kvotah", bandsS: "Vsi obračunani predlogi z znano kvoto (potrjeno, odigrano ali vpisano pri spremljanju), razdeljeni po pasovih. Zadetki so zeleni, ko so nad pragom za ničlo.",
+    bCol: "Pas", bN: "Stav W/L", bWL: "W / L", bHit: "Zadetki", bNeed: "Potrebno", bR: "R", bTracked: "spremljano", bPlayed: "igrano", bFew: "malo podatkov", bWould: "bi bilo", bEmpty: "Še ni obračunanih predlogov z znano kvoto.",
+    setH: "Videz", glowT: "Osvetli kvote", instBar: "Namesti GoalCompound na začetni zaslon", instLater: "Kasneje", instH: "Namesti aplikacijo", instS: "Dodaj GoalCompound na začetni zaslon – odpre se kot prava aplikacija, brez brskalnika.", instBtn: "Namesti", instDone: "Aplikacija je nameščena ✓", instIos: "Na iPhonu: tapni <b>Deli</b> (kvadrat s puščico) → <b>Dodaj na začetni zaslon</b>.", instMan: "V brskalniku odpri meni <b>⋮</b> → <b>Namesti aplikacijo</b> / <b>Dodaj na začetni zaslon</b>.", notH: "Obvestila o rezultatih", notS: "Ko sistem zjutraj objavi nove predloge ali zvečer obračuna tekme, dobiš obvestilo.", notBtn: "Vklopi obvestila", notOn: "Obvestila so vklopljena ✓", notOff: "Obvestila so v brskalniku blokirana. Dovoli jih v nastavitvah strani.", notNo: "Ta brskalnik ne podpira obvestil.", notTest: "Testno obvestilo", notPicksT: "Novi predlogi za danes", notPicksB: "GoalCompound je objavil današnje stave. Preveri kvote.", notSetT: "Rezultati so obračunani", notSetB: "Večerni obračun je končan – poglej, kako so se odrezale stave.", notTip: "Najbolje deluje, ko je aplikacija nameščena na začetni zaslon (Android, Chrome).", th_mat: "Mat črna", th_titan: "Titan", thd_titan: "Antracit in signalno oranžna", thd_mat: "Črna, bela in nogometno zelena", authBtn: "Prijava z Googlom", authH: "RAXDEV račun", authS: "En račun za vse RAXDEV aplikacije.", authSoon: "Prijava in registracija bosta kmalu na voljo. En račun (Google) bo deloval v vseh aplikacijah RAXDEV, tvoji podatki pa se bodo sinhronizirali med napravami. Do takrat vse deluje brez računa.", authOut: "Odjava", authIn: "Prijavljen:", close: "Zapri", th_graphite: "Grafit", thd_graphite: "Srebrna in šampanjec", setSrc: "Podatki", setDesign: "Dizajn",
     setMode: "Način", dark: "Temno", light: "Svetlo", auto: "Samodejno", setLang: "Jezik", setBall: "3D žoga namesto miške", on: "Vklop", off: "Izklop",
     setBallNote: "Deluje na računalniku z miško. Na telefonu je izklopljena.",
     tourCtaT: "Vodič po korakih", tourCtaS: "11 kratkih korakov, 1 minuta", startTour: "Začni vodič",
@@ -112,11 +116,11 @@ const T = {
   },
   en: {
     "nav.home": "Home", "nav.today": "Picks", "nav.bank": "Bankroll", "nav.calc": "Growth", "nav.hist": "Results",
-    live: "Live · model", demoTag: "DEMO", demoTxt: "Test mode: real club names, made-up data. Switch to LIVE for real picks.", liveTxt: "Real data with the program's daily selection (GitHub Actions).", liveErrT: "Live data unavailable", liveErrS: "Live data couldn't be loaded. In this preview switch to DEMO; on your GitHub page the real data loads.", toDemo: "Switch to DEMO",
+    live: "Live · model", liveAria: "Live", demoTag: "DEMO", demoTxt: "Test mode: real club names, made-up data. Switch to LIVE for real picks.", liveTxt: "Real data with the model's daily selection.", liveErrT: "Live data unavailable", liveErrS: "Live data couldn't be loaded. In this preview switch to DEMO; on your GitHub page the real data loads.", toDemo: "Switch to DEMO",
     h1a: "Discipline that", h1b: "compounds.",
     lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
     ctaToday: n => n ? `See today's picks (${n})` : "See today's selection", ctaHow: "How it works",
-    trust1: "Singles only, min. odds 1.50", trust2: "Stake = 1% of bankroll", trust3: "Every pick publicly logged",
+    trust1: "Single bets only", trust2: "Stake = 1% of bankroll", trust3: "Every pick publicly logged",
     modelRes: "Model performance (confirmed odds)", noQuote: "no price", allAtMin: (n, r) => `All ${n} picks at the required minimum odds would be ${r}R (picks without a confirmed price don't count).`, bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
     startTitle: "Get started in three steps",
     s1t: "Set your bankroll", s1p: "Enter a starting amount. 1R becomes 1% and stays fixed all month.", s1go: "Set up →", s1done: b => `Done · 1R = ${b}`,
@@ -126,12 +130,12 @@ const T = {
     yourBank: "Your bankroll", toRebal: "to rebalance", unit: "1R", setBankCta: "Set bankroll",
     rax: "Ideas that come alive on screen.", raxBy: "Made at", raxP: "All projects, games and websites", raxCta: "Visit RAXDEV →", noTrack: "No tracking or cookies", foot: "The model does not guarantee profit. Adults only; bet responsibly.",
     todayH: "Today's selection", pickH: d => `Selection · ${d}`, of: (a, b) => `${a} of ${b}`,
-    scanned: (s, c, k) => `${s} matches scanned · ${c} candidates · odds from ${k}`,
-    notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs daily at 8:17 and 15:17 CET.`,
+    scanned: s => `${s} matches scanned`,
+    notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs every morning and evening.`,
     needBank: `Set your starting bankroll in the <b>Bankroll</b> tab to track bets in R and €.`,
     loading: "Loading picks …", staleT: "Results not refreshed", staleS: "The safety filter stopped the selection. No fresh data, no bets.",
     zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
-    nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: (d, v) => `Updated ${d} · model ${v}`,
+    nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: d => `Updated ${d}`,
     confirmed: "Confirmed", checkOdds: "Check odds", bet: "Bet", g2: "2+ goals", g1: "at least 1 goal",
     fair: "fair odds", offered: "offered", required: "required", edge: "edge", last5: "Last 5:", lamTxt: "Expected goals λ",
     model: "model", market: "market", prob: "probability", enterOdds: "Enter your bookmaker's odds.",
@@ -149,7 +153,7 @@ const T = {
     formTO: s => `In recent matches at this venue they scored 2+ in ${s} of games, and the opponent's defence isn't above average.`,
     formUD: s => `They scored in ${s} of recent matches, and the favourite often concedes.`,
     priceC: (o, b, e) => `Best price found is ${o} (${b}), ${e}% above fair – the average profit per 1R staked.`,
-    priceX: (m, f) => `The API found no price. Only play it if your bookmaker offers at least <b>${m}</b> (5% above fair ${f}, minimum 1.50).`,
+    priceX: (m, f) => `The API found no price. Only play it if your bookmaker offers at least <b>${m}</b> – the lowest price at which the bet pays off according to the model.`,
     fairIs: (p, f) => `Fair odds are 1 / ${p}% = ${f}.`, loseToo: p => `Even a good bet loses about ${p}% of the time; the edge only shows over hundreds of bets.`,
     calcH: "Growth calculator", calcS: "How far a bankroll can grow with 1R discipline and a monthly rebalance.",
     cBank: "Starting bankroll", cN: "Bets per month", cWin: "Hit rate", cOdds: "Average odds", cMon: "Period", mo: "mo",
@@ -168,9 +172,13 @@ const T = {
     histH: "Model results", histS: "Every published pick with its result – a public track record that can't be edited.",
     totalModel: "Result at confirmed odds", settled: "settled", confN: "confirmed", avgOdds: "avg odds", be: "break-even",
     confNote: (n, r) => `Only picks with a confirmed price (API) count. ${n} settled picks without a confirmed price are excluded; at the required minimum odds they would add ${r}R.`,
-    byMarket: "By market", byMonth: "By month", recent: "Latest picks", mkt: "Market", hitsCol: "Hits", openTag: "open", noData: "No data.",
+    byMarket: "By market", byMonth: "By month", recent: "Latest picks", perToday: "Today", perWeek: "This week", perMonth: "This month", perYear: "This year", perAll: "All", pStav: "Settled", pHit: "Hit rate", pR: "R played", pOpen: "Open", pTrkR: "R tracked", more: n => `Show more (${n})`, noPer: "No picks in this period.", mkt: "Market", hitsCol: "Hits", openTag: "open", noData: "No data.",
     whatHere: "What am I looking at?", close: "Close",
-    setH: "Appearance", glowT: "Light up the odds", instBar: "Install GoalCompound on your home screen", instLater: "Later", instH: "Install the app", instS: "Add GoalCompound to your home screen – it opens like a real app, without the browser.", instBtn: "Install", instDone: "App is installed ✓", instIos: "On iPhone: tap <b>Share</b> (square with arrow) → <b>Add to Home Screen</b>.", instMan: "Open the browser menu <b>⋮</b> → <b>Install app</b> / <b>Add to Home screen</b>.", notH: "Result notifications", notS: "Get a notification when the system publishes new picks in the morning or settles matches in the evening.", notBtn: "Turn on notifications", notOn: "Notifications are on ✓", notOff: "Notifications are blocked in the browser. Allow them in the site settings.", notNo: "This browser doesn't support notifications.", notTest: "Test notification", notPicksT: "New picks for today", notPicksB: "GoalCompound published today's bets. Check the odds.", notSetT: "Results settled", notSetB: "Evening settlement is done – see how the bets went.", notTip: "Works best when the app is installed to the home screen (Android, Chrome).", th_mat: "Matte black", th_titan: "Titan", thd_titan: "Charcoal and signal orange", thd_mat: "Black, white and pitch green", authBtn: "Sign in with Google", authH: "RAXDEV account", authS: "One account for all RAXDEV apps.", authSoon: "Sign-in and sign-up are coming soon. One account (Google) will work across all RAXDEV apps and sync your data between devices. Until then everything works without an account.", authOut: "Sign out", authIn: "Signed in:", close: "Close", th_graphite: "Graphite", thd_graphite: "Silver and champagne", setSrc: "Data", setDesign: "Design", th_terminal: "Terminal", thd_terminal: "Emerald, blue and amber",
+    updH: "Last update", updAuto: "automatic", updManual: "manual", updOld: "outdated",
+    updAt: d => d, updCand: n => `${n} candidates`, updPicks: n => `${n} picks`, updSettled: (n, w, l) => `${n} settled (${w} ✓ / ${l} ✗)`, updOpen: n => `${n} open`, updNone: "The model hasn't logged a run yet.",
+    bandsH: "Performance by odds", bandsS: "Every settled pick with a known price (confirmed, played or entered when tracking), split into odds bands. The hit rate turns green when it beats the break-even rate.",
+    bCol: "Band", bN: "Bets W/L", bWL: "W / L", bHit: "Hit rate", bNeed: "Needed", bR: "R", bTracked: "tracked", bPlayed: "played", bFew: "little data", bWould: "would be", bEmpty: "No settled picks with a known price yet.",
+    setH: "Appearance", glowT: "Light up the odds", instBar: "Install GoalCompound on your home screen", instLater: "Later", instH: "Install the app", instS: "Add GoalCompound to your home screen – it opens like a real app, without the browser.", instBtn: "Install", instDone: "App is installed ✓", instIos: "On iPhone: tap <b>Share</b> (square with arrow) → <b>Add to Home Screen</b>.", instMan: "Open the browser menu <b>⋮</b> → <b>Install app</b> / <b>Add to Home screen</b>.", notH: "Result notifications", notS: "Get a notification when the system publishes new picks in the morning or settles matches in the evening.", notBtn: "Turn on notifications", notOn: "Notifications are on ✓", notOff: "Notifications are blocked in the browser. Allow them in the site settings.", notNo: "This browser doesn't support notifications.", notTest: "Test notification", notPicksT: "New picks for today", notPicksB: "GoalCompound published today's bets. Check the odds.", notSetT: "Results settled", notSetB: "Evening settlement is done – see how the bets went.", notTip: "Works best when the app is installed to the home screen (Android, Chrome).", th_mat: "Matte black", th_titan: "Titan", thd_titan: "Charcoal and signal orange", thd_mat: "Black, white and pitch green", authBtn: "Sign in with Google", authH: "RAXDEV account", authS: "One account for all RAXDEV apps.", authSoon: "Sign-in and sign-up are coming soon. One account (Google) will work across all RAXDEV apps and sync your data between devices. Until then everything works without an account.", authOut: "Sign out", authIn: "Signed in:", close: "Close", th_graphite: "Graphite", thd_graphite: "Silver and champagne", setSrc: "Data", setDesign: "Design",
     setMode: "Mode", dark: "Dark", light: "Light", auto: "Auto", setLang: "Language", setBall: "3D ball instead of the mouse", on: "On", off: "Off",
     setBallNote: "Works on computers with a mouse. Off on phones.",
     tourCtaT: "Step-by-step guide", tourCtaS: "11 short steps, 1 minute", startTour: "Start guide",
@@ -199,7 +207,7 @@ const HELP = {
   sl: {
     today: `<ul><li><b>Verjetnost</b> – kako pogosto se po modelu izid zgodi (60 % = 6 od 10 takšnih tekem).</li>
       <li><b>Poštena kvota</b> = 1 / verjetnost. Če stavnica ponuja več, je stava v tvoj prid.</li>
-      <li><b>Zahtevana kvota</b> – najnižja, pri kateri stavo odigraš: 5 % nad pošteno, nikoli pod 1,50.</li>
+      <li><b>Zahtevana kvota</b> – najnižja, pri kateri stavo odigraš. Pod njo stavo samo spremljaš.</li>
       <li><b>POTRJENO</b> – kvoto je našel API. <b>PREVERI KVOTO</b> – preveri jo pri svoji stavnici in vpiši.</li>
       <li>»Odigraj 1R« se odklene šele pri dovolj visoki kvoti. Pri nižji kvoti uporabi »Samo spremljaj« – stava se beleži brez denarja.</li></ul>`,
     calc: `<ul><li><b>ROI na stavo</b> = uspešnost × (kvota − 1) − neuspešnost. Pri 58 % in 1,85: +7,3 % na 1R.</li>
@@ -217,7 +225,7 @@ const HELP = {
   en: {
     today: `<ul><li><b>Probability</b> – how often the model expects the outcome (60% = 6 of 10 such matches).</li>
       <li><b>Fair odds</b> = 1 / probability. If the bookmaker pays more, the bet is in your favour.</li>
-      <li><b>Required odds</b> – the lowest price to play: 5% above fair, never below 1.50.</li>
+      <li><b>Required odds</b> – the lowest price to play. Below it you only track the bet.</li>
       <li><b>CONFIRMED</b> – the API found a price. <b>CHECK ODDS</b> – check it at your bookmaker and enter it.</li>
       <li>"Play 1R" unlocks only when the price is high enough. At lower odds use "Track only" – the bet is recorded without money.</li></ul>`,
     calc: `<ul><li><b>ROI per bet</b> = hit rate × (odds − 1) − miss rate. At 58% and 1.85: +7.3% per 1R.</li>
@@ -233,20 +241,15 @@ const HELP = {
       <li>The model can only be judged after several hundred bets.</li></ul>`,
   },
 };
-const howBox = () => `<details class="help" open><summary>${t("howH")}</summary><div><ol style="margin:6px 0 0;padding-left:20px;display:grid;gap:7px">${t("howSteps").map(x => `<li>${x}</li>`).join("")}</ol></div></details>`;
+const howBox = () => `<details class="help"><summary>${t("howH")}</summary><div><ol style="margin:6px 0 0;padding-left:20px;display:grid;gap:7px">${t("howSteps").map(x => `<li>${x}</li>`).join("")}</ol></div></details>`;
 const helpBox = k => `<details class="help"><summary>${t("whatHere")}</summary><div>${HELP[LANG][k]}</div></details>`;
 
 const GUIDE = {
   sl: `<div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" data-close>Zapri</button></div>
   <div class="tourCta"><div><b>Vodič po korakih</b><span>11 kratkih korakov, 1 minuta</span></div><button class="btn sm" data-tour>Začni vodič</button></div>
   <p class="muted">Aplikacija išče stave, kjer je kvota stavnice višja, kot bi morala biti, in jih igra z enakim, majhnim vložkom. Dobiček pride iz statistike na dolgi rok, ne iz posamezne tekme.</p>
-  <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 6 stav na dan, lahko tudi 0.</li><li>Kvota najmanj 1,50, zgornje meje ni.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
-  <h3>Kako nastane predlog</h3><ol><li><b>Forma.</b> Zadnje tekme doma oz. v gosteh; novejše štejejo več.</li>
-  <li><b>Pričakovani goli (λ).</b> Napad ekipe × obramba nasprotnika × povprečje lige.</li>
-  <li><b>Primerjava s trgom.</b> Iz kvot 1X2 in več/manj 2,5 se izračuna, koliko golov pričakuje trg. Končna ocena je pol model, pol trg.</li>
-  <li><b>Varnostni filter.</b> Izloči tekme s premalo podatki ali velikim razkorakom med modelom in trgom.</li>
-  <li><b>Kvota.</b> Stava gre skozi, če je kvota vsaj 5 % nad pošteno in najmanj 1,50. Ostane največ 6 najboljših.</li></ol>
-  <h3>Primer</h3><p>λ = 1,31 → verjetnost vsaj 1 gola = 1 − e<sup>−1,31</sup> = 73 % → poštena kvota 1,37 → zahtevana 1,50. Stavnica ponuja 1,54 → EV = 0,73 × 1,54 − 1 = +12 %.</p>
+  <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 6 stav na dan, lahko tudi 0.</li><li>Igraš samo, ko kvota stavnice doseže zahtevano kvoto; sicer stavo spremljaš.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
+  <h3>Kako nastane predlog</h3><p>Model vsak dan pregleda tekme v več ligah, oceni verjetnost gola na podlagi forme in trga ter izloči tekme z nezanesljivimi podatki. V izbor pridejo samo stave, kjer je ponujena kvota višja od poštene.</p>
   <h3>1R in mesečni rebalans</h3><p>Bankroll 500 € → 1R = 5 € ves mesec. Če stanje zraste na 540 €, je naslednji 1R 5,40 €; če pade na 470 €, je 4,70 €.</p>
   <h3>Slovar</h3><dl><dt>R</dt><dd>En vložek. +6,4R = dobiček 6,4 vložka.</dd><dt>EV</dt><dd>p × kvota − 1. Povprečni dobiček na 1R.</dd>
   <dt>λ</dt><dd>Pričakovano število golov ekipe.</dd><dt>Prag</dt><dd>1 / kvota. Delež zadetkov za ničlo.</dd><dt>ROI</dt><dd>Skupni R / število stav.</dd>
@@ -255,13 +258,8 @@ const GUIDE = {
   en: `<div class="row"><h2>How GoalCompound works</h2><button class="btn ghost sm" data-close>Close</button></div>
   <div class="tourCta"><div><b>Step-by-step guide</b><span>11 short steps, 1 minute</span></div><button class="btn sm" data-tour>Start guide</button></div>
   <p class="muted">The app looks for bets where the bookmaker's price is higher than it should be, and plays them with the same small stake. Profit comes from long-run statistics, not any single match.</p>
-  <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 6 bets a day, possibly 0.</li><li>Minimum odds 1.50, no upper limit.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
-  <h3>How a pick is made</h3><ol><li><b>Form.</b> Recent home/away matches; newer ones weigh more.</li>
-  <li><b>Expected goals (λ).</b> Team attack × opponent defence × league average.</li>
-  <li><b>Market check.</b> The market's expected goals are derived from 1X2 and over/under 2.5 odds. The final estimate is half model, half market.</li>
-  <li><b>Safety filter.</b> Drops matches with too little data or a big model/market gap.</li>
-  <li><b>Price.</b> A bet passes if the odds are at least 5% above fair and at least 1.50. The best 6 remain.</li></ol>
-  <h3>Example</h3><p>λ = 1.31 → P(at least 1 goal) = 1 − e<sup>−1.31</sup> = 73% → fair odds 1.37 → required 1.50. Bookmaker pays 1.54 → EV = 0.73 × 1.54 − 1 = +12%.</p>
+  <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 6 bets a day, possibly 0.</li><li>You play only when the bookmaker reaches the required odds; otherwise you track the bet.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
+  <h3>How a pick is made</h3><p>Every day the model scans fixtures across many leagues, estimates the chance of a goal from form and the market, and drops matches with unreliable data. Only bets where the offered odds beat the fair odds make the cut.</p>
   <h3>1R and the monthly rebalance</h3><p>Bankroll €500 → 1R = €5 all month. If it grows to €540, next month's 1R is €5.40; if it drops to €470, it's €4.70.</p>
   <h3>Glossary</h3><dl><dt>R</dt><dd>One stake. +6.4R = profit of 6.4 stakes.</dd><dt>EV</dt><dd>p × odds − 1. Average profit per 1R.</dd>
   <dt>λ</dt><dd>A team's expected goals.</dd><dt>Break-even</dt><dd>1 / odds. Hit rate needed to be at zero.</dd><dt>ROI</dt><dd>Total R / number of bets.</dd>
@@ -427,6 +425,53 @@ function band(d) {
   const lane = (cls, lbl, items) => items.length ? `<div class="lane ${cls}"><div class="lbl2"><i></i>${lbl}${cls === "odds" ? `<button class="glowbtn${UI.glowOn ? " on" : ""}" data-glow title="${t("glowT")}" aria-pressed="${UI.glowOn}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></button>` : ""}</div><div class="track"><div class="tr">${items}${items}</div></div></div>` : "";
   return `<div class="band${UI.glowOn ? " glow" : ""}">${lane("odds", picks.length ? t("bandOdds") : t("bandLast"), fill(oddsSrc).map(tkO).join(""))}${lane("res", t("bandRes"), fill(res.slice().reverse()).map(tkR).join(""))}</div>`;
 }
+/* ================================================================== STATUS ZAGONA */
+function updBanner() {
+  const m = S.meta || {}, d = S.picks || {}, u = m.last_update || {};
+  const at = u.at || m.last_run || d.generated_at;
+  if (!at) return `<div class="upd"><span class="liveDot live"></span><span class="muted small">${t("updNone")}</span></div>`;
+  const dt = new Date(at), old = Date.now() - dt.getTime() > 26 * 3600e3;
+  const when = dt.toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+  const cand = u.candidates ?? d.candidates, picks = u.picks ?? (d.picks || []).length;
+  const open = u.open ?? S.history.filter(h => h.result === "pending").length;
+  const parts = [t("updPicks", picks),
+    u.settled != null ? t("updSettled", u.settled, u.won || 0, u.lost || 0) : null, t("updOpen", open)].filter(Boolean);
+  const how = u.trigger ? `<span class="chip ${u.trigger === "auto" ? "ok" : ""}">${u.trigger === "auto" ? t("updAuto") : t("updManual")}</span>` : "";
+  return `<div class="upd${old ? " old" : ""}"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""} ${how}
+    <div class="small muted">${parts.join(" · ")}</div></div></div>`;
+}
+
+/* ================================================================== USPEŠNOST PO PASOVIH KVOT */
+const BANDS = [[0, 1.20], [1.20, 1.30], [1.30, 1.35], [1.35, 1.40], [1.40, 1.50], [1.50, 1.60], [1.60, 1.70], [1.70, 1.80], [1.80, 1.90], [1.90, 2.00], [2.00, Infinity]];
+const bandLbl = ([a, b]) => a === 0 ? `< ${fx(b)}` : b === Infinity ? `${fx(a)}+` : `${fx(a)}–${fx(b - 0.01)}`;
+function pickOdds(h) {
+  if (h.status === "confirmed" && (h.odds || h.ref_odds)) return +(h.odds || h.ref_odds);
+  const b = bank?.bets.find(x => x.pickId === h.id); if (b?.odds) return +b.odds;
+  const x = shadow.find(y => y.pickId === h.id); if (x?.odds) return +x.odds;
+  return null;
+}
+function bandsCard() {
+  const rows = BANDS.map(bd => ({ bd, items: [] }));
+  for (const h of S.history) {
+    if (h.result !== "won" && h.result !== "lost") continue;
+    const k = pickOdds(h); if (!k) continue;
+    const r = rows.find(x => k >= x.bd[0] - 1e-9 && k < x.bd[1] - 1e-9); if (r) r.items.push({ h, k });
+  }
+  const used = rows.filter(r => r.items.length);
+  const body = used.map(({ bd, items }) => {
+    const n = items.length, w = items.filter(o => o.h.result === "won").length, hit = w / n;
+    const avg = items.reduce((a, o) => a + o.k, 0) / n, need = 1 / avg;
+    const R = items.reduce((a, o) => a + (o.h.result === "won" ? o.k - 1 : -1), 0);
+    const tracked = bd[1] <= MIN_ODDS + 1e-9;
+    return `<tr class="${tracked ? "trk" : ""}"><td><b class="mono">${bandLbl(bd)}</b><div class="tag ${tracked ? "trk" : "play"}">${tracked ? t("bTracked") : t("bPlayed")}</div></td>
+      <td>${n}<div class="few">${w} / ${n - w}</div></td>
+      <td><b class="${hit >= need ? "pos" : "neg"}">${pct(hit, 0)}</b>${n < 30 ? `<div class="few">${t("bFew")}</div>` : ""}</td>
+      <td class="muted">${pct(need, 0)}</td>
+      <td class="mono ${R >= 0 ? "pos" : "neg"}">${sgn(R, 1)}${tracked ? `<div class="few">${t("bWould")}</div>` : ""}</td></tr>`;
+  }).join("");
+  return `<h3 class="sec">${t("bandsH")}</h3><div class="card bands"><p class="small muted" style="margin-top:0">${t("bandsS")}</p>
+    ${used.length ? `<table><tr><th>${t("bCol")}</th><th>${t("bN")}</th><th>${t("bHit")}</th><th>${t("bNeed")}</th><th>${t("bR")}</th></tr>${body}</table>` : `<p class="muted small">${t("bEmpty")}</p>`}</div>`;
+}
 const ch = (ic, title, extra = "") => `<div class="ch"><span class="ic">${ICON[ic]}</span><b>${title}</b>${extra}</div>`;
 function renderHome() {
   renderHome0();
@@ -452,8 +497,8 @@ function renderHome0() {
   el.innerHTML = `
    <div class="hero">
     <div>
-     ${demoStrip()}
-     <span class="chip ${isDemo() ? "warn" : "ok live"} eyebrow">${isDemo() ? "DEMO" : t("live")} · ${esc(d?.model_version || "1.0")}</span>
+     ${demoStrip()}${updBanner()}
+     ${isDemo() ? `<span class="chip warn eyebrow">DEMO</span>` : `<span class="liveDot live eyebrow" role="img" aria-label="${t("liveAria")}"></span>`}
      <h1 class="h1">${t("h1a")} <em>${t("h1b")}</em></h1>
      <p class="lead">${t("lead")}</p>
      <div class="ctas"><button class="btn lg" data-go="today">${t("ctaToday", picks.length)} ${ICON.arrow}</button>
@@ -500,17 +545,17 @@ function renderToday() {
   const el = $("#tab-today"), d = S.picks;
   if (!d) { el.innerHTML = emptyCard("calm", t("loading"), ""); return; }
   const isToday = d.date === localDate();
-  let html = demoStrip();
+  let html = demoStrip() + updBanner();
   if (!isToday) html += `<div class="banner">${t("notReady", esc(dShort(d.date)))}</div>`;
   html += `<div class="row"><h2>${isToday ? t("todayH") : t("pickH", esc(dShort(d.date)))}</h2><span class="chip mk">${t("of", d.picks.length, d.rules?.max_picks ?? 6)}</span></div>
-    <p class="sub">${isToday ? esc(dLong(d.date)) + " · " : ""}${t("scanned", d.scanned, d.candidates, fx(d.rules?.min_odds ?? 1.5))}</p>`;
+    <p class="sub">${isToday ? esc(dLong(d.date)) + " · " : ""}${t("scanned", d.scanned)}</p>`;
   html += howBox() + helpBox("today");
   if (!bank) html += `<div class="banner">${t("needBank")}</div>`;
   if (S.liveErr) html += emptyCard("alert", t("liveErrT"), t("liveErrS") + `<br><br><button class="btn sm" data-src="demo">${t("toDemo")}</button>`);
   else if (d.status === "stale_data") html += emptyCard("alert", t("staleT"), t("staleS"));
   else if (!d.picks.length) html += emptyCard("calm", t("zeroT", isToday), t("zeroS", d.scanned) + (d.next_date ? "<br>" + t("nextFx", esc(dShort(d.next_date))) : ""));
   html += `<div class="picks">${d.picks.map((p, i) => pickCard(p, i)).join("")}</div>`;
-  html += `<p class="muted small" style="margin-top:14px">${t("updated", esc(new Date(d.generated_at).toLocaleString(LOC())), esc(d.model_version))}</p>`;
+  html += `<p class="muted small" style="margin-top:14px">${t("updated", esc(new Date(d.generated_at).toLocaleString(LOC())))}</p>`;
   el.innerHTML = html;
   el.querySelectorAll("[data-pick]").forEach(card => {
     const p = d.picks.find(x => x.id === card.dataset.pick);
@@ -583,7 +628,7 @@ function renderCalc() {
      <input type="range" min="${min}" max="${max}" step="${step}" value="${CALC[k]}" data-k="${k}" aria-label="${label}"></div>`;
   el.innerHTML = `${demoStrip()}<h2>${t("calcH")}</h2><p class="sub">${t("calcS")}</p>${helpBox("calc")}
    <div class="split"><div class="card act" id="calcOut"></div>
-   <div class="card">${ch("sliders", t("calcH"))}${sl("bank", t("cBank"), 50, 1000, 10)}${sl("n", t("cN"), 10, 180, 1)}${sl("win", t("cWin"), 30, 90, 0.5)}${sl("odds", t("cOdds"), 1.5, 4, 0.01)}${sl("months", t("cMon"), 1, 36, 1)}</div></div>
+   <div class="card">${ch("sliders", t("calcH"))}${sl("bank", t("cBank"), 50, 1000, 10)}${sl("n", t("cN"), 10, 180, 1)}${sl("win", t("cWin"), 30, 90, 0.5)}${sl("odds", t("cOdds"), 1.3, 4, 0.01)}${sl("months", t("cMon"), 1, 36, 1)}</div></div>
    <p class="muted small">${t("formula")}</p>`;
   el.querySelectorAll("input[type=range]").forEach(r => r.addEventListener("input", () => {
     CALC[r.dataset.k] = parseFloat(r.value); $("#v-" + r.dataset.k).textContent = CFMT[r.dataset.k](CALC[r.dataset.k]); calcOut();
@@ -696,7 +741,7 @@ async function enableNotif() {
   }
   refreshAppCards();
 }
-async function testNotif() { try { const r = await navigator.serviceWorker.ready; r.showNotification(t("notPicksT"), { body: t("notPicksB"), icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "gc-test" }); } catch {} }
+async function testNotif() { try { const r = await navigator.serviceWorker.ready; r.showNotification(t("notPicksT"), { body: t("notPicksB"), icon: "icons/icon-192.png", badge: "icons/badge-96.png", tag: "gc-test" }); } catch {} }
 // ob vsakem odprtju: posodobi besedila v SW in preveri, ali so prišli novi podatki
 if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(() => { if (notifState() === "granted") { swMsg({ type: "gc-texts", lang: LANG, texts: { picksT: t("notPicksT"), picksB: t("notPicksB"), setT: t("notSetT"), setB: t("notSetB") } }); swMsg({ type: "gc-check" }); } }).catch(() => {});
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && notifState() === "granted") swMsg({ type: "gc-check" }); });
@@ -849,6 +894,7 @@ function renderHist() {
     <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${fx(conf.odds)}</b><span>${t("avgOdds")}</span></div>
     <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
    </div><p class="small muted">${t("confNote", all.n - conf.n, sgn(all.R - conf.R, 1))}</p></div>
+   ${bandsCard()}
    ${shadowCard}
    <div class="split">
    <div><h3 class="sec">${t("byMarket")}</h3><div class="card"><table><tr><th>${t("mkt")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th><th>ROI</th></tr>
@@ -857,15 +903,50 @@ function renderHist() {
    <div><h3 class="sec">${t("byMonth")}</h3><div class="card"><table><tr><th>${t("month")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th></tr>
     ${Object.entries(byM).sort().reverse().map(([m, a]) => { const s = stat(a); return `<tr><td>${m}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td></tr>`; }).join("")}
    </table></div></div></div>
-   <h3 class="sec">${t("recent")}</h3><div class="card list">
-    ${H.slice(-40).reverse().map(h => `<div class="item ${h.result === "pending" ? "i-op" : h.status === "confirmed" ? "i-pl" : shadowHas(h.id) ? "i-tr" : "i-nq"}"><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
+   <h3 class="sec">${t("recent")}</h3><div id="recentBox">${recentBox()}</div>`;
+}
+
+/* ================================================================== ZADNJI PREDLOGI: obdobja + statistika */
+let recentPer = "week", recentLim = 40;
+const recentItem = h => `<div class="item ${h.result === "pending" ? "i-op" : h.status === "confirmed" ? "i-pl" : shadowHas(h.id) ? "i-tr" : "i-nq"}"><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
       <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "over 1.5" : "over 0.5"} · <span class="mono">@${fx((shadow.find(y => y.pickId === h.id) || {}).odds || h.ref_odds)}</span>${h.score ? ` · <b style="color:var(--${h.result === "won" ? "pos" : h.result === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : ""}</div></div></div>
       ${h.result === "pending" ? `<span class="chip">${t("openTag")}</span>` : h.result === "void" ? `<span class="chip">void</span>` :
         h.status !== "confirmed" && shadowRof(h) !== null ? `<span style="text-align:right"><b class="mono ${shadowRof(h) >= 0 ? "pos" : "neg"}">${sgn(shadowRof(h), 2)}R</b><div><span class="tag trk">${t("observed")}</span></div></span>` :
         h.status !== "confirmed" ? `<span class="chip" title="${t("noQuote")}">${h.result === "won" ? "▲" : "▼"} ${t("noQuote")}</span>` :
-        `<span style="text-align:right"><b class="mono ${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b><div><span class="tag play">● ${t("playedTag")}</span></div></span>`}</div></div>`).join("") || `<p class="muted small">${t("noData")}</p>`}
-   </div>`;
+        `<span style="text-align:right"><b class="mono ${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b><div><span class="tag play">● ${t("playedTag")}</span></div></span>`}</div></div>`;
+function inPeriod(dateStr, per) {
+  if (per === "all") return true;
+  const today = localDate(), d = dateStr;
+  if (per === "today") return d === today;
+  if (per === "month") return d.slice(0, 7) === today.slice(0, 7);
+  if (per === "year") return d.slice(0, 4) === today.slice(0, 4);
+  const n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7));
+  return d >= localDate(mon) && d <= today;
 }
+function recentBox() {
+  const pers = ["today", "week", "month", "year", "all"], key = { today: "perToday", week: "perWeek", month: "perMonth", year: "perYear", all: "perAll" };
+  const L = S.history.filter(h => inPeriod(h.date, recentPer));
+  const done = L.filter(h => h.result === "won" || h.result === "lost"), w = done.filter(h => h.result === "won").length;
+  const rPl = done.filter(h => h.status === "confirmed").reduce((a, h) => a + (h.r || 0), 0);
+  const rTr = done.reduce((a, h) => { const x = h.status !== "confirmed" ? shadowRof(h) : null; return a + (x ?? 0); }, 0);
+  const open = L.filter(h => h.result === "pending").length;
+  const shown = L.slice().reverse().slice(0, recentLim);
+  return `<div class="perTabs" role="tablist">${pers.map(p => `<button class="perTab${p === recentPer ? " on" : ""}" data-per="${p}" role="tab" aria-selected="${p === recentPer}">${t(key[p])}</button>`).join("")}</div>
+    <div class="grid3 perStats"><div class="kpi"><b>${done.length}</b><span>${t("pStav")}</span></div>
+     <div class="kpi"><b>${w} / ${done.length - w}</b><span>W / L</span></div>
+     <div class="kpi"><b>${done.length ? pct(w / done.length, 0) : "—"}</b><span>${t("pHit")}</span></div>
+     <div class="kpi"><b class="${rPl >= 0 ? "pos" : "neg"}">${sgn(rPl, 1)}R</b><span>${t("pR")}</span></div>
+     <div class="kpi"><b class="${rTr >= 0 ? "pos" : "neg"}">${sgn(rTr, 1)}R</b><span>${t("pTrkR")}</span></div>
+     <div class="kpi"><b>${open}</b><span>${t("pOpen")}</span></div></div>
+    <div class="card list">${shown.map(recentItem).join("") || `<p class="muted small">${t("noPer")}</p>`}
+    ${L.length > recentLim ? `<button class="btn ghost sm" data-more style="margin-top:10px">${t("more", L.length - recentLim)}</button>` : ""}</div>`;
+}
+document.addEventListener("click", e => {
+  const pt = e.target.closest("[data-per]"), mo = e.target.closest("[data-more]");
+  if (!pt && !mo) return;
+  if (pt) { recentPer = pt.dataset.per; recentLim = 40; } else recentLim += 40;
+  const box = document.getElementById("recentBox"); if (box) box.innerHTML = recentBox();
+});
 
 /* ================================================================== OZADJE: vgravirane sveče */
 function drawCandles() {
@@ -889,7 +970,6 @@ const THEMES = {
   mat: { bg: "#0B0B0B", a: "#1E7A3E", b: "#0B3D1F", c: "#2FBF5B" },
   titan: { bg: "#111214", a: "#FF7A1A", b: "#3A3D42", c: "#E6E6E6" },
   graphite: { bg: "#0C0D0F", a: "#E6EAF0", b: "#8E99A8", c: "#D9C08A" },
-  terminal: { bg: "#05080D", a: "#1FD19B", b: "#0EA5E9", c: "#F0B429" },
 };
 function applyUI() {
   if (!THEMES[UI.theme]) UI.theme = "mat";
@@ -1099,7 +1179,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.3.0";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
@@ -1107,7 +1187,7 @@ const LT = {
     open: "Odpri aplikacijo", demo: "Poglej demo", s1: "rezultat modela", s2: "zadetkov", s3: "cena", s4: "stav na dan",
     howK: "Kako deluje", howH: "Od tekme do stave v treh korakih",
     h1t: "Model izračuna verjetnost", h1p: "Poissonov model iz forme ekip, napada in obrambe izračuna pričakovane gole in jih primerja s pričakovanjem trga.",
-    h2t: "Najde podcenjeno kvoto", h2p: "Stava pride v izbor le, če je kvota vsaj 5 % nad pošteno in najmanj 1,50. Varnostni filter izloči sumljive tekme.",
+    h2t: "Najde podcenjeno kvoto", h2p: "Stava pride v izbor le, če je kvota stavnice višja od poštene. Varnostni filter izloči sumljive tekme.",
     h3t: "Ti odigraš 1R", h3p: "Vsaka stava je 1 % bankrolla. 1. v mesecu se vložek preračuna – dobiček se obrestuje, izguba samodejno zmanjša tveganje.",
     fK: "Zakaj GoalCompound", fH: "Zgrajeno za disciplino, ne za srečo",
     f: [["Statistični model", "Poisson + časovno uteževanje forme + primerjava s trgom."], ["Samo single stave", "Brez kombinacij. Največ 6 na dan, pogosto tudi 0."],
@@ -1125,7 +1205,7 @@ const LT = {
     open: "Open the app", demo: "See the demo", s1: "model result", s2: "hit rate", s3: "price", s4: "bets a day",
     howK: "How it works", howH: "From fixture to bet in three steps",
     h1t: "The model prices the match", h1p: "A Poisson model turns team form, attack and defence into expected goals and checks them against the market.",
-    h2t: "It finds underpriced odds", h2p: "A bet makes the cut only if the odds are at least 5% above fair and at least 1.50. A safety filter drops suspicious matches.",
+    h2t: "It finds underpriced odds", h2p: "A bet makes the cut only if the bookmaker pays more than the fair odds. A safety filter drops suspicious matches.",
     h3t: "You play 1R", h3p: "Every bet is 1% of the bankroll. On the 1st of each month the stake is recalculated – profit compounds, losses shrink risk automatically.",
     fK: "Why GoalCompound", fH: "Built for discipline, not luck",
     f: [["Statistical model", "Poisson + time-weighted form + market comparison."], ["Singles only", "No accumulators. At most 6 a day, often 0."],
@@ -1371,7 +1451,8 @@ async function loadData() {
   try {
     if (UI.src === "demo") {
       const D = window.GC_DATA || await getJSON("data/demo.json");
-      S.picks = demoShift(JSON.parse(JSON.stringify(D.picks))); S.history = D.history; S.meta = D.meta || {};
+      S.picks = demoShift(JSON.parse(JSON.stringify(D.picks))); S.history = D.history; S.meta = JSON.parse(JSON.stringify(D.meta || {}));
+      if (S.meta.last_update) S.meta.last_update.at = localDate() + "T08:07:31";
     } else {
       const [p, h, m] = await Promise.all([getJSON(LIVE_BASE + "data/daily_picks.json"), getJSON(LIVE_BASE + "data/history.json"), getJSON(LIVE_BASE + "data/meta.json").catch(() => ({}))]);
       S.picks = p; S.history = h; S.meta = m;

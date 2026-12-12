@@ -68,11 +68,17 @@ def main():
     now = datetime.now(tz)
     extra = [] if a.offline else results_from_scores(
         history, results, today, lambda sp: odds_api_scores(sp, credits), sport_key, now)
+    pending_before = {h["id"] for h in history if h.get("result") == "pending"}
     n_settled = settle(history, results + extra, today)
+    newly = [h for h in history if h["id"] in pending_before and h.get("result") != "pending"]
+    trigger = os.environ.get("GC_TRIGGER", "manual")
 
     if a.mode == "settle":                           # večerni zagon: samo označi končane tekme
         jsave("history.json", history)
         meta.update(last_run=now.isoformat(timespec="seconds"), settled_last_run=n_settled)
+        prev = jload("daily_picks.json", {})
+        meta["last_update"] = update_block(now, "settle", trigger, prev.get("candidates"), len(prev.get("picks") or []),
+                                           newly, history)
         jsave("meta.json", meta)
         print(f"{today}: način settle, obračunano {n_settled}, krediti {meta.get('odds_api_remaining')}")
         return
@@ -120,9 +126,8 @@ def main():
     status = "stale_data" if stale else ("ok" if picks else "no_picks")
     jsave("daily_picks.json", dict(
         date=today.isoformat(), generated_at=datetime.now(tz).isoformat(timespec="seconds"),
-        model_version=MODEL_VERSION, status=status, rules=dict(min_odds=C.MIN_ODDS, max_picks=C.MAX_PICKS_PER_DAY,
-                                                                min_edge=C.MIN_EDGE),
-        scanned=len(fixtures), candidates=len(cands), picks=picks, excluded=excluded[:30],
+        model_version=MODEL_VERSION, status=status, rules=dict(min_odds=C.MIN_ODDS, max_picks=C.MAX_PICKS_PER_DAY),
+        scanned=len(fixtures), candidates=len(cands), picks=picks,
         last_results_date=str(last_result) if last_result else None,
         next_date=str(next_date) if next_date else None,
         credits_remaining=meta.get("odds_api_remaining")))
@@ -134,9 +139,20 @@ def main():
                             "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
     jsave("history.json", history)
     meta.update(last_run=datetime.now(tz).isoformat(timespec="seconds"), settled_last_run=n_settled)
+    meta["last_update"] = update_block(datetime.now(tz), "picks", trigger, len(cands), len(picks), newly, history)
     jsave("meta.json", meta)
     print(f"{today}: tekem {len(fixtures)}, kandidatov {len(cands)}, predlogov {len(picks)}, "
           f"obračunano {n_settled}, status {status}, krediti {meta.get('odds_api_remaining')}")
+
+
+def update_block(now, mode, trigger, candidates, picks, newly, history):
+    """Povzetek zadnjega zagona za banner v aplikaciji."""
+    cnt = lambda r: sum(1 for h in newly if h.get("result") == r)
+    return dict(at=now.isoformat(timespec="seconds"), mode=mode,
+                trigger="auto" if trigger == "schedule" else "manual",
+                candidates=candidates, picks=picks, settled=len(newly),
+                won=cnt("won"), lost=cnt("lost"), void=cnt("void"),
+                open=sum(1 for h in history if h.get("result") == "pending"))
 
 
 def jload_offline(d, name):

@@ -3,6 +3,7 @@ name: dailypicks
 on:
   schedule:
     # Ura je UTC (pozimi +1 h, poleti +2 h po slovenskem času).
+    - cron: "3 4 * * *"     # 05:03  TEST samodejnega zagona: samo obračun (settle), brez iskanja predlogov
     - cron: "7 7 * * *"     # 08:07  nočni rezultati + novi predlogi za naslednjih 24 h
     - cron: "5 10 * * *"    # 11:05  rezerva: samo če predlogov za danes še ni
     - cron: "7 22 * * *"    # 23:07  obračun večernih tekem
@@ -49,11 +50,12 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GC_EXTRA: ${{ vars.GC_EXTRA || 'USA' }}
           GC_UEFA: ${{ vars.GC_UEFA || 'UCL,UEL,UECL' }}
+          GC_TRIGGER: ${{ github.event_name }}
         run: |
           SCHED="${{ github.event.schedule }}"
           MODE="${{ github.event.inputs.mode || 'picks' }}"
           case "$SCHED" in
-            "7 22 * * *") MODE="settle" ;;
+            "7 22 * * *"|"3 4 * * *") MODE="settle" ;;
           esac
           # Rezervni jutranji zagon: preskoči, če so današnji predlogi že narejeni (varuje kredite).
           if [ "$SCHED" = "5 10 * * *" ]; then

@@ -1,5 +1,5 @@
 /* Service worker: lupina iz predpomnilnika (deluje brez povezave), podatki vedno najprej iz omrežja. */
-const SHELL = "gc-shell-v29";
+const SHELL = "gc-shell-v30";
 const FILES = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/badge-96.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

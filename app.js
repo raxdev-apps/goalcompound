@@ -1195,7 +1195,7 @@ const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
     lead: "GoalCompound vsak dan s statističnim modelom izbere 0–6 stav na gole z merljivo prednostjo. Fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.",
-    open: "Odpri aplikacijo", demo: "Poglej demo", s1: "rezultat modela", s2: "zadetkov", s3: "cena", s4: "stav na dan",
+    open: "Vstopi v GoalCompound", demo: "Poglej demo", s1: "rezultat modela", s2: "zadetkov", s3: "cena", s4: "stav na dan",
     howK: "Kako deluje", howH: "Od tekme do stave v treh korakih",
     h1t: "Model izračuna verjetnost", h1p: "Poissonov model iz forme ekip, napada in obrambe izračuna pričakovane gole in jih primerja s pričakovanjem trga.",
     h2t: "Najde podcenjeno kvoto", h2p: "Stava pride v izbor le, če je kvota stavnice višja od poštene. Varnostni filter izloči sumljive tekme.",
@@ -1213,7 +1213,7 @@ const LT = {
   en: {
     badge: "100% free · no sign-up", h1a: "Football as an", h1b: "investment.",
     lead: "Every day GoalCompound's statistical model picks 0–6 goal bets with a measurable edge. A fixed 1R stake, a monthly rebalance and a public record of every pick.",
-    open: "Open the app", demo: "See the demo", s1: "model result", s2: "hit rate", s3: "price", s4: "bets a day",
+    open: "Enter GoalCompound", demo: "See the demo", s1: "model result", s2: "hit rate", s3: "price", s4: "bets a day",
     howK: "How it works", howH: "From fixture to bet in three steps",
     h1t: "The model prices the match", h1p: "A Poisson model turns team form, attack and defence into expected goals and checks them against the market.",
     h2t: "It finds underpriced odds", h2p: "A bet makes the cut only if the bookmaker pays more than the fair odds. A safety filter drops suspicious matches.",

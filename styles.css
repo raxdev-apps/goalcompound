@@ -601,3 +601,9 @@ details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::
 .rcDet{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.08));font-size:13px}
 .rcDet>div{display:flex;justify-content:space-between;gap:8px}.rcDet span{color:var(--muted,#8b97a8)}
 
+
+.upd[data-news]{cursor:pointer;display:flex;align-items:center;gap:10px}.upd[data-news]>div{flex:1}
+.upd-go{width:18px;height:18px;color:var(--mut);flex:none}.upd-go svg{width:100%;height:100%}
+.nitem{margin-bottom:10px}.nres-l{margin-top:8px;display:grid;gap:6px}
+.nres{display:grid;grid-template-columns:20px 1fr auto;gap:8px;font-size:14px;align-items:center}
+.nres.won span:first-child,.nres.won b{color:var(--pos)}.nres.lost span:first-child,.nres.lost b{color:var(--neg)}

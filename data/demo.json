@@ -1645,7 +1645,70 @@
    "won": 2,
    "lost": 1,
    "void": 0,
-   "open": 4
-  }
+   "open": 4,
+   "results": [
+    {
+     "home": "Leicester",
+     "away": "Sheffield Wed.",
+     "team": "Sheffield Wed.",
+     "result": "lost",
+     "r": -1.0,
+     "score": "1-0"
+    },
+    {
+     "home": "Lyon",
+     "away": "Union SG",
+     "team": "Union SG",
+     "result": "won",
+     "r": 0.38,
+     "score": "2-1"
+    }
+   ]
+  },
+  "update_log": [
+   {
+    "at": "2026-12-12T08:07:31+01:00",
+    "mode": "picks",
+    "trigger": "auto",
+    "candidates": 10,
+    "picks": 4,
+    "settled": 3,
+    "won": 2,
+    "lost": 1,
+    "void": 0,
+    "open": 4,
+    "results": [
+     {
+      "home": "Leicester",
+      "away": "Sheffield Wed.",
+      "team": "Sheffield Wed.",
+      "result": "lost",
+      "r": -1.0,
+      "score": "1-0"
+     },
+     {
+      "home": "Lyon",
+      "away": "Union SG",
+      "team": "Union SG",
+      "result": "won",
+      "r": 0.38,
+      "score": "2-1"
+     }
+    ]
+   },
+   {
+    "at": "2026-12-12T23:11:20",
+    "mode": "settle",
+    "trigger": "auto",
+    "candidates": 10,
+    "picks": 4,
+    "settled": 0,
+    "won": 0,
+    "lost": 0,
+    "void": 0,
+    "open": 4,
+    "results": []
+   }
+  ]
  }
 }

@@ -78,8 +78,8 @@ def main():
         jsave("history.json", history)
         meta.update(last_run=now.isoformat(timespec="seconds"), settled_last_run=n_settled)
         prev = jload("daily_picks.json", {})
-        meta["last_update"] = update_block(now, "settle", trigger, prev.get("candidates"), len(prev.get("picks") or []),
-                                           newly, history)
+        log_update(meta, update_block(now, "settle", trigger, prev.get("candidates"), len(prev.get("picks") or []),
+                                      newly, history))
         jsave("meta.json", meta)
         print(f"{today}: način settle, obračunano {n_settled}, krediti {meta.get('odds_api_remaining')}")
         return
@@ -140,7 +140,7 @@ def main():
                             "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
     jsave("history.json", history)
     meta.update(last_run=datetime.now(tz).isoformat(timespec="seconds"), settled_last_run=n_settled)
-    meta["last_update"] = update_block(datetime.now(tz), "picks", trigger, len(cands), len(picks), newly, history)
+    log_update(meta, update_block(datetime.now(tz), "picks", trigger, len(cands), len(picks), newly, history))
     jsave("meta.json", meta)
     print(f"{today}: tekem {len(fixtures)}, kandidatov {len(cands)}, predlogov {len(picks)}, "
           f"obračunano {n_settled}, status {status}, krediti {meta.get('odds_api_remaining')}")
@@ -153,7 +153,15 @@ def update_block(now, mode, trigger, candidates, picks, newly, history):
                 trigger="auto" if trigger == "schedule" else "manual",
                 candidates=candidates, picks=picks, settled=len(newly),
                 won=cnt("won"), lost=cnt("lost"), void=cnt("void"),
-                open=sum(1 for h in history if h.get("result") == "pending"))
+                open=sum(1 for h in history if h.get("result") == "pending"),
+                results=[dict(home=h.get("home"), away=h.get("away"), team=h.get("team"), result=h.get("result"),
+                              r=h.get("r"), score=h.get("score")) for h in newly])
+
+
+def log_update(meta, block):
+    """last_update = zadnji zagon; update_log = zadnjih 40 zagonov za stran Novosti."""
+    meta["last_update"] = block
+    meta["update_log"] = ([block] + (meta.get("update_log") or []))[:40]
 
 
 def jload_offline(d, name):

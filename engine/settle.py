@@ -1,5 +1,6 @@
 """Obračun končanih tekem v history.json (R po referenčni kvoti)."""
 from datetime import date, datetime, timedelta
+from . import config as C
 from .sources import norm_team
 
 VOID_AFTER_DAYS = 7   # football-data.co.uk nižje lige včasih osveži šele po nekaj dneh
@@ -59,7 +60,8 @@ def results_from_scores(history, results, today, fetch_scores, sport_of, now, ma
         except Exception:
             continue
     extra = []
-    for sport, picks in todo.items():
+    free = lambda lg: lg in C.MAIN_DIVS      # football-data jih osveži sam (brezplačno)
+    for sport, picks in sorted(todo.items(), key=lambda kv: all(free(h["league"]) for h in kv[1])):
         evs = fetch_scores(sport) or []
         for h in picks:
             for ev in evs:

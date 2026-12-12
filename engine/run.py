@@ -60,6 +60,7 @@ def main():
     if meta.get("credits_month") != month:            # krediti se ponastavijo 1. v mesecu
         meta.update(credits_month=month, odds_api_remaining=None)
     credits = Credits(meta)
+    credits.start_day(today)
 
     results = load_results(today, a.offline)
     history = jload("history.json", [])

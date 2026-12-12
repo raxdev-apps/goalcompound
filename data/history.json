@@ -280,9 +280,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.46
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.46,
+  "score": "0-2"
  },
  {
   "id": "2026-12-12_E0_Ipswich_Newcastle_UD05_H",
@@ -319,9 +320,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.44
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.44,
+  "score": "0-3"
  },
  {
   "id": "2026-12-12_E0_ManCity_Chelsea_UD05_A",
@@ -436,9 +438,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "La Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.38
+  "result": "won",
+  "r": 0.38,
+  "ref_odds": 1.38,
+  "score": "3-3"
  },
  {
   "id": "2026-12-12_SP1_Betis_Santander_TO15_H",

@@ -78,7 +78,7 @@ const T = {
       "<b>Rezultati se obračunajo sami.</b> Konec meseca v zavihku Zgodovina poglej kartico »Spremljane stave«: tako vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto."],
     playedTag: "Igrano", observe: "Samo spremljaj (ne igram)", observed: "Spremljano ✓", observeHint: "Zabeleži kvoto in sledi rezultatu brez stave – za statistiko predlogov, kjer kvota ni dosegla zahtevane.", shadowH: "Spremljane stave (brez denarja)", shadowS: "Predlogi, ki si jih vpisal s svojo kvoto, pa jih nisi igral. Obračunajo se po tvoji kvoti, 1R na stavo – tako po mesecu vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto.", shadowBelow: "pod zahtevano kvoto", shadowMeet: "ustreznih (bi igral)", shadowMeetR: "R ustreznih", wouldPlay: "bi bilo igrano", detOdds: "Kvota ob stavi", detEdge: "Prednost", detReq: "Zahtevana kvota", detVerdict: "Ocena", detOk: "ustrezala", detNo: "ni ustrezala", detNoOdds: r => `Kvota ni bila vpisana. Zahtevana kvota: ${r}.`, shadowBelowR: "R teh stav", shadowReq: "zahtevana", myOdds: o => `kvota ≥ ${o}`, why: "Zakaj ta predlog?",
     whyTO: (t, l, p) => `Za dobitek mora <b>${t}</b> doseči vsaj 2 gola. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
-    whyUD: (t, l, p) => `<b>${t}</b> je avtsajder in mora zadeti vsaj enkrat. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
+    whyUD: (t, l, p) => `<b>${t}</b> mora zadeti vsaj enkrat. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
     whyMix: (m, k) => `Ocena združuje model (${m}) in pričakovanje trga${k}.`,
     formTO: s => `Na zadnjih tekmah na tem prizorišču je dala 2+ gola v ${s} tekem, nasprotnikova obramba ni nadpovprečno zaprta.`,
     formUD: s => `Zadela je na ${s} zadnjih tekem, favorit pa pogosto prejema gole.`,
@@ -167,7 +167,7 @@ const T = {
       "<b>Results settle automatically.</b> At the end of the month open History and read the \"Tracked bets\" card to see what bets below the required odds would have returned."],
     playedTag: "Played", observe: "Track only (don't play)", observed: "Tracked ✓", observeHint: "Records your odds and follows the result without a bet – for stats on picks where the price fell short of the required odds.", shadowH: "Tracked bets (no money)", shadowS: "Picks you entered with your own odds but didn't play. Settled at your odds, 1R per bet – so after a month you see what bets below the required odds would have returned.", shadowBelow: "below required odds", shadowMeet: "qualifying (would play)", shadowMeetR: "R of qualifying", wouldPlay: "would be played", detOdds: "Odds at bet", detEdge: "Edge", detReq: "Required odds", detVerdict: "Verdict", detOk: "qualified", detNo: "did not qualify", detNoOdds: r => `No odds entered. Required odds: ${r}.`, shadowBelowR: "R of those", shadowReq: "required", myOdds: o => `odds ≥ ${o}`, why: "Why this pick?",
     whyTO: (t, l, p) => `<b>${t}</b> must score at least 2 goals. With ${l} expected goals this happens in about ${p}% of matches.`,
-    whyUD: (t, l, p) => `<b>${t}</b> is the underdog and must score at least once. With ${l} expected goals this happens in about ${p}% of matches.`,
+    whyUD: (t, l, p) => `<b>${t}</b> must score at least once. With ${l} expected goals this happens in about ${p}% of matches.`,
     whyMix: (m, k) => `The estimate blends the model (${m}) with the market's expectation${k}.`,
     formTO: s => `In recent matches at this venue they scored 2+ in ${s} of games, and the opponent's defence isn't above average.`,
     formUD: s => `They scored in ${s} of recent matches, and the favourite often concedes.`,
@@ -319,7 +319,7 @@ function addShadow(p, odds) {
     if (bank) {
       if (!bank.bets.some(b => b.pickId === LY)) {
         const d = "2026-12-10", mk = d.slice(0, 7), u = bank.months[mk]?.unitEur ?? round2((bank.startEur + bank.bets.reduce((a, x) => a + (x.pl ?? 0), 0)) * 0.01);
-        bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), pickId: LY, date: d, label: "Lyon – Union Saint-Gilloise", sel: "Union Saint-Gilloise · Underdog Team Over 0.5", market: "UD05", p: 0.7625, odds: 1.38, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
+        bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), pickId: LY, date: d, label: "Lyon – Union Saint-Gilloise", sel: "Union Saint-Gilloise · Team Over 0.5", market: "UD05", p: 0.7625, odds: 1.38, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
         saveBank(bank);
       }
       localStorage.setItem("gc.seed.20261212", "1");
@@ -375,7 +375,8 @@ function autoSettle() {
 const isDemo = () => UI.src === "demo";
 const demoStrip = () => `<div class="srcbar${isDemo() ? " demo" : ""}"><div class="seg two"><button data-src="live" class="${isDemo() ? "" : "on"}"><i></i>LIVE</button><button data-src="demo" class="${isDemo() ? "on" : ""}">DEMO</button></div>
   <span>${isDemo() ? t("demoTxt") : S.liveErr ? t("liveErrS") : t("liveTxt")}</span></div>`;
-const mkName = m => (m === "TO15" ? "Team Over 1.5" : "Underdog Over 0.5");
+const noUD = s => String(s ?? "").replace(/Underdog\s*/gi, "");
+const mkName = m => (m === "TO15" ? "Team Over 1.5" : "Team Over 0.5");
 const initials = n => { const w = String(n).replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)).toUpperCase(); };
 const hue = n => [...String(n)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
 /* Izmišljeni grbi: ščit z monogramom v barvah kluba (znani klubi iz tabele, ostali iz imena) */
@@ -887,7 +888,7 @@ function betRow(b) {
   const right = b.status === "pending"
     ? `<span style="display:flex;gap:6px;flex-shrink:0"><button class="btn sm" data-st="won">✓</button><button class="btn ghost sm" data-st="lost">✗</button><button class="btn ghost sm" data-st="void">0</button></span>`
     : `<b class="mono ${r >= 0 ? "pos" : "neg"}">${sgn(r, 2)}R</b>`;
-  return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(b.sel)} · <span class="mono">${ox(b.odds)}</span> · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div>
+  return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(noUD(b.sel))} · <span class="mono">${ox(b.odds)}</span> · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div>
     <div class="inline small"><span class="muted">${t("closing")}</span><input style="max-width:110px;padding:6px;height:38px" inputmode="decimal" value="${b.closing ?? ""}" placeholder="—">
     ${b.closing > 1 ? `<span class="mono ${b.odds / b.closing - 1 >= 0 ? "pos" : "neg"}">${sgn((b.odds / b.closing - 1) * 100, 1)}%</span>` : ""}</div></div>`;
 }
@@ -924,7 +925,7 @@ function renderHist() {
      <div class="kpi"><b>${shBelow.length}</b><span>${t("shadowBelow")}</span></div>
      <div class="kpi"><b class="${shBelowR >= 0 ? "pos" : "neg"}">${sgn(shBelowR, 1)}R</b><span>${t("shadowBelowR")}</span></div></div>
     <div class="list" style="margin-top:10px">${sh.slice().reverse().slice(0, 40).map(o => `<div class="item"><div class="row"><div><b>${esc(o.x.label)}</b>
-      <div class="small muted">${esc(o.x.sel)} · <span class="mono">@${ox(o.x.odds)}</span> · ${t("shadowReq")} ${ox(reqOf(o))}${meets(o) ? " · " + t("wouldPlay") : ""}${o.h.score ? " · " + esc(o.h.score) : ""}</div></div>
+      <div class="small muted">${esc(noUD(o.x.sel))} · <span class="mono">@${ox(o.x.odds)}</span> · ${t("shadowReq")} ${ox(reqOf(o))}${meets(o) ? " · " + t("wouldPlay") : ""}${o.h.score ? " · " + esc(o.h.score) : ""}</div></div>
       ${o.h.result === "won" || o.h.result === "lost" ? `<b class="mono ${shR(o) >= 0 ? "pos" : "neg"}">${sgn(shR(o), 2)}R</b>` : `<span class="chip">${t("openTag")}</span>`}</div></div>`).join("")}</div></div>` : "";
   el.innerHTML = `${demoStrip()}<h2>${t("histH")}</h2><p class="sub">${t("histS")}</p>${helpBox("hist")}
    <div class="card act"><div class="big-result"><div><div class="lbl">${t("totalModel")}</div><b class="bigN num ${conf.R >= 0 ? "pos" : "neg"}">${sgn(conf.R, 1)}R</b></div><span class="chip">${conf.n} ${t("bets")}</span></div>

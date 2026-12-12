@@ -7,6 +7,7 @@ Stopnja 1 (0 kreditov): football-data.co.uk – rezultati (forma, golovi) + fixt
 Stopnja 2 (1 kredit/tekmo): The Odds API /events/{id}/odds?markets=team_totals
           SAMO za kandidate, ki so prestali statistične pogoje.
 """
+import calendar
 import csv, io, json, os, time, unicodedata, re
 import urllib.request, urllib.parse
 from datetime import datetime, date, timedelta
@@ -283,22 +284,42 @@ def _avg_featured(ev):
 
 # ------------------------------------------------------------------ The Odds API
 class Credits:
-    """Sledenje porabi brezplačnih kreditov (500/mesec)."""
+    """Sledenje porabi kreditov (500/mesec) z dnevnim proračunom."""
     def __init__(self, state):
         self.state = state  # dict iz data/meta.json
 
-    def can_spend(self, n=1):
+    def start_day(self, today):
+        """Dnevni proračun = (stanje - rezerva) / preostali dnevi v mesecu."""
+        cb = self.state.get("cb") or {}
+        if cb.get("d") == today.isoformat():
+            return
         rem = self.state.get("odds_api_remaining")
-        return bool(C.ODDS_API_KEY) and (rem is None or rem - n >= C.CREDIT_RESERVE)
+        rem = 500 if rem is None else rem
+        left = calendar.monthrange(today.year, today.month)[1] - today.day + 1
+        self.state["cb"] = dict(d=today.isoformat(), b=max(0, int((rem - C.CREDIT_RESERVE) / left)), p=0, s=0)
 
-    def update(self, headers):
+    def can_spend(self, n=1, kind=None):
+        rem = self.state.get("odds_api_remaining")
+        if not C.ODDS_API_KEY or (rem is not None and rem - n < C.CREDIT_RESERVE):
+            return False
+        cb = self.state.get("cb")
+        if kind and cb and cb.get("d"):
+            share = C.CREDIT_SHARE.get(kind, 1.0)
+            return cb.get(kind[0], 0) + n <= cb["b"] * share
+        return True
+
+    def update(self, headers, kind=None):
         if "x-requests-remaining" in headers:
+            old = self.state.get("odds_api_remaining")
             self.state["odds_api_remaining"] = int(float(headers["x-requests-remaining"]))
             self.state["odds_api_used"] = int(float(headers.get("x-requests-used", 0)))
+            cb = self.state.get("cb")
+            if kind and cb and old is not None and self.state["odds_api_remaining"] < old:
+                cb[kind[0]] = cb.get(kind[0], 0) + (old - self.state["odds_api_remaining"])
 
 
-def _odds_api(path, params, credits, cost):
-    if credits is None or not credits.can_spend(cost):
+def _odds_api(path, params, credits, cost, kind="picks"):
+    if credits is None or not credits.can_spend(cost, kind):
         return None
     q = urllib.parse.urlencode({**params, "apiKey": C.ODDS_API_KEY})
     h = {}
@@ -307,7 +328,7 @@ def _odds_api(path, params, credits, cost):
     except Exception as e:
         print(f"[odds-api] {path}: {e}")
         return None
-    credits.update(h)
+    credits.update(h, kind)
     return json.loads(body)
 
 
@@ -331,7 +352,7 @@ def odds_api_events(sport, credits):
 def odds_api_scores(sport, credits, days_from=3):
     """Končni rezultati zadnjih dni (2 kredita na tekmovanje) – za obračun pokalov
     in rezervo, ko football-data.co.uk še ni osvežen."""
-    data = _odds_api(f"/sports/{sport}/scores", dict(daysFrom=days_from, dateFormat="iso"), credits, 2)
+    data = _odds_api(f"/sports/{sport}/scores", dict(daysFrom=days_from, dateFormat="iso"), credits, 2, "settle")
     out = []
     for ev in data or []:
         if not ev.get("completed") or not ev.get("scores"):

@@ -82,10 +82,11 @@ FOCUS_LEAGUES = {"N1", "D1", "SP1", "E0", "USA"}               # napadalne lige:
 ODDS_API = "https://api.the-odds-api.com/v4"
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
 ODDS_REGIONS = "eu"
-MAX_TEAM_TOTAL_LOOKUPS = 12      # največ poizvedb team_totals na dan, skupaj čez vse zagone (≈ 240 kreditov/mesec)
+MAX_TEAM_TOTAL_LOOKUPS = 8       # največ poizvedb team_totals na dan, skupaj čez vse zagone (≈ 240 kreditov/mesec)
 FALLBACK_ODDS_API = os.environ.get("GC_FALLBACK", "1") != "0"   # razpored iz Odds API za lige, ki jih football-data nima
 MAX_FALLBACK_LEAGUES = 6         # največ lig na zagon (2 kredita na ligo) – prednost imajo FOCUS_LEAGUES
 CREDIT_RESERVE = 40              # pod to mejo ne porabimo več kreditov
+CREDIT_SHARE = {"picks": 0.65, "settle": 0.35}   # delež dnevnega proračuna: kvote/razpored proti obračunu
 
 TZ = "Europe/Ljubljana"
 CACHE_DIR = os.environ.get("GC_CACHE", ".cache")

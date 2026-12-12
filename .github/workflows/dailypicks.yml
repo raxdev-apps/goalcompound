@@ -2,8 +2,10 @@ name: dailypicks
 
 on:
   schedule:
-    - cron: "7 7 * * *"
-    - cron: "7 22 * * *"
+    # Ura je UTC (pozimi +1 h, poleti +2 h po slovenskem času).
+    - cron: "7 7 * * *"     # 08:07  nočni rezultati + novi predlogi za naslednjih 24 h
+    - cron: "5 10 * * *"    # 11:05  rezerva: samo če predlogov za danes še ni
+    - cron: "7 22 * * *"    # 23:07  obračun večernih tekem
   workflow_dispatch:
     inputs:
       date:
@@ -48,8 +50,18 @@ jobs:
           GC_EXTRA: ${{ vars.GC_EXTRA || 'USA' }}
           GC_UEFA: ${{ vars.GC_UEFA || 'UCL,UEL,UECL' }}
         run: |
+          SCHED="${{ github.event.schedule }}"
           MODE="${{ github.event.inputs.mode || 'picks' }}"
-          if [ "${{ github.event.schedule }}" = "7 22 * * *" ]; then MODE="settle"; fi
+          case "$SCHED" in
+            "7 22 * * *") MODE="settle" ;;
+          esac
+          # Rezervni jutranji zagon: preskoči, če so današnji predlogi že narejeni (varuje kredite).
+          if [ "$SCHED" = "5 10 * * *" ]; then
+            TODAY=$(TZ=Europe/Ljubljana date +%F)
+            DONE=$(python -c "import json;d=json.load(open('data/daily_picks.json'));print(d.get('date')=='$TODAY' and str(d.get('generated_at','')).startswith('$TODAY'))" 2>/dev/null || echo False)
+            if [ "$DONE" = "True" ]; then echo "Predlogi za $TODAY že obstajajo – rezervni zagon preskočen."; exit 0; fi
+            echo "Jutranji zagon manjka – rezervni zagon naredi predloge za $TODAY."
+          fi
           if [ -n "${{ github.event.inputs.date }}" ]; then
             python -m engine.run --mode "$MODE" --date "${{ github.event.inputs.date }}"
           else

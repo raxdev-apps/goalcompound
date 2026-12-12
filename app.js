@@ -327,6 +327,19 @@ function addShadow(p, odds) {
     }   // brez banke se Lyon doda ob prvem zagonu po njeni vzpostavitvi
   } catch (e) { console.warn(e); }
 })();
+/* Enkratno: AC Milan – Sunderland (kvota 1,99) je bil igran → v banko (1R). */
+(function seedMilan() {
+  try {
+    if (localStorage.getItem("gc.seed.milan") || !bank) return;
+    const MI = "2026-12-10_UEL_ACMilan_Sunderland_TO15_H";
+    if (!bank.bets.some(b => b.pickId === MI)) {
+      const d = "2026-12-10", mk = d.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);
+      bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), pickId: MI, date: d, label: "AC Milan – Sunderland", sel: "AC Milan · Team Over 1.5", market: "TO15", p: 0.5482, odds: 1.99, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
+      saveBank(bank);
+    }
+    localStorage.setItem("gc.seed.milan", "1");
+  } catch (e) { console.warn(e); }
+})();
 function saveBank(b) { try { localStorage.setItem(LS_KEY, JSON.stringify(b)); } catch (e) { console.warn(e); } }
 const balance = (b = bank) => b.startEur + b.bets.reduce((s, x) => s + (x.pl ?? 0), 0);
 /* Mesečni rebalans: ob prvem odprtju v novem mesecu 1R = 1 % skupnega bankrolla. */

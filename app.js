@@ -926,7 +926,7 @@ function renderHist() {
      <div class="kpi"><b class="${shPlayR >= 0 ? "pos" : "neg"}">${sgn(shPlayR, 1)}R</b><span>${t("shadowMeetR")}</span></div>
      <div class="kpi"><b>${shBelow.length}</b><span>${t("shadowBelow")}</span></div>
      <div class="kpi"><b class="${shBelowR >= 0 ? "pos" : "neg"}">${sgn(shBelowR, 1)}R</b><span>${t("shadowBelowR")}</span></div></div>
-    <div class="list" style="margin-top:10px">${sh.slice().reverse().slice(0, 40).map(o => `<div class="item"><div class="row"><div><b>${esc(o.x.label)}</b>
+    <div class="list" style="margin-top:10px">${sh.slice().sort((a, b) => String(b.h.kickoff || b.h.date).localeCompare(String(a.h.kickoff || a.h.date))).slice(0, 40).map(o => `<div class="item"><div class="row"><div><b>${esc(o.x.label)}</b>
       <div class="small muted">${esc(noUD(o.x.sel))} · <span class="mono">@${ox(o.x.odds)}</span> · ${t("shadowReq")} ${ox(reqOf(o))}${meets(o) ? " · " + t("wouldPlay") : ""}${o.h.score ? " · " + esc(o.h.score) : ""}</div></div>
       ${o.h.result === "won" || o.h.result === "lost" ? `<b class="mono ${shR(o) >= 0 ? "pos" : "neg"}">${sgn(shR(o), 2)}R</b>` : `<span class="chip">${t("openTag")}</span>`}</div></div>`).join("")}</div></div>` : "";
   el.innerHTML = `${demoStrip()}<h2>${t("histH")}</h2><p class="sub">${t("histS")}</p>${helpBox("hist")}

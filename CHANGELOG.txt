@@ -6,6 +6,7 @@ GoalCompound v1.3.0  (12. 12. 2026)
 - Glava: odstranjen napis z verzijo modela, utripajoča pika ostane.
 - Obvestila: prava ikona GoalCompound namesto kvadratka.
 - Krajša besedila v pomoči in vodiču.
+- Urnik zagonov: obračun ob 18:06 in 23:11, iskanje predlogov ob 08:08 (rezerva 11:05).
 - Odstranjen dizajn Terminal; ostanejo Mat črna, Titan in Grafit (shranjen Terminal se vrne na Mat črno).
 - Zadnji predlogi: zavihki Danes / Ta teden / Ta mesec / Letos / Vsi s statistiko obdobja.
 

@@ -66,7 +66,7 @@ def main():
     if meta.pop("demo", False) and not a.offline:      # prvi pravi zagon: zavrži DEMO zgodovino
         history = []
     now = datetime.now(tz)
-    extra = [] if a.offline else results_from_scores(
+    extra = [] if (a.offline or os.environ.get("GC_NO_API") == "1") else results_from_scores(
         history, results, today, lambda sp: odds_api_scores(sp, credits), sport_key, now)
     pending_before = {h["id"] for h in history if h.get("result") == "pending"}
     n_settled = settle(history, results + extra, today)

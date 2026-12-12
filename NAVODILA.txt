@@ -20,21 +20,23 @@ KORAK 2 – Preveri, da so zagoni vključeni
   Zavihek Actions. Če piše "Workflows aren't being run on this repository" ali je
   kakšen zeleni gumb "Enable", klikni nanj.
 
-KORAK 3 – Jutri zjutraj (nedelja 13. 12.)
-  Okoli 05:03–05:30 po našem času se mora v Actions pojaviti zagon "dailypicks"
-  z oznako "schedule" (ne "workflow_dispatch"). Zraven mora nastati commit
-  "picks: 2026-12-13" od goalcompound-bot, v aplikaciji pa banner
-  "Zadnja posodobitev … samodejno".
-  Zagon ob 05:03 je v načinu settle: samo obračuna končane tekme, NE išče
-  novih predlogov in ne porabi kreditov za kvote. Predloge dela ob 08:07.
+KORAK 3 – Test samodejnega zagona (danes ob 17:03)
+  V zavihku Actions mora okoli 17:03–18:30 nastati zagon "dailypicks" z oznako
+  "schedule" (GitHub včasih zamuja). Zraven mora nastati commit "picks: ..." od
+  goalcompound-bot, v aplikaciji pa banner "Zadnja posodobitev … samodejno".
+  Ta zagon NE porabi kreditov (samo označi, da je tekel).
 
-ČE DO 06:00 NI ZAGONA
-  - Actions -> dailypicks: poglej, ali je zagon sploh nastal in ali je rdeč.
-  - Settings -> Actions -> General: "Allow all actions" naj bo vklopljeno.
-  - Če je bil zagon rdeč, odpri ga in mi pošlji besedilo napake.
-  - Če zagona sploh ni: GitHub zagone ob polni uri pogosto zamakne ali izpusti,
-    zato je test na :03. Počakaj še ob 08:07 in 11:05; če tudi tam ni nič,
-    mi to sporoči.
+URNIK ZAGONOV (ura je v cron zapisu UTC, pozimi +1 h)
+  18:06  obračun tekem             23:11  obračun večernih tekem
+  08:08  rezultati + novi predlogi 11:05  rezerva, samo če predlogov še ni
+  Poleti (CEST) se vse ure premaknejo za +1 h – takrat popravi cron.
 
-PO TESTU
-  Vrstico  - cron: "3 4 * * *"  lahko pustiš (jutranji obračun) ali jo izbrišeš.
+KREDITI
+  Obračun (18:06, 23:11) porabi 2 kredita na ligo, ki ima končane odprte stave,
+  ker football-data zamuja. 08:08 porabi še poizvedbe za kvote (največ 12 na dan).
+  Preverjaj stanje v data/meta.json (odds_api_remaining).
+
+ČE ZAGONA NI
+  - Actions -> dailypicks: poglej, ali je zagon nastal in ali je rdeč (pošlji mi napako).
+  - Settings -> Actions -> General: dovoli Actions.
+  - Test ob 17:03 po uspehu izbriši (vrstica "3 16 * * *" in "3 16" v case-stavku).

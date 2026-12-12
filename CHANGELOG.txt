@@ -1,3 +1,11 @@
+GoalCompound v1.3.1  (12. 12. 2026)
+====================================
+- Okno »Zadnja posodobitev« odpre stran Novosti: zadnji zagoni in obračunane tekme (igrane z zeleno, spremljane s svetlo obrobo).
+- Odigrana ali spremljana stava izgine s seznama Stave; značka prikazuje samo odprte.
+- Nastavitve (zobnik): format kvot, izvoz in uvoz statistike.
+- Trak Kvote danes: lučka potemni ozadje, brez odstotkov; besedilo brez »underdog«.
+- Dnevni proračun kreditov v motorju.
+
 GoalCompound v1.3.0  (12. 12. 2026)
 ====================================
 - Nova pravila igranja: igrano, ko kvota stavnice doseže zahtevano kvoto; vse ostalo je spremljano.

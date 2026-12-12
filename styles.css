@@ -607,3 +607,10 @@ details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::
 .nitem{margin-bottom:10px}.nres-l{margin-top:8px;display:grid;gap:6px}
 .nres{display:grid;grid-template-columns:20px 1fr auto;gap:8px;font-size:14px;align-items:center}
 .nres.won span:first-child,.nres.won b{color:var(--pos)}.nres.lost span:first-child,.nres.lost b{color:var(--neg)}
+
+.nres{padding:8px 10px;border-radius:12px;border:1px solid var(--line2);grid-template-columns:20px 1fr auto auto}
+.nres em{font-style:normal;font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.nres.tracked{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04);box-shadow:0 0 10px rgba(255,255,255,.08)}
+[data-mode=light] .nres.tracked{border-color:rgba(0,0,0,.25);background:rgba(0,0,0,.03);box-shadow:0 0 10px rgba(0,0,0,.06)}
+.nres.played{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 10%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--pos) 35%,transparent)}
+.nres.played em{color:var(--pos)}

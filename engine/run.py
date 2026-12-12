@@ -154,7 +154,7 @@ def update_block(now, mode, trigger, candidates, picks, newly, history):
                 candidates=candidates, picks=picks, settled=len(newly),
                 won=cnt("won"), lost=cnt("lost"), void=cnt("void"),
                 open=sum(1 for h in history if h.get("result") == "pending"),
-                results=[dict(home=h.get("home"), away=h.get("away"), team=h.get("team"), result=h.get("result"),
+                results=[dict(id=h.get("id"), home=h.get("home"), away=h.get("away"), team=h.get("team"), result=h.get("result"),
                               r=h.get("r"), score=h.get("score")) for h in newly])
 
 

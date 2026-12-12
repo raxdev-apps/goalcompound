@@ -64,7 +64,7 @@ const T = {
     notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan zjutraj in zvečer.`,
     needBank: `Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.`,
     loading: "Nalagam predloge …", staleT: "Rezultati niso osveženi", staleS: "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.",
-    zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
+    allDoneT: "Vse rešeno za danes", allDoneS: "Vse predloge si odigral ali spremljaš. Novi kandidati pridejo jutri zjutraj. Odigrane in spremljane najdeš v zavihkih Bankroll in Rezultati.", zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
     nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: d => `Posodobljeno ${d}`,
     confirmed: "Potrjeno", checkOdds: "Preveri kvoto", bet: "Stava", g2: "2+ gola", g1: "vsaj 1 gol",
     fair: "poštena kvota", offered: "ponujena", required: "zahtevana", edge: "prednost", last5: "Zadnjih 5:", lamTxt: "Pričakovani goli λ",
@@ -153,7 +153,7 @@ const T = {
     notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs every morning and evening.`,
     needBank: `Set your starting bankroll in the <b>Bankroll</b> tab to track bets in R and €.`,
     loading: "Loading picks …", staleT: "Results not refreshed", staleS: "The safety filter stopped the selection. No fresh data, no bets.",
-    zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
+    allDoneT: "All done for today", allDoneS: "You have played or tracked every pick. New candidates arrive tomorrow morning. Played and tracked bets are in the Bankroll and Results tabs.", zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
     nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: d => `Updated ${d}`,
     confirmed: "Confirmed", checkOdds: "Check odds", bet: "Bet", g2: "2+ goals", g1: "at least 1 goal",
     fair: "fair odds", offered: "offered", required: "required", edge: "edge", last5: "Last 5:", lamTxt: "Expected goals λ",
@@ -355,6 +355,8 @@ function ensureMonth() {
 const unitNow = () => bank?.months[monthKey()]?.unitEur ?? 0;
 const baseUnit = () => bank ? bank.startEur / 100 : 1;
 const already = id => !!bank?.bets.some(b => b.pickId === id);
+const handled = id => already(id) || shadowHas(id);          // odigrano ali spremljano = rešeno
+const openPicks = () => (S.picks?.picks || []).filter(p => !handled(p.id));
 
 function addBet(pick, odds) {
   ensureMonth();
@@ -553,7 +555,7 @@ function renderHome0() {
      ${isDemo() ? `<span class="chip warn eyebrow">DEMO</span>` : ""}
      <h1 class="h1">${t("h1a")} <em>${t("h1b")}</em></h1>
      <p class="lead">${t("lead")}</p>
-     <div class="ctas"><button class="btn lg" data-go="today">${t("ctaToday", picks.length)} ${ICON.arrow}</button>
+     <div class="ctas"><button class="btn lg" data-go="today">${t("ctaToday", picks.filter(p => !handled(p.id)).length)} ${ICON.arrow}</button>
        <button class="btn ghost lg" data-tour>${ICON.play}${t("ctaHow")}</button></div>
      <div class="trust"><span>${ICON.shield}${t("trust1")}</span><span>${ICON.pie}${t("trust2")}</span><span>${ICON.log}${t("trust3")}</span></div>
     </div>
@@ -605,7 +607,7 @@ function renderToday() {
   if (S.liveErr) html += emptyCard("alert", t("liveErrT"), t("liveErrS") + `<br><br><button class="btn sm" data-src="demo">${t("toDemo")}</button>`);
   else if (d.status === "stale_data") html += emptyCard("alert", t("staleT"), t("staleS"));
   else if (!d.picks.length) html += emptyCard("calm", t("zeroT", isToday), t("zeroS", d.scanned) + (d.next_date ? "<br>" + t("nextFx", esc(dShort(d.next_date))) : ""));
-  html += `<div class="picks">${d.picks.map((p, i) => pickCard(p, i)).join("")}</div>`;
+  html += `${d.picks.length && !d.picks.some(p => !handled(p.id)) ? emptyCard("calm", t("allDoneT"), t("allDoneS")) : ""}<div class="picks">${d.picks.filter(p => !handled(p.id)).map((p, i) => pickCard(p, i)).join("")}</div>`;
   html += `<p class="muted small" style="margin-top:14px">${t("updated", esc(new Date(d.generated_at).toLocaleString(LOC())))}</p>`;
   el.innerHTML = html;
   el.querySelectorAll("[data-pick]").forEach(card => {
@@ -1503,7 +1505,7 @@ function applyLang() {
 }
 function renderAll() {
   applyLang();
-  const n = S.picks?.picks?.length || 0, nb = $("#navBadge");
+  const n = openPicks().length, nb = $("#navBadge");
   nb.hidden = !n; nb.textContent = n;
   renderHome(); renderToday(); renderCalc(); renderBank(); renderHist();
   if (isLanding()) renderLanding();

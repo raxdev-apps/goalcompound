@@ -443,10 +443,11 @@ const modelStats = () => {
 function band(d) {
   const picks = d?.picks || [];
   const res = S.history.filter(h => h.result === "won" || h.result === "lost" || h.result === "void").slice(-18);
-  const oddsSrc = picks.length ? picks : S.history.slice(-8);
+  const live = picks.filter(p => p.odds);                 // samo prave ponujene kvote svetijo; ostalo je zahtevana kvota
+  const oddsSrc = live.length ? live : picks.length ? picks : S.history.slice(-8);
   const fill = arr => { let o = arr.slice(); while (o.length && o.length < 8) o = o.concat(arr); return o; };
   const tkO = p => `<div class="tk" data-go="${picks.length ? "today" : "hist"}">${av(p.home, "xs")}<span class="mt mtm">${esc(p.home)}</span><span class="vs2">–</span><span class="mt mtm">${esc(p.away)}</span>${av(p.away, "xs")}
-     <span class="mk2 pk">${esc(p.team)} ${p.market === "TO15" ? "over 1.5" : "over 0.5"}</span><span class="od">${ox(p.odds || p.ref_odds || p.min_odds)}</span><span class="pr">${Math.round(p.p * 100)}%</span></div>`;
+     <span class="mk2 pk">${esc(p.team)} ${p.market === "TO15" ? "over 1.5" : "over 0.5"}</span><span class="od${p.odds ? "" : " req"}">${p.odds ? "" : "≥"}${ox(p.odds || p.ref_odds || p.min_odds)}</span></div>`;
   const tkR = h => {
     const w = h.result === "won", conf = h.status === "confirmed", ov = h.market === "TO15" ? "over 1.5" : "over 0.5";
     const sc = h.score ? esc(h.score).replace("-", " – ") : "";

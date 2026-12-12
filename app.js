@@ -266,7 +266,7 @@ const helpBox = k => `<details class="help"><summary>${t("whatHere")}</summary><
 const GUIDE = {
   sl: `<div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" data-close>Zapri</button></div>
   <div class="tourCta"><div><b>Vodič po korakih</b><span>11 kratkih korakov, 1 minuta</span></div><button class="btn sm" data-tour>Začni vodič</button></div>
-  <p class="muted">Aplikacija išče stave, kjer je kvota stavnice višja, kot bi morala biti, in jih igra z enakim, majhnim vložkom. Dobiček pride iz statistike na dolgi rok, ne iz posamezne tekme.</p>
+  <p class="muted">Algoritem vsak dan išče stave, kjer imamo resnično prednost: majhno tveganje in dobro ponujeno vrednost kvote na trgu. Igramo samo takšne, z enakim majhnim vložkom, vse ostalo spremljamo. Algoritem in program je razvila ekipa ljudi, ki se s stavami ukvarjajo vse življenje.</p>
   <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 6 stav na dan, lahko tudi 0.</li><li>Igraš samo, ko kvota stavnice doseže zahtevano kvoto; sicer stavo spremljaš.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
   <h3>Kako nastane predlog</h3><p>Model vsak dan pregleda tekme v več ligah, oceni verjetnost gola na podlagi forme in trga ter izloči tekme z nezanesljivimi podatki. V izbor pridejo samo stave, kjer je ponujena kvota višja od poštene.</p>
   <h3>1R in mesečni rebalans</h3><p>Bankroll 500 € → 1R = 5 € ves mesec. Če stanje zraste na 540 €, je naslednji 1R 5,40 €; če pade na 470 €, je 4,70 €.</p>
@@ -276,7 +276,7 @@ const GUIDE = {
   <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten.</p>`,
   en: `<div class="row"><h2>How GoalCompound works</h2><button class="btn ghost sm" data-close>Close</button></div>
   <div class="tourCta"><div><b>Step-by-step guide</b><span>11 short steps, 1 minute</span></div><button class="btn sm" data-tour>Start guide</button></div>
-  <p class="muted">The app looks for bets where the bookmaker's price is higher than it should be, and plays them with the same small stake. Profit comes from long-run statistics, not any single match.</p>
+  <p class="muted">Every day the algorithm looks for bets where we have a real edge: low risk and good value in the odds offered on the market. We play only those, with the same small stake, and just track the rest. The algorithm and the app were built by a team of people who have worked with betting all their lives.</p>
   <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 6 bets a day, possibly 0.</li><li>You play only when the bookmaker reaches the required odds; otherwise you track the bet.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
   <h3>How a pick is made</h3><p>Every day the model scans fixtures across many leagues, estimates the chance of a goal from form and the market, and drops matches with unreliable data. Only bets where the offered odds beat the fair odds make the cut.</p>
   <h3>1R and the monthly rebalance</h3><p>Bankroll €500 → 1R = €5 all month. If it grows to €540, next month's 1R is €5.40; if it drops to €470, it's €4.70.</p>
@@ -1253,8 +1253,8 @@ const LT = {
     lead: "GoalCompound vsak dan s statističnim modelom izbere 0–6 stav na gole z merljivo prednostjo. Fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga.",
     open: "Vstopi v GoalCompound", demo: "Poglej demo", s1: "rezultat modela", s2: "zadetkov", s3: "cena", s4: "stav na dan",
     howK: "Kako deluje", howH: "Od tekme do stave v treh korakih",
-    h1t: "Model izračuna verjetnost", h1p: "Poissonov model iz forme ekip, napada in obrambe izračuna pričakovane gole in jih primerja s pričakovanjem trga.",
-    h2t: "Najde podcenjeno kvoto", h2p: "Stava pride v izbor le, če je kvota stavnice višja od poštene. Varnostni filter izloči sumljive tekme.",
+    h1t: "Algoritem preišče tekme", h1p: "Vsak dan pregleda tekme v več ligah in išče samo priložnosti, kjer imamo resnično prednost pred trgom – z majhnim tveganjem.",
+    h2t: "Igra samo prave vrednosti", h2p: "V izbor pride le stava, kjer je kvota na trgu dovolj dobra glede na tveganje. Vse ostalo samo spremljamo – brez denarja.",
     h3t: "Ti odigraš 1R", h3p: "Vsaka stava je 1 % bankrolla. 1. v mesecu se vložek preračuna – dobiček se obrestuje, izguba samodejno zmanjša tveganje.",
     fK: "Zakaj GoalCompound", fH: "Zgrajeno za disciplino, ne za srečo",
     f: [["Statistični model", "Poisson + časovno uteževanje forme + primerjava s trgom."], ["Samo single stave", "Brez kombinacij. Največ 6 na dan, pogosto tudi 0."],
@@ -1271,8 +1271,8 @@ const LT = {
     lead: "Every day GoalCompound's statistical model picks 0–6 goal bets with a measurable edge. A fixed 1R stake, a monthly rebalance and a public record of every pick.",
     open: "Enter GoalCompound", demo: "See the demo", s1: "model result", s2: "hit rate", s3: "price", s4: "bets a day",
     howK: "How it works", howH: "From fixture to bet in three steps",
-    h1t: "The model prices the match", h1p: "A Poisson model turns team form, attack and defence into expected goals and checks them against the market.",
-    h2t: "It finds underpriced odds", h2p: "A bet makes the cut only if the bookmaker pays more than the fair odds. A safety filter drops suspicious matches.",
+    h1t: "The algorithm scans the matches", h1p: "Every day it checks matches across several leagues and looks only for opportunities where we have a real edge over the market – at low risk.",
+    h2t: "It plays only real value", h2p: "A bet makes the cut only if the market odds are good enough for the risk. Everything else is just tracked – no money.",
     h3t: "You play 1R", h3p: "Every bet is 1% of the bankroll. On the 1st of each month the stake is recalculated – profit compounds, losses shrink risk automatically.",
     fK: "Why GoalCompound", fH: "Built for discipline, not luck",
     f: [["Statistical model", "Poisson + time-weighted form + market comparison."], ["Singles only", "No accumulators. At most 6 a day, often 0."],

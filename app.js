@@ -481,7 +481,7 @@ function renderHome0() {
   const el = $("#tab-home"), d = S.picks, ms = modelStats();
   const picks = d?.picks || [];
   const step = (n, ti, p, go, tab, done) => `<button class="card step-c${done ? " done" : ""}" style="--i:${n}" data-go="${tab}">
-     <div class="n"><span>${done ? "✓" : n}</span>${t("stepN", n)}</div><b>${ti}</b><p>${p}</p><div class="go">${go}</div></button>`;
+     <div class="n"><span class="ic">${done ? "✓" : n}</span>${t("stepN", n)}</div><b>${ti}</b><p>${p}</p><div class="go">${go}</div></button>`;
   const prev = picks.slice(0, 4).map(p => `<div class="prev" data-go="today">${av(p.team, "sm")}
      <div class="t"><b>${esc(p.team)} · ${p.market === "TO15" ? t("g2") : t("g1")}</b><span>${esc(p.home)} – ${esc(p.away)} · ${esc(p.league_name || p.league)}</span></div>
      <div class="o"><b>${fx(p.odds || p.min_odds)}</b><span>${Math.round(p.p * 100)} % · ${p.odds ? sgn(p.edge_best * 100, 1) + " %" : t("checkOdds")}</span></div></div>`).join("");
@@ -725,9 +725,10 @@ const notifState = () => !("Notification" in window) || !("serviceWorker" in nav
 function notifCard() {
   const st = notifState();
   const act = st === "granted" ? `<span class="chip ok">${t("notOn")}</span><button class="btn ghost sm" data-ntest>${t("notTest")}</button>`
-    : st === "denied" ? `<span class="small muted">${t("notOff")}</span>` : st === "no" ? `<span class="small muted">${t("notNo")}</span>`
+    : st === "denied" || st === "no" ? ""
     : `<button class="btn sm" data-notif>${ICO_BELL}${t("notBtn")}</button>`;
-  return `<div class="card act appcard" data-notcard><div class="row" style="gap:12px;align-items:center;flex-wrap:wrap"><div class="appico">${ICO_BELL}</div><div style="flex:1;min-width:170px"><b>${t("notH")}</b><div class="small muted">${t("notS")}</div></div><div class="row" style="gap:8px;flex-wrap:wrap">${act}</div></div><p class="small muted" style="margin:8px 0 0">${t("notTip")}</p></div>`;
+  const note = st === "denied" ? t("notOff") : st === "no" ? t("notNo") : t("notTip");
+  return `<div class="card act appcard" data-notcard><div class="row" style="gap:12px;align-items:center;flex-wrap:wrap"><div class="appico">${ICO_BELL}</div><div style="flex:1;min-width:170px"><b>${t("notH")}</b><div class="small muted">${t("notS")}</div></div>${act ? `<div class="row" style="gap:8px;flex-wrap:wrap">${act}</div>` : ""}</div><p class="small muted" style="margin:8px 0 0">${note}</p></div>`;
 }
 const refreshAppCards = () => { document.querySelectorAll("[data-notcard]").forEach(x => x.outerHTML = notifCard()); document.querySelectorAll("[data-instcard]").forEach(x => x.outerHTML = installCard()); };
 async function swMsg(msg) { try { const r = await navigator.serviceWorker.ready; r.active && r.active.postMessage(msg); } catch {} }

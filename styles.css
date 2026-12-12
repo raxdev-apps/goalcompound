@@ -593,3 +593,7 @@ body.onland .instbar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .perTab{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel2);color:var(--mut);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .perTab.on{background:color-mix(in srgb,var(--pos) 16%,var(--panel2));color:var(--pos);border-color:color-mix(in srgb,var(--pos) 45%,transparent)}
 .perStats{margin:0 0 10px}
+.step-c .n{color:var(--pos);font-size:12px}
+.step-c .n span.ic{width:46px;height:46px;border-radius:14px;border:0;background:var(--grad);color:var(--onacc);font:800 21px var(--mono);box-shadow:0 6px 18px color-mix(in srgb,var(--pos) 38%,transparent)}
+.step-c:hover .n span.ic{transform:scale(1.06) rotate(-4deg);transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.step-c:hover .n span.ic{transform:none}}

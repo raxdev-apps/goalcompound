@@ -4,7 +4,7 @@ from .model import p_at_least, market_lambdas, blend
 
 MARKETS = {
     "TO15": dict(label="Team Over 1.5", line=1.5, goals=2),
-    "UD05": dict(label="Underdog Team Over 0.5", line=0.5, goals=1),
+    "UD05": dict(label="Team Over 0.5", line=0.5, goals=1),
 }
 
 

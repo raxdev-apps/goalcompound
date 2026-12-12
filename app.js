@@ -64,7 +64,7 @@ const T = {
     notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan zjutraj in zvečer.`,
     needBank: `Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.`,
     loading: "Nalagam predloge …", staleT: "Rezultati niso osveženi", staleS: "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.",
-    allDoneT: "Vse rešeno za danes", allDoneS: "Vse predloge si odigral ali spremljaš. Novi kandidati pridejo jutri zjutraj. Odigrane in spremljane najdeš v zavihkih Bankroll in Rezultati.", zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
+    newsH: "Novosti", newsS: "Zadnje posodobitve in obračunane tekme.", newsMode: m => m === "settle" ? "Obračun rezultatov" : "Rezultati + novi predlogi", newsNoRes: "Brez novih rezultatov.", allDoneT: "Vse rešeno za danes", allDoneS: "Vse predloge si odigral ali spremljaš. Novi kandidati pridejo jutri zjutraj. Odigrane in spremljane najdeš v zavihkih Bankroll in Rezultati.", zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
     nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: d => `Posodobljeno ${d}`,
     confirmed: "Potrjeno", checkOdds: "Preveri kvoto", bet: "Stava", g2: "2+ gola", g1: "vsaj 1 gol",
     fair: "poštena kvota", offered: "ponujena", required: "zahtevana", edge: "prednost", last5: "Zadnjih 5:", lamTxt: "Pričakovani goli λ",
@@ -153,7 +153,7 @@ const T = {
     notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs every morning and evening.`,
     needBank: `Set your starting bankroll in the <b>Bankroll</b> tab to track bets in R and €.`,
     loading: "Loading picks …", staleT: "Results not refreshed", staleS: "The safety filter stopped the selection. No fresh data, no bets.",
-    allDoneT: "All done for today", allDoneS: "You have played or tracked every pick. New candidates arrive tomorrow morning. Played and tracked bets are in the Bankroll and Results tabs.", zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
+    newsH: "What's new", newsS: "Latest updates and settled matches.", newsMode: m => m === "settle" ? "Results settled" : "Results + new picks", newsNoRes: "No new results.", allDoneT: "All done for today", allDoneS: "You have played or tracked every pick. New candidates arrive tomorrow morning. Played and tracked bets are in the Bankroll and Results tabs.", zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
     nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: d => `Updated ${d}`,
     confirmed: "Confirmed", checkOdds: "Check odds", bet: "Bet", g2: "2+ goals", g1: "at least 1 goal",
     fair: "fair odds", offered: "offered", required: "required", edge: "edge", last5: "Last 5:", lamTxt: "Expected goals λ",
@@ -491,8 +491,18 @@ function updBanner() {
   const parts = [t("updPicks", picks),
     u.settled != null ? t("updSettled", u.settled, u.won || 0, u.lost || 0) : null, t("updOpen", open)].filter(Boolean);
   const how = u.trigger ? `<span class="chip ${u.trigger === "auto" ? "ok" : ""}">${u.trigger === "auto" ? t("updAuto") : t("updManual")}</span>` : "";
-  return `<div class="upd${old ? " old" : ""}"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""} ${how}
-    <div class="small muted">${parts.join(" · ")}</div></div></div>`;
+  return `<div class="upd${old ? " old" : ""}" data-news role="button" tabindex="0"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""} ${how}
+    <div class="small muted">${parts.join(" · ")}</div></div><span class="upd-go" aria-hidden="true">${ICON.arrow}</span></div>`;
+}
+function renderNews() {
+  const log = (S.meta?.update_log?.length ? S.meta.update_log : S.meta?.last_update ? [S.meta.last_update] : []);
+  const dtf = at => new Date(at).toLocaleString(LOC(), { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
+  const resLine = r => `<div class="nres ${r.result}"><span>${r.result === "won" ? "✓" : r.result === "lost" ? "✗" : "–"}</span><span>${esc(r.home)} – ${esc(r.away)}${r.score ? ` <i class="muted">${esc(r.score)}</i>` : ""}</span><b class="mono">${r.r != null ? sgn(r.r, 2) + "R" : ""}</b></div>`;
+  const items = log.map(u => `<div class="card nitem"><div class="row"><b>${esc(dtf(u.at))}</b><span class="chip ${u.trigger === "auto" ? "ok" : ""}">${u.trigger === "auto" ? t("updAuto") : t("updManual")}</span></div>
+    <div class="small muted">${t("newsMode", u.mode)} · ${t("updPicks", u.picks)} · ${t("updOpen", u.open)}</div>
+    ${(u.results || []).length ? `<div class="nres-l">${u.results.map(resLine).join("")}</div>` : u.settled ? `<div class="small muted">${t("updSettled", u.settled, u.won || 0, u.lost || 0)}</div>` : `<div class="small muted">${t("newsNoRes")}</div>`}</div>`).join("");
+  $("#newsIn").innerHTML = `<div class="row"><h2>${t("newsH")}</h2><button class="btn ghost sm" data-close>${t("close")}</button></div>
+    <p class="sub">${t("newsS")}</p>${items || `<p class="muted">${t("updNone")}</p>`}`;
 }
 
 /* ================================================================== USPEŠNOST PO PASOVIH KVOT */
@@ -1080,7 +1090,7 @@ function renderSettings() {
   };
   box.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { setLang(b.dataset.lang); renderSettings(); });
 }
-function openSheet(id) { const g = $("#" + id); g.hidden = false; g.scrollTop = 0; if (id === "settings") renderSettings(); }
+function openSheet(id) { const g = $("#" + id); g.hidden = false; g.scrollTop = 0; if (id === "settings") renderSettings(); if (id === "news") renderNews(); }
 function setLang(l) { LANG = l; try { localStorage.setItem(LS_LANG, LANG); } catch {} renderAll(); }
 
 /* ================================================================== 3D NOGOMETNA ŽOGA (prisekan ikozaeder na krogli) */
@@ -1563,6 +1573,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-ntest]")) { testNotif(); return; }
   const en = e.target.closest("[data-enter]"); if (en) enterApp(en.dataset.enter);
   const sr = e.target.closest("[data-src]"); if (sr && UI.src !== sr.dataset.src) { UI.src = sr.dataset.src; applyUI(); loadData(); }
+  if (e.target.closest("[data-news]")) { openSheet("news"); return; }
   if (e.target.closest("[data-close]")) e.target.closest(".sheet").hidden = true;
   if (e.target.classList?.contains("sheet")) e.target.hidden = true;
 });

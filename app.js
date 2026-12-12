@@ -481,7 +481,7 @@ function band(d) {
 function updBanner() {
   const m = S.meta || {}, d = S.picks || {}, u = m.last_update || {};
   const at = u.at || m.last_run || d.generated_at;
-  if (!at) return `<div class="upd"><span class="muted small">${t("updNone")}</span></div>`;
+  if (!at) return `<div class="upd"><span class="liveDot live"></span><span class="muted small">${t("updNone")}</span></div>`;
   const dt = new Date(at), old = Date.now() - dt.getTime() > 26 * 3600e3;
   const when = dt.toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
   const cand = u.candidates ?? d.candidates, picks = u.picks ?? (d.picks || []).length;
@@ -489,7 +489,7 @@ function updBanner() {
   const parts = [t("updPicks", picks),
     u.settled != null ? t("updSettled", u.settled, u.won || 0, u.lost || 0) : null, t("updOpen", open)].filter(Boolean);
   const how = u.trigger ? `<span class="chip ${u.trigger === "auto" ? "ok" : ""}">${u.trigger === "auto" ? t("updAuto") : t("updManual")}</span>` : "";
-  return `<div class="upd${old ? " old" : ""}">${old ? `<span class="liveDot"></span>` : ""}<div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""} ${how}
+  return `<div class="upd${old ? " old" : ""}"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""} ${how}
     <div class="small muted">${parts.join(" · ")}</div></div></div>`;
 }
 
@@ -550,7 +550,7 @@ function renderHome0() {
    <div class="hero">
     <div>
      ${demoStrip()}${updBanner()}
-     ${isDemo() ? `<span class="chip warn eyebrow">DEMO</span>` : `<span class="liveDot live eyebrow" role="img" aria-label="${t("liveAria")}"></span>`}
+     ${isDemo() ? `<span class="chip warn eyebrow">DEMO</span>` : ""}
      <h1 class="h1">${t("h1a")} <em>${t("h1b")}</em></h1>
      <p class="lead">${t("lead")}</p>
      <div class="ctas"><button class="btn lg" data-go="today">${t("ctaToday", picks.length)} ${ICON.arrow}</button>

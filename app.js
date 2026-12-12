@@ -50,7 +50,7 @@ const T = {
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
     ctaToday: n => n ? `Poglej današnje stave (${n})` : "Poglej današnji izbor", ctaHow: "Kako deluje",
     trust1: "Samo single stave", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
-    modelRes: "Rezultat modela (potrjene kvote)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
+    modelRes: "Rezultat modela (igrane stave)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
     startTitle: "Začni v treh korakih",
     s1t: "Nastavi bankroll", s1p: "Vpiši začetni znesek. 1R postane 1 % in ostane enak ves mesec.", s1go: "Nastavi →", s1done: b => `Nastavljeno · 1R = ${b}`,
     s2t: "Odigraj dnevne predloge", s2p: "Preveri kvoto pri svoji stavnici. Ko je dovolj visoka, klikni »Odigraj 1R«.", s2go: "Na stave →",
@@ -103,7 +103,7 @@ const T = {
     closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
     // zgodovina
     histH: "Rezultati modela", histS: "Vsak objavljen predlog z rezultatom – javna sled, ki je ni mogoče popraviti.",
-    totalModel: "Rezultat potrjenih kvot", settled: "obračunanih", confN: "potrjenih", avgOdds: "povp. kvota", be: "prag",
+    totalModel: "Rezultat igranih stav", settled: "obračunanih", confN: "igranih", avgOdds: "povp. kvota", be: "prag",
     confNote: (n, r) => `V rezultat štejejo samo predlogi s potrjeno kvoto (API). ${n} obračunanih predlogov brez potrjene kvote ni všteto; po zahtevani minimalni kvoti bi prispevali ${r}R.`,
     byMarket: "Po trgih", byMonth: "Po mesecih", recent: "Zadnji predlogi", perToday: "Danes", perWeek: "Ta teden", perMonth: "Ta mesec", perYear: "Letos", perAll: "Vsi", pStav: "Obračunanih", pHit: "Zadetki", pR: "R igrano", pOpen: "Odprte", pTrkR: "R spremljano", more: n => `Pokaži več (${n})`, noPer: "V tem obdobju ni predlogov.", mkt: "Trg", hitsCol: "Zadetki", openTag: "odprto", noData: "Ni podatkov.",
     whatHere: "Kaj vidim tukaj?", close: "Zapri",
@@ -140,7 +140,7 @@ const T = {
     lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
     ctaToday: n => n ? `See today's picks (${n})` : "See today's selection", ctaHow: "How it works",
     trust1: "Single bets only", trust2: "Stake = 1% of bankroll", trust3: "Every pick publicly logged",
-    modelRes: "Model performance (confirmed odds)", noQuote: "no price", allAtMin: (n, r) => `All ${n} picks at the required minimum odds would be ${r}R (picks without a confirmed price don't count).`, bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
+    modelRes: "Model performance (played bets)", noQuote: "no price", allAtMin: (n, r) => `All ${n} picks at the required minimum odds would be ${r}R (picks without a confirmed price don't count).`, bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
     startTitle: "Get started in three steps",
     s1t: "Set your bankroll", s1p: "Enter a starting amount. 1R becomes 1% and stays fixed all month.", s1go: "Set up →", s1done: b => `Done · 1R = ${b}`,
     s2t: "Play the daily picks", s2p: "Check the price at your bookmaker. When it's high enough, tap \"Play 1R\".", s2go: "To picks →",
@@ -189,7 +189,7 @@ const T = {
     sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
     closing: "Closing odds (CLV)", manual: "Manual bet",
     histH: "Model results", histS: "Every published pick with its result – a public track record that can't be edited.",
-    totalModel: "Result at confirmed odds", settled: "settled", confN: "confirmed", avgOdds: "avg odds", be: "break-even",
+    totalModel: "Played bets result", settled: "settled", confN: "played", avgOdds: "avg odds", be: "break-even",
     confNote: (n, r) => `Only picks with a confirmed price (API) count. ${n} settled picks without a confirmed price are excluded; at the required minimum odds they would add ${r}R.`,
     byMarket: "By market", byMonth: "By month", recent: "Latest picks", perToday: "Today", perWeek: "This week", perMonth: "This month", perYear: "This year", perAll: "All", pStav: "Settled", pHit: "Hit rate", pR: "R played", pOpen: "Open", pTrkR: "R tracked", more: n => `Show more (${n})`, noPer: "No picks in this period.", mkt: "Market", hitsCol: "Hits", openTag: "open", noData: "No data.",
     whatHere: "What am I looking at?", close: "Close",
@@ -544,7 +544,6 @@ function renderHome0() {
      <div class="card heroCard act" style="--i:1">
       <div class="hdr"><div><div class="lbl">${t("modelRes")}</div><div class="bigN" id="cntR">${sgn(ms.R, 1)}R</div></div></div>
       ${spark(ms.cum, 150, true)}
-      ${ms.nAll > ms.n ? `<p class="small muted" style="margin:6px 0 0">${t("allAtMin", ms.nAll, sgn(ms.RAll, 1))}</p>` : ""}
       <div class="mini"><div><b>${ms.n}</b><span>${t("bets")}</span></div><div><b>${pct(ms.hit, 0)}</b><span>${t("hit")}</span></div>
         <div><b class="${(ms.roi ?? 0) >= 0 ? "pos" : "neg"}">${ms.roi == null ? "—" : sgn(ms.roi * 100, 1) + " %"}</b><span>${t("roi")}${ms.first ? " · " + t("since", ms.first) : ""}</span></div></div>
      </div>
@@ -933,7 +932,7 @@ function renderHist() {
     <div class="kpi"><b>${conf.n}</b><span>${t("confN")}</span></div><div class="kpi"><b>${pct(conf.hit, 0)}</b><span>${t("hit")}</span></div>
     <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${ox(conf.odds)}</b><span>${t("avgOdds")}</span></div>
     <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
-   </div><p class="small muted">${t("confNote", all.n - conf.n, sgn(all.R - conf.R, 1))}</p></div>
+   </div></div>
    ${bandsCard()}
    ${shadowCard}
    <div class="split">

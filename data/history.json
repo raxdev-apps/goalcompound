@@ -360,9 +360,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.44
+  "result": "won",
+  "r": 0.44,
+  "ref_odds": 1.44,
+  "score": "3-3"
  },
  {
   "id": "2026-12-12_N1_Heerenveen_GoAheadEagles_TO15_H",
@@ -399,9 +400,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Eredivisie",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.44
+  "result": "won",
+  "r": 0.44,
+  "ref_odds": 1.44,
+  "score": "3-0"
  },
  {
   "id": "2026-12-12_SP1_Levante_Alaves_UD05_A",

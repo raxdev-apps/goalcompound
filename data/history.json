@@ -72,15 +72,18 @@
    "share_scored": 1.0,
    "avg_scored": 2.6
   },
-  "odds": null,
-  "edge": null,
-  "status": "check",
+  "odds": 1.38,
+  "edge": 0.052,
+  "status": "confirmed",
   "odds_api_id": "41c7087b2fc732932a7f4fb1fbe9c949",
   "league_name": "Evropska liga",
   "result": "won",
-  "r": 0.5,
-  "ref_odds": 1.5,
-  "score": "2-2"
+  "r": 0.38,
+  "ref_odds": 1.38,
+  "score": "2-2",
+  "odds_median": 1.38,
+  "edge_best": 0.052,
+  "book": "Moj trg"
  },
  {
   "id": "2026-12-10_UECL_SKBrann_SCBraga_UD05_H",

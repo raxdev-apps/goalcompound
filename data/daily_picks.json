@@ -4,9 +4,8 @@
  "model_version": "1.0.2",
  "status": "ok",
  "rules": {
-  "min_odds": 1.5,
-  "max_picks": 12,
-  "min_edge": 0.05
+  "min_odds": 1.35,
+  "max_picks": 12
  },
  "scanned": 91,
  "candidates": 47,
@@ -28,7 +27,7 @@
    "lam_market": 1.31,
    "p": 0.7076,
    "fair_odds": 1.41,
-   "min_odds": 1.5,
+   "min_odds": 1.46,
    "form": {
     "team": [
      "1-1",
@@ -64,7 +63,7 @@
    "lam_market": 1.24,
    "p": 0.7177,
    "fair_odds": 1.39,
-   "min_odds": 1.5,
+   "min_odds": 1.44,
    "form": {
     "team": [
      "1-2",
@@ -100,7 +99,7 @@
    "lam_market": 1.22,
    "p": 0.7175,
    "fair_odds": 1.39,
-   "min_odds": 1.5,
+   "min_odds": 1.44,
    "form": {
     "team": [
      "0-1",
@@ -136,7 +135,7 @@
    "lam_market": 2.16,
    "p": 0.7132,
    "fair_odds": 1.4,
-   "min_odds": 1.5,
+   "min_odds": 1.44,
    "form": {
     "team": [
      "1-0",
@@ -172,7 +171,7 @@
    "lam_market": 1.32,
    "p": 0.7448,
    "fair_odds": 1.34,
-   "min_odds": 1.5,
+   "min_odds": 1.38,
    "form": {
     "team": [
      "1-6",
@@ -208,7 +207,7 @@
    "lam_market": 2.61,
    "p": 0.7418,
    "fair_odds": 1.35,
-   "min_odds": 1.5,
+   "min_odds": 1.39,
    "form": {
     "team": [
      "2-1",
@@ -244,7 +243,7 @@
    "lam_market": 1.28,
    "p": 0.7755,
    "fair_odds": 1.29,
-   "min_odds": 1.5,
+   "min_odds": 1.35,
    "form": {
     "team": [
      "4-0",
@@ -280,7 +279,7 @@
    "lam_market": 1.38,
    "p": 0.7335,
    "fair_odds": 1.36,
-   "min_odds": 1.5,
+   "min_odds": 1.4,
    "form": {
     "team": [
      "2-5",
@@ -316,7 +315,7 @@
    "lam_market": 1.17,
    "p": 0.702,
    "fair_odds": 1.42,
-   "min_odds": 1.5,
+   "min_odds": 1.47,
    "form": {
     "team": [
      "1-1",
@@ -352,7 +351,7 @@
    "lam_market": 1.06,
    "p": 0.709,
    "fair_odds": 1.41,
-   "min_odds": 1.5,
+   "min_odds": 1.45,
    "form": {
     "team": [
      "0-2",
@@ -388,7 +387,7 @@
    "lam_market": 1.09,
    "p": 0.7043,
    "fair_odds": 1.42,
-   "min_odds": 1.5,
+   "min_odds": 1.46,
    "form": {
     "team": [
      "2-3",
@@ -424,7 +423,7 @@
    "lam_market": 1.42,
    "p": 0.7687,
    "fair_odds": 1.3,
-   "min_odds": 1.5,
+   "min_odds": 1.35,
    "form": {
     "team": [
      "2-0",
@@ -442,190 +441,6 @@
    "status": "check",
    "odds_api_id": null,
    "league_name": "League One"
-  }
- ],
- "excluded": [
-  {
-   "match": "Kortrijk – Lommel SK",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Kortrijk"
-   ]
-  },
-  {
-   "match": "RAAL La Louviere – Antwerp",
-   "reasons": [
-    "model ≠ trg (morda izostanki): RAAL La Louviere"
-   ]
-  },
-  {
-   "match": "Waregem – Standard",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Standard"
-   ]
-  },
-  {
-   "match": "FC Koln – RB Leipzig",
-   "reasons": [
-    "model ≠ trg (morda izostanki): FC Koln"
-   ]
-  },
-  {
-   "match": "Paderborn – Elversberg",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Paderborn"
-   ]
-  },
-  {
-   "match": "Braunschweig – Karlsruhe",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Karlsruhe"
-   ]
-  },
-  {
-   "match": "Hertha – Darmstadt",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Darmstadt"
-   ]
-  },
-  {
-   "match": "Holstein Kiel – Hannover",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Hannover"
-   ]
-  },
-  {
-   "match": "Preston – Middlesbrough",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Middlesbrough"
-   ]
-  },
-  {
-   "match": "Blackburn – Derby",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Blackburn"
-   ]
-  },
-  {
-   "match": "Charlton – Swansea",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Charlton"
-   ]
-  },
-  {
-   "match": "Stevenage – Stockport",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Stevenage",
-    "model ≠ trg (morda izostanki): Stockport"
-   ]
-  },
-  {
-   "match": "Huddersfield – Leyton Orient",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Huddersfield"
-   ]
-  },
-  {
-   "match": "Oxford – Blackpool",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Blackpool"
-   ]
-  },
-  {
-   "match": "Chesterfield – Grimsby",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Grimsby"
-   ]
-  },
-  {
-   "match": "Tranmere – York",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Tranmere"
-   ]
-  },
-  {
-   "match": "Bristol Rvs – Accrington",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Bristol Rvs",
-    "model ≠ trg (morda izostanki): Accrington"
-   ]
-  },
-  {
-   "match": "Exeter – Rochdale",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Rochdale"
-   ]
-  },
-  {
-   "match": "Fleetwood Town – Swindon",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Swindon"
-   ]
-  },
-  {
-   "match": "Oldham – Gillingham",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Gillingham"
-   ]
-  },
-  {
-   "match": "Red Star – Grenoble",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Grenoble"
-   ]
-  },
-  {
-   "match": "Kalamata – Panetolikos",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Kalamata"
-   ]
-  },
-  {
-   "match": "Iraklis – Aris",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Iraklis"
-   ]
-  },
-  {
-   "match": "Cagliari – Venezia",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Venezia"
-   ]
-  },
-  {
-   "match": "Como – Bologna",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Como"
-   ]
-  },
-  {
-   "match": "Pisa – Ascoli",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Ascoli"
-   ]
-  },
-  {
-   "match": "Cesena – Palermo",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Cesena"
-   ]
-  },
-  {
-   "match": "Utrecht – For Sittard",
-   "reasons": [
-    "model ≠ trg (morda izostanki): For Sittard"
-   ]
-  },
-  {
-   "match": "Estoril – Santa Clara",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Estoril"
-   ]
-  },
-  {
-   "match": "Falkirk – Aberdeen",
-   "reasons": [
-    "model ≠ trg (morda izostanki): Falkirk"
-   ]
   }
  ],
  "last_results_date": "2026-12-09",

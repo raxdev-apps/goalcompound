@@ -282,7 +282,7 @@
   "league_name": "Premier League",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.46
  },
  {
   "id": "2026-12-12_E0_Ipswich_Newcastle_UD05_H",
@@ -321,7 +321,7 @@
   "league_name": "Premier League",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.44
  },
  {
   "id": "2026-12-12_E0_ManCity_Chelsea_UD05_A",
@@ -360,7 +360,7 @@
   "league_name": "Premier League",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.44
  },
  {
   "id": "2026-12-12_N1_Heerenveen_GoAheadEagles_TO15_H",
@@ -399,7 +399,7 @@
   "league_name": "Eredivisie",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.44
  },
  {
   "id": "2026-12-12_SP1_Levante_Alaves_UD05_A",
@@ -438,7 +438,7 @@
   "league_name": "La Liga",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.38
  },
  {
   "id": "2026-12-12_SP1_Betis_Santander_TO15_H",
@@ -477,7 +477,7 @@
   "league_name": "La Liga",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.39
  },
  {
   "id": "2026-12-13_USA_NewEnglandRevolution_CharlotteFC_UD05_A",
@@ -516,7 +516,7 @@
   "league_name": "MLS",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.35
  },
  {
   "id": "2026-12-12_B1_Beveren_CercleBrugge_UD05_A",
@@ -555,7 +555,7 @@
   "league_name": "Jupiler Pro League",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.4
  },
  {
   "id": "2026-12-12_E1_Portsmouth_Birmingham_UD05_H",
@@ -594,7 +594,7 @@
   "league_name": "Championship",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.47
  },
  {
   "id": "2026-12-12_E2_Burton_Reading_UD05_H",
@@ -633,7 +633,7 @@
   "league_name": "League One",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.45
  },
  {
   "id": "2026-12-12_E2_Doncaster_Bromley_UD05_A",
@@ -672,7 +672,7 @@
   "league_name": "League One",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.46
  },
  {
   "id": "2026-12-12_E2_Mansfield_Wycombe_UD05_A",
@@ -711,6 +711,6 @@
   "league_name": "League One",
   "result": "pending",
   "r": null,
-  "ref_odds": 1.5
+  "ref_odds": 1.35
  }
 ]

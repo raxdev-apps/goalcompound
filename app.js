@@ -266,7 +266,6 @@ const helpBox = k => `<details class="help"><summary>${t("whatHere")}</summary><
 const GUIDE = {
   sl: `<div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" data-close>Zapri</button></div>
   <div class="tourCta"><div><b>Vodič po korakih</b><span>11 kratkih korakov, 1 minuta</span></div><button class="btn sm" data-tour>Začni vodič</button></div>
-  <p class="muted">Algoritem vsak dan išče stave, kjer imamo resnično prednost: majhno tveganje in dobro ponujeno vrednost kvote na trgu. Igramo samo takšne, z enakim majhnim vložkom, vse ostalo spremljamo. Algoritem in program je razvila ekipa ljudi, ki se s stavami ukvarjajo vse življenje.</p>
   <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 6 stav na dan, lahko tudi 0.</li><li>Igraš samo, ko kvota stavnice doseže zahtevano kvoto; sicer stavo spremljaš.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
   <h3>Kako nastane predlog</h3><p>Model vsak dan pregleda tekme v več ligah, oceni verjetnost gola na podlagi forme in trga ter izloči tekme z nezanesljivimi podatki. V izbor pridejo samo stave, kjer je ponujena kvota višja od poštene.</p>
   <h3>1R in mesečni rebalans</h3><p>Bankroll 500 € → 1R = 5 € ves mesec. Če stanje zraste na 540 €, je naslednji 1R 5,40 €; če pade na 470 €, je 4,70 €.</p>
@@ -276,7 +275,6 @@ const GUIDE = {
   <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten.</p>`,
   en: `<div class="row"><h2>How GoalCompound works</h2><button class="btn ghost sm" data-close>Close</button></div>
   <div class="tourCta"><div><b>Step-by-step guide</b><span>11 short steps, 1 minute</span></div><button class="btn sm" data-tour>Start guide</button></div>
-  <p class="muted">Every day the algorithm looks for bets where we have a real edge: low risk and good value in the odds offered on the market. We play only those, with the same small stake, and just track the rest. The algorithm and the app were built by a team of people who have worked with betting all their lives.</p>
   <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 6 bets a day, possibly 0.</li><li>You play only when the bookmaker reaches the required odds; otherwise you track the bet.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
   <h3>How a pick is made</h3><p>Every day the model scans fixtures across many leagues, estimates the chance of a goal from form and the market, and drops matches with unreliable data. Only bets where the offered odds beat the fair odds make the cut.</p>
   <h3>1R and the monthly rebalance</h3><p>Bankroll €500 → 1R = €5 all month. If it grows to €540, next month's 1R is €5.40; if it drops to €470, it's €4.70.</p>

@@ -57,7 +57,7 @@ const T = {
       "<b>Kvota je enaka zahtevani ali višja</b> (donos je zelen): pritisni <b>»Odigraj 1R«</b> in odigraj stavo pri stavnici z zneskom 1R.",
       "<b>Kvota je pod zahtevano</b> (donos je rdeč): stave <b>ne igraj</b> za pravi denar. Pritisni <b>»Samo spremljaj«</b> – kvota se zabeleži samo za statistiko.",
       "<b>Rezultati se obračunajo sami.</b> Konec meseca v zavihku Zgodovina poglej kartico »Spremljane stave«: tako vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto."],
-    playedTag: "Igrano", observe: "Samo spremljaj (ne igram)", observed: "Spremljano ✓", observeHint: "Zabeleži kvoto in sledi rezultatu brez stave – za statistiko predlogov, kjer kvota ni dosegla zahtevane.", shadowH: "Spremljane stave (brez denarja)", shadowS: "Predlogi, ki si jih vpisal s svojo kvoto, pa jih nisi igral. Obračunajo se po tvoji kvoti, 1R na stavo – tako po mesecu vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto.", shadowBelow: "pod zahtevano kvoto", shadowBelowR: "R teh stav", shadowReq: "zahtevana", myOdds: o => `kvota ≥ ${o}`, why: "Zakaj ta predlog?",
+    playedTag: "Igrano", observe: "Samo spremljaj (ne igram)", observed: "Spremljano ✓", observeHint: "Zabeleži kvoto in sledi rezultatu brez stave – za statistiko predlogov, kjer kvota ni dosegla zahtevane.", shadowH: "Spremljane stave (brez denarja)", shadowS: "Predlogi, ki si jih vpisal s svojo kvoto, pa jih nisi igral. Obračunajo se po tvoji kvoti, 1R na stavo – tako po mesecu vidiš, kaj bi prinesle tudi stave pod zahtevano kvoto.", shadowBelow: "pod zahtevano kvoto", shadowMeet: "ustreznih (bi igral)", shadowMeetR: "R ustreznih", wouldPlay: "bi bilo igrano", shadowBelowR: "R teh stav", shadowReq: "zahtevana", myOdds: o => `kvota ≥ ${o}`, why: "Zakaj ta predlog?",
     whyTO: (t, l, p) => `Za dobitek mora <b>${t}</b> doseči vsaj 2 gola. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
     whyUD: (t, l, p) => `<b>${t}</b> je avtsajder in mora zadeti vsaj enkrat. Pri pričakovanih ${l} golih se to zgodi v približno ${p} % tekem.`,
     whyMix: (m, k) => `Ocena združuje model (${m}) in pričakovanje trga${k}.`,
@@ -146,7 +146,7 @@ const T = {
       "<b>Odds are at or above the required odds</b> (return is green): tap <b>\"Play 1R\"</b> and place the bet at your bookmaker for 1R.",
       "<b>Odds are below the required odds</b> (return is red): <b>don't bet</b> real money. Tap <b>\"Track only\"</b> – the price is recorded for statistics only.",
       "<b>Results settle automatically.</b> At the end of the month open History and read the \"Tracked bets\" card to see what bets below the required odds would have returned."],
-    playedTag: "Played", observe: "Track only (don't play)", observed: "Tracked ✓", observeHint: "Records your odds and follows the result without a bet – for stats on picks where the price fell short of the required odds.", shadowH: "Tracked bets (no money)", shadowS: "Picks you entered with your own odds but didn't play. Settled at your odds, 1R per bet – so after a month you see what bets below the required odds would have returned.", shadowBelow: "below required odds", shadowBelowR: "R of those", shadowReq: "required", myOdds: o => `odds ≥ ${o}`, why: "Why this pick?",
+    playedTag: "Played", observe: "Track only (don't play)", observed: "Tracked ✓", observeHint: "Records your odds and follows the result without a bet – for stats on picks where the price fell short of the required odds.", shadowH: "Tracked bets (no money)", shadowS: "Picks you entered with your own odds but didn't play. Settled at your odds, 1R per bet – so after a month you see what bets below the required odds would have returned.", shadowBelow: "below required odds", shadowMeet: "qualifying (would play)", shadowMeetR: "R of qualifying", wouldPlay: "would be played", shadowBelowR: "R of those", shadowReq: "required", myOdds: o => `odds ≥ ${o}`, why: "Why this pick?",
     whyTO: (t, l, p) => `<b>${t}</b> must score at least 2 goals. With ${l} expected goals this happens in about ${p}% of matches.`,
     whyUD: (t, l, p) => `<b>${t}</b> is the underdog and must score at least once. With ${l} expected goals this happens in about ${p}% of matches.`,
     whyMix: (m, k) => `The estimate blends the model (${m}) with the market's expectation${k}.`,
@@ -875,17 +875,21 @@ function renderHist() {
   const shDone = sh.filter(o => o.h.result === "won" || o.h.result === "lost");
   const shR = o => (o.h.result === "won" ? o.x.odds - 1 : -1);
   const shSum = shDone.reduce((a, o) => a + shR(o), 0), shW = shDone.filter(o => o.h.result === "won").length;
-  const shBelow = shDone.filter(o => o.x.odds < (o.x.minOdds ?? 0) - 1e-9);
-  const shBelowR = shBelow.reduce((a, o) => a + shR(o), 0);
+  const reqOf = o => o.h.min_odds ?? o.x.minOdds ?? 0;           // zahtevana kvota po trenutnih pravilih
+  const meets = o => o.x.odds >= Math.max(MIN_ODDS, reqOf(o)) - 1e-9;   // ustreza = bi bila igrana
+  const shBelow = shDone.filter(o => !meets(o)), shPlay = shDone.filter(meets);
+  const shBelowR = shBelow.reduce((a, o) => a + shR(o), 0), shPlayR = shPlay.reduce((a, o) => a + shR(o), 0);
   const shadowCard = shadow.length ? `<h3 class="sec">${t("shadowH")}</h3><div class="card"><p class="small muted" style="margin-top:0">${t("shadowS")}</p>
     <div class="grid3"><div class="kpi"><b>${shDone.length}</b><span>${t("settled")}</span></div>
      <div class="kpi"><b>${shDone.length ? pct(shW / shDone.length, 0) : "—"}</b><span>${t("hit")}</span></div>
      <div class="kpi"><b class="${shSum >= 0 ? "pos" : "neg"}">${sgn(shSum, 1)}R</b><span>${t("totalR")}</span></div>
      <div class="kpi"><b>${shDone.length ? sgn((shSum / shDone.length) * 100, 1) + "%" : "—"}</b><span>ROI</span></div>
+     <div class="kpi"><b>${shPlay.length}</b><span>${t("shadowMeet")}</span></div>
+     <div class="kpi"><b class="${shPlayR >= 0 ? "pos" : "neg"}">${sgn(shPlayR, 1)}R</b><span>${t("shadowMeetR")}</span></div>
      <div class="kpi"><b>${shBelow.length}</b><span>${t("shadowBelow")}</span></div>
      <div class="kpi"><b class="${shBelowR >= 0 ? "pos" : "neg"}">${sgn(shBelowR, 1)}R</b><span>${t("shadowBelowR")}</span></div></div>
     <div class="list" style="margin-top:10px">${sh.slice().reverse().slice(0, 40).map(o => `<div class="item"><div class="row"><div><b>${esc(o.x.label)}</b>
-      <div class="small muted">${esc(o.x.sel)} · <span class="mono">@${fx(o.x.odds)}</span> · ${t("shadowReq")} ${fx(o.x.minOdds)}${o.h.score ? " · " + esc(o.h.score) : ""}</div></div>
+      <div class="small muted">${esc(o.x.sel)} · <span class="mono">@${fx(o.x.odds)}</span> · ${t("shadowReq")} ${fx(reqOf(o))}${meets(o) ? " · " + t("wouldPlay") : ""}${o.h.score ? " · " + esc(o.h.score) : ""}</div></div>
       ${o.h.result === "won" || o.h.result === "lost" ? `<b class="mono ${shR(o) >= 0 ? "pos" : "neg"}">${sgn(shR(o), 2)}R</b>` : `<span class="chip">${t("openTag")}</span>`}</div></div>`).join("")}</div></div>` : "";
   el.innerHTML = `${demoStrip()}<h2>${t("histH")}</h2><p class="sub">${t("histS")}</p>${helpBox("hist")}
    <div class="card act"><div class="big-result"><div><div class="lbl">${t("totalModel")}</div><b class="bigN num ${conf.R >= 0 ? "pos" : "neg"}">${sgn(conf.R, 1)}R</b></div><span class="chip">${conf.n} ${t("bets")}</span></div>

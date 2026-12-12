@@ -292,6 +292,7 @@ const saveShadow = () => { try { localStorage.setItem("gc.shadow.v1", JSON.strin
 const shadowHas = id => shadow.some(x => x.pickId === id);
 const shadowRof = h => { const x = shadow.find(y => y.pickId === h.id); if (!x || (h.result !== "won" && h.result !== "lost")) return null; return h.result === "won" ? +(x.odds - 1).toFixed(2) : -1; };
 function addShadow(p, odds) {
+  if (already(p.id)) return;
   if (shadowHas(p.id)) return;
   shadow.push({ pickId: p.id, odds: +odds, minOdds: p.min_odds, date: p.date, label: `${p.home} – ${p.away}`, sel: `${p.team} · ${p.market_label || p.market}`, added: new Date().toISOString() });
   saveShadow();
@@ -344,6 +345,7 @@ const already = id => !!bank?.bets.some(b => b.pickId === id);
 
 function addBet(pick, odds) {
   ensureMonth();
+  if (pick?.id && shadowHas(pick.id)) { shadow = shadow.filter(x => x.pickId !== pick.id); saveShadow(); }   // igrana stava ni več "samo spremljana"
   const u = unitNow();
   bank.bets.push({
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
@@ -601,9 +603,9 @@ function renderToday() {
       const e = p.p * k - 1, ok = k >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
       ev.innerHTML = isNaN(k) ? t("enterOdds") : t("evAt", ox(k), e, ok, ox(p.min_odds));
       btn.disabled = !bank || !ok || already(p.id);
-      obs.disabled = isNaN(k) || k < 1.01 || shadowHas(p.id) || already(p.id);
+      if (obs) obs.disabled = isNaN(k) || k < 1.01 || shadowHas(p.id) || already(p.id);
     };
-    obs.addEventListener("click", () => { addShadow(p, parseOdds(inp.value)); renderAll(); });
+    obs?.addEventListener("click", () => { addShadow(p, parseOdds(inp.value)); renderAll(); });
     inp.addEventListener("input", upd); upd();
     card.querySelectorAll(".step").forEach(s => s.addEventListener("click", () => {
       const k = parseOdds(inp.value) || p.min_odds;
@@ -650,7 +652,7 @@ function pickCard(p, i = 0) {
       <button class="btn play">${already(p.id) ? t("added") : t("play")}</button>
     </div>
     <div class="liveedge"></div>
-    <button class="btn ghost sm obs" style="margin-top:8px">${shadowHas(p.id) ? t("observed") : t("observe")}</button>
+    ${already(p.id) ? "" : `<button class="btn ghost sm obs" style="margin-top:8px">${shadowHas(p.id) ? t("observed") : t("observe")}</button>`}
     <div class="small muted" style="margin-top:4px">${t("observeHint")}</div></div>
   </article>`;
 }

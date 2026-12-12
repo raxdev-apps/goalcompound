@@ -1,95 +1,634 @@
 {
- "date": "2026-12-11",
- "generated_at": "2026-12-11T11:07:46+01:00",
+ "date": "2026-12-12",
+ "generated_at": "2026-12-12T11:38:45+01:00",
  "model_version": "1.0.2",
  "status": "ok",
  "rules": {
   "min_odds": 1.5,
-  "max_picks": 6,
+  "max_picks": 12,
   "min_edge": 0.05
  },
- "scanned": 7,
- "candidates": 2,
+ "scanned": 91,
+ "candidates": 47,
  "picks": [
   {
-   "id": "2026-12-11_SP2_Almería_Albacete_UD05_A",
-   "date": "2026-12-11",
-   "kickoff": "2026-12-11T20:30:00+01:00",
-   "league": "SP2",
-   "home": "Almería",
-   "away": "Albacete",
+   "id": "2026-12-12_E0_Fulham_Brentford_UD05_H",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "league": "E0",
+   "home": "Fulham",
+   "away": "Brentford",
    "market": "UD05",
    "market_label": "Underdog Team Over 0.5",
    "line": 0.5,
-   "side": "A",
-   "team": "Albacete",
-   "lam": 0.96,
-   "lam_model": 0.781,
-   "lam_market": 1.14,
-   "p": 0.6173,
-   "fair_odds": 1.62,
-   "min_odds": 1.7,
+   "side": "H",
+   "team": "Fulham",
+   "lam": 1.23,
+   "lam_model": 1.149,
+   "lam_market": 1.31,
+   "p": 0.7076,
+   "fair_odds": 1.41,
+   "min_odds": 1.5,
    "form": {
     "team": [
-     "3-1",
-     "1-0",
-     "0-1",
-     "4-0",
-     "0-0"
+     "1-1",
+     "1-1",
+     "1-2",
+     "1-1",
+     "2-2"
     ],
-    "share_2plus": 0.12,
-    "share_scored": 0.7,
-    "avg_scored": 1.4
+    "share_2plus": 0.38,
+    "share_scored": 1.0,
+    "avg_scored": 1.1
    },
    "odds": null,
    "edge": null,
    "status": "check",
-   "odds_api_id": "09aa4e210af3ea2998add303d84af93f",
-   "league_name": "La Liga 2"
+   "odds_api_id": null,
+   "league_name": "Premier League"
+  },
+  {
+   "id": "2026-12-12_E0_Ipswich_Newcastle_UD05_H",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "league": "E0",
+   "home": "Ipswich",
+   "away": "Newcastle",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "H",
+   "team": "Ipswich",
+   "lam": 1.265,
+   "lam_model": 1.289,
+   "lam_market": 1.24,
+   "p": 0.7177,
+   "fair_odds": 1.39,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "1-2",
+     "0-2",
+     "2-2",
+     "0-2",
+     "1-2"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 0.7,
+    "avg_scored": 1.1
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "Premier League"
+  },
+  {
+   "id": "2026-12-12_E0_ManCity_Chelsea_UD05_A",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T18:30:00+01:00",
+   "league": "E0",
+   "home": "Man City",
+   "away": "Chelsea",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Chelsea",
+   "lam": 1.264,
+   "lam_model": 1.308,
+   "lam_market": 1.22,
+   "p": 0.7175,
+   "fair_odds": 1.39,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "0-1",
+     "1-4",
+     "2-3",
+     "2-1",
+     "3-0"
+    ],
+    "share_2plus": 0.38,
+    "share_scored": 0.7,
+    "avg_scored": 1.7
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "Premier League"
+  },
+  {
+   "id": "2026-12-12_N1_Heerenveen_GoAheadEagles_TO15_H",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T18:45:00+01:00",
+   "league": "N1",
+   "home": "Heerenveen",
+   "away": "Go Ahead Eagles",
+   "market": "TO15",
+   "market_label": "Team Over 1.5",
+   "line": 1.5,
+   "side": "H",
+   "team": "Heerenveen",
+   "lam": 2.503,
+   "lam_model": 2.845,
+   "lam_market": 2.16,
+   "p": 0.7132,
+   "fair_odds": 1.4,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "1-0",
+     "5-3",
+     "3-1",
+     "2-1",
+     "2-1"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 0.8,
+    "avg_scored": 2.4
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "Eredivisie"
+  },
+  {
+   "id": "2026-12-12_SP1_Levante_Alaves_UD05_A",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T14:00:00+01:00",
+   "league": "SP1",
+   "home": "Levante",
+   "away": "Alaves",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Alaves",
+   "lam": 1.366,
+   "lam_model": 1.412,
+   "lam_market": 1.32,
+   "p": 0.7448,
+   "fair_odds": 1.34,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "1-6",
+     "0-0",
+     "3-1",
+     "2-1",
+     "2-2"
+    ],
+    "share_2plus": 0.12,
+    "share_scored": 0.7,
+    "avg_scored": 1.1
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "La Liga"
+  },
+  {
+   "id": "2026-12-12_SP1_Betis_Santander_TO15_H",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T21:00:00+01:00",
+   "league": "SP1",
+   "home": "Betis",
+   "away": "Santander",
+   "market": "TO15",
+   "market_label": "Team Over 1.5",
+   "line": 1.5,
+   "side": "H",
+   "team": "Betis",
+   "lam": 2.649,
+   "lam_model": 2.687,
+   "lam_market": 2.61,
+   "p": 0.7418,
+   "fair_odds": 1.35,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "2-1",
+     "2-0",
+     "1-1",
+     "0-1",
+     "6-5"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 0.8,
+    "avg_scored": 2.0
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "La Liga"
+  },
+  {
+   "id": "2026-12-13_USA_NewEnglandRevolution_CharlotteFC_UD05_A",
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T00:30:00+01:00",
+   "league": "USA",
+   "home": "New England Revolution",
+   "away": "Charlotte FC",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Charlotte FC",
+   "lam": 1.494,
+   "lam_model": 1.708,
+   "lam_market": 1.28,
+   "p": 0.7755,
+   "fair_odds": 1.29,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "4-0",
+     "3-3",
+     "2-1",
+     "2-1",
+     "3-1"
+    ],
+    "share_2plus": 0.88,
+    "share_scored": 1.0,
+    "avg_scored": 2.6
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": "d9795ac995843c6f3604b572a4522468",
+   "league_name": "MLS"
+  },
+  {
+   "id": "2026-12-12_B1_Beveren_CercleBrugge_UD05_A",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T20:45:00+01:00",
+   "league": "B1",
+   "home": "Beveren",
+   "away": "Cercle Brugge",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Cercle Brugge",
+   "lam": 1.322,
+   "lam_model": 1.264,
+   "lam_market": 1.38,
+   "p": 0.7335,
+   "fair_odds": 1.36,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "2-5",
+     "2-1",
+     "1-0",
+     "1-0",
+     "3-1"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 0.8,
+    "avg_scored": 1.3
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "Jupiler Pro League"
+  },
+  {
+   "id": "2026-12-12_E1_Portsmouth_Birmingham_UD05_H",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "league": "E1",
+   "home": "Portsmouth",
+   "away": "Birmingham",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "H",
+   "team": "Portsmouth",
+   "lam": 1.211,
+   "lam_model": 1.252,
+   "lam_market": 1.17,
+   "p": 0.702,
+   "fair_odds": 1.42,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "1-1",
+     "1-0",
+     "0-1",
+     "0-2",
+     "1-0"
+    ],
+    "share_2plus": 0.62,
+    "share_scored": 0.7,
+    "avg_scored": 1.0
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "Championship"
+  },
+  {
+   "id": "2026-12-12_E2_Burton_Reading_UD05_H",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T13:30:00+01:00",
+   "league": "E2",
+   "home": "Burton",
+   "away": "Reading",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "H",
+   "team": "Burton",
+   "lam": 1.234,
+   "lam_model": 1.409,
+   "lam_market": 1.06,
+   "p": 0.709,
+   "fair_odds": 1.41,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "0-2",
+     "2-6",
+     "1-2",
+     "3-0",
+     "1-1"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 0.7,
+    "avg_scored": 1.2
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "League One"
+  },
+  {
+   "id": "2026-12-12_E2_Doncaster_Bromley_UD05_A",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "league": "E2",
+   "home": "Doncaster",
+   "away": "Bromley",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Bromley",
+   "lam": 1.218,
+   "lam_model": 1.347,
+   "lam_market": 1.09,
+   "p": 0.7043,
+   "fair_odds": 1.42,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "2-3",
+     "1-0",
+     "1-1",
+     "0-3",
+     "2-2"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 0.7,
+    "avg_scored": 0.9
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "League One"
+  },
+  {
+   "id": "2026-12-12_E2_Mansfield_Wycombe_UD05_A",
+   "date": "2026-12-12",
+   "kickoff": "2026-12-12T16:00:00+01:00",
+   "league": "E2",
+   "home": "Mansfield",
+   "away": "Wycombe",
+   "market": "UD05",
+   "market_label": "Underdog Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Wycombe",
+   "lam": 1.464,
+   "lam_model": 1.508,
+   "lam_market": 1.42,
+   "p": 0.7687,
+   "fair_odds": 1.3,
+   "min_odds": 1.5,
+   "form": {
+    "team": [
+     "2-0",
+     "3-4",
+     "1-1",
+     "2-2",
+     "2-2"
+    ],
+    "share_2plus": 0.5,
+    "share_scored": 1.0,
+    "avg_scored": 1.8
+   },
+   "odds": null,
+   "edge": null,
+   "status": "check",
+   "odds_api_id": null,
+   "league_name": "League One"
   }
  ],
  "excluded": [
   {
-   "match": "Hamburger SV – FC Schalke 04",
+   "match": "Kortrijk – Lommel SK",
    "reasons": [
-    "premalo tekem: Hamburger SV",
-    "dolg premor / manjkajoči podatki: Hamburger SV",
-    "model ≠ trg (morda izostanki): Hamburger SV"
+    "model ≠ trg (morda izostanki): Kortrijk"
    ]
   },
   {
-   "match": "Elche CF – Sevilla",
+   "match": "RAAL La Louviere – Antwerp",
    "reasons": [
-    "model ≠ trg (morda izostanki): Sevilla"
+    "model ≠ trg (morda izostanki): RAAL La Louviere"
    ]
   },
   {
-   "match": "Bolton Wanderers – Wrexham AFC",
+   "match": "Waregem – Standard",
    "reasons": [
-    "premalo tekem: Bolton Wanderers",
-    "dolg premor / manjkajoči podatki: Bolton Wanderers"
+    "model ≠ trg (morda izostanki): Standard"
    ]
   },
   {
-   "match": "Arminia Bielefeld – 1. FC Kaiserslautern",
+   "match": "FC Koln – RB Leipzig",
    "reasons": [
-    "premalo tekem: Arminia Bielefeld",
-    "dolg premor / manjkajoči podatki: Arminia Bielefeld",
-    "premalo tekem: 1. FC Kaiserslautern",
-    "dolg premor / manjkajoči podatki: 1. FC Kaiserslautern"
+    "model ≠ trg (morda izostanki): FC Koln"
    ]
   },
   {
-   "match": "1. FC Magdeburg – 1. FC Nürnberg",
+   "match": "Paderborn – Elversberg",
    "reasons": [
-    "premalo tekem: 1. FC Magdeburg",
-    "dolg premor / manjkajoči podatki: 1. FC Magdeburg",
-    "premalo tekem: 1. FC Nürnberg",
-    "dolg premor / manjkajoči podatki: 1. FC Nürnberg"
+    "model ≠ trg (morda izostanki): Paderborn"
+   ]
+  },
+  {
+   "match": "Braunschweig – Karlsruhe",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Karlsruhe"
+   ]
+  },
+  {
+   "match": "Hertha – Darmstadt",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Darmstadt"
+   ]
+  },
+  {
+   "match": "Holstein Kiel – Hannover",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Hannover"
+   ]
+  },
+  {
+   "match": "Preston – Middlesbrough",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Middlesbrough"
+   ]
+  },
+  {
+   "match": "Blackburn – Derby",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Blackburn"
+   ]
+  },
+  {
+   "match": "Charlton – Swansea",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Charlton"
+   ]
+  },
+  {
+   "match": "Stevenage – Stockport",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Stevenage",
+    "model ≠ trg (morda izostanki): Stockport"
+   ]
+  },
+  {
+   "match": "Huddersfield – Leyton Orient",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Huddersfield"
+   ]
+  },
+  {
+   "match": "Oxford – Blackpool",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Blackpool"
+   ]
+  },
+  {
+   "match": "Chesterfield – Grimsby",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Grimsby"
+   ]
+  },
+  {
+   "match": "Tranmere – York",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Tranmere"
+   ]
+  },
+  {
+   "match": "Bristol Rvs – Accrington",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Bristol Rvs",
+    "model ≠ trg (morda izostanki): Accrington"
+   ]
+  },
+  {
+   "match": "Exeter – Rochdale",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Rochdale"
+   ]
+  },
+  {
+   "match": "Fleetwood Town – Swindon",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Swindon"
+   ]
+  },
+  {
+   "match": "Oldham – Gillingham",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Gillingham"
+   ]
+  },
+  {
+   "match": "Red Star – Grenoble",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Grenoble"
+   ]
+  },
+  {
+   "match": "Kalamata – Panetolikos",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Kalamata"
+   ]
+  },
+  {
+   "match": "Iraklis – Aris",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Iraklis"
+   ]
+  },
+  {
+   "match": "Cagliari – Venezia",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Venezia"
+   ]
+  },
+  {
+   "match": "Como – Bologna",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Como"
+   ]
+  },
+  {
+   "match": "Pisa – Ascoli",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Ascoli"
+   ]
+  },
+  {
+   "match": "Cesena – Palermo",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Cesena"
+   ]
+  },
+  {
+   "match": "Utrecht – For Sittard",
+   "reasons": [
+    "model ≠ trg (morda izostanki): For Sittard"
+   ]
+  },
+  {
+   "match": "Estoril – Santa Clara",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Estoril"
+   ]
+  },
+  {
+   "match": "Falkirk – Aberdeen",
+   "reasons": [
+    "model ≠ trg (morda izostanki): Falkirk"
    ]
   }
  ],
  "last_results_date": "2026-12-09",
- "next_date": "2026-12-12",
- "credits_remaining": 471
+ "next_date": "2026-12-13",
+ "credits_remaining": 460
 }

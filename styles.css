@@ -597,3 +597,7 @@ body.onland .instbar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .step-c .n span.ic{width:46px;height:46px;border-radius:14px;border:0;background:var(--grad);color:var(--onacc);font:800 21px var(--mono);box-shadow:0 6px 18px color-mix(in srgb,var(--pos) 38%,transparent)}
 .step-c:hover .n span.ic{transform:scale(1.06) rotate(-4deg);transition:transform .2s}
 @media (prefers-reduced-motion:reduce){.step-c:hover .n span.ic{transform:none}}
+
+details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::-webkit-details-marker{display:none}
+.rcDet{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line,rgba(255,255,255,.08));font-size:13px}
+.rcDet>div{display:flex;justify-content:space-between;gap:8px}.rcDet span{color:var(--muted,#8b97a8)}

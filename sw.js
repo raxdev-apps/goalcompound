@@ -1,6 +1,6 @@
 /* Service worker: lupina iz predpomnilnika (deluje brez povezave), podatki vedno najprej iz omrežja. */
-const SHELL = "gc-shell-v21";
-const FILES = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const SHELL = "gc-shell-v22";
+const FILES = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/badge-96.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
@@ -31,7 +31,7 @@ async function checkNew() {
   if (first) return;                                   // prvi zagon samo zapomni
   const tx = st.texts || {}, evening = new Date(run).getUTCHours() >= 19 || meta.mode === "settle";
   await self.registration.showNotification(evening ? (tx.setT || "Rezultati so obračunani") : (tx.picksT || "Novi predlogi za danes"),
-    { body: evening ? (tx.setB || "") : (tx.picksB || ""), icon: "icons/icon-192.png", badge: "icons/icon-192.png", tag: "gc-run", data: { url: "./" } });
+    { body: evening ? (tx.setB || "") : (tx.picksB || ""), icon: "icons/icon-192.png", badge: "icons/badge-96.png", tag: "gc-run", data: { url: "./" } });
 }
 self.addEventListener("message", e => {
   const m = e.data || {};
@@ -42,7 +42,7 @@ self.addEventListener("message", e => {
 self.addEventListener("periodicsync", e => { if (e.tag === "gc-check") e.waitUntil(checkNew()); });
 self.addEventListener("push", e => {             // pripravljeno za pravi push (Supabase / VAPID) kasneje
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || "GoalCompound", { body: d.body || "", icon: "icons/icon-192.png", badge: "icons/icon-192.png", data: { url: d.url || "./" } }));
+  e.waitUntil(self.registration.showNotification(d.title || "GoalCompound", { body: d.body || "", icon: "icons/icon-192.png", badge: "icons/badge-96.png", data: { url: d.url || "./" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();

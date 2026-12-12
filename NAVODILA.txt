@@ -1,103 +1,40 @@
-GoalCompound v1.2.0 – NAVODILA ZA POSODOBITEV NA GITHUBU
-=========================================================
+GoalCompound v1.3.0 – POSODOBITEV OBSTOJEČEGA REPOJA + TEST SAMODEJNEGA ZAGONA
+==============================================================================
 Repozitorij: github.com/raxdev-apps/goalcompound
-Stran:       https://raxdev-apps.github.io/goalcompound/
 
-KAJ JE V ZIPU
-- index.html, app.js, styles.css, sw.js, manifest.webmanifest  -> aplikacija
-- icons/, screenshots/                                         -> slike
-- engine/, tests/                                              -> program, ki išče predloge
-- .github/workflows/dailypicks.yml                             -> samodejni zagon 08:07 in 23:07
-- data/                                                        -> podatki (piše jih bot – NE nalagaj čez)
-- README.md, NAVODILA.txt, CHANGELOG.txt
+V ZIPU
+  index.html, app.js, styles.css, sw.js, manifest.webmanifest, CHANGELOG.txt, README.md
+  icons/badge-96.png        nova ikona za obvestila
+  data/demo.json            samo demo podatki
+  engine/, tests/           nova pravila (meja 1.35, prednost +3 %, zapis zadnje posodobitve)
+  .github/workflows/dailypicks.yml   NOVO: dodan testni zagon ob 05:03
 
------------------------------------------------------------------
-KORAK 1 – Razpakiraj zip
------------------------------------------------------------------
-Na računalniku razpakiraj goalcompound-v1.2.0-kompletno.zip.
-Dobiš mapo "goalcompound". Mapa ".github" je skrita – na Macu Cmd+Shift+.
-(pika), na Windows: Raziskovalec -> Pogled -> Skriti elementi.
+NE nalagaj data/history.json, daily_picks.json, meta.json – te piše bot.
 
------------------------------------------------------------------
-KORAK 2 – Naloži datoteke aplikacije (najpomembnejše)
------------------------------------------------------------------
-1. Odpri github.com/raxdev-apps/goalcompound
-2. Add file -> Upload files
-3. Iz mape goalcompound povleci TE datoteke:
-     index.html
-     app.js
-     styles.css
-     sw.js
-     manifest.webmanifest
-     README.md
-     NAVODILA.txt
-     CHANGELOG.txt
-4. Spodaj napiši npr. "v1.2.0" in klikni Commit changes.
+KORAK 1 – Naloži
+  Add file -> Upload files -> povleci VSE iz zip-a (mapa .github je skrita:
+  Mac Cmd+Shift+. , Windows: Pogled -> Skriti elementi). Potrdi z Commit changes.
+  Če GitHub pri .github/workflows vpraša za dovoljenje, ga potrdi.
 
------------------------------------------------------------------
-KORAK 3 – Mape (samo če želiš, da je vse 100 % enako)
------------------------------------------------------------------
-Mape engine, tests, icons, screenshots so enake kot zadnjič naložene (v1.1.0).
-Če nisi prepričan, jih naloži še enkrat: Add file -> Upload files -> povleci
-mape engine, tests, icons, screenshots -> Commit changes.
-NE nalagaj mape data (razen če je repozitorij prazen).
+KORAK 2 – Preveri, da so zagoni vključeni
+  Zavihek Actions. Če piše "Workflows aren't being run on this repository" ali je
+  kakšen zeleni gumb "Enable", klikni nanj.
 
------------------------------------------------------------------
-KORAK 4 – Workflow (.github) – samo preveri
------------------------------------------------------------------
-Odpri .github/workflows/dailypicks.yml na GitHubu. Na vrhu mora pisati:
-    - cron: "7 7 * * *"
-    - cron: "7 22 * * *"
-Če je tako, ne spreminjaj ničesar (razlika je le v komentarjih).
-Če ni: klikni svinčnik (Edit) -> izberi vse (Ctrl+A) -> prilepi vsebino
-datoteke .github/workflows/dailypicks.yml iz zipa -> Commit changes.
+KORAK 3 – Jutri zjutraj (nedelja 13. 12.)
+  Okoli 05:03–05:30 po našem času se mora v Actions pojaviti zagon "dailypicks"
+  z oznako "schedule" (ne "workflow_dispatch"). Zraven mora nastati commit
+  "picks: 2026-12-13" od goalcompound-bot, v aplikaciji pa banner
+  "Zadnja posodobitev … samodejno".
+  Zagon ob 05:03 je v načinu settle: samo obračuna končane tekme, NE išče
+  novih predlogov in ne porabi kreditov za kvote. Predloge dela ob 08:07.
 
------------------------------------------------------------------
-KORAK 5 – Počakaj na objavo
------------------------------------------------------------------
-Zavihek Actions: počakaj, da "pages build and deployment" postane zelen (1–2 min).
-Nato odpri https://raxdev-apps.github.io/goalcompound/
+ČE DO 06:00 NI ZAGONA
+  - Actions -> dailypicks: poglej, ali je zagon sploh nastal in ali je rdeč.
+  - Settings -> Actions -> General: "Allow all actions" naj bo vklopljeno.
+  - Če je bil zagon rdeč, odpri ga in mi pošlji besedilo napake.
+  - Če zagona sploh ni: GitHub zagone ob polni uri pogosto zamakne ali izpusti,
+    zato je test na :03. Počakaj še ob 08:07 in 11:05; če tudi tam ni nič,
+    mi to sporoči.
 
------------------------------------------------------------------
-KORAK 6 – Telefon
------------------------------------------------------------------
-1. Odpri stran v Chromu. Če vidiš staro verzijo: zapri zavihek in ga odpri
-   znova (ali potegni navzdol za osvežitev). Nova verzija ima privzeto
-   dizajn Mat črna in značko "100 % brezplačno".
-2. Po 2–3 sekundah se spodaj pojavi "Namesti" -> potrdi. Ikona se doda
-   na začetni zaslon. (Če se ne pojavi: meni ⋮ -> Namesti aplikacijo.)
-   iPhone: Deli -> Dodaj na začetni zaslon.
-3. Odpri aplikacijo z ikone -> Domov -> na dnu "Vklopi obvestila" -> Dovoli.
-   Klikni "Testno obvestilo", da preveriš, ali obvestila delujejo.
-   Opomba: brez strežnika Android sam odloča, kdaj preveri nove podatke,
-   zato obvestilo lahko pride z zamudo. Točna obvestila ob 08:07 / 23:07
-   dodamo kasneje skupaj s Supabase.
-4. Preveri: dizajni (krog v glavi), svetlo/temno, lučka pri kvotah,
-   Rezultati -> Zadnji predlogi (IGRANO / SPREMLJANO).
-
------------------------------------------------------------------
-ENKRAT LETNO / OB SEZONI
------------------------------------------------------------------
-- Poletni čas (konec marca): v dailypicks.yml spremeni
-     "7 7 * * *"  -> "7 6 * * *"
-     "7 22 * * *" -> "7 21 * * *"
-  Konec oktobra vrni nazaj.
-- MLS: Settings -> Secrets and variables -> Actions -> Variables
-  GC_EXTRA = NONE izven sezone (december–februar), USA v sezoni.
-
------------------------------------------------------------------
-ČE GRE KAJ NAROBE
------------------------------------------------------------------
-- Actions -> dailypicks -> zadnji zagon -> korak "Izračun dnevnih predlogov"
-  -> zadnja vrstica (npr. "tekem 7, kandidatov 2, predlogov 1, status ok, krediti 471").
-- Rdeč zagon: odpri ga in pošlji posnetek napake.
-- Stran ne kaže sprememb: počakaj 2 min, nato zapri in ponovno odpri brskalnik.
-- Za vrnitev na staro verzijo: naloži datoteke iz goalcompound-v1.1.0-kompletno.zip.
-
-NOVA (PRAZNA) OBJAVA – samo če bi začel znova
-1. New repository "goalcompound" (Public) -> Upload files -> VSE mape in datoteke,
-   tudi data in .github.
-2. Settings -> Actions -> General -> Workflow permissions -> Read and write.
-3. Settings -> Pages -> Deploy from a branch -> main -> / (root).
-4. Settings -> Secrets and variables -> Actions -> New secret ODDS_API_KEY.
-5. Actions -> dailypicks -> Run workflow.
+PO TESTU
+  Vrstico  - cron: "3 4 * * *"  lahko pustiš (jutranji obračun) ali jo izbrišeš.

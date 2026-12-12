@@ -24,8 +24,8 @@ class TestMath(unittest.TestCase):
         self.assertAlmostEqual(sum(devig(1.9, 3.6, 4.2)), 1.0)
 
     def test_required_odds_floor(self):
-        self.assertEqual(required_odds(0.9), C.MIN_ODDS)          # visoka p -> pravilo 1.50
-        self.assertAlmostEqual(required_odds(0.5), 2.10, places=2)  # 1.05 / 0.5
+        self.assertEqual(required_odds(0.9), C.MIN_ODDS)          # visoka p -> spodnja meja
+        self.assertAlmostEqual(required_odds(0.5), round((1 + C.MIN_EDGE) / 0.5, 2), places=2)
 
 
 class TestBankrollFormula(unittest.TestCase):

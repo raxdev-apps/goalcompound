@@ -1,12 +1,12 @@
 /* GoalCompound by RAXDEV · v1.0
    VOICE: miren, natančen, samozavesten – terminal za dolgoročni donos na nogometnem igrišču
    IDEA: borzna krivulja, ki teče čez nogometno igrišče; 3D žoga kot kazalec
-   THEMES: Terminal (smaragd/zlato) · Stadion (reflektorji, limeta) · Champions (noč, modra/vijolična)
+   THEMES: Mat črna · Titan · Grafit
    MODES: temno / svetlo / samodejno
    TYPE: Plus Jakarta Sans + JetBrains Mono za številke */
 
 /* ================================================================== TEME */
-:root,[data-theme=terminal]{
+:root{
   --bg:#05080D; --bg2:#090E16; --solid:#0E1520; --card:rgba(14,21,32,.97); --panel2:#131C2A; --line:#1C2738; --line2:#2B3B54; --edge:#3D5272;
   --txt:#EEF3F9; --mut:#93A1B5; --dim:#5D6B80; --soft:#CED8E5; --lead:#C0CBDA;
   --acc:#1FD19B; --acc2:#0EA5E9; --gold:#F0B429; --pos:#1FD19B; --bad:#F2545B; --onacc:#03140E;
@@ -57,13 +57,6 @@
   --o1:rgba(255,255,255,.05); --o2:rgba(217,192,138,.05); --o3:rgba(255,255,255,.02); --grid:#1E2024; --pitch:rgba(255,255,255,.06);
   --beam:rgba(255,255,255,.03); --top:#0C0D0F; --demo:#F5E6BF; --hl:rgba(215,222,231,.08);
 }
-[data-mode=light][data-theme=terminal]{
-  --bg:#F2F4F7; --bg2:#E7EBF0; --solid:#FFFFFF; --card:rgba(255,255,255,.97); --panel2:#F2F5F8; --line:#DCE2EA; --line2:#B9C4D2; --edge:#93A2B6;
-  --txt:#0A1220; --mut:#4E5B6E; --dim:#8390A2; --soft:#243246; --lead:#2C3A4F;
-  --acc:#0F9B6E; --acc2:#0B7CB8; --gold:#B7791F; --pos:#0F9B6E; --bad:#D23B3B; --onacc:#FFFFFF;
-  --grad:linear-gradient(135deg,#12A877 0%,#0B7CB8 100%); --gold-grad:linear-gradient(100deg,#0A1220 0%,#2C3A4F 45%,#0F9B6E 80%,#0A1220 100%);
-  --o1:rgba(15,155,110,.10); --o2:rgba(11,124,184,.08); --o3:rgba(0,0,0,.02); --grid:#DCE2EA; --pitch:rgba(15,155,110,.12); --top:#F2F4F7; --demo:#5A4100; --hl:rgba(15,155,110,.08);
-}
 [data-mode=light][data-theme=graphite]{
   --bg:#F4F4F5; --bg2:#EAEAEC; --solid:#FFFFFF; --card:rgba(255,255,255,.97); --panel2:#F3F3F4; --line:#DEDEE1; --line2:#BEBFC4; --edge:#9A9CA3;
   --txt:#111215; --mut:#56585F; --dim:#8B8D93; --soft:#27282D; --lead:#313237;
@@ -71,8 +64,8 @@
   --grad:linear-gradient(135deg,#3A3E47 0%,#14161A 100%); --gold-grad:linear-gradient(100deg,#111215 0%,#4A4D55 45%,#8F6E2C 80%,#111215 100%);
   --o1:rgba(0,0,0,.04); --o2:rgba(143,110,44,.05); --o3:rgba(0,0,0,.02); --grid:#E0E0E3; --pitch:rgba(0,0,0,.07); --top:#F4F4F5; --demo:#5A4100; --hl:rgba(0,0,0,.05);
 }
-[data-theme=graphite] .card,[data-theme=terminal] .card,[data-theme=graphite] .btn.ghost,[data-theme=terminal] .btn.ghost{backdrop-filter:none}
-[data-theme=graphite] .badge,[data-theme=terminal] .badge{background:var(--acc);color:var(--onacc)}
+[data-theme=graphite] .card,[data-theme=graphite] .btn.ghost{backdrop-filter:none}
+[data-theme=graphite] .badge{background:var(--acc);color:var(--onacc)}
 [data-theme=graphite] .chip.ok{color:var(--txt)}
 /* dodatni dizajni */
 /* svetli načini */
@@ -581,3 +574,22 @@ body.onland .instbar{bottom:calc(16px + env(safe-area-inset-bottom))}
 .band.glow .lane.odds .tk .pr{color:#8FA396}
 .ripple.tap{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:2px;box-shadow:0 0 14px var(--acc);animation:ripple .75s ease-out forwards}
 #lnStage [data-depth]{transition:transform .25s ease-out}
+
+/* ================================================================== v1.3: status zagona, živa pika, pasovi kvot */
+.liveDot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none}
+.liveDot:not(.live)::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero .liveDot{width:auto;height:auto;padding:6px 2px}
+.upd{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;margin:8px 0 4px;border-radius:14px;background:var(--panel2);border:1.5px solid var(--line);font-size:13.5px;line-height:1.45}
+.upd b{font-weight:700}.upd .chip{font-size:10.5px;padding:2px 8px;vertical-align:1px}
+.upd.old{border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 8%,var(--panel2))}
+.bands{overflow-x:auto}.bands table{min-width:300px}.bands th,.bands td{padding:9px 4px}.bands th{font-size:10.5px;letter-spacing:.04em}
+.bands td{vertical-align:top}.bands .tag{margin-top:4px}
+.bands tr.trk td{opacity:.72}.bands tr.trk td:first-child b{border-bottom:1px dashed var(--line2)}
+.bands .few{font-family:inherit;font-size:10.5px;color:var(--mut);margin-top:2px;white-space:nowrap}
+.btn.obs{background:color-mix(in srgb,var(--pos) 50%,#fff);color:#06210f;border:0;box-shadow:none;background-image:none;font-weight:700}
+.btn.obs::after{display:none}
+.btn.obs:hover{background:color-mix(in srgb,var(--pos) 60%,#fff)}
+.perTabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.perTabs::-webkit-scrollbar{display:none}
+.perTab{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel2);color:var(--mut);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.perTab.on{background:color-mix(in srgb,var(--pos) 16%,var(--panel2));color:var(--pos);border-color:color-mix(in srgb,var(--pos) 45%,transparent)}
+.perStats{margin:0 0 10px}

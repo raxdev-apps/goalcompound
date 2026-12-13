@@ -77,7 +77,10 @@ def main():
     newly = [h for h in history if h["id"] in pending_before and h.get("result") != "pending"]
     trigger = os.environ.get("GC_TRIGGER", "manual")
 
-    if a.mode == "settle":                           # večerni zagon: samo označi končane tekme
+    if a.mode == "settle":                           # samo označi končane tekme
+        if not newly and n_settled == 0:             # nič novega: brez zapisa in commita (zagon lahko teče na vsaki 2 uri)
+            print(f"{today}: način settle, ni novih rezultatov")
+            return
         jsave("history.json", history)
         meta.update(last_run=now.isoformat(timespec="seconds"), settled_last_run=n_settled)
         prev = jload("daily_picks.json", {})

@@ -1,3 +1,7 @@
+GoalCompound v1.4.2  (13. 12. 2026)
+====================================
+- Pasica »Zadnja posodobitev« in Novosti brez oznake ročno/samodejno (zagoni tečejo prek urnika).
+
 GoalCompound v1.4.1  (13. 12. 2026)
 ====================================
 - Nov logotip in ikone (namestitev, maskable, Apple, obvestila, favicon).

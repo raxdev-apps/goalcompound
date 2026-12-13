@@ -480,9 +480,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "La Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.39
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.39,
+  "score": "1-1"
  },
  {
   "id": "2026-12-13_USA_NewEnglandRevolution_CharlotteFC_UD05_A",
@@ -559,9 +560,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Jupiler Pro League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.4
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.4,
+  "score": "3-0"
  },
  {
   "id": "2026-12-12_E1_Portsmouth_Birmingham_UD05_H",
@@ -598,9 +600,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.47
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.47,
+  "score": "0-1"
  },
  {
   "id": "2026-12-12_E2_Burton_Reading_UD05_H",
@@ -637,9 +640,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.45
+  "result": "won",
+  "r": 0.45,
+  "ref_odds": 1.45,
+  "score": "2-5"
  },
  {
   "id": "2026-12-12_E2_Doncaster_Bromley_UD05_A",
@@ -676,9 +680,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.46
+  "result": "won",
+  "r": 0.46,
+  "ref_odds": 1.46,
+  "score": "1-1"
  },
  {
   "id": "2026-12-12_E2_Mansfield_Wycombe_UD05_A",
@@ -715,9 +720,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.35
+  "result": "won",
+  "r": 0.35,
+  "ref_odds": 1.35,
+  "score": "0-1"
  },
  {
   "id": "2026-12-13_N1_AZAlkmaar_Nijmegen_UD05_A",

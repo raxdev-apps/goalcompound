@@ -1,8 +1,8 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 437,
- "last_run": "2026-12-13T08:15:28+01:00",
- "settled_last_run": 1,
+ "last_run": "2026-12-13T08:58:23+01:00",
+ "settled_last_run": 6,
  "odds_api_used": 63,
  "lookups_date": "2026-12-13",
  "lookups_n": 8,
@@ -13,29 +13,142 @@
   "s": 10
  },
  "last_update": {
-  "at": "2026-12-13T08:15:28+01:00",
+  "at": "2026-12-13T08:58:23+01:00",
   "mode": "settle",
   "trigger": "manual",
   "candidates": 29,
   "picks": 12,
-  "settled": 1,
-  "won": 0,
-  "lost": 1,
+  "settled": 6,
+  "won": 3,
+  "lost": 3,
   "void": 0,
-  "open": 18,
+  "open": 12,
   "results": [
    {
-    "id": "2026-12-13_USA_NewEnglandRevolution_CharlotteFC_UD05_A",
-    "home": "New England Revolution",
-    "away": "Charlotte FC",
-    "team": "Charlotte FC",
+    "id": "2026-12-12_SP1_Betis_Santander_TO15_H",
+    "home": "Betis",
+    "away": "Santander",
+    "team": "Betis",
     "result": "lost",
     "r": -1.0,
-    "score": "2-0"
+    "score": "1-1"
+   },
+   {
+    "id": "2026-12-12_B1_Beveren_CercleBrugge_UD05_A",
+    "home": "Beveren",
+    "away": "Cercle Brugge",
+    "team": "Cercle Brugge",
+    "result": "lost",
+    "r": -1.0,
+    "score": "3-0"
+   },
+   {
+    "id": "2026-12-12_E1_Portsmouth_Birmingham_UD05_H",
+    "home": "Portsmouth",
+    "away": "Birmingham",
+    "team": "Portsmouth",
+    "result": "lost",
+    "r": -1.0,
+    "score": "0-1"
+   },
+   {
+    "id": "2026-12-12_E2_Burton_Reading_UD05_H",
+    "home": "Burton",
+    "away": "Reading",
+    "team": "Burton",
+    "result": "won",
+    "r": 0.45,
+    "score": "2-5"
+   },
+   {
+    "id": "2026-12-12_E2_Doncaster_Bromley_UD05_A",
+    "home": "Doncaster",
+    "away": "Bromley",
+    "team": "Bromley",
+    "result": "won",
+    "r": 0.46,
+    "score": "1-1"
+   },
+   {
+    "id": "2026-12-12_E2_Mansfield_Wycombe_UD05_A",
+    "home": "Mansfield",
+    "away": "Wycombe",
+    "team": "Wycombe",
+    "result": "won",
+    "r": 0.35,
+    "score": "0-1"
    }
   ]
  },
  "update_log": [
+  {
+   "at": "2026-12-13T08:58:23+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 29,
+   "picks": 12,
+   "settled": 6,
+   "won": 3,
+   "lost": 3,
+   "void": 0,
+   "open": 12,
+   "results": [
+    {
+     "id": "2026-12-12_SP1_Betis_Santander_TO15_H",
+     "home": "Betis",
+     "away": "Santander",
+     "team": "Betis",
+     "result": "lost",
+     "r": -1.0,
+     "score": "1-1"
+    },
+    {
+     "id": "2026-12-12_B1_Beveren_CercleBrugge_UD05_A",
+     "home": "Beveren",
+     "away": "Cercle Brugge",
+     "team": "Cercle Brugge",
+     "result": "lost",
+     "r": -1.0,
+     "score": "3-0"
+    },
+    {
+     "id": "2026-12-12_E1_Portsmouth_Birmingham_UD05_H",
+     "home": "Portsmouth",
+     "away": "Birmingham",
+     "team": "Portsmouth",
+     "result": "lost",
+     "r": -1.0,
+     "score": "0-1"
+    },
+    {
+     "id": "2026-12-12_E2_Burton_Reading_UD05_H",
+     "home": "Burton",
+     "away": "Reading",
+     "team": "Burton",
+     "result": "won",
+     "r": 0.45,
+     "score": "2-5"
+    },
+    {
+     "id": "2026-12-12_E2_Doncaster_Bromley_UD05_A",
+     "home": "Doncaster",
+     "away": "Bromley",
+     "team": "Bromley",
+     "result": "won",
+     "r": 0.46,
+     "score": "1-1"
+    },
+    {
+     "id": "2026-12-12_E2_Mansfield_Wycombe_UD05_A",
+     "home": "Mansfield",
+     "away": "Wycombe",
+     "team": "Wycombe",
+     "result": "won",
+     "r": 0.35,
+     "score": "0-1"
+    }
+   ]
+  },
   {
    "at": "2026-12-13T08:15:28+01:00",
    "mode": "settle",

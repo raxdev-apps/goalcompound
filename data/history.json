@@ -635,15 +635,18 @@
    "share_scored": 0.7,
    "avg_scored": 1.2
   },
-  "odds": null,
-  "edge": null,
-  "status": "check",
+  "odds": 1.45,
+  "edge": 0.028,
+  "status": "confirmed",
   "odds_api_id": null,
   "league_name": "League One",
   "result": "won",
   "r": 0.45,
   "ref_odds": 1.45,
-  "score": "2-5"
+  "score": "2-5",
+  "odds_median": 1.45,
+  "edge_best": 0.028,
+  "book": "Moj trg"
  },
  {
   "id": "2026-12-12_E2_Doncaster_Bromley_UD05_A",
@@ -675,15 +678,18 @@
    "share_scored": 0.7,
    "avg_scored": 0.9
   },
-  "odds": null,
-  "edge": null,
-  "status": "check",
+  "odds": 1.46,
+  "edge": 0.028,
+  "status": "confirmed",
   "odds_api_id": null,
   "league_name": "League One",
   "result": "won",
   "r": 0.46,
   "ref_odds": 1.46,
-  "score": "1-1"
+  "score": "1-1",
+  "odds_median": 1.46,
+  "edge_best": 0.028,
+  "book": "Moj trg"
  },
  {
   "id": "2026-12-12_E2_Mansfield_Wycombe_UD05_A",

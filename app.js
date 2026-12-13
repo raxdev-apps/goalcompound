@@ -388,6 +388,21 @@ function promoteShadow() {
     localStorage.setItem("gc.seed.promote1213", "1");
   } catch (e) { console.warn(e); }
 }
+/* Enkratno 13. 12.: Burton (1,45) in Bromley (1,46) sta bili igrani po zahtevani kvoti -> banka (1R). */
+function seedPlayed1213() {
+  try {
+    if (localStorage.getItem("gc.seed.played1213") || !bank) return;
+    for (const [id, odds] of [["2026-12-12_E2_Burton_Reading_UD05_H", 1.45], ["2026-12-12_E2_Doncaster_Bromley_UD05_A", 1.46]]) {
+      if (already(id)) continue;
+      const h = S.history.find(y => y.id === id); if (!h) continue;
+      const mk = h.date.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);
+      bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(), pickId: id, date: h.date, label: `${h.home} – ${h.away}`, sel: `${h.team} · Team Over 0.5`, market: h.market, p: h.p ?? null, odds, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
+      shadow = shadow.filter(y => y.pickId !== id);
+    }
+    saveShadow(); saveBank(bank);
+    localStorage.setItem("gc.seed.played1213", "1");
+  } catch (e) { console.warn(e); }
+}
 function settleBet(bet, status) {
   bet.status = status;
   bet.pl = status === "won" ? round2(bet.stakeEur * (bet.odds - 1)) : status === "lost" ? -bet.stakeEur : 0;
@@ -1292,7 +1307,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.3.2";
+const APP_VERSION = "1.3.3";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
@@ -1570,7 +1585,7 @@ async function loadData() {
     } else {
       const [p, h, m] = await Promise.all([getJSON(LIVE_BASE + "data/daily_picks.json"), getJSON(LIVE_BASE + "data/history.json"), getJSON(LIVE_BASE + "data/meta.json").catch(() => ({}))]);
       S.picks = p; S.history = h; S.meta = m;
-      promoteShadow();
+      promoteShadow(); seedPlayed1213();
       autoSettle();
     }
   } catch (e) {

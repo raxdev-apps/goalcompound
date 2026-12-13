@@ -392,7 +392,7 @@ function promoteShadow() {
 function seedPlayed1213() {
   try {
     if (localStorage.getItem("gc.seed.played1213") || !bank) return;
-    for (const [id, odds] of [["2026-12-12_E2_Burton_Reading_UD05_H", 1.45], ["2026-12-12_E2_Doncaster_Bromley_UD05_A", 1.46]]) {
+    for (const [id, odds] of [["2026-12-12_E2_Burton_Reading_UD05_H", 1.46], ["2026-12-12_E2_Doncaster_Bromley_UD05_A", 1.49]]) {
       if (already(id)) continue;
       const h = S.history.find(y => y.id === id); if (!h) continue;
       const mk = h.date.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);

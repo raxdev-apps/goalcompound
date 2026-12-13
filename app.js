@@ -507,7 +507,7 @@ function bandsCard() {
 const ch = (ic, title, extra = "") => `<div class="ch"><span class="ic">${ICON[ic]}</span><b>${title}</b>${extra}</div>`;
 function renderHome() {
   renderHome0();
-  const el = $("#tab-home"); if (el && !el.querySelector("[data-auth]")) el.insertAdjacentHTML("beforeend", installCard() + notifCard() + authCard());
+  const el = $("#tab-home"); if (el && !el.querySelector("[data-authcard]")) el.insertAdjacentHTML("beforeend", installCard() + notifCard() + authCard());
 }
 function renderHome0() {
   const el = $("#tab-home"), d = S.picks, ms = modelStats();
@@ -783,58 +783,24 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 /* ================================================================== RAXDEV ACCOUNT (Supabase kasneje) */
 // Ko bo Supabase pripravljen, v index.html pred app.js dodaš:
 //   window.RAXDEV_AUTH = { url: "https://xxxx.supabase.co", key: "anon-key" };
-// in v authGoogle() pokličeš supabase.auth.signInWithOAuth({ provider: "google" }).
-const GOOGLE_G = '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
-/* Prijava teče prek skupne knjižnice RAXDEV Cloud (/assets/rx-cloud/rx-cloud.js, index.html). */
+/* Prijava in račun: povsod isti gumb in meni iz skupne knjižnice RAXDEV Cloud (moje aplikacije, sinhronizacija, odjava). */
 const authUser = () => { try { return window.RXCloud && RXCloud.user(); } catch { return null; } };
-const authProfile = u => { const m = u?.user_metadata || {}; const name = m.full_name || m.name || (u?.email || "").split("@")[0]; return { name, first: String(name).split(" ")[0], email: u?.email || "", avatar: m.avatar_url || m.picture || "" }; };
-const authAvatar = (p, px = 26) => p.avatar
-  ? `<img src="${esc(p.avatar)}" alt="" referrerpolicy="no-referrer" style="width:${px}px;height:${px}px;border-radius:50%;object-fit:cover;display:block">`
-  : `<span style="width:${px}px;height:${px}px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#04120a;font-weight:800;font-size:${Math.round(px * .5)}px">${esc((p.first || "?")[0].toUpperCase())}</span>`;
-function authGoogle() { if (window.RXCloud) RXCloud.signIn(); }
-function openAuth() {
-  document.getElementById("authSheet")?.remove();
-  const u = authUser(), p = u ? authProfile(u) : null;
-  const m = document.createElement("div"); m.className = "sheet"; m.id = "authSheet"; m.style.zIndex = 120; m.setAttribute("role", "dialog");
-  m.innerHTML = u
-    ? `<div class="in authbox"><div style="display:flex;gap:12px;align-items:center">${authAvatar(p, 44)}<div><h3 style="margin:0;font-size:18px">${esc(p.name)}</h3><div class="small muted">${esc(p.email)}</div></div></div>
-      <p style="margin-top:14px">${t("authSoon")}</p>
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" id="authS" style="flex:1">${t("authSync")}</button><button class="btn ghost sm" id="authO" style="flex:1">${t("authOut")}</button></div>
-      <button class="btn ghost" id="authX" style="margin-top:8px;width:100%">${t("close")}</button></div>`
-    : `<div class="in authbox"><h3 style="margin-top:0;font-size:18px">${t("authH")}</h3><p>${t("authS")}</p>
-      <button class="btn gbtn" id="authG">${GOOGLE_G}<span>${t("authBtn")}</span></button>
-      <p class="small muted" style="margin-top:14px">${t("authSoon")}</p>
-      <button class="btn ghost" id="authX" style="margin-top:6px;width:100%">${t("close")}</button></div>`;
-  document.body.appendChild(m);
-  const x = () => m.remove();
-  m.querySelector("#authX").onclick = x; m.addEventListener("click", e => { if (e.target === m) x(); });
-  m.querySelector("#authG")?.addEventListener("click", authGoogle);
-  m.querySelector("#authS")?.addEventListener("click", () => { RXCloud.sync(); x(); });
-  m.querySelector("#authO")?.addEventListener("click", () => RXCloud.signOut());
-}
-/* Vsi gumbi [data-auth] pokažejo stanje prijave (avatar namesto znaka G). */
 function authSync() {
-  const u = authUser(), p = u ? authProfile(u) : null;
-  document.querySelectorAll("[data-auth]").forEach(b => {
-    const small = b.classList.contains("gsm");
-    const key = u ? "in:" + u.id : "out";
-    if (b.dataset.authState === key) return;
-    b.dataset.authState = key;
-    b.innerHTML = u ? authAvatar(p, small ? 26 : 22) + (small ? "" : `<span>${esc(p.first)}</span>`) : GOOGLE_G + (small ? "" : `<span>${t("authBtn")}</span>`);
-    b.title = u ? `${t("authIn")} ${p.email}` : t("authBtn");
-    b.setAttribute("aria-label", b.title);
-    const card = b.closest(".card"); const txt = card?.querySelector(".small.muted");
-    if (txt) txt.textContent = u ? `${t("authIn")} ${p.email}` : t("authS");
+  const u = authUser();
+  document.querySelectorAll("[data-authcard] .small.muted").forEach(el => {
+    const v = u ? `${t("authIn")} ${u.email || ""}` : t("authS");
+    if (el.textContent !== v) el.textContent = v;
   });
 }
+function authMount() { if (window.RXCloud && [...document.querySelectorAll("[data-rx-login]")].some(el => !el.__rxc)) { RXCloud.mount(); authSync(); } }
 if (window.RXCloud) RXCloud.onChange(authSync);
-new MutationObserver(() => { if (document.querySelector("[data-auth]:not([data-auth-state])")) authSync(); }).observe(document.body, { childList: true, subtree: true });
-const authCard = () => `<div class="card act" style="--i:9"><div class="row" style="gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${t("authH")}</b><div class="small muted">${t("authS")}</div></div><button class="btn ghost sm" data-auth>${GOOGLE_G}<span>${t("authBtn")}</span></button></div></div>`;
+new MutationObserver(authMount).observe(document.body, { childList: true, subtree: true });
+const authCard = () => `<div class="card act" data-authcard style="--i:9"><div class="row" style="gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${t("authH")}</b><div class="small muted">${t("authS")}</div></div><div data-rx-login></div></div></div>`;
 
 /* ================================================================== BANKROLL */
 function renderBank() {
   renderBank0();
-  const el = $("#tab-bank"); if (el && !el.querySelector("[data-auth]")) el.insertAdjacentHTML("beforeend", authCard());
+  const el = $("#tab-bank"); if (el && !el.querySelector("[data-authcard]")) el.insertAdjacentHTML("beforeend", authCard());
 }
 function renderBank0() {
   const el = $("#tab-bank");
@@ -1277,7 +1243,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.4.2";
+const APP_VERSION = "1.4.4";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
@@ -1327,7 +1293,7 @@ function renderLanding() {
   <div class="ln-fx"><canvas id="lnFx"></canvas></div>
   <header class="ln-top"><div class="bar">
     <div class="brand"><span class="logo">${$(".logo").innerHTML}</span><span class="bt"><b>GoalCompound</b><small>by RAXDEV</small></span></div>
-    <div class="acts">${flagsHTML()}<button class="btn ghost sm gsm" data-auth title="${t("authBtn")}" aria-label="${t("authBtn")}">${GOOGLE_G}</button><button class="btn sm" data-enter>${lt("open")} ${ICON.arrow}</button></div>
+    <div class="acts">${flagsHTML()}<div class="rxslot" data-rx-login></div><button class="btn sm" data-enter>${lt("open")} ${ICON.arrow}</button></div>
   </div></header>
   <div class="ln-hero">
     <div class="ln-copy">
@@ -1571,7 +1537,6 @@ document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g && tourI < 0) go(g.dataset.go);
   if (e.target.closest("[data-tour]")) startTour();
   if (e.target.closest("[data-glow]")) { e.preventDefault(); e.stopPropagation(); UI.glowOn = !UI.glowOn; try { localStorage.setItem(LS_UI, JSON.stringify(UI)); } catch {} document.querySelectorAll(".band").forEach(b => b.classList.toggle("glow", UI.glowOn)); document.querySelectorAll("[data-glow]").forEach(b => { b.classList.toggle("on", UI.glowOn); b.setAttribute("aria-pressed", UI.glowOn); }); return; }
-  if (e.target.closest("[data-auth]")) { openAuth(); return; }
   if (e.target.closest("[data-install],[data-instgo]")) { doInstall(); return; }
   if (e.target.closest("[data-instx]")) { hideInstallBar(true); return; }
   if (e.target.closest("[data-notif]")) { enableNotif(); return; }

@@ -1,3 +1,7 @@
+GoalCompound v1.4.4  (13. 12. 2026)
+====================================
+- Klik na profil povsod odpre skupni meni RAXDEV (moje aplikacije in druge igre, sinhronizacija, odjava).
+
 GoalCompound v1.4.2  (13. 12. 2026)
 ====================================
 - Pasica »Zadnja posodobitev« in Novosti brez oznake ročno/samodejno (zagoni tečejo prek urnika).

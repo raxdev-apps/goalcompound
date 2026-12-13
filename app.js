@@ -290,7 +290,7 @@ let bank = (() => { try { return JSON.parse(localStorage.getItem(LS_KEY)) || nul
 let shadow = (() => { try { return JSON.parse(localStorage.getItem("gc.shadow.v1")) || []; } catch { return []; } })();
 const saveShadow = () => { try { localStorage.setItem("gc.shadow.v1", JSON.stringify(shadow)); } catch (e) { console.warn(e); } };
 const shadowHas = id => shadow.some(x => x.pickId === id);
-const shadowRof = h => { const x = shadow.find(y => y.pickId === h.id) || (h.status === "tracked" && h.odds ? { odds: h.odds } : null); if (!x || (h.result !== "won" && h.result !== "lost")) return null; return h.result === "won" ? +(x.odds - 1).toFixed(2) : -1; };
+const shadowRof = h => { const x = shadow.find(y => y.pickId === h.id) || ((h.status === "tracked" || h.status === "check") && (h.odds || h.ref_odds) ? { odds: h.odds || h.ref_odds } : null); if (!x || (h.result !== "won" && h.result !== "lost")) return null; return h.result === "won" ? +(x.odds - 1).toFixed(2) : -1; };
 function addShadow(p, odds) {
   if (already(p.id)) return;
   if (shadowHas(p.id)) return;
@@ -1017,7 +1017,7 @@ const recentDet = h => {
   const e = h.p * k - 1, ok = k >= Math.max(MIN_ODDS, req) - 1e-9;
   return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(Math.max(MIN_ODDS, req))}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
 };
-const recentItem = h => `<details class="item rc ${h.result === "pending" ? "i-op" : h.status === "confirmed" ? "i-pl" : shadowHas(h.id) || h.status === "tracked" ? "i-tr" : "i-nq"}"><summary><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
+const recentItem = h => `<details class="item rc ${h.result === "pending" ? "i-op" : h.status === "confirmed" ? "i-pl" : shadowHas(h.id) || h.status === "tracked" || (h.status === "check" && h.result !== "pending") ? "i-tr" : "i-nq"}"><summary><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
       <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "over 1.5" : "over 0.5"} · <span class="mono">@${ox((shadow.find(y => y.pickId === h.id) || {}).odds || h.ref_odds)}</span>${h.score ? ` · <b style="color:var(--${h.result === "won" ? "pos" : h.result === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : ""}</div></div></div>
       ${h.result === "pending" ? `<span class="chip">${t("openTag")}</span>` : h.result === "void" ? `<span class="chip">void</span>` :
         h.status !== "confirmed" && shadowRof(h) !== null ? `<span style="text-align:right"><b class="mono ${shadowRof(h) >= 0 ? "pos" : "neg"}">${sgn(shadowRof(h), 2)}R</b><div><span class="tag trk">${t("observed")}</span></div></span>` :
@@ -1307,7 +1307,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.3.4";
+const APP_VERSION = "1.3.5";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

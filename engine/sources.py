@@ -304,6 +304,8 @@ class Credits:
             return False
         cb = self.state.get("cb")
         if kind and cb and cb.get("d"):
+            if cb.get("p", 0) + cb.get("s", 0) + n > cb["b"] * C.CREDIT_TOTAL:
+                return False
             share = C.CREDIT_SHARE.get(kind, 1.0)
             return cb.get(kind[0], 0) + n <= cb["b"] * share
         return True

@@ -86,7 +86,8 @@ MAX_TEAM_TOTAL_LOOKUPS = 8       # največ poizvedb team_totals na dan, skupaj �
 FALLBACK_ODDS_API = os.environ.get("GC_FALLBACK", "1") != "0"   # razpored iz Odds API za lige, ki jih football-data nima
 MAX_FALLBACK_LEAGUES = 6         # največ lig na zagon (2 kredita na ligo) – prednost imajo FOCUS_LEAGUES
 CREDIT_RESERVE = 40              # pod to mejo ne porabimo več kreditov
-CREDIT_SHARE = {"picks": 0.6, "settle": 0.5}   # delež dnevnega proračuna: kvote/razpored proti obračunu
+CREDIT_SHARE = {"picks": 0.55, "settle": 1.0}   # obračun ima prednost (do celega dnevnega proračuna)
+CREDIT_TOTAL = 1.25                              # skupaj največ 125 % dnevnega proračuna; proračun se vsak dan preračuna iz stanja   # delež dnevnega proračuna: kvote/razpored proti obračunu
 
 TZ = "Europe/Ljubljana"
 CACHE_DIR = os.environ.get("GC_CACHE", ".cache")

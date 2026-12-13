@@ -1,14 +1,14 @@
 {
  "date": "2026-12-13",
- "generated_at": "2026-12-13T02:57:39+01:00",
+ "generated_at": "2026-12-13T09:32:30+01:00",
  "model_version": "1.0.2",
  "status": "ok",
  "rules": {
   "min_odds": 1.35,
   "max_picks": 12
  },
- "scanned": 55,
- "candidates": 29,
+ "scanned": 54,
+ "candidates": 28,
  "picks": [
   {
    "id": "2026-12-13_N1_AZAlkmaar_Nijmegen_UD05_A",
@@ -445,5 +445,5 @@
  ],
  "last_results_date": "2026-12-09",
  "next_date": "2026-12-14",
- "credits_remaining": 441
+ "credits_remaining": 432
 }

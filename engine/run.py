@@ -144,6 +144,15 @@ def main():
         if p["id"] not in known:
             history.append({**p, "result": "pending", "r": None,
                             "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
+    # kandidati, katerim je trg kvote že znan, a prednost ni dosegla pravila -> "spremljano" (ne igrano); v Stave jih ni
+    taken = {(p["league"], p["home"], p["away"]) for p in picks}
+    for c in cands:
+        if c["status"] != "rejected" or c.get("reject_reason") or c["id"] in known or (c["league"], c["home"], c["away"]) in taken:
+            continue
+        taken.add((c["league"], c["home"], c["away"]))
+        history.append({**c, "status": "tracked", "league_name": league_name(c["league"]), "result": "pending", "r": None,
+                        "ref_odds": c["odds"]})
+        c.pop("focus_bonus", None)
     jsave("history.json", history)
     meta.update(last_run=datetime.now(tz).isoformat(timespec="seconds"), settled_last_run=n_settled)
     log_update(meta, update_block(datetime.now(tz), "picks", trigger, len(cands), len(picks), newly, history))

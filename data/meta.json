@@ -1,7 +1,7 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 441,
- "last_run": "2026-12-13T02:57:39+01:00",
+ "last_run": "2026-12-13T07:21:27+01:00",
  "settled_last_run": 0,
  "odds_api_used": 59,
  "lookups_date": "2026-12-13",
@@ -13,8 +13,8 @@
   "s": 6
  },
  "last_update": {
-  "at": "2026-12-13T02:57:39+01:00",
-  "mode": "picks",
+  "at": "2026-12-13T07:21:27+01:00",
+  "mode": "settle",
   "trigger": "auto",
   "candidates": 29,
   "picks": 12,
@@ -26,6 +26,19 @@
   "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-13T07:21:27+01:00",
+   "mode": "settle",
+   "trigger": "auto",
+   "candidates": 29,
+   "picks": 12,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 19,
+   "results": []
+  },
   {
    "at": "2026-12-13T02:57:39+01:00",
    "mode": "picks",

@@ -1,3 +1,5 @@
+v1.3.4 (13. 12.): kandidati s znano tržno kvoto in prednostjo < 3 % se zapišejo kot "spremljano" (R po tržni kvoti); prednost >= 3 % = igrano.
+
 v1.3.3 (13. 12.): Burton (1,46) in Bromley (1,49) označena kot igrani; Wycombe (1,25) ostane spremljana.
 
 v1.3.2 (13. 12.): enkratna prenova spremljanih stav, katerih vnesena kvota ustreza zdajšnjemu pravilu (>= zahtevana) -> igrane (banka, 1R). Rezultati prek ESPN, 12 iskanj kvot na dan.

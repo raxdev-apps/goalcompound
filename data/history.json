@@ -766,9 +766,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Eredivisie",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.35
+  "result": "won",
+  "r": 0.35,
+  "ref_odds": 1.35,
+  "score": "0-1"
  },
  {
   "id": "2026-12-13_N1_WillemII_DenHaag_UD05_H",
@@ -845,9 +846,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Ligue 1",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.35
+  "result": "won",
+  "r": 0.35,
+  "ref_odds": 1.35,
+  "score": "4-2"
  },
  {
   "id": "2026-12-13_F1_Lyon_Marseille_UD05_A",
@@ -1002,9 +1004,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.41
+  "result": "won",
+  "r": 0.41,
+  "ref_odds": 1.41,
+  "score": "3-1"
  },
  {
   "id": "2026-12-13_P1_Porto_Estrela_TO15_H",
@@ -1159,9 +1162,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "La Liga 2",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.42
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.42,
+  "score": "0-0"
  },
  {
   "id": "2026-12-13_D2_Bochum_Heidenheim_UD05_A",

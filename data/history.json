@@ -922,9 +922,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Serie A",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.35
+  "result": "won",
+  "r": 0.35,
+  "ref_odds": 1.35,
+  "score": "2-1"
  },
  {
   "id": "2026-12-13_N1_Ajax_Cambuur_UD05_A",
@@ -1078,9 +1079,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "2. Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.42
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.42,
+  "score": "0-2"
  },
  {
   "id": "2026-12-13_I1_Napoli_Milan_UD05_A",
@@ -1195,8 +1197,9 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "2. Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.44
+  "result": "won",
+  "r": 0.44,
+  "ref_odds": 1.44,
+  "score": "4-2"
  }
 ]

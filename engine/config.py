@@ -92,3 +92,16 @@ CREDIT_TOTAL = 1.25                              # skupaj največ 125 % dnevnega
 TZ = "Europe/Ljubljana"
 CACHE_DIR = os.environ.get("GC_CACHE", ".cache")
 DATA_DIR = os.environ.get("GC_DATA", "data")
+
+# ---------------------------------------------------------------- rezultati (brezplačno)
+DAILY_CREDIT_LIMIT = os.environ.get("GC_DAILY_LIMIT", "0") == "1"   # dnevni proračun kreditov (trenutno izklopljen; ostane rezerva)
+SCORES_FALLBACK_ODDS_API = os.environ.get("GC_SCORES_FALLBACK", "0") == "1"  # obračun prek Odds API /scores (plačljivo) samo po potrebi
+ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+ESPN_SLUGS = {
+    "E0": "eng.1", "E1": "eng.2", "E2": "eng.3", "E3": "eng.4", "SC0": "sco.1",
+    "D1": "ger.1", "D2": "ger.2", "I1": "ita.1", "I2": "ita.2", "SP1": "esp.1", "SP2": "esp.2",
+    "F1": "fra.1", "F2": "fra.2", "N1": "ned.1", "B1": "bel.1", "P1": "por.1", "T1": "tur.1", "G1": "gre.1",
+    "USA": "usa.1", "AUT": "aut.1", "DNK": "den.1", "NOR": "nor.1", "SWE": "swe.1", "SWZ": "sui.1",
+    "POL": "pol.1", "ROU": "rou.1", "FIN": "fin.1", "IRL": "irl.1",
+    "UCL": "uefa.champions", "UEL": "uefa.europa", "UECL": "uefa.europa.conf",
+}

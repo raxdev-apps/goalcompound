@@ -11,10 +11,10 @@ from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
 from . import config as C
-from .sources import load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team, odds_api_scores
+from .sources import load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team, odds_api_scores, espn_scores
 from .model import TeamTable
 from .select import build_candidates, attach_odds, rank_and_pick
-from .settle import settle, results_from_scores
+from .settle import settle, results_from_scores, results_from_espn
 
 MODEL_VERSION = "1.0.2"
 
@@ -67,8 +67,11 @@ def main():
     if meta.pop("demo", False) and not a.offline:      # prvi pravi zagon: zavrži DEMO zgodovino
         history = []
     now = datetime.now(tz)
-    extra = [] if (a.offline or os.environ.get("GC_NO_API") == "1") else results_from_scores(
-        history, results, today, lambda sp: odds_api_scores(sp, credits), sport_key, now)
+    extra = [] if a.offline else results_from_espn(history, today, espn_scores, now)      # brezplačno
+    if C.SCORES_FALLBACK_ODDS_API and not a.offline and os.environ.get("GC_NO_API") != "1":
+        done = {(e["league"], norm_team(e["home"]), norm_team(e["away"])) for e in extra}
+        extra += results_from_scores([h for h in history if (h["league"], norm_team(h["home"]), norm_team(h["away"])) not in done],
+                                     results, today, lambda sp: odds_api_scores(sp, credits), sport_key, now)
     pending_before = {h["id"] for h in history if h.get("result") == "pending"}
     n_settled = settle(history, results + extra, today)
     newly = [h for h in history if h["id"] in pending_before and h.get("result") != "pending"]

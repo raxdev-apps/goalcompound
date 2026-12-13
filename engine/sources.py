@@ -303,7 +303,7 @@ class Credits:
         if not C.ODDS_API_KEY or (rem is not None and rem - n < C.CREDIT_RESERVE):
             return False
         cb = self.state.get("cb")
-        if kind and cb and cb.get("d"):
+        if C.DAILY_CREDIT_LIMIT and kind and cb and cb.get("d"):
             if cb.get("p", 0) + cb.get("s", 0) + n > cb["b"] * C.CREDIT_TOTAL:
                 return False
             share = C.CREDIT_SHARE.get(kind, 1.0)
@@ -389,3 +389,29 @@ def team_total_odds(sport, event_id, team_name, line, credits):
     prices.sort(reverse=True)
     med = sorted(p for p, _ in prices)[len(prices) // 2]
     return dict(best=prices[0][0], book=prices[0][1], median=med, n_books=len(prices))
+
+
+# ------------------------------------------------------------------ rezultati: ESPN (brezplačno, brez kreditov)
+def espn_scores(code, day):
+    """Končani rezultati lige za dan (date) iz javnega ESPN scoreboarda. 0 kreditov."""
+    slug = C.ESPN_SLUGS.get(code)
+    if not slug:
+        return []
+    url = f"{C.ESPN_BASE}/{slug}/scoreboard?dates={day.strftime('%Y%m%d')}&limit=200"
+    try:
+        data = json.loads(http_get(url, max_age_h=0.1))
+    except Exception as e:
+        print(f"[espn] {slug} {day}: {e}")
+        return []
+    out = []
+    for ev in data.get("events", []):
+        try:
+            comp = ev["competitions"][0]
+            if not (comp.get("status") or ev.get("status", {})).get("type", {}).get("completed"):
+                continue
+            t = {c["homeAway"]: c for c in comp["competitors"]}
+            out.append(dict(home=t["home"]["team"]["displayName"], away=t["away"]["team"]["displayName"],
+                            hg=int(float(t["home"]["score"])), ag=int(float(t["away"]["score"]))))
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+    return out

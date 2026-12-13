@@ -519,9 +519,10 @@
   "status": "check",
   "odds_api_id": "d9795ac995843c6f3604b572a4522468",
   "league_name": "MLS",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.35
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.35,
+  "score": "2-0"
  },
  {
   "id": "2026-12-12_B1_Beveren_CercleBrugge_UD05_A",

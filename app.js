@@ -455,8 +455,7 @@ function updBanner() {
   const open = u.open ?? S.history.filter(h => h.result === "pending").length;
   const parts = [t("updPicks", picks),
     u.settled != null ? t("updSettled", u.settled, u.won || 0, u.lost || 0) : null, t("updOpen", open)].filter(Boolean);
-  const how = u.trigger ? `<span class="chip ${u.trigger === "auto" ? "ok" : ""}">${u.trigger === "auto" ? t("updAuto") : t("updManual")}</span>` : "";
-  return `<div class="upd${old ? " old" : ""}" data-news role="button" tabindex="0"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""} ${how}
+  return `<div class="upd${old ? " old" : ""}" data-news role="button" tabindex="0"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""}
     <div class="small muted">${parts.join(" · ")}</div></div><span class="upd-go" aria-hidden="true">${ICON.arrow}</span></div>`;
 }
 function renderNews() {
@@ -467,7 +466,7 @@ function renderNews() {
     return already(id) ? "played" : shadowHas(id) ? "tracked" : h?.status === "confirmed" ? "played" : "tracked";
   };
   const resLine = r => `<div class="nres ${r.result} ${kindOf(r)}"><span>${r.result === "won" ? "✓" : r.result === "lost" ? "✗" : "–"}</span><span>${esc(r.home)} – ${esc(r.away)}${r.score ? ` <i class="muted">${esc(r.score)}</i>` : ""}</span><b class="mono">${r.r != null ? sgn(r.r, 2) + "R" : ""}</b><em>${kindOf(r) === "played" ? t("newsPlayed") : t("newsTracked")}</em></div>`;
-  const items = log.map(u => `<div class="card nitem"><div class="row"><b>${esc(dtf(u.at))}</b><span class="chip ${u.trigger === "auto" ? "ok" : ""}">${u.trigger === "auto" ? t("updAuto") : t("updManual")}</span></div>
+  const items = log.map(u => `<div class="card nitem"><div class="row"><b>${esc(dtf(u.at))}</b></div>
     <div class="small muted">${t("newsMode", u.mode)} · ${t("updPicks", u.picks)} · ${t("updOpen", u.open)}</div>
     ${(u.results || []).length ? `<div class="nres-l">${u.results.map(resLine).join("")}</div>` : u.settled ? `<div class="small muted">${t("updSettled", u.settled, u.won || 0, u.lost || 0)}</div>` : `<div class="small muted">${t("newsNoRes")}</div>`}</div>`).join("");
   $("#newsIn").innerHTML = `<div class="row"><h2>${t("newsH")}</h2><button class="btn ghost sm" data-close>${t("close")}</button></div>
@@ -1278,7 +1277,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.4.1";
+const APP_VERSION = "1.4.2";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

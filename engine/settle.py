@@ -73,3 +73,36 @@ def results_from_scores(history, results, today, fetch_scores, sport_of, now, ma
                                       home=h["home"], away=h["away"], hg=ev["hg"], ag=ev["ag"]))
                     break
     return extra
+
+
+def _same_team(a, b):
+    a, b = norm_team(a), norm_team(b)
+    return a == b or (min(len(a), len(b)) >= 5 and (a in b or b in a))
+
+
+def results_from_espn(history, today, fetch, now, max_age_days=10):
+    """Brezplačen obračun (ESPN): za vsak odprt predlog poišče končan rezultat na dan tekme (±1 dan)."""
+    extra, cache = [], {}
+    for h in history:
+        if h.get("result") != "pending":
+            continue
+        d = date.fromisoformat(h["date"])
+        if d > today or (today - d).days > max_age_days:
+            continue
+        if now - datetime.fromisoformat(h["kickoff"]) < timedelta(hours=2):
+            continue
+        found = None
+        for off in (0, 1, -1):
+            day = d + timedelta(days=off)
+            if (h["league"], day) not in cache:
+                cache[(h["league"], day)] = fetch(h["league"], day) or []
+            for ev in cache[(h["league"], day)]:
+                if _same_team(ev["home"], h["home"]) and _same_team(ev["away"], h["away"]):
+                    found = ev
+                    break
+            if found:
+                break
+        if found:
+            extra.append(dict(league=h["league"], date=d, home=h["home"], away=h["away"],
+                              hg=found["hg"], ag=found["ag"]))
+    return extra

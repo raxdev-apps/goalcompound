@@ -1,8 +1,8 @@
-/* Service worker: lupina iz predpomnilnika (deluje brez povezave), podatki vedno najprej iz omrežja. */
-const SHELL = "gc-shell-v49";
+/* Service worker: lupina in podatki najprej iz omrežja, predpomnilnik za delovanje brez povezave. */
+const SHELL = "gc-shell-v50";
 const FILES = ["./", "index.html", "styles.css", "app.js", "me.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/badge-96.png", "icons/logo.svg"];
 
-self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener("install", e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== "gc-data" && k !== "gc-state").map(k => caches.delete(k)))).then(() => self.clients.claim())));
 
@@ -15,7 +15,11 @@ self.addEventListener("fetch", e => {
     }).catch(() => caches.match(url.pathname)));
     return;
   }
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));   // cache-first
+  // lupina: najprej omrežje (vedno zadnja verzija), predpomnilnik le brez povezave
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(SHELL).then(c => c.put(e.request, copy)); }
+    return r;
+  }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
 
 /* ---------- obvestila: nov jutranji izbor / večerni obračun ---------- */
@@ -31,7 +35,7 @@ async function checkNew() {
   if (first) return;                                   // prvi zagon samo zapomni
   const tx = st.texts || {}, evening = new Date(run).getUTCHours() >= 19 || meta.mode === "settle";
   await self.registration.showNotification(evening ? (tx.setT || "Rezultati so obračunani") : (tx.picksT || "Novi predlogi za danes"),
-    { body: evening ? (tx.setB || "") : (tx.picksB || ""), icon: "icons/icon-192.png", badge: "icons/badge-96.png", "icons/logo.svg", tag: "gc-run", data: { url: "./" } });
+    { body: evening ? (tx.setB || "") : (tx.picksB || ""), icon: "icons/icon-192.png", badge: "icons/badge-96.png", tag: "gc-run", data: { url: "./" } });
 }
 self.addEventListener("message", e => {
   const m = e.data || {};
@@ -42,7 +46,7 @@ self.addEventListener("message", e => {
 self.addEventListener("periodicsync", e => { if (e.tag === "gc-check") e.waitUntil(checkNew()); });
 self.addEventListener("push", e => {             // pripravljeno za pravi push (Supabase / VAPID) kasneje
   let d = {}; try { d = e.data.json(); } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || "GoalCompound", { body: d.body || "", icon: "icons/icon-192.png", badge: "icons/badge-96.png", "icons/logo.svg", data: { url: d.url || "./" } }));
+  e.waitUntil(self.registration.showNotification(d.title || "GoalCompound", { body: d.body || "", icon: "icons/icon-192.png", badge: "icons/badge-96.png", data: { url: d.url || "./" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();

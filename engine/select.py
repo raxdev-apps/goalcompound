@@ -11,7 +11,7 @@ MARKETS = {
 
 def required_odds(p):
     """Najnižja kvota, pri kateri stava še izpolni pogoj odstopanja in ≥ MIN_ODDS."""
-    return math.ceil(max(C.MIN_ODDS, (1 + C.MIN_EDGE) / p) * 100 - 1e-9) / 100   # navzgor: prednost vedno ≥ MIN_EDGE
+    return math.floor(max(C.MIN_ODDS, (1 + C.MIN_EDGE) / p) * 100 + 1e-9) / 100   # navzdol na 2 decimalki (toleranca največ 0,01 kvote)
 
 
 def build_candidates(fx, table):

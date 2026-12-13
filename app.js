@@ -372,6 +372,22 @@ function addBet(pick, odds) {
   });
   saveBank(bank);
 }
+/* Enkratno: spremljane stave, katerih kvota ustreza trenutnemu pravilu (>= zahtevana), so v resnici igrane -> banka (1R). */
+function promoteShadow() {
+  try {
+    if (localStorage.getItem("gc.seed.promote1213") || !bank || !S.history.length) return;
+    const byId = new Map(S.history.map(h => [h.id, h]));
+    for (const x of shadow.slice()) {
+      const h = byId.get(x.pickId);
+      if (!h || h.status === "confirmed" || already(x.pickId) || !(x.odds >= Math.max(MIN_ODDS, h.min_odds ?? 99) - 1e-9)) continue;
+      const mk = h.date.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);
+      bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(), pickId: h.id, date: h.date, label: `${h.home} – ${h.away}`, sel: `${h.team} · ${h.market === "TO15" ? "Team Over 1.5" : "Team Over 0.5"}`, market: h.market, p: h.p ?? null, odds: +x.odds, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
+      shadow = shadow.filter(y => y.pickId !== h.id);
+    }
+    saveShadow(); saveBank(bank);
+    localStorage.setItem("gc.seed.promote1213", "1");
+  } catch (e) { console.warn(e); }
+}
 function settleBet(bet, status) {
   bet.status = status;
   bet.pl = status === "won" ? round2(bet.stakeEur * (bet.odds - 1)) : status === "lost" ? -bet.stakeEur : 0;
@@ -1276,7 +1292,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.3.1";
+const APP_VERSION = "1.3.2";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
@@ -1554,6 +1570,7 @@ async function loadData() {
     } else {
       const [p, h, m] = await Promise.all([getJSON(LIVE_BASE + "data/daily_picks.json"), getJSON(LIVE_BASE + "data/history.json"), getJSON(LIVE_BASE + "data/meta.json").catch(() => ({}))]);
       S.picks = p; S.history = h; S.meta = m;
+      promoteShadow();
       autoSettle();
     }
   } catch (e) {

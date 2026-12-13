@@ -16,6 +16,10 @@ on:
         description: "picks = obracun + predlogi, settle = samo obracun"
         required: false
         default: picks
+      free:
+        description: "true = brez API klicev (samo brezplačni viri, 0 kreditov)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -53,9 +57,16 @@ jobs:
           GC_TRIGGER: ${{ github.event_name }}
         run: |
           SCHED="${{ github.event.schedule }}"
+          [ "${{ github.event.inputs.free }}" = "true" ] && export GC_NO_API=1
+          # Nativni urnik je samo rezerva za zunanji sprožilec: preskoči, če je bil zagon pred < 3 h.
+          if [ -n "$SCHED" ]; then
+            RECENT=$(python -c "import json,datetime as d;m=json.load(open('data/meta.json'));a=m.get('last_update',{}).get('at');print(bool(a) and (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(a)).total_seconds()<10800)" 2>/dev/null || echo False)
+            if [ "$RECENT" = "True" ]; then echo "Zagon je bil pred manj kot 3 urami – preskočeno."; exit 0; fi
+          fi
           MODE="${{ github.event.inputs.mode || 'picks' }}"
           case "$SCHED" in
-            "6 17 * * *"|"11 22 * * *") MODE="settle" ;;
+            "6 17 * * *") MODE="settle"; export GC_NO_API=1 ;;
+            "11 22 * * *") MODE="settle" ;;
           esac
           # Rezervni jutranji zagon: preskoči, če so današnji predlogi že narejeni (varuje kredite).
           if [ "$SCHED" = "5 10 * * *" ]; then

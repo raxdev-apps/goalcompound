@@ -1,3 +1,5 @@
+v1.3.7 (13. 12.): gumbi za Google na predstavitveni strani, Domov in Denarnici so povezani z RAXDEV računom (avatar, račun, sinhronizacija, odjava); odstranjeno besedilo »kmalu«.
+
 v1.3.6 (13. 12.): prijava z Google (RAXDEV račun) v glavi; Denarnica in spremljane stave se shranjujejo v oblak in so na voljo na vseh napravah.
 
 v1.3.5 (13. 12.): končani predlogi brez tržne kvote so samodejno "spremljani" (R po zahtevani kvoti); igrane so samo potrjene/vpisane stave.

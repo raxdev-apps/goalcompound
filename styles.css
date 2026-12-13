@@ -619,3 +619,17 @@ details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::
 .top .acts .rxlogin{display:flex;align-items:center}
 .top .acts .rxlogin .rxc-pop{right:-60px}
 @media (max-width:400px){.top .acts .rxlogin .rxc{--rxc-s:34px!important}}
+
+/* Moj prostor in jutranji pregled */
+.card.mine{border:1px solid #d4af37;box-shadow:0 0 0 1px rgba(212,175,55,.18),0 10px 34px rgba(212,175,55,.12);margin:14px 0}
+.card.mine .ic,.mineChip{color:#d4af37}
+.card.morning{margin:14px 0}.card.morning p{margin:6px 0 0;font-size:14px;line-height:1.45}.card.morning .mood{font-weight:600}
+
+/* Prvi koraki */
+.wbox{max-width:440px!important;margin-top:8vh!important}
+.wstep{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.wcard{padding:18px 2px 6px;animation:fade .3s ease both}
+.wcard .wn{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--acc);color:#04120a;font-weight:800;font-size:20px;box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 35%,transparent)}
+.wcard h2{margin:14px 0 6px;font-size:22px}.wcard p{font-size:15.5px!important;line-height:1.55;margin:0;min-height:72px}.wcard b{color:var(--txt,inherit)}
+.wdots{display:flex;gap:6px;justify-content:center;margin:16px 0}.wdots i{width:7px;height:7px;border-radius:9px;background:var(--line2);transition:all .25s}.wdots i.on{width:22px;background:var(--acc)}
+.wbtns{display:flex;flex-direction:column;gap:8px}.wbtns.row{flex-direction:row}.wbtns .btn{justify-content:center;min-height:46px}.wbtns.row .btn{flex:1}

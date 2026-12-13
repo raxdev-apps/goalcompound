@@ -44,7 +44,11 @@ const dShort = d => new Date(d + "T12:00:00").toLocaleDateString(LOC(), { weekda
 
 const T = {
   sl: {
-    "nav.home": "Domov", "nav.today": "Stave", "nav.bank": "Bankroll", "nav.calc": "Rast", "nav.hist": "Rezultati",
+    mineH: "Moja statistika", mineR: n => `igrane (${n})`, mineT: (n, w, r) => `Spremljane (brez denarja): ${n} · zadetki ${w} · ${r}R`,
+    mH: "Dobro jutro!", mY: (n, w, r, k) => `Včeraj (model): igrane ${n}, zadetki ${w}, ${r}R · spremljane ${k}.`, mY0: "Včeraj ni bilo obračunanih tekem.",
+    mBank: (b, m) => `Tvoj bankroll: ${b} · ta mesec ${m}.`, mT: (n, o, u) => `Danes: predlogov ${n}, zahtevane kvote ${o}. Preveri kvoto in igraj le, če dosega zahtevano, ostalo spremljaj. Vložek 1R${u ? ` = ${u}` : ""}.`, mT0: "Danes ni predlogov – ne igramo.", mWait: "Današnji predlogi še niso pripravljeni.",
+    mWin: "Lep dan. Vložek ostane 1R.", mLoss: "En dan je šum.", mNone: "Ni prednosti, ni stave.", mFlat: "Disciplina šteje vsak dan.", marathon: "Maraton, ne šprint.",
+    "nav.home": "Domov", "nav.today": "Stave", "nav.bank": "Denarnica", "nav.calc": "Kalkulator", "nav.hist": "Rezultati",
     live: "V živo · model", liveAria: "V živo", demoTag: "DEMO", demoTxt: "Testni način: prava imena klubov, izmišljeni podatki. Za prave stave preklopi na LIVE.", liveTxt: "Pravi podatki z dnevnim izborom modela.", liveErrT: "Live podatki niso dosegljivi", liveErrS: "Live podatkov ni bilo mogoče naložiti. V tem predogledu preklopi na DEMO; na tvoji GitHub strani se naložijo pravi.", toDemo: "Preklopi na DEMO",
     h1a: "Disciplina, ki se", h1b: "obrestuje.",
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
@@ -93,7 +97,7 @@ const T = {
     inEur: x => `V evrih: ${x}`, setForEur: "Nastavi bankroll, da vidiš znesek v evrih.", start: "začetek", nMonth: n => `${n}. mesec`,
     formula: "Končni bankroll = B₀ × (1 + 0,01 × N × (p·(k−1) − (1−p)))<sup>meseci</sup>. Izračun pričakovane vrednosti, ne napoved.",
     // bankroll
-    bankH: "Bankroll", bankS0: "Začni s 100R in pusti, da disciplina dela zate.", bankS: "Tvoje stave, 1R in mesečni rebalans.",
+    bankH: "Denarnica", bankS0: "Začni s 100R in pusti, da disciplina dela zate.", bankS: "Tvoje stave, 1R in mesečni rebalans.",
     bankIntro: "Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.",
     eg: "npr. 500", startBtn: "Začni", localOnly: "Podatki ostanejo samo v tem brskalniku. Varnostno kopijo lahko kasneje izvoziš.",
     badAmt: "Vpiši pozitiven znesek", balance: "Stanje", total2: "skupaj", unitIn: m => `1R v ${m}`, totalR: "skupaj R", thisMonth: "ta mesec",
@@ -134,7 +138,11 @@ const T = {
     },
   },
   en: {
-    "nav.home": "Home", "nav.today": "Picks", "nav.bank": "Bankroll", "nav.calc": "Growth", "nav.hist": "Results",
+    mineH: "My statistics", mineR: n => `played (${n})`, mineT: (n, w, r) => `Tracked (no money): ${n} · hits ${w} · ${r}R`,
+    mH: "Good morning!", mY: (n, w, r, k) => `Yesterday (model): played ${n}, hits ${w}, ${r}R · tracked ${k}.`, mY0: "No matches were settled yesterday.",
+    mBank: (b, m) => `Your bankroll: ${b} · this month ${m}.`, mT: (n, o, u) => `Today: picks ${n}, required odds ${o}. Check your price and play only if it reaches the required odds, track the rest. Stake 1R${u ? ` = ${u}` : ""}.`, mT0: "No picks today – we don't bet.", mWait: "Today's picks are not ready yet.",
+    mWin: "Good day. The stake stays 1R.", mLoss: "One day is noise.", mNone: "No edge, no bet.", mFlat: "Discipline counts every day.", marathon: "A marathon, not a sprint.",
+    "nav.home": "Home", "nav.today": "Picks", "nav.bank": "Wallet", "nav.calc": "Calculator", "nav.hist": "Results",
     live: "Live · model", liveAria: "Live", demoTag: "DEMO", demoTxt: "Test mode: real club names, made-up data. Switch to LIVE for real picks.", liveTxt: "Real data with the model's daily selection.", liveErrT: "Live data unavailable", liveErrS: "Live data couldn't be loaded. In this preview switch to DEMO; on your GitHub page the real data loads.", toDemo: "Switch to DEMO",
     h1a: "Discipline that", h1b: "compounds.",
     lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
@@ -180,7 +188,7 @@ const T = {
     breakeven: "break-even (1/odds)", above: "above break-even", total: "total bets", lgComp: "1R rebalance", lgFix: "Fixed stake",
     inEur: x => `In euros: ${x}`, setForEur: "Set your bankroll to see the amount in euros.", start: "start", nMonth: n => `month ${n}`,
     formula: "Final bankroll = B₀ × (1 + 0.01 × N × (p·(k−1) − (1−p)))<sup>months</sup>. An expected-value calculation, not a forecast.",
-    bankH: "Bankroll", bankS0: "Start with 100R and let discipline work for you.", bankS: "Your bets, 1R and the monthly rebalance.",
+    bankH: "Wallet", bankS0: "Start with 100R and let discipline work for you.", bankS: "Your bets, 1R and the monthly rebalance.",
     bankIntro: "Enter your starting amount in euros. <b>1R</b> will be 1% of it and stays fixed until the end of the month.",
     eg: "e.g. 500", startBtn: "Start", localOnly: "Data stays in this browser only. You can export a backup later.",
     badAmt: "Enter a positive amount", balance: "Balance", total2: "total", unitIn: m => `1R in ${m}`, totalR: "total R", thisMonth: "this month",
@@ -297,49 +305,6 @@ function addShadow(p, odds) {
   shadow.push({ pickId: p.id, odds: +odds, minOdds: p.min_odds, date: p.date, label: `${p.home} – ${p.away}`, sel: `${p.team} · ${p.market_label || p.market}`, added: new Date().toISOString() });
   saveShadow();
 }
-/* Enkratno: včerajšnje neodigrane stave (kvote pod zahtevano) vpisane kot "samo spremljaj". */
-(function seedShadow() {
-  try {
-    if (localStorage.getItem("gc.seed.20261210")) return;
-    [["2026-12-10_UEL_Lyon_UnionSaint-Gilloise_UD05_A", "Lyon – Union Saint-Gilloise", "Union Saint-Gilloise", 1.38, 1.5],
-     ["2026-12-10_UECL_SKBrann_SCBraga_UD05_H", "SK Brann – SC Braga", "SK Brann", 1.42, 1.5],
-     ["2026-12-10_E2_Leicester_SheffieldWeds_UD05_A", "Leicester – Sheffield Weds", "Sheffield Weds", 1.38, 1.51],
-     ["2026-12-10_UECL_SCFreiburg_PanathinaikosFC_UD05_A", "SC Freiburg – Panathinaikos FC", "Panathinaikos FC", 1.45, 1.52]
-    ].forEach(([id, label, team, odds, min]) => { if (!shadowHas(id)) shadow.push({ pickId: id, odds, minOdds: min, date: "2026-12-10", label, sel: `${team} · over 0.5`, added: "2026-12-10T12:00:00.000Z" }); });
-    saveShadow(); localStorage.setItem("gc.seed.20261210", "1");
-  } catch (e) { console.warn(e); }
-})();
-/* Enkratno 12. 12.: Lyon (kvota 1,38 je ustrezala) = igrano; Almería – Albacete (1,38) = samo spremljano. */
-(function seed1212() {
-  try {
-    if (localStorage.getItem("gc.seed.20261212")) return;
-    const LY = "2026-12-10_UEL_Lyon_UnionSaint-Gilloise_UD05_A", AL = "2026-12-11_SP2_Almería_Albacete_UD05_A";
-    shadow = shadow.filter(x => x.pickId !== LY);
-    if (!shadowHas(AL)) shadow.push({ pickId: AL, odds: 1.38, minOdds: 1.67, date: "2026-12-11", label: "Almería – Albacete", sel: "Albacete · over 0.5", added: "2026-12-11T12:00:00.000Z" });
-    saveShadow();
-    if (bank) {
-      if (!bank.bets.some(b => b.pickId === LY)) {
-        const d = "2026-12-10", mk = d.slice(0, 7), u = bank.months[mk]?.unitEur ?? round2((bank.startEur + bank.bets.reduce((a, x) => a + (x.pl ?? 0), 0)) * 0.01);
-        bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), pickId: LY, date: d, label: "Lyon – Union Saint-Gilloise", sel: "Union Saint-Gilloise · Team Over 0.5", market: "UD05", p: 0.7625, odds: 1.38, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
-        saveBank(bank);
-      }
-      localStorage.setItem("gc.seed.20261212", "1");
-    }   // brez banke se Lyon doda ob prvem zagonu po njeni vzpostavitvi
-  } catch (e) { console.warn(e); }
-})();
-/* Enkratno: AC Milan – Sunderland (kvota 1,99) je bil igran → v banko (1R). */
-(function seedMilan() {
-  try {
-    if (localStorage.getItem("gc.seed.milan") || !bank) return;
-    const MI = "2026-12-10_UEL_ACMilan_Sunderland_TO15_H";
-    if (!bank.bets.some(b => b.pickId === MI)) {
-      const d = "2026-12-10", mk = d.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);
-      bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), pickId: MI, date: d, label: "AC Milan – Sunderland", sel: "AC Milan · Team Over 1.5", market: "TO15", p: 0.5482, odds: 1.99, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
-      saveBank(bank);
-    }
-    localStorage.setItem("gc.seed.milan", "1");
-  } catch (e) { console.warn(e); }
-})();
 function saveBank(b) { try { localStorage.setItem(LS_KEY, JSON.stringify(b)); } catch (e) { console.warn(e); } }
 const balance = (b = bank) => b.startEur + b.bets.reduce((s, x) => s + (x.pl ?? 0), 0);
 /* Mesečni rebalans: ob prvem odprtju v novem mesecu 1R = 1 % skupnega bankrolla. */
@@ -371,37 +336,6 @@ function addBet(pick, odds) {
     stakeEur: u, unitEur: u, month: monthKey(), status: "pending", pl: null, settledMonth: null,
   });
   saveBank(bank);
-}
-/* Enkratno: spremljane stave, katerih kvota ustreza trenutnemu pravilu (>= zahtevana), so v resnici igrane -> banka (1R). */
-function promoteShadow() {
-  try {
-    if (localStorage.getItem("gc.seed.promote1213") || !bank || !S.history.length) return;
-    const byId = new Map(S.history.map(h => [h.id, h]));
-    for (const x of shadow.slice()) {
-      const h = byId.get(x.pickId);
-      if (!h || h.status === "confirmed" || already(x.pickId) || !(x.odds >= Math.max(MIN_ODDS, h.min_odds ?? 99) - 1e-9)) continue;
-      const mk = h.date.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);
-      bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(), pickId: h.id, date: h.date, label: `${h.home} – ${h.away}`, sel: `${h.team} · ${h.market === "TO15" ? "Team Over 1.5" : "Team Over 0.5"}`, market: h.market, p: h.p ?? null, odds: +x.odds, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
-      shadow = shadow.filter(y => y.pickId !== h.id);
-    }
-    saveShadow(); saveBank(bank);
-    localStorage.setItem("gc.seed.promote1213", "1");
-  } catch (e) { console.warn(e); }
-}
-/* Enkratno 13. 12.: Burton (1,45) in Bromley (1,46) sta bili igrani po zahtevani kvoti -> banka (1R). */
-function seedPlayed1213() {
-  try {
-    if (localStorage.getItem("gc.seed.played1213") || !bank) return;
-    for (const [id, odds] of [["2026-12-12_E2_Burton_Reading_UD05_H", 1.46], ["2026-12-12_E2_Doncaster_Bromley_UD05_A", 1.49]]) {
-      if (already(id)) continue;
-      const h = S.history.find(y => y.id === id); if (!h) continue;
-      const mk = h.date.slice(0, 7), u = bank.months[mk]?.unitEur ?? bank.bets[0]?.unitEur ?? round2(bank.startEur * 0.01);
-      bank.bets.push({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random(), pickId: id, date: h.date, label: `${h.home} – ${h.away}`, sel: `${h.team} · Team Over 0.5`, market: h.market, p: h.p ?? null, odds, closing: null, stakeEur: u, unitEur: u, month: mk, status: "pending", pl: null, settledMonth: null });
-      shadow = shadow.filter(y => y.pickId !== id);
-    }
-    saveShadow(); saveBank(bank);
-    localStorage.setItem("gc.seed.played1213", "1");
-  } catch (e) { console.warn(e); }
 }
 function settleBet(bet, status) {
   bet.status = status;
@@ -613,6 +547,8 @@ function renderHome0() {
      </div>
     </div>
    </div>
+   ${morningCard()}
+   ${myCard()}
    ${band(d)}
    <h3 class="sec">${t("startTitle")}</h3>
    <div class="steps">
@@ -930,6 +866,7 @@ function renderBank0() {
   const pending = bank.bets.filter(b => b.status === "pending");
   const recent = bank.bets.filter(b => b.status !== "pending").slice(-30).reverse();
   el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS")}</p>${helpBox("bank")}
+   ${myCard()}
    <div class="card act"><div class="bankHero"><div><div class="lbl">${t("balance")}</div><div class="bigN num">${eur(bal)}</div>
      <div class="pills"><span class="chip">${fx(bal / baseUnit(), 1)}R</span><span class="chip ok">1R = ${eur(mo.unitEur)}</span></div></div>
      <div class="ring gold cdRing"><div><b class="cd">—</b><span>${t("toRebal")}</span></div></div></div>
@@ -971,7 +908,7 @@ function renderBank0() {
   };
   $("#rst").onclick = e => {
     const b = e.currentTarget;
-    if (b.dataset.sure) { try { localStorage.removeItem(LS_KEY); } catch {} bank = null; renderAll(); }
+    if (b.dataset.sure) { try { localStorage.setItem("gc.seed.reset", new Date().toISOString()); localStorage.removeItem(LS_KEY); } catch {} bank = null; renderAll(); }
     else { b.dataset.sure = 1; b.textContent = t("sure"); }
   };
   tickCountdown();
@@ -1133,6 +1070,7 @@ function renderSettings() {
     <div class="setrow"><span class="lbl">${t("setLang")}</span><div class="seg two">${[["sl", "Slovenščina"], ["en", "English"]].map(([v, l]) => `<button data-lang="${v}" class="${LANG === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
     <div class="setrow"><span class="lbl">${t("setOdds")}</span><div class="seg">${[["dec", t("oddsDec")], ["frac", t("oddsFrac")], ["us", t("oddsUs")]].map(([v, l]) => `<button data-odds="${v}" class="${(UI.oddsFmt || "dec") === v ? "on" : ""}">${l}</button>`).join("")}</div><span class="small muted">${t("oddsEx")}: ${ox(1.38)}</span></div>
     <div class="setrow"><span class="lbl">${t("setData")}</span><p class="small muted" style="margin:0 0 8px">${t("dataS")}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-bk="exp">${t("dataExp")}</button><label class="btn ghost sm" style="cursor:pointer">${t("dataImp")}<input type="file" accept="application/json,.json" data-bk="imp" hidden></label></div><div class="small muted" id="bkMsg" style="margin-top:8px"></div></div>
+    ${welcomeCta()}
     <div class="tourCta"><div><b>${t("tourCtaT")}</b><span>${t("tourCtaS")}</span></div><button class="btn sm" data-tour>${t("startTour")}</button></div>`;
   const box = $("#setIn");
   box.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { UI.theme = b.dataset.th; applyUI(); renderSettings(); });
@@ -1328,6 +1266,8 @@ window.addEventListener("resize", () => { if (tourI >= 0) { const el = tourTarge
 function maybeToast() {
   let seen = false; try { seen = !!localStorage.getItem("gc.tour"); } catch {}
   if (seen) return;
+  let w = false; try { w = !!localStorage.getItem("gc.welcome"); } catch {}
+  if (!w) return void setTimeout(() => { if (tourI < 0 && !isLanding()) showWelcome(); }, 900);   // nov uporabnik: prvi koraki
   setTimeout(() => {
     if (tourI >= 0) return;
     $("#toastBox").innerHTML = `<div class="toast"><div class="logo" style="width:38px;height:38px;border-radius:12px"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M9.5 9.3a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.5"/><circle cx="12" cy="17" r=".6" fill="#fff"/></svg></div>
@@ -1338,7 +1278,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.3.5";
+const APP_VERSION = "1.4.0";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
@@ -1577,7 +1517,7 @@ function applyLang() {
   const fl = $("#flags"); if (fl) fl.outerHTML = flagsHTML().replace('class="flags"', 'class="flags" id="flags"');
   applyLook();
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
-  $("#guideIn").innerHTML = GUIDE[LANG];
+  $("#guideIn").innerHTML = GUIDE[LANG].replace('<div class="tourCta">', welcomeCta() + '<div class="tourCta">');
 }
 function renderAll() {
   applyLang();
@@ -1616,7 +1556,6 @@ async function loadData() {
     } else {
       const [p, h, m] = await Promise.all([getJSON(LIVE_BASE + "data/daily_picks.json"), getJSON(LIVE_BASE + "data/history.json"), getJSON(LIVE_BASE + "data/meta.json").catch(() => ({}))]);
       S.picks = p; S.history = h; S.meta = m;
-      promoteShadow(); seedPlayed1213();
       autoSettle();
     }
   } catch (e) {

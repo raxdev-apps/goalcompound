@@ -1,4 +1,5 @@
 """Trga (Team Over 1.5, Underdog Team Over 0.5), varnostni filter in dnevni izbor 0–6."""
+import math
 from . import config as C
 from .model import p_at_least, market_lambdas, blend
 
@@ -10,7 +11,7 @@ MARKETS = {
 
 def required_odds(p):
     """Najnižja kvota, pri kateri stava še izpolni pogoj odstopanja in ≥ MIN_ODDS."""
-    return round(max(C.MIN_ODDS, (1 + C.MIN_EDGE) / p), 2)
+    return math.ceil(max(C.MIN_ODDS, (1 + C.MIN_EDGE) / p) * 100 - 1e-9) / 100   # navzgor: prednost vedno ≥ MIN_EDGE
 
 
 def build_candidates(fx, table):

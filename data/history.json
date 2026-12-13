@@ -805,9 +805,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Eredivisie",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.36
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.36,
+  "score": "0-0"
  },
  {
   "id": "2026-12-13_F1_Rennes_Monaco_UD05_A",

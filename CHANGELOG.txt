@@ -1,3 +1,8 @@
+GoalCompound v1.4.1  (13. 12. 2026)
+====================================
+- Nov logotip in ikone (namestitev, maskable, Apple, obvestila, favicon).
+- Nove predstavitvene slike.
+
 GoalCompound v1.4.0  (13. 12. 2026)
 ====================================
 - Jutranji pregled na Domov (SL/EN).

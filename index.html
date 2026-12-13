@@ -2,6 +2,8 @@
 <html lang="sl">
 <head>
 <meta charset="utf-8">
+<!-- RAXDEV Cloud: ena Google prijava + shranjevanje v oblak (mora biti pred app.js) -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0A0A">
 <script>try{var u=JSON.parse(localStorage.getItem("gc.ui3"))||{};document.documentElement.dataset.theme=u.theme||"mat";var m=u.mode||"dark";document.documentElement.dataset.mode=m==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m}catch(e){document.documentElement.dataset.theme="mat";document.documentElement.dataset.mode="dark"}</script>
@@ -62,6 +64,7 @@
       <span class="bt"><b>GoalCompound</b><small>by RAXDEV</small></span>
     </button>
     <div class="acts">
+      <div id="rxLogin" class="rxlogin"></div>
       <button class="ib" id="setBtn" aria-label="Videz / Appearance"></button>
       <button class="ib" id="modeBtn" aria-label="Svetlo / temno"></button>
       <div class="flags" id="flags"></div>
@@ -93,5 +96,38 @@
 <div id="toastBox"></div>
 
 <script src="app.js"></script>
+<script>
+/* RAXDEV Cloud – prijava z Google in shranjevanje Denarnice ter spremljanih stav v oblak */
+(function () {
+  if (!window.RXCloud) return;
+  var SEED = ["2026-12-10_UEL_Lyon_UnionSaint-Gilloise_UD05_A", "2026-12-10_UECL_SKBrann_SCBraga_UD05_H", "2026-12-10_E2_Leicester_SheffieldWeds_UD05_A", "2026-12-10_UECL_SCFreiburg_PanathinaikosFC_UD05_A", "2026-12-11_SP2_Almería_Albacete_UD05_A"];
+  function j(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  RXCloud.init({
+    app: "goalcompound",
+    keys: /^gc\.(bank\.v1|shadow\.v1|seed\..+)$/,
+    mount: "#rxLogin",
+    compact: true,
+    size: 38,
+    theme: function () { return document.documentElement.dataset.mode === "light" ? "light" : "dark"; },
+    // Pravi podatki = ustvarjena Denarnica ali lastne spremljane stave (ne samo vgrajene začetne).
+    isEmpty: function (snap) {
+      if (j(snap["gc.bank.v1"])) return false;
+      var sh = j(snap["gc.shadow.v1"]) || [];
+      return sh.every(function (x) { return SEED.indexOf(x.pickId) > -1; });
+    },
+    describe: function (snap) {
+      var b = j(snap["gc.bank.v1"]), sh = j(snap["gc.shadow.v1"]) || [], sl = document.documentElement.lang !== "en";
+      var out = [];
+      if (b) {
+        var bal = b.startEur + (b.bets || []).reduce(function (a, x) { return a + (x.pl || 0); }, 0);
+        out.push((sl ? "Denarnica " : "Wallet ") + bal.toLocaleString(sl ? "sl-SI" : "en-GB", { style: "currency", currency: "EUR" }));
+        out.push((b.bets || []).length + (sl ? " igranih" : " played"));
+      }
+      if (sh.length) out.push(sh.length + (sl ? " spremljanih" : " tracked"));
+      return out.join(" · ");
+    }
+  });
+})();
+</script>
 </body>
 </html>

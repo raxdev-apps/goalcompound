@@ -965,9 +965,10 @@
   "status": "check",
   "odds_api_id": null,
   "league_name": "Eredivisie",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.4
+  "result": "won",
+  "r": 0.4,
+  "ref_odds": 1.4,
+  "score": "2-1"
  },
  {
   "id": "2026-12-13_D1_Hoffenheim_BayernMunich_UD05_H",

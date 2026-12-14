@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "generated_at": "2026-12-14T10:52:13+01:00",
+ "generated_at": "2026-12-14T11:35:26+01:00",
  "model_version": "1.0.2",
  "status": "ok",
  "rules": {
@@ -40,10 +40,25 @@
     "share_scored": 0.7,
     "avg_scored": 1.7
    },
-   "odds": null,
-   "edge": null,
-   "status": "check",
-   "odds_api_id": null,
+   "odds": 1.5,
+   "edge": 0.0474,
+   "status": "confirmed",
+   "odds_api_id": "69e8360e54f526b39c6a48eb5082592d",
+   "books": [
+    {
+     "b": "Betway",
+     "o": 1.5,
+     "m": "alternate_team_totals",
+     "t": "2026-12-14T10:34:41Z",
+     "e": 0.0474
+    }
+   ],
+   "odds_state": "ok",
+   "book": "Betway",
+   "odds_median": 1.5,
+   "edge_best": 0.0474,
+   "n_books": 1,
+   "odds_at": "2026-12-14T11:35+01:00",
    "league_name": "Serie A"
   },
   {
@@ -79,7 +94,10 @@
    "odds": null,
    "edge": null,
    "status": "check",
-   "odds_api_id": null,
+   "odds_api_id": "8d9df539be577e09b30caf4c40cf429b",
+   "books": [],
+   "odds_state": "none",
+   "odds_at": "2026-12-14T11:35+01:00",
    "league_name": "Süper Lig"
   },
   {
@@ -115,11 +133,14 @@
    "odds": null,
    "edge": null,
    "status": "check",
-   "odds_api_id": null,
+   "odds_api_id": "eb91e627fd6bc10792ca57add554bf33",
+   "books": [],
+   "odds_state": "none",
+   "odds_at": "2026-12-14T11:35+01:00",
    "league_name": "Ligue 2"
   }
  ],
  "last_results_date": "2026-12-09",
  "next_date": "2026-12-15",
- "credits_remaining": 423
+ "credits_remaining": 415
 }

@@ -91,30 +91,48 @@ def _cand(fx, market, side, team, lam, lam_model, lam_mkt, st):
     )
 
 
-def attach_odds(c, quote):
-    """Doda kvoto stavnice; potrdi ali izloči kandidata."""
-    if not quote:
+def attach_odds(c, books, state=None):
+    """Doda kvote stavnic (seznam dict(b, o, m, t), urejen padajoče) in določi stanje kandidata.
+
+    confirmed = najboljša veljavna kvota >= MIN_ODDS in prednost >= MIN_EDGE  -> za igro (zelena)
+    rejected  = kvote so znane, a nobena ne doseže pogoja                     -> samo kandidat (viden, spremljanje)
+    check     = kvote niso znane (stavnica ne ponuja trga ali ni bilo poizvedbe)
+    Kvota s prednostjo > MAX_EDGE je sumljiva (napačna linija, zastarela kvota): ostane vidna z opozorilom,
+    a ne šteje za najboljšo."""
+    if books is None:
+        c["odds_state"] = state or "not_checked"
         return c
-    c["odds"], c["book"], c["odds_median"] = quote["best"], quote["book"], quote["median"]
-    # edge računamo na mediano (robustno), igramo pa najboljšo kvoto
-    c["edge"] = round(c["p"] * quote["median"] - 1, 4)
-    c["edge_best"] = round(c["p"] * quote["best"] - 1, 4)
-    if quote["best"] < C.MIN_ODDS or c["edge_best"] < C.MIN_EDGE:
-        c["status"] = "rejected"
-    elif c["edge_best"] > C.MAX_EDGE:
-        c["status"] = "rejected"            # sumljivo visoko – napačna linija ali zastarela kvota
-        c["reject_reason"] = "edge > MAX_EDGE"
-    else:
-        c["status"] = "confirmed"
+    rows = []
+    for x in sorted(books, key=lambda x: -x["o"])[:C.MAX_BOOKS]:
+        e = round(c["p"] * x["o"] - 1, 4)
+        rows.append({**x, "e": e, **({"sus": True} if e > C.MAX_EDGE else {})})
+    c["books"] = rows
+    c["odds_state"] = "ok" if rows else (state or "none")
+    if not rows:
+        return c
+    ok = [x for x in rows if not x.get("sus")]
+    if not ok:                                   # vse kvote sumljive
+        c["status"], c["reject_reason"] = "rejected", "edge > MAX_EDGE"
+        c["odds"], c["book"] = rows[0]["o"], rows[0]["b"]
+        c["edge"] = c["edge_best"] = rows[0]["e"]
+        c["odds_median"] = rows[len(rows) // 2]["o"]
+        return c
+    best = ok[0]
+    c["odds"], c["book"] = best["o"], best["b"]
+    c["odds_median"] = sorted(x["o"] for x in ok)[len(ok) // 2]
+    c["edge_best"] = best["e"]
+    c["edge"] = round(c["p"] * c["odds_median"] - 1, 4)
+    c["n_books"] = len(rows)
+    c["status"] = "confirmed" if (best["o"] >= C.MIN_ODDS and best["e"] >= C.MIN_EDGE) else "rejected"
+    c.pop("reject_reason", None)
     return c
 
 
 def rank_and_pick(cands):
-    """En predlog na tekmo, potrjeni najprej (po edge), nato 'preveri kvoto' (po zahtevani kvoti)."""
+    """En kandidat na tekmo: potrjeni najprej (po prednosti), nato 'preveri kvoto' (po zahtevani kvoti),
+    nato 'samo kandidat' (kvota pod zahtevano – ostane viden za spremljanje)."""
     best_per_match = {}
     for c in cands:
-        if c["status"] == "rejected":
-            continue
         key = (c["league"], c["home"], c["away"])
         score = _score(c)
         if key not in best_per_match or score > _score(best_per_match[key]):
@@ -126,5 +144,7 @@ def rank_and_pick(cands):
 def _score(c):
     if c["status"] == "confirmed":
         return 10 + c["edge_best"] + c["focus_bonus"]
+    if c["status"] == "rejected":                # znana kvota pod zahtevano: bližje zahtevani = višje
+        return 0.5 + max(-0.49, (c.get("edge_best") or -0.49)) + c["focus_bonus"]
     # brez kvote: nižja zahtevana kvota = večja možnost, da jo stavnica ponudi
     return 1 + (1 / c["min_odds"]) + c["focus_bonus"]

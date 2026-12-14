@@ -313,6 +313,44 @@ class Credits:
             return cb.get(kind[0], 0) + n <= cb["b"] * share
         return True
 
+    def note(self, label, cost, skipped=False):
+        """Zapis porabe po vrstah klicev (zadnjih 14 dni) za meritev namesto ocene."""
+        day = self.state.get("cb", {}).get("d") or "?"
+        u = self.state.setdefault("usage", {})
+        d = u.setdefault(day, {})
+        key = label.split(":")[0]
+        d[key] = d.get(key, 0) + cost
+        d["_calls"] = d.get("_calls", 0) + 1
+        if skipped:
+            d["_skipped"] = d.get("_skipped", 0) + 1
+        for k in sorted(u)[:-14]:
+            u.pop(k)
+
+    def spent_today(self, key=None):
+        day = self.state.get("cb", {}).get("d")
+        d = (self.state.get("usage") or {}).get(day, {})
+        if key:
+            return d.get(key, 0)
+        return sum(v for k, v in d.items() if not k.startswith("_"))
+
+    def odds_budget_left(self):
+        """Krediti, ki jih danes še smemo porabiti za kvote stavnic.
+        Dnevni delež = (stanje - rezerva) / preostali dnevi; na dan z veliko tekmami do ODDS_DAY_FACTOR ×.
+        Proračun se vsak dan preračuna iz pravega stanja, zato mesec nikoli ne pade pod rezervo."""
+        rem = self.state.get("odds_api_remaining")
+        if not C.ODDS_API_KEY or rem is None:
+            return 0 if not C.ODDS_API_KEY else C.ODDS_LOOKUP_CREDITS_MAX
+        cb = self.state.get("cb") or {}
+        try:
+            d = date.fromisoformat(cb.get("d"))
+            left = calendar.monthrange(d.year, d.month)[1] - d.day + 1
+        except (TypeError, ValueError):
+            left = 15
+        spent = self.spent_today("odds")
+        share = (rem + spent - C.CREDIT_RESERVE) / max(1, left) - C.OTHER_CREDITS_PER_DAY   # delež na začetku dneva
+        cap = min(C.ODDS_LOOKUP_CREDITS_MAX, int(share * C.ODDS_DAY_FACTOR))
+        return max(0, min(cap - spent, rem - C.CREDIT_RESERVE))
+
     def update(self, headers, kind=None):
         if "x-requests-remaining" in headers:
             old = self.state.get("odds_api_remaining")
@@ -323,8 +361,11 @@ class Credits:
                 cb[kind[0]] = cb.get(kind[0], 0) + (old - self.state["odds_api_remaining"])
 
 
-def _odds_api(path, params, credits, cost, kind="picks"):
+def _odds_api(path, params, credits, cost, kind="picks", label=None):
+    """Plačljiv klic The Odds API. cost = najvišja možna cena (za preverjanje meje)."""
     if credits is None or not credits.can_spend(cost, kind):
+        if credits is not None:
+            credits.note(label or path, 0, skipped=True)
         return None
     q = urllib.parse.urlencode({**params, "apiKey": C.ODDS_API_KEY})
     h = {}
@@ -336,6 +377,8 @@ def _odds_api(path, params, credits, cost, kind="picks"):
     credits.update(h, kind)
     DIAG_LAST.clear()
     DIAG_LAST.update(cost=h.get("x-requests-last"), cached=not h)
+    if h:                                           # iz predpomnilnika = 0 kreditov
+        credits.note(label or path, int(float(h.get("x-requests-last", 0) or 0)))
     return json.loads(body)
 
 
@@ -344,7 +387,7 @@ DIAG_LAST = {}
 
 def odds_api_featured(sport, credits):
     return _odds_api(f"/sports/{sport}/odds", dict(regions=C.ODDS_REGIONS, markets="h2h,totals",
-                                                   oddsFormat="decimal"), credits, 2) or []
+                                                   oddsFormat="decimal"), credits, 2, label=f"featured:{sport}") or []
 
 
 def odds_api_events(sport, credits):
@@ -362,7 +405,7 @@ def odds_api_events(sport, credits):
 def odds_api_scores(sport, credits, days_from=3):
     """Končni rezultati zadnjih dni (2 kredita na tekmovanje) – za obračun pokalov
     in rezervo, ko football-data.co.uk še ni osvežen."""
-    data = _odds_api(f"/sports/{sport}/scores", dict(daysFrom=days_from, dateFormat="iso"), credits, 2, "settle")
+    data = _odds_api(f"/sports/{sport}/scores", dict(daysFrom=days_from, dateFormat="iso"), credits, 2, "settle", label=f"scores:{sport}")
     out = []
     for ev in data or []:
         if not ev.get("completed") or not ev.get("scores"):
@@ -377,40 +420,79 @@ def odds_api_scores(sport, credits, days_from=3):
     return out
 
 
-def team_total_odds(sport, event_id, team_name, line, credits):
-    """Najboljša in mediana kvota za 'Team Over <line>' (team_totals) – 1 kredit."""
+def fetch_event_market(sport, event_id, market, credits, regions=None):
+    """En plačljiv klic za en dogodek in en trg (team_totals ali alternate_team_totals).
+    Odgovor vsebuje vse ekipe in linije tekme, zato zadošča za vse kandidate te tekme.
+    Cena = 1 kredit na regijo, ki vrne podatke; prazen odgovor je brezplačen. None = klic ni bil izveden."""
+    regions = regions or C.TT_REGIONS
+    n_reg = len([r for r in regions.split(",") if r.strip()])
     data = _odds_api(f"/sports/{sport}/events/{event_id}/odds",
-                     dict(regions=C.ODDS_REGIONS, markets="team_totals", oddsFormat="decimal"), credits, 1)
-    d = dict(kind="team_totals", event=event_id, team=team_name, line=line,
-             cost=DIAG_LAST.get("cost"), cached=DIAG_LAST.get("cached"))
+                     dict(regions=regions, markets=market, oddsFormat="decimal"), credits, n_reg, "picks",
+                     label=f"odds:{market}")
+    d = dict(kind=market, sport=sport, event=event_id)
+    if data is None:
+        d["result"] = "ni klica (krediti ali napaka)"
+    else:
+        d.update(cost=DIAG_LAST.get("cost"), n_books=len(data.get("bookmakers", [])),
+                 books=[bk.get("key") for bk in data.get("bookmakers", [])][:15])
     DIAG.append(d)
-    if not data:
-        d["result"] = "brez odgovora"
-        return None
-    seen = []
-    for bk in data.get("bookmakers", []):
-        mks = [mk["key"] for mk in bk.get("markets", [])]
-        tt = [f'{o.get("description")}|{o.get("name")}|{o.get("point")}|{o.get("price")}'
-              for mk in bk.get("markets", []) if mk["key"] == "team_totals" for o in mk.get("outcomes", [])]
-        seen.append(dict(book=bk.get("key"), markets=mks, tt=tt[:16]))
-    d.update(n_books=len(seen), books=seen[:12], norm_team=norm_team(team_name))
-    prices = []
+    return data
+
+
+def parse_books(data, team_api, line, market):
+    out = []
     for bk in data.get("bookmakers", []):
         for mk in bk.get("markets", []):
-            if mk["key"] != "team_totals":
+            if mk.get("key") != market:
                 continue
             for o in mk.get("outcomes", []):
-                if o.get("name") == "Over" and abs(o.get("point", -1) - line) < 1e-9 \
-                        and norm_team(o.get("description", "")) == norm_team(team_name):
-                    prices.append((o["price"], bk.get("title", bk.get("key"))))
-    d["matched"] = len(prices)
-    if not prices:
-        d["result"] = "ni ujemanja (ekipa/linija)"
-        return None
-    d["result"] = "ok"
-    prices.sort(reverse=True)
-    med = sorted(p for p, _ in prices)[len(prices) // 2]
-    return dict(best=prices[0][0], book=prices[0][1], median=med, n_books=len(prices))
+                if o.get("name") == "Over" and abs(float(o.get("point", -1)) - line) < 1e-9 \
+                        and team_close(o.get("description", ""), team_api):
+                    out.append(dict(b=bk.get("title") or bk.get("key"), o=float(o["price"]), m=market,
+                                    t=mk.get("last_update") or bk.get("last_update")))
+    return out
+
+
+def merge_books(*lists, limit=10):
+    """Združi sezname; pri podvojeni stavnici obdrži višjo kvoto. Vrne do `limit` najboljših."""
+    best = {}
+    for lst in lists:
+        for x in lst or []:
+            k = x["b"].lower()
+            if k not in best or x["o"] > best[k]["o"]:
+                best[k] = x
+    return sorted(best.values(), key=lambda x: -x["o"])[:limit]
+
+
+def team_close(a, b):
+    """Ujemanje imen ekip med viri: enaka normalizirana imena ali eno vsebuje drugo (≥ 4 znake),
+    npr. 'Besiktas' ↔ 'Besiktas JK', 'Gaziantep' ↔ 'Gazişehir Gaziantep'."""
+    a, b = norm_team(a or ""), norm_team(b or "")
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    return min(len(a), len(b)) >= 4 and (a in b or b in a)
+
+
+def match_event(events, home, away, kickoff=None):
+    """Poišče dogodek v The Odds API: obe imeni se ujemata (team_close); če je podan začetek,
+    mora biti razlika ≤ 3 ure. Vrne dogodek ali None."""
+    ko = None
+    if kickoff:
+        try:
+            ko = datetime.fromisoformat(kickoff)
+        except ValueError:
+            ko = None
+    for ev in events or []:
+        if not (team_close(ev.get("home_team", ""), home) and team_close(ev.get("away_team", ""), away)):
+            continue
+        if ko and ev.get("commence_time"):
+            t = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
+            if abs((t - ko).total_seconds()) > 3 * 3600:
+                continue
+        return ev
+    return None
 
 
 # ------------------------------------------------------------------ rezultati: ESPN (brezplačno, brez kreditov)

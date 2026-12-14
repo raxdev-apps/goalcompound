@@ -1304,7 +1304,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.5.2";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",
@@ -1555,7 +1555,7 @@ function renderAll() {
 function go(tab, instant) {
   document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
   document.querySelectorAll(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + tab));
-  window.scrollTo({ top: 0, behavior: instant ? "instant" : "smooth" });
+  window.scrollTo({ top: 0, behavior: instant || window.scrollY > 900 ? "instant" : "smooth" });   // dolga stran: brez dolgega drsenja
 }
 
 
@@ -1593,7 +1593,9 @@ async function loadData() {
   renderAll();
 }
 
-document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+/* nežen haptični odziv ob dotiku zavihka (samo telefoni, ki to podpirajo; Android) */
+const softTap = () => { try { if (matchMedia("(hover: none)").matches && navigator.vibrate) navigator.vibrate(6); } catch {} };
+document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => { if (!b.classList.contains("on")) softTap(); go(b.dataset.tab); }));
 document.addEventListener("click", e => {
   const g = e.target.closest("[data-go]"); if (g && tourI < 0) go(g.dataset.go);
   if (e.target.closest("[data-tour]")) startTour();

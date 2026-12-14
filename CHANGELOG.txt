@@ -1,3 +1,9 @@
+GoalCompound v1.5.2  (14. 12. 2026)
+====================================
+- Telefon: topli, mehki dotiki – brez sistemskega bliska ob dotiku, nežen pritisk gumbov in zavihkov, mehak prehod barve,
+  nežen vstop zavihka in rahel haptični odziv (Android).
+- Glava: navigacija ne prekriva profila prijavljenega igralca.
+
 GoalCompound v1.5.1  (14. 12. 2026)
 ====================================
 - Glava: kompaktnejša navigacija s 6 zavihki, ne prekriva več logotipa in ikon (na ožjih zaslonih samo ikone, aktivni zavihek z napisom).

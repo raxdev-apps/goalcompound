@@ -137,7 +137,7 @@ html.ballcur input,html.ballcur input *{cursor:text!important}
 
 /* ================================================================== NAVIGACIJA */
 .nav{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));
-  display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-radius:24px;background:color-mix(in srgb,var(--solid) 90%,transparent);border:1.5px solid var(--line2);
+  display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:6px;border-radius:24px;background:color-mix(in srgb,var(--solid) 90%,transparent);border:1.5px solid var(--line2);
   backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 50px -12px rgba(0,0,0,.6)}
 .nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:0;border-radius:18px;background:none;color:var(--mut);font-size:11px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
 .nav button:hover{color:var(--txt)}
@@ -146,7 +146,7 @@ html.ballcur input,html.ballcur input *{cursor:text!important}
 .badge{position:absolute;top:4px;right:calc(50% - 20px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:#241500;font:800 10.5px/17px var(--mono);font-style:normal}
 @media (min-width:900px){
   body{padding-bottom:40px}
-  .nav{top:calc(12px + env(safe-area-inset-top));bottom:auto;width:auto;grid-template-columns:repeat(5,auto);border-radius:99px}
+  .nav{top:calc(12px + env(safe-area-inset-top));bottom:auto;width:auto;grid-template-columns:repeat(6,auto);border-radius:99px}
   .nav button{flex-direction:row;gap:8px;padding:9px 16px;font-size:13.5px;border-radius:99px}
   .nav svg{width:18px;height:18px}
   .badge{position:static;margin-left:-2px}
@@ -639,3 +639,51 @@ details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::
 
 /* meni računa v kartici na dnu strani se odpre navzgor */
 @media (min-width:521px){[data-authcard] .rxc-pop{top:auto!important;bottom:calc(100% + 8px)}}
+
+/* ---------- Kandidati: kvote stavnic (v1.5) ---------- */
+.bk{margin-top:12px;border:1.5px solid var(--line2);border-radius:16px;background:var(--panel2);padding:12px 12px 10px}
+.bk.is-ok{border-color:color-mix(in srgb,var(--pos) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pos) 8%,var(--panel2)),var(--panel2) 70%)}
+.bk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bk-h>b{font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.bk-m{margin:6px 0 2px}.bk-m b{color:var(--txt)}
+.bk-sub{margin:4px 0 0}
+.bk-t{display:grid;margin-top:6px}
+.bk-r{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px 96px;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.bk-t>.bk-r:first-child{border-top:0}
+.bk-n{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-o{font-size:16px;text-align:right}
+.bk-r.ok .bk-o{color:var(--pos)}
+.bk-e{font-size:12.5px;text-align:right}
+.bk-r .btn.sm{height:34px;padding:0 10px;font-size:12.5px;width:100%}
+.bk-r.sus .bk-o{color:var(--mut);text-decoration:line-through}
+.bk-sus{font:700 10px var(--mono);font-style:normal;text-transform:uppercase;color:var(--gold);margin-left:4px}
+.bk-more summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:var(--acc);padding:6px 0 2px}
+.bk-more summary::-webkit-details-marker{display:none}
+.bk-more[open] summary{display:none}
+.bk-f{margin-top:8px;font-size:11.5px;color:var(--mut)}
+.bk-alt{margin-top:6px;font-size:12.5px;color:var(--mut)}.bk-alt b{color:var(--txt)}
+.bk.none p{margin:6px 0 0}
+@media (max-width:420px){.bk-r{grid-template-columns:minmax(0,1fr) 54px 52px 82px;gap:6px}.bk-n{font-size:13px}.bk-o{font-size:15px}}
+
+/* ---------- Kandidati: jasnejše obrobe oken (v1.5) ---------- */
+#tab-today .picks{--edge:color-mix(in srgb,var(--txt) 26%,transparent);--edge2:color-mix(in srgb,var(--txt) 16%,transparent)}
+#tab-today .picks .card.act{border-color:var(--edge)}
+#tab-today .picks .pk-main,#tab-today .picks .kpi,#tab-today .picks details.why{border:1.5px solid var(--edge)}
+#tab-today .picks .bk{border:1.5px solid var(--edge)}
+#tab-today .picks .bk.is-ok{border-color:color-mix(in srgb,var(--pos) 60%,transparent)}
+#tab-today .picks .bk-r{border-top-color:var(--edge2)}
+#tab-today .picks .bk-o{justify-self:end;min-width:56px;padding:4px 8px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card)}
+#tab-today .picks .bk-r.ok .bk-o{border-color:color-mix(in srgb,var(--pos) 65%,transparent);background:color-mix(in srgb,var(--pos) 10%,var(--card))}
+#tab-today .picks .bk-r.sus .bk-o{border-style:dashed}
+#tab-today .picks .oddsrow input,#tab-today .picks .oddsrow .step{border-color:var(--edge)}
+@media (max-width:420px){#tab-today .picks .bk-o{min-width:50px;padding:3px 6px}}
+
+/* ---------- Stave (igralčeve) + 6 zavihkov (v1.5) ---------- */
+@media (max-width:899px){.nav{width:min(600px,calc(100% - 16px))}.nav button{font-size:10.5px;padding:8px 0;letter-spacing:-.01em}.nav svg{width:21px;height:21px}}
+@media (max-width:360px){.nav button{font-size:9.5px}}
+.mb-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+.mb-s{border:1.5px solid color-mix(in srgb,var(--txt) 26%,transparent)}
+.mb-s.is-pl{border-color:color-mix(in srgb,var(--pos) 55%,transparent)}
+.mb-s .row{margin-bottom:10px}
+.mb-s .kpi{border:1.5px solid color-mix(in srgb,var(--txt) 22%,transparent)}
+#tab-bets .card.list{border:1.5px solid color-mix(in srgb,var(--txt) 22%,transparent)}

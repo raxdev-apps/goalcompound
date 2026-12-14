@@ -1,3 +1,20 @@
+GoalCompound v1.5.0  (14. 12. 2026)
+====================================
+- Zavihek s predlogi se imenuje »Kandidati«; nov zavihek »Stave« = samo igralčeve stave (igrane in spremljane) s statistiko po obdobjih.
+- Vrstni red: Domov, Kandidati, Stave, Denarnica, Rezultati, Kalkulator.
+- Skupna statistika GoalCompounda (Rezultati, pasovi kvot, Novosti) šteje samo odločitve modela: igrano 1R po najboljši ponujeni kvoti,
+  spremljano po ponujeni ali pošteni kvoti. Igralčevi kliki gredo samo v »Stave« in Denarnico.
+- Pri vsakem kandidatu kvote stavnic (do 10): stavnica, kvota in prednost; gumb »Igral 1R« (v Denarnico s stavnico in kvoto) ali »Spremljaj«.
+- Stanja: Za igro (zeleno, kvota >= zahtevana), Samo kandidat (kvota pod zahtevano, ostane viden), Ni ponudbe.
+- Brez ponudbe stavnic GoalCompound tekmo za statistiko samodejno spremlja po pošteni kvoti.
+- Sumljivo visoka kvota (prednost nad 25 %) je prečrtana in ne šteje za najboljšo.
+- Pri stavah nad 0,5 tudi zapis »clean sheet – Ne« za nasprotnika (lažje iskanje pri stavnici).
+- Opozorilo: kvote so posnetek jutranjega zagona, pred stavo jih preveri pri stavnici.
+- Jasnejše obrobe oken in kvot v zavihku Kandidati.
+- Motor: kvote prek alternate_team_totals (vse linije) + team_totals po potrebi, regiji eu+uk; boljše ujemanje imen ekip;
+  dnevni proračun kreditov iz stanja (rezerva 40); ponovni zagon isti dan ne porabi kreditov; poraba po vrstah klicev v meta.json (usage).
+- GitHubov urnik samo kot brezplačna rezerva za rezultate (brez API ključa); predloge sproža cron-job.org ob 08:08.
+
 GoalCompound v1.4.4  (13. 12. 2026)
 ====================================
 - Klik na profil povsod odpre skupni meni RAXDEV (moje aplikacije in druge igre, sinhronizacija, odjava).

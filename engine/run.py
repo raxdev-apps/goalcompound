@@ -11,7 +11,8 @@ from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
 from . import config as C
-from .sources import DIAG, load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team, odds_api_scores, espn_scores
+from .sources import (DIAG, load_results, load_fixtures, Credits, odds_api_events, norm_team, odds_api_scores, espn_scores,
+                      fetch_event_market, parse_books, merge_books, match_event)
 from .model import TeamTable
 from .select import build_candidates, attach_odds, rank_and_pick
 from .settle import settle, results_from_scores, results_from_espn
@@ -112,24 +113,8 @@ def main():
                 excluded.append(dict(match=f"{fx['home']} – {fx['away']}", reasons=why))
             cands.extend(cs)
 
-    # stopnja 2: kvote team_totals samo za najbolj obetavne kandidate
-    cands.sort(key=lambda c: (c["min_odds"]))
-    if meta.get("lookups_date") != today.isoformat():   # dnevna meja čez vse zagone
-        meta.update(lookups_date=today.isoformat(), lookups_n=0)
-    lookups, events_cache = meta["lookups_n"], {}
-    offline_tt = jload_offline(a.offline, "team_totals.json")
-    for c in cands:
-        if lookups >= C.MAX_TEAM_TOTAL_LOOKUPS:
-            break
-        if offline_tt is not None:
-            q = offline_tt.get(c["id"]) or simulated_quote(c, offline_tt.get("simulate_seed"))
-        else:
-            sk = sport_key(c["league"])
-            ev_id = c.get("odds_api_id") or find_event(sk, c, events_cache, credits)
-            q = team_total_odds(sk, ev_id, c["team"], c["line"], credits) if ev_id else None
-            lookups += 1 if ev_id else 0
-        attach_odds(c, q)
-    meta["lookups_n"] = lookups
+    # stopnja 2: kvote stavnic samo za najbolj obetavne kandidate (glej lookup_odds)
+    lookup_odds(cands, meta, credits, today, a.offline)
     meta["odds_diag"] = dict(at=datetime.now(tz).isoformat(timespec="seconds"), candidates=len(cands),
                              credits_after=meta.get("odds_api_remaining"), items=DIAG[:30])
     print("[odds-diag]", json.dumps(meta["odds_diag"], ensure_ascii=False)[:6000])
@@ -151,8 +136,11 @@ def main():
     known = {h["id"] for h in history}
     for p in picks:
         if p["id"] not in known:
-            history.append({**p, "result": "pending", "r": None,
-                            "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
+            if p["status"] == "rejected":           # samo kandidat: kvota znana, pod zahtevano -> spremljano
+                history.append({**p, "status": "tracked", "result": "pending", "r": None, "ref_odds": p["odds"]})
+            else:
+                history.append({**p, "result": "pending", "r": None,
+                                "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
     # kandidati, katerim je trg kvote že znan, a prednost ni dosegla pravila -> "spremljano" (ne igrano); v Stave jih ni
     taken = {(p["league"], p["home"], p["away"]) for p in picks}
     for c in cands:
@@ -198,30 +186,82 @@ def jload_offline(d, name):
         return json.load(f)
 
 
-def simulated_quote(c, seed):
-    """Samo za demo/teste brez omrežja: stavnica ponudi pošteno kvoto × naključni faktor."""
+def simulated_books(c, seed):
+    """Samo za demo/teste brez omrežja: nekaj stavnic s pošteno kvoto × naključni faktor."""
     if seed is None:
         return None
     import random, zlib
     rnd = random.Random(zlib.crc32(f"{seed}{c['id']}".encode()))
-    best = round(c["fair_odds"] * rnd.uniform(0.86, 1.16), 2)
-    return dict(best=best, book="Demo", median=round(best * 0.98, 2), n_books=5)
+    names = ["Pinnacle", "Betway", "Unibet", "Betsson", "William Hill", "Coolbet", "888sport"]
+    n = rnd.randint(0, 6)
+    base = c["fair_odds"] * rnd.uniform(0.88, 1.10)
+    return [dict(b=names[i], o=round(base * rnd.uniform(0.95, 1.04), 2), m="alternate_team_totals", t=None) for i in range(n)]
 
 
-def find_event(sport, c, cache, credits):
-    if sport not in cache:
-        cache[sport] = odds_api_events(sport, credits)
-    h, a = norm_team(c["home"]), norm_team(c["away"])
-    for ev in cache[sport]:
-        if norm_team(ev["home_team"]) == h and norm_team(ev["away_team"]) == a:
-            return ev["id"]
-    # diagnostika: tekma ni najdena -> zapiši imena tekem istega dne v API-ju
-    day = c["kickoff"][:10]
-    same = [f'{ev["home_team"]} – {ev["away_team"]}' for ev in cache[sport]
-            if str(ev.get("commence_time", ""))[:10] in (day, str(date.fromisoformat(day) - timedelta(days=1)))]
-    DIAG.append(dict(kind="find_event", sport=sport, match=f'{c["home"]} – {c["away"]}', norm=[h, a],
-                     n_events=len(cache[sport]), api_same_day=same[:20], result="tekma ni najdena"))
-    return None
+def lookup_odds(cands, meta, credits, today, offline=None, prev_picks=None):
+    """Kvote stavnic za kandidate (urejene po zahtevani kvoti).
+
+    * En klic na tekmo za TT_PRIMARY (alternate_team_totals: vse linije obeh ekip) velja za vse kandidate tekme.
+    * TT_SECONDARY (team_totals) le, če je stavnic < TT_SECONDARY_IF_BOOKS_BELOW ali nobena ne doseže zahtevane kvote.
+    * Vsak klic gre skozi Credits.can_spend (rezerva) in dnevni proračun za kvote (odds_budget_left).
+    * Kandidat, ki ima kvote že od današnjega zagona, jih obdrži (ponovni zagon ne porabi kreditov)."""
+    cands.sort(key=lambda c: c["min_odds"])
+    if meta.get("lookups_date") != today.isoformat():   # dnevna meja čez vse zagone
+        meta.update(lookups_date=today.isoformat(), lookups_n=0)
+    if prev_picks is None:
+        prev = jload("daily_picks.json", {})
+        prev_picks = (prev.get("picks") or []) if prev.get("date") == today.isoformat() else []
+    prev_by_id = {p["id"]: p for p in prev_picks if p.get("odds_state") in ("ok", "none", "no_event")}
+    offline_tt = jload_offline(offline, "team_totals.json")
+    events_cache, data_cache = {}, {}
+    n_reg = len([r for r in C.TT_REGIONS.split(",") if r.strip()])
+
+    def get(sk, ev_id, market):
+        k = (ev_id, market)
+        if k not in data_cache:
+            if credits.odds_budget_left() < n_reg:
+                return None                          # ne shranimo: morda pozneje ni potrebno
+            data_cache[k] = fetch_event_market(sk, ev_id, market, credits)
+        return data_cache[k]
+
+    for c in cands:
+        old = prev_by_id.get(c["id"])
+        if old:                                      # že preverjeno danes
+            attach_odds(c, old.get("books") if old.get("odds_state") == "ok" else [], old.get("odds_state"))
+            c["odds_at"] = old.get("odds_at")
+            continue
+        if offline_tt is not None:
+            attach_odds(c, simulated_books(c, offline_tt.get("simulate_seed")) if offline_tt else None)
+            continue
+        if meta["lookups_n"] >= C.MAX_TEAM_TOTAL_LOOKUPS:
+            attach_odds(c, None, "not_checked")
+            continue
+        sk = sport_key(c["league"])
+        ev_id, team_api = c.get("odds_api_id"), c["team"]
+        if not ev_id:
+            if sk not in events_cache:
+                events_cache[sk] = odds_api_events(sk, credits)        # brezplačno
+            ev = match_event(events_cache[sk], c["home"], c["away"], c["kickoff"])
+            if not ev:
+                DIAG.append(dict(kind="find_event", sport=sk, match=f'{c["home"]} – {c["away"]}',
+                                 n_events=len(events_cache[sk]), result="tekma ni najdena"))
+                attach_odds(c, [], "no_event")
+                continue
+            ev_id = ev["id"]
+            team_api = ev["home_team"] if c["side"] == "H" else ev["away_team"]
+            c["odds_api_id"] = ev_id
+        d1 = get(sk, ev_id, C.TT_PRIMARY)
+        if d1 is None:
+            attach_odds(c, None, "not_checked")
+            continue
+        meta["lookups_n"] += 1
+        books = parse_books(d1, team_api, c["line"], C.TT_PRIMARY)
+        if len(books) < C.TT_SECONDARY_IF_BOOKS_BELOW or not any(b["o"] >= c["min_odds"] for b in books):
+            d2 = get(sk, ev_id, C.TT_SECONDARY)
+            if d2:
+                books = merge_books(books, parse_books(d2, team_api, c["line"], C.TT_SECONDARY), limit=C.MAX_BOOKS)
+        attach_odds(c, merge_books(books, limit=C.MAX_BOOKS))
+        c["odds_at"] = datetime.now(ZoneInfo(C.TZ)).isoformat(timespec="minutes")
 
 
 if __name__ == "__main__":

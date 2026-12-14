@@ -82,7 +82,15 @@ FOCUS_LEAGUES = {"N1", "D1", "SP1", "E0", "USA"}               # napadalne lige:
 ODDS_API = "https://api.the-odds-api.com/v4"
 ODDS_API_KEY = os.environ.get("ODDS_API_KEY", "")
 ODDS_REGIONS = "eu"
-MAX_TEAM_TOTAL_LOOKUPS = 12      # največ poizvedb team_totals na dan (1 kredit = 1 kandidat s pravo kvoto)
+MAX_TEAM_TOTAL_LOOKUPS = 12      # največ kandidatov na dan, za katere iščemo kvote stavnic
+TT_REGIONS = os.environ.get("GC_TT_REGIONS", "eu,uk")   # regije za kvote ekipe (1 kredit na regijo, ki vrne podatke)
+TT_PRIMARY = "alternate_team_totals"   # vse linije (0.5, 1.5, 2.5 …) – preizkus 14. 12.: tu je bila linija 1.5
+TT_SECONDARY = "team_totals"           # samo glavna linija ekipe – dodatni klic le po potrebi
+TT_SECONDARY_IF_BOOKS_BELOW = 5        # dodatni klic, če je stavnic manj kot 5 ali nobena ne doseže zahtevane kvote
+MAX_BOOKS = 10                         # koliko najboljših stavnic shranimo na kandidata
+ODDS_LOOKUP_CREDITS_MAX = 18           # trdna dnevna meja kreditov za kvote stavnic
+ODDS_DAY_FACTOR = 1.4                  # na dan z veliko tekmami do 1,4 × povprečnega dnevnega deleža
+OTHER_CREDITS_PER_DAY = 5              # ocena ostalih klicev na dan (razpored/kvote lig); popravimo po meritvi (meta.usage)
 FALLBACK_ODDS_API = os.environ.get("GC_FALLBACK", "1") != "0"   # razpored iz Odds API za lige, ki jih football-data nima
 MAX_FALLBACK_LEAGUES = 6         # največ lig na zagon (2 kredita na ligo) – prednost imajo FOCUS_LEAGUES
 CREDIT_RESERVE = 40              # pod to mejo ne porabimo več kreditov

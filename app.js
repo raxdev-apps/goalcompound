@@ -72,7 +72,7 @@ const T = {
     nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: d => `Posodobljeno ${d}`,
     bkH: "Kvote stavnic", bkSnap: t => `posnetek ob ${t} · pred stavo preveri kvoto pri stavnici`, bkCol: ["Stavnica", "Kvota", "Prednost"],
     stPlay: o => `Za igro · najboljša ${o}`, stCand: "Samo kandidat", stCandS: (o, m) => `Najboljša ${o} je pod zahtevano ${m}. Spremljaj ali vpiši višjo kvoto svoje stavnice.`,
-    stNone: "Ni ponudbe – preveri pri stavnici", stNoneS: "Stavnice v našem viru danes ne ponujajo tega trga. Kvoto preveri pri svoji stavnici.",
+    stNone: "Ni ponudbe – preveri pri stavnici", stNoneS: "Stavnice v našem viru danes ne ponujajo tega trga. Kvoto preveri pri svoji stavnici.", stFairTrk: o => `Za statistiko GoalCompound to tekmo samodejno spremlja po pošteni kvoti <b class="mono">${o}</b>.`,
     stNotChk: "Kvote danes niso preverjene", stSus: "sumljivo", stSusS: "Kvota je nenavadno visoka (morda napačna linija ali zastarela) in ne šteje za najboljšo.",
     bkN: n => n === 1 ? "1 stavnica" : n === 2 ? "2 stavnici" : n < 5 ? `${n} stavnice` : `${n} stavnic`, bkPlay: "Igral 1R", bkTrack: "Spremljaj", bkMore: n => `Pokaži vse stavnice (${n})`, bkPlayed: "Igrano ✓", bkTracked: "Spremljano ✓", bkNeedBank: "Za igro najprej nastavi Denarnico.",
     csAlt: o => `Pri stavnici tudi kot: <b>${o}</b> clean sheet – Ne`,
@@ -171,7 +171,7 @@ const T = {
     nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: d => `Updated ${d}`,
     bkH: "Bookmaker odds", bkSnap: t => `snapshot at ${t} · check the price at your bookmaker before betting`, bkCol: ["Bookmaker", "Odds", "Edge"],
     stPlay: o => `Playable · best ${o}`, stCand: "Candidate only", stCandS: (o, m) => `Best price ${o} is below the required ${m}. Track it or enter a higher price from your bookmaker.`,
-    stNone: "No offer – check your bookmaker", stNoneS: "Bookmakers in our feed don't offer this market today. Check the price at your own bookmaker.",
+    stNone: "No offer – check your bookmaker", stNoneS: "Bookmakers in our feed don't offer this market today. Check the price at your own bookmaker.", stFairTrk: o => `For the statistics GoalCompound tracks this match automatically at the fair odds <b class="mono">${o}</b>.`,
     stNotChk: "Odds not checked today", stSus: "suspicious", stSusS: "Unusually high price (maybe a wrong line or stale) – not counted as the best.",
     bkN: n => `${n} bookmaker${n === 1 ? "" : "s"}`, bkPlay: "Played 1R", bkTrack: "Track", bkMore: n => `Show all bookmakers (${n})`, bkPlayed: "Played ✓", bkTracked: "Tracked ✓", bkNeedBank: "Set up your Wallet first to play.",
     csAlt: o => `Also listed as: <b>${o}</b> clean sheet – No`,
@@ -645,7 +645,7 @@ function booksBox(p) {
   const at = snap ? new Date(snap).toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" }) : "08:08";
   if (!rows.length) {
     const msg = p.odds_state === "not_checked" ? t("stNotChk") : t("stNoneS");
-    return `<div class="bk none"><div class="bk-h"><b>${t("bkH")}</b><span class="chip warn">${p.odds_state === "not_checked" ? t("stNotChk") : t("stNone")}</span></div><p class="small muted">${msg}</p>${cs}</div>`;
+    return `<div class="bk none"><div class="bk-h"><b>${t("bkH")}</b><span class="chip warn">${p.odds_state === "not_checked" ? t("stNotChk") : t("stNone")}</span></div><p class="small muted">${msg}</p><p class="small muted">${t("stFairTrk", ox(p.fair_odds))}</p>${cs}</div>`;
   }
   const row = x => {
     const e = x.e ?? p.p * x.o - 1, ok = bookOk(p, x);
@@ -996,7 +996,7 @@ function renderHist() {
 /* ================================================================== ZADNJI PREDLOGI: obdobja + statistika */
 let recentPer = "week", recentLim = 40;
 const recentDet = h => {
-  const k = (shadow.find(y => y.pickId === h.id) || {}).odds || (h.status === "confirmed" || h.status === "tracked" ? h.odds : null), req = h.min_odds;
+  const k = (shadow.find(y => y.pickId === h.id) || {}).odds || (h.status === "confirmed" || h.status === "tracked" ? (h.odds || h.ref_odds) : null), req = h.min_odds;
   if (!k) return `<div class="rcDet small muted">${t("detNoOdds", ox(req))}</div>`;
   const e = h.p * k - 1, ok = k >= Math.max(MIN_ODDS, req) - 1e-9;
   return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(Math.max(MIN_ODDS, req))}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
@@ -1294,7 +1294,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.4.4";
+const APP_VERSION = "1.5.0";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

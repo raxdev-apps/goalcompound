@@ -138,9 +138,11 @@ def main():
         if p["id"] not in known:
             if p["status"] == "rejected":           # samo kandidat: kvota znana, pod zahtevano -> spremljano
                 history.append({**p, "status": "tracked", "result": "pending", "r": None, "ref_odds": p["odds"]})
-            else:
-                history.append({**p, "result": "pending", "r": None,
-                                "ref_odds": p["odds"] if p["status"] == "confirmed" else p["min_odds"]})
+            elif p["status"] == "confirmed":
+                history.append({**p, "result": "pending", "r": None, "ref_odds": p["odds"]})
+            else:                                   # stavnice ne ponujajo trga: spremljano po pošteni kvoti
+                history.append({**p, "status": "tracked", "result": "pending", "r": None,
+                                "ref_odds": p["fair_odds"], "ref_src": "fair"})
     # kandidati, katerim je trg kvote že znan, a prednost ni dosegla pravila -> "spremljano" (ne igrano); v Stave jih ni
     taken = {(p["league"], p["home"], p["away"]) for p in picks}
     for c in cands:

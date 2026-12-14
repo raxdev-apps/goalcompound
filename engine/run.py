@@ -134,7 +134,19 @@ def main():
         credits_remaining=meta.get("odds_api_remaining")))
 
     known = {h["id"] for h in history}
+    by_id = {h["id"]: h for h in history}
     for p in picks:
+        h = by_id.get(p["id"])
+        if h and h.get("result") == "pending" and p.get("odds_state") in ("ok", "none", "no_event") \
+                and datetime.fromisoformat(p["kickoff"]) > datetime.now(tz) and h.get("status") in ("check", "tracked", "confirmed"):
+            # ponovni zagon pred začetkom tekme: posodobi kvote in pravilo (igrano / spremljano / poštena kvota)
+            if p["status"] == "confirmed":
+                h.update({**p, "result": "pending", "r": None, "ref_odds": p["odds"]}); h.pop("ref_src", None)
+            elif p["status"] == "rejected":
+                h.update({**p, "status": "tracked", "result": "pending", "r": None, "ref_odds": p["odds"]}); h.pop("ref_src", None)
+            else:
+                h.update({**p, "status": "tracked", "result": "pending", "r": None, "ref_odds": p["fair_odds"], "ref_src": "fair"})
+            continue
         if p["id"] not in known:
             if p["status"] == "rejected":           # samo kandidat: kvota znana, pod zahtevano -> spremljano
                 history.append({**p, "status": "tracked", "result": "pending", "r": None, "ref_odds": p["odds"]})

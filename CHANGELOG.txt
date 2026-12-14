@@ -1,3 +1,10 @@
+GoalCompound v1.5.1  (14. 12. 2026)
+====================================
+- Glava: kompaktnejša navigacija s 6 zavihki, ne prekriva več logotipa in ikon (na ožjih zaslonih samo ikone, aktivni zavihek z napisom).
+- Domov: gumb »Preveri današnje kandidate«.
+- Nastavitve: manjša okna in gumbi; predogledi tem Mat črna, Titan in Grafit kot mini aplikacija v barvah teme.
+- Uspešnost po kvotah: spet vključeni pretekli spremljani predlogi.
+
 GoalCompound v1.5.0  (14. 12. 2026)
 ====================================
 - Zavihek s predlogi se imenuje »Kandidati«; nov zavihek »Stave« = samo igralčeve stave (igrane in spremljane) s statistiko po obdobjih.

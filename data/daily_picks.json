@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "generated_at": "2026-12-14T02:44:43+01:00",
+ "generated_at": "2026-12-14T08:08:28+01:00",
  "model_version": "1.0.2",
  "status": "ok",
  "rules": {
@@ -121,5 +121,5 @@
  ],
  "last_results_date": "2026-12-09",
  "next_date": "2026-12-15",
- "credits_remaining": 429
+ "credits_remaining": 426
 }

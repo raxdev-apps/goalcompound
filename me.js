@@ -90,3 +90,47 @@ function showWelcome() {
   draw(); document.body.appendChild(m);
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-welcome]")) { e.target.closest(".sheet")?.setAttribute("hidden", ""); showWelcome(); } });
+
+/* ---------- Stave: samo igralčeve stave (igrane in spremljane), ločeno od skupne statistike GoalCompounda ---------- */
+let betsPer = "today";
+function myBets(per) {
+  const byId = new Map(S.history.map(h => [h.id, h]));
+  const pl = (bank?.bets || []).filter(b => b.pickId !== undefined && inPeriod(b.date, per)).map(b => ({
+    label: b.label, sel: b.sel, book: b.book, odds: b.odds, date: b.date, res: b.status,
+    r: b.pl != null ? b.pl / b.unitEur : null, eur: b.pl }));
+  const tr = shadow.filter(x => inPeriod(x.date, per)).map(x => {
+    const res = byId.get(x.pickId)?.result || "pending";
+    return { label: x.label, sel: x.sel, book: x.book, odds: x.odds, date: x.date, res,
+      r: res === "won" ? x.odds - 1 : res === "lost" ? -1 : res === "void" ? 0 : null };
+  });
+  const sum = a => { const d = a.filter(v => v.res === "won" || v.res === "lost");
+    return { n: a.length, open: a.filter(v => v.res === "pending").length, done: d.length, wins: d.filter(v => v.res === "won").length,
+      R: a.reduce((s, v) => s + (v.r ?? 0), 0), eur: a.reduce((s, v) => s + (v.eur ?? 0), 0) }; };
+  return { pl, tr, sp: sum(pl), st: sum(tr) };
+}
+function renderBets() {
+  const el = document.getElementById("tab-bets"); if (!el) return;
+  const { pl, tr, sp, st } = myBets(betsPer);
+  const pers = [["today", "perToday"], ["week", "perWeek"], ["month", "perMonth"], ["all", "perAll"]];
+  const row = v => {
+    const right = v.res === "pending" ? `<span class="tag trk">${t("openTag")}</span>`
+      : v.res === "void" ? `<span class="chip">void</span>`
+      : `<b class="mono ${v.r >= 0 ? "pos" : "neg"}">${sgn(v.r, 2)}R</b>`;
+    return `<div class="item"><div class="row"><div><b>${esc(v.label)}</b><div class="small muted">${esc(noUD(v.sel || ""))} · <span class="mono">${ox(v.odds)}</span>${v.book ? " · " + esc(v.book) : ""} · ${esc(dShort(v.date))}</div></div>${right}</div></div>`;
+  };
+  const box = (cls, h, x, eurOn) => `<div class="card mb-s ${cls}"><div class="row"><b>${h}</b><span class="chip">${x.n}</span></div>
+    <div class="grid3">
+      <div class="kpi"><b class="${x.R >= 0 ? "pos" : "neg"}">${x.done ? sgn(x.R, 2) + "R" : "—"}</b><span>${eurOn && x.done ? eur(x.eur) : t("mbR")}</span></div>
+      <div class="kpi"><b>${x.done ? pct(x.wins / x.done, 0) : "—"}</b><span>${t("hit")} · ${x.wins}/${x.done}</span></div>
+      <div class="kpi"><b>${x.open}</b><span>${t("pOpen")}</span></div>
+    </div></div>`;
+  el.innerHTML = `${demoStrip()}<h2>${t("mbH")}</h2><p class="sub">${t("mbS")}</p>
+    <div class="perTabs" role="tablist">${pers.map(([k, l]) => `<button class="perTab${k === betsPer ? " on" : ""}" data-bper="${k}" role="tab" aria-selected="${k === betsPer}">${t(l)}</button>`).join("")}</div>
+    ${!bank ? `<div class="banner">${t("needBank")} <button class="btn sm" data-go="bank" style="margin-left:8px">${t("nav.bank")}</button></div>` : ""}
+    <div class="mb-g">${box("is-pl", t("mbPl"), sp, true)}${box("is-tr", t("mbTr"), st, false)}</div>
+    ${!pl.length && !tr.length ? emptyCard("calm", t("mbNone"), `<button class="btn sm" data-go="today">${t("mbGo")}</button>`) : ""}
+    ${pl.length ? `<h3 class="sec">${t("mbPl")} (${pl.length})</h3><div class="card list">${pl.slice().reverse().map(row).join("")}</div>` : ""}
+    ${tr.length ? `<h3 class="sec">${t("mbTr")} (${tr.length})</h3><div class="card list">${tr.slice().reverse().map(row).join("")}</div>` : ""}
+    <p class="muted small" style="margin-top:14px">${t("mbNote")}</p>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-bper]"); if (b) { betsPer = b.dataset.bper; renderBets(); } });

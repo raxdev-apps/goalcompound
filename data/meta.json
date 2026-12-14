@@ -1,19 +1,19 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 426,
- "last_run": "2026-12-14T08:08:28+01:00",
+ "odds_api_remaining": 423,
+ "last_run": "2026-12-14T10:52:13+01:00",
  "settled_last_run": 0,
- "odds_api_used": 74,
+ "odds_api_used": 77,
  "lookups_date": "2026-12-14",
- "lookups_n": 4,
+ "lookups_n": 6,
  "cb": {
   "d": "2026-12-14",
   "b": 21,
-  "p": 6,
+  "p": 9,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-14T08:08:28+01:00",
+  "at": "2026-12-14T10:52:13+01:00",
   "mode": "picks",
   "trigger": "manual",
   "candidates": 3,
@@ -26,6 +26,19 @@
   "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-14T10:52:13+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 3,
+   "picks": 3,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 3,
+   "results": []
+  },
   {
    "at": "2026-12-14T08:08:28+01:00",
    "mode": "picks",
@@ -405,5 +418,65 @@
     }
    ]
   }
- ]
+ ],
+ "odds_diag": {
+  "at": "2026-12-14T10:52:13+01:00",
+  "candidates": 3,
+  "credits_after": 423,
+  "items": [
+   {
+    "kind": "team_totals",
+    "event": "69e8360e54f526b39c6a48eb5082592d",
+    "team": "Juventus",
+    "line": 1.5,
+    "cost": "1",
+    "cached": false,
+    "n_books": 1,
+    "books": [
+     {
+      "book": "pinnacle",
+      "markets": [
+       "team_totals"
+      ],
+      "tt": [
+       "Juventus|Over|2.5|2.63",
+       "Juventus|Under|2.5|1.52",
+       "Monza|Over|0.5|1.83",
+       "Monza|Under|0.5|2.03"
+      ]
+     }
+    ],
+    "norm_team": "juventus",
+    "matched": 0,
+    "result": "ni ujemanja (ekipa/linija)"
+   },
+   {
+    "kind": "find_event",
+    "sport": "soccer_turkey_super_league",
+    "match": "Gaziantep – Besiktas",
+    "norm": [
+     "gaziantep",
+     "besiktas"
+    ],
+    "n_events": 9,
+    "api_same_day": [
+     "Gazişehir Gaziantep – Besiktas JK"
+    ],
+    "result": "tekma ni najdena"
+   },
+   {
+    "kind": "team_totals",
+    "event": "eb91e627fd6bc10792ca57add554bf33",
+    "team": "Sochaux",
+    "line": 0.5,
+    "cost": "0",
+    "cached": false,
+    "n_books": 0,
+    "books": [],
+    "norm_team": "sochaux",
+    "matched": 0,
+    "result": "ni ujemanja (ekipa/linija)"
+   }
+  ]
+ }
 }

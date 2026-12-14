@@ -496,8 +496,8 @@ function renderNews() {
 const BANDS = [[0, 1.20], [1.20, 1.30], [1.30, 1.35], [1.35, 1.40], [1.40, 1.50], [1.50, 1.60], [1.60, 1.70], [1.70, 1.80], [1.80, 1.90], [1.90, 2.00], [2.00, Infinity]];
 const bandLbl = ([a, b]) => a === 0 ? `< ${fx(b)}` : b === Infinity ? `${fx(a)}+` : `${fx(a)}–${fx(b - 0.01)}`;
 function pickOdds(h) {                       // skupna statistika: kvota modela (najboljša ponujena ali poštena), ne igralčeva
-  if ((h.status === "confirmed" || h.status === "tracked") && (h.odds || h.ref_odds)) return +(h.odds || h.ref_odds);
-  return null;
+  if ((h.status === "confirmed" || h.status === "tracked" || h.status === "check") && (h.odds || h.ref_odds)) return +(h.odds || h.ref_odds);
+  return null;                               // "check" = starejši predlogi brez kvote (spremljani po zahtevani kvoti)
 }
 function bandsCard() {
   const rows = BANDS.map(bd => ({ bd, items: [] }));

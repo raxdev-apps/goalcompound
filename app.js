@@ -887,7 +887,7 @@ function renderBank0() {
   const avgClv = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
   const pending = bank.bets.filter(b => b.status === "pending");
   const recent = bank.bets.filter(b => b.status !== "pending").slice(-30).reverse();
-  el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS")}</p>${helpBox("bank")}
+  el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS")}</p>${helpBox("bank")}${reportBox()}
    ${myCard()}
    <div class="card act"><div class="bankHero"><div><div class="lbl">${t("balance")}</div><div class="bigN num">${eur(bal)}</div>
      <div class="pills"><span class="chip">${fx(bal / baseUnit(), 1)}R</span><span class="chip ok">1R = ${eur(mo.unitEur)}</span></div></div>
@@ -1304,7 +1304,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.5.2";
+const APP_VERSION = "1.5.3";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

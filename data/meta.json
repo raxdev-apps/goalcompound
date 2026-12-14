@@ -1,15 +1,15 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 423,
+ "odds_api_remaining": 419,
  "last_run": "2026-12-14T10:52:13+01:00",
  "settled_last_run": 0,
- "odds_api_used": 77,
+ "odds_api_used": 81,
  "lookups_date": "2026-12-14",
  "lookups_n": 6,
  "cb": {
   "d": "2026-12-14",
   "b": 21,
-  "p": 9,
+  "p": 13,
   "s": 0
  },
  "last_update": {
@@ -476,6 +476,53 @@
     "norm_team": "sochaux",
     "matched": 0,
     "result": "ni ujemanja (ekipa/linija)"
+   }
+  ]
+ },
+ "probe": {
+  "at": "2026-12-14T10:00:19",
+  "regions": "eu,uk",
+  "items": [
+   {
+    "match": "Juventus – Monza",
+    "team": "Juventus",
+    "line": 1.5,
+    "cost": "4",
+    "n_books": 2,
+    "n_with_line": 1,
+    "books": [
+     {
+      "book": "pinnacle",
+      "lines": {
+       "team_totals": [
+        "2.5@2.63"
+       ]
+      },
+      "has_line": []
+     },
+     {
+      "book": "betway",
+      "lines": {
+       "alternate_team_totals": [
+        "1.5@1.5",
+        "2.5@2.5",
+        "3.5@4.75"
+       ]
+      },
+      "has_line": [
+       "alternate_team_totals"
+      ]
+     }
+    ]
+   },
+   {
+    "match": "Gazişehir Gaziantep – Besiktas JK",
+    "team": "Besiktas JK",
+    "line": 1.5,
+    "cost": "0",
+    "n_books": 0,
+    "n_with_line": 0,
+    "books": []
    }
   ]
  }

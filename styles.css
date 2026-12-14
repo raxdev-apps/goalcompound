@@ -731,3 +731,12 @@ details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::
 .pv-btn{flex:1;height:8px;border-radius:4px!important;background:var(--pa)}
 .pv-gh{width:22px;height:8px;border-radius:4px!important;border:1px solid color-mix(in srgb,var(--pc) 35%,transparent)}
 @media (max-width:420px){#settings .th span{display:none}.th .pv{height:auto;padding:5px}.pv-tx{display:none!important}}
+/* prijavljen igralec (avatar v glavi): navigacija se odmakne levo in skrči, da ne prekriva profila */
+@media (min-width:1140px){
+  .nav button{padding:8px 10px}
+  body:has(#rxLogin:not(:empty)) .nav{transform:translateX(calc(-50% - 20px))}
+  body:has(#rxLogin:not(:empty)) .nav button{padding:8px 9px;gap:5px;font-size:12.5px}
+}
+@media (min-width:1140px) and (max-width:1379px){
+  body:has(#rxLogin:not(:empty)) .nav button{padding:8px 7px;gap:4px;font-size:11.5px}
+}

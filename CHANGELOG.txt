@@ -1,3 +1,9 @@
+GoalCompound v1.5.3  (14. 12. 2026)
+====================================
+- Mesečno poročilo (PDF) v zavihkih Stave in Denarnica: izbira meseca, izvoz kadarkoli.
+  Banka, igrane in spremljane stave, potek meseca, po ligah in pasovih kvot, seznam vseh stav.
+  Zaklenjen PDF (dovoljeno tiskanje), ustvari se na napravi, brez pošiljanja podatkov in brez kreditov.
+
 GoalCompound v1.5.2  (14. 12. 2026)
 ====================================
 - Telefon: topli, mehki dotiki – brez sistemskega bliska ob dotiku, nežen pritisk gumbov in zavihkov, mehak prehod barve,

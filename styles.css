@@ -762,3 +762,8 @@ button,a,label,summary,[data-go],[data-tab]{-webkit-tap-highlight-color:transpar
 .tab.active{animation:tabIn .36s cubic-bezier(.22,.8,.32,1) both}
 @keyframes tabIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tab.active{animation:none}.nav button,.btn{transition:none}}
+/* ---------- Mesečno poročilo (v1.5.3) ---------- */
+.rpt{border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent);margin:12px 0}
+.rpt-f{display:flex;gap:8px;align-items:center}
+.rpt-m{height:38px;border-radius:12px;border:1.5px solid var(--line2);background:var(--panel2);color:var(--txt);padding:0 10px;font:600 13px inherit;font-family:inherit}
+.rpt-msg{margin-top:6px;min-height:1em}

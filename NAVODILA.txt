@@ -31,10 +31,14 @@ URNIK ZAGONOV (ura je v cron zapisu UTC, pozimi +1 h)
   08:08  rezultati + novi predlogi 11:05  rezerva, samo če predlogov še ni
   Poleti (CEST) se vse ure premaknejo za +1 h – takrat popravi cron.
 
-KREDITI
-  Obračun (18:06, 23:11) porabi 2 kredita na ligo, ki ima končane odprte stave,
-  ker football-data zamuja. 08:08 porabi še poizvedbe za kvote (največ 12 na dan).
-  Preverjaj stanje v data/meta.json (odds_api_remaining).
+KREDITI (The Odds API, brezplačno 500 na mesec)
+  Obračun rezultatov je BREZPLAČEN (ESPN + football-data.co.uk); GC_SCORES_FALLBACK ostane izklopljen.
+  Krediti gredo samo za jutranji zagon ob 08:08: razpored/kvote nekaterih lig in kvote stavnic
+  za kandidate (alternate_team_totals, po potrebi še team_totals; regiji eu+uk, 1 kredit na regijo,
+  ki vrne podatke – prazen odgovor je zastonj). Dnevni proračun se vsak dan preračuna iz stanja,
+  rezerva 40 kreditov ostane nedotaknjena. Ponovni zagon isti dan kvot ne kupi znova.
+  Poraba po vrstah klicev: data/meta.json -> usage; stanje: odds_api_remaining.
+  Isti ključ uporabljaj samo tukaj (ročni testi drugje porabljajo isti račun).
 
 ČE ZAGONA NI
   - Actions -> dailypicks: poglej, ali je zagon nastal in ali je rdeč (pošlji mi napako).

@@ -1,8 +1,12 @@
 name: dailypicks
 
 on:
-  # GitHubov lastni urnik (schedule) je odstranjen 14. 12. 2026: zamujal je tudi 15 h in porabljal kredite.
-  # Vse zagone sproža cron-job.org prek workflow_dispatch (08:08 predlogi, obračun čez dan).
+  # Glavni sprožilec je cron-job.org (workflow_dispatch: 08:08 predlogi, obračun vsako uro).
+  # GitHubov urnik je samo občasna rezerva za REZULTATE: vedno način settle, brez API klicev (0 kreditov),
+  # ker GitHub zamuja tudi po 15 h. Predlogov in kvot nikoli ne dela.
+  schedule:
+    - cron: "17 3 * * *"    # ~04:17 (pozimi) rezultati nočnih tekem
+    - cron: "37 11 * * *"   # ~12:37 rezultati, če cron-job.org kdaj ne bi tekel
   workflow_dispatch:
     inputs:
       date:
@@ -54,23 +58,9 @@ jobs:
         run: |
           SCHED="${{ github.event.schedule }}"
           [ "${{ github.event.inputs.free }}" = "true" ] && export GC_NO_API=1
-          # Nativni urnik je samo rezerva za zunanji sprožilec: preskoči, če je bil zagon pred < 3 h.
-          if [ -n "$SCHED" ]; then
-            RECENT=$(python -c "import json,datetime as d;m=json.load(open('data/meta.json'));a=m.get('last_update',{}).get('at');print(bool(a) and (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(a)).total_seconds()<10800)" 2>/dev/null || echo False)
-            if [ "$RECENT" = "True" ]; then echo "Zagon je bil pred manj kot 3 urami – preskočeno."; exit 0; fi
-          fi
           MODE="${{ github.event.inputs.mode || 'picks' }}"
-          case "$SCHED" in
-            "6 17 * * *") MODE="settle"; export GC_NO_API=1 ;;
-            "11 22 * * *") MODE="settle" ;;
-          esac
-          # Rezervni jutranji zagon: preskoči, če so današnji predlogi že narejeni (varuje kredite).
-          if [ "$SCHED" = "5 10 * * *" ]; then
-            TODAY=$(TZ=Europe/Ljubljana date +%F)
-            DONE=$(python -c "import json;d=json.load(open('data/daily_picks.json'));print(d.get('date')=='$TODAY' and str(d.get('generated_at','')).startswith('$TODAY'))" 2>/dev/null || echo False)
-            if [ "$DONE" = "True" ]; then echo "Predlogi za $TODAY že obstajajo – rezervni zagon preskočen."; exit 0; fi
-            echo "Jutranji zagon manjka – rezervni zagon naredi predloge za $TODAY."
-          fi
+          # GitHubov urnik: vedno samo obračun rezultatov, brez API klicev (0 kreditov).
+          if [ -n "$SCHED" ]; then MODE="settle"; export GC_NO_API=1; export ODDS_API_KEY=""; fi
           if [ -n "${{ github.event.inputs.date }}" ]; then
             python -m engine.run --mode "$MODE" --date "${{ github.event.inputs.date }}"
           else

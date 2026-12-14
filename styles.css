@@ -639,3 +639,28 @@ details.item.rc>summary{list-style:none;cursor:pointer}details.item.rc>summary::
 
 /* meni računa v kartici na dnu strani se odpre navzgor */
 @media (min-width:521px){[data-authcard] .rxc-pop{top:auto!important;bottom:calc(100% + 8px)}}
+
+/* ---------- Kandidati: kvote stavnic (v1.5) ---------- */
+.bk{margin-top:12px;border:1.5px solid var(--line2);border-radius:16px;background:var(--panel2);padding:12px 12px 10px}
+.bk.is-ok{border-color:color-mix(in srgb,var(--pos) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--pos) 8%,var(--panel2)),var(--panel2) 70%)}
+.bk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bk-h>b{font:800 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.bk-m{margin:6px 0 2px}.bk-m b{color:var(--txt)}
+.bk-sub{margin:4px 0 0}
+.bk-t{display:grid;margin-top:6px}
+.bk-r{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px 96px;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.bk-t>.bk-r:first-child{border-top:0}
+.bk-n{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-o{font-size:16px;text-align:right}
+.bk-r.ok .bk-o{color:var(--pos)}
+.bk-e{font-size:12.5px;text-align:right}
+.bk-r .btn.sm{height:34px;padding:0 10px;font-size:12.5px;width:100%}
+.bk-r.sus .bk-o{color:var(--mut);text-decoration:line-through}
+.bk-sus{font:700 10px var(--mono);font-style:normal;text-transform:uppercase;color:var(--gold);margin-left:4px}
+.bk-more summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:var(--acc);padding:6px 0 2px}
+.bk-more summary::-webkit-details-marker{display:none}
+.bk-more[open] summary{display:none}
+.bk-f{margin-top:8px;font-size:11.5px;color:var(--mut)}
+.bk-alt{margin-top:6px;font-size:12.5px;color:var(--mut)}.bk-alt b{color:var(--txt)}
+.bk.none p{margin:6px 0 0}
+@media (max-width:420px){.bk-r{grid-template-columns:minmax(0,1fr) 48px 54px 84px;gap:6px}.bk-n{font-size:13px}.bk-o{font-size:15px}}

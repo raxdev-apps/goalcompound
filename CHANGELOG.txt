@@ -1,6 +1,9 @@
 GoalCompound v1.5.0  (14. 12. 2026)
 ====================================
-- Zavihek »Stave« se imenuje »Kandidati«.
+- Zavihek s predlogi se imenuje »Kandidati«; nov zavihek »Stave« = samo igralčeve stave (igrane in spremljane) s statistiko po obdobjih.
+- Vrstni red: Domov, Kandidati, Stave, Denarnica, Rezultati, Kalkulator.
+- Skupna statistika GoalCompounda (Rezultati, pasovi kvot, Novosti) šteje samo odločitve modela: igrano 1R po najboljši ponujeni kvoti,
+  spremljano po ponujeni ali pošteni kvoti. Igralčevi kliki gredo samo v »Stave« in Denarnico.
 - Pri vsakem kandidatu kvote stavnic (do 10): stavnica, kvota in prednost; gumb »Igral 1R« (v Denarnico s stavnico in kvoto) ali »Spremljaj«.
 - Stanja: Za igro (zeleno, kvota >= zahtevana), Samo kandidat (kvota pod zahtevano, ostane viden), Ni ponudbe.
 - Brez ponudbe stavnic GoalCompound tekmo za statistiko samodejno spremlja po pošteni kvoti.

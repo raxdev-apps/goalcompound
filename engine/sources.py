@@ -17,6 +17,9 @@ from . import config as C
 
 UA = {"User-Agent": "GoalCompound/1.0 (+github pages pwa)"}
 
+# diagnostika (samo zapis, ne vpliva na odločitve): kaj so vrnile poizvedbe za kvote
+DIAG = []
+
 
 # ------------------------------------------------------------------ http + cache
 def _cache_path(key):
@@ -331,7 +334,12 @@ def _odds_api(path, params, credits, cost, kind="picks"):
         print(f"[odds-api] {path}: {e}")
         return None
     credits.update(h, kind)
+    DIAG_LAST.clear()
+    DIAG_LAST.update(cost=h.get("x-requests-last"), cached=not h)
     return json.loads(body)
+
+
+DIAG_LAST = {}
 
 
 def odds_api_featured(sport, credits):
@@ -373,8 +381,19 @@ def team_total_odds(sport, event_id, team_name, line, credits):
     """Najboljša in mediana kvota za 'Team Over <line>' (team_totals) – 1 kredit."""
     data = _odds_api(f"/sports/{sport}/events/{event_id}/odds",
                      dict(regions=C.ODDS_REGIONS, markets="team_totals", oddsFormat="decimal"), credits, 1)
+    d = dict(kind="team_totals", event=event_id, team=team_name, line=line,
+             cost=DIAG_LAST.get("cost"), cached=DIAG_LAST.get("cached"))
+    DIAG.append(d)
     if not data:
+        d["result"] = "brez odgovora"
         return None
+    seen = []
+    for bk in data.get("bookmakers", []):
+        mks = [mk["key"] for mk in bk.get("markets", [])]
+        tt = [f'{o.get("description")}|{o.get("name")}|{o.get("point")}|{o.get("price")}'
+              for mk in bk.get("markets", []) if mk["key"] == "team_totals" for o in mk.get("outcomes", [])]
+        seen.append(dict(book=bk.get("key"), markets=mks, tt=tt[:16]))
+    d.update(n_books=len(seen), books=seen[:12], norm_team=norm_team(team_name))
     prices = []
     for bk in data.get("bookmakers", []):
         for mk in bk.get("markets", []):
@@ -384,8 +403,11 @@ def team_total_odds(sport, event_id, team_name, line, credits):
                 if o.get("name") == "Over" and abs(o.get("point", -1) - line) < 1e-9 \
                         and norm_team(o.get("description", "")) == norm_team(team_name):
                     prices.append((o["price"], bk.get("title", bk.get("key"))))
+    d["matched"] = len(prices)
     if not prices:
+        d["result"] = "ni ujemanja (ekipa/linija)"
         return None
+    d["result"] = "ok"
     prices.sort(reverse=True)
     med = sorted(p for p, _ in prices)[len(prices) // 2]
     return dict(best=prices[0][0], book=prices[0][1], median=med, n_books=len(prices))

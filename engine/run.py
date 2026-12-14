@@ -11,7 +11,7 @@ from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
 from . import config as C
-from .sources import load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team, odds_api_scores, espn_scores
+from .sources import DIAG, load_results, load_fixtures, Credits, odds_api_events, team_total_odds, norm_team, odds_api_scores, espn_scores
 from .model import TeamTable
 from .select import build_candidates, attach_odds, rank_and_pick
 from .settle import settle, results_from_scores, results_from_espn
@@ -124,6 +124,9 @@ def main():
             lookups += 1 if ev_id else 0
         attach_odds(c, q)
     meta["lookups_n"] = lookups
+    meta["odds_diag"] = dict(at=datetime.now(tz).isoformat(timespec="seconds"), candidates=len(cands),
+                             credits_after=meta.get("odds_api_remaining"), items=DIAG[:30])
+    print("[odds-diag]", json.dumps(meta["odds_diag"], ensure_ascii=False)[:6000])
 
     picks = rank_and_pick(cands)
     for p in picks:
@@ -206,6 +209,12 @@ def find_event(sport, c, cache, credits):
     for ev in cache[sport]:
         if norm_team(ev["home_team"]) == h and norm_team(ev["away_team"]) == a:
             return ev["id"]
+    # diagnostika: tekma ni najdena -> zapiši imena tekem istega dne v API-ju
+    day = c["kickoff"][:10]
+    same = [f'{ev["home_team"]} – {ev["away_team"]}' for ev in cache[sport]
+            if str(ev.get("commence_time", ""))[:10] in (day, str(date.fromisoformat(day) - timedelta(days=1)))]
+    DIAG.append(dict(kind="find_event", sport=sport, match=f'{c["home"]} – {c["away"]}', norm=[h, a],
+                     n_events=len(cache[sport]), api_same_day=same[:20], result="tekma ni najdena"))
     return None
 
 

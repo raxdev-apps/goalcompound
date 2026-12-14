@@ -1272,8 +1272,8 @@
   "status": "confirmed",
   "odds_api_id": "69e8360e54f526b39c6a48eb5082592d",
   "league_name": "Serie A",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.5,
   "books": [
    {
@@ -1289,7 +1289,8 @@
   "odds_median": 1.5,
   "edge_best": 0.0474,
   "n_books": 1,
-  "odds_at": "2026-12-14T11:35+01:00"
+  "odds_at": "2026-12-14T11:35+01:00",
+  "score": "1-2"
  },
  {
   "id": "2026-12-14_T1_Gaziantep_Besiktas_TO15_A",
@@ -1370,12 +1371,13 @@
   "status": "tracked",
   "odds_api_id": "eb91e627fd6bc10792ca57add554bf33",
   "league_name": "Ligue 2",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.62,
   "books": [],
   "odds_state": "none",
   "odds_at": "2026-12-14T11:35+01:00",
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "0-0"
  }
 ]

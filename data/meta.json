@@ -1,59 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 432,
- "last_run": "2026-12-13T23:31:09+01:00",
- "settled_last_run": 3,
- "odds_api_used": 68,
- "lookups_date": "2026-12-13",
- "lookups_n": 12,
+ "odds_api_remaining": 429,
+ "last_run": "2026-12-14T02:44:43+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 71,
+ "lookups_date": "2026-12-14",
+ "lookups_n": 2,
  "cb": {
-  "d": "2026-12-13",
+  "d": "2026-12-14",
   "b": 21,
-  "p": 12,
-  "s": 10
+  "p": 3,
+  "s": 0
  },
  "last_update": {
-  "at": "2026-12-13T23:31:09+01:00",
-  "mode": "settle",
-  "trigger": "manual",
-  "candidates": 28,
-  "picks": 12,
-  "settled": 3,
-  "won": 3,
+  "at": "2026-12-14T02:44:43+01:00",
+  "mode": "picks",
+  "trigger": "auto",
+  "candidates": 3,
+  "picks": 3,
+  "settled": 0,
+  "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 0,
-  "results": [
-   {
-    "id": "2026-12-13_F1_Lyon_Marseille_UD05_A",
-    "home": "Lyon",
-    "away": "Marseille",
-    "team": "Marseille",
-    "result": "won",
-    "r": 0.35,
-    "score": "1-2"
-   },
-   {
-    "id": "2026-12-13_P1_Porto_Estrela_TO15_H",
-    "home": "Porto",
-    "away": "Estrela",
-    "team": "Porto",
-    "result": "won",
-    "r": 0.4,
-    "score": "3-2"
-   },
-   {
-    "id": "2026-12-13_I1_Napoli_Milan_UD05_A",
-    "home": "Napoli",
-    "away": "Milan",
-    "team": "Milan",
-    "result": "won",
-    "r": 0.42,
-    "score": "1-1"
-   }
-  ]
+  "open": 3,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-14T02:44:43+01:00",
+   "mode": "picks",
+   "trigger": "auto",
+   "candidates": 3,
+   "picks": 3,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 3,
+   "results": []
+  },
   {
    "at": "2026-12-13T23:31:09+01:00",
    "mode": "settle",

@@ -48,7 +48,7 @@ const T = {
     mH: "Dobro jutro!", mY: (n, w, r, k) => `Včeraj (model): igrane ${n}, zadetki ${w}, ${r}R · spremljane ${k}.`, mY0: "Včeraj ni bilo obračunanih tekem.",
     mBank: (b, m) => `Tvoj bankroll: ${b} · ta mesec ${m}.`, mT: (n, o, u) => `Danes: predlogov ${n}, zahtevane kvote ${o}. Preveri kvoto in igraj le, če dosega zahtevano, ostalo spremljaj. Vložek 1R${u ? ` = ${u}` : ""}.`, mT0: "Danes ni predlogov – ne igramo.", mWait: "Današnji predlogi še niso pripravljeni.",
     mWin: "Lep dan. Vložek ostane 1R.", mLoss: "En dan je šum.", mNone: "Ni prednosti, ni stave.", mFlat: "Disciplina šteje vsak dan.", marathon: "Maraton, ne šprint.",
-    "nav.home": "Domov", "nav.today": "Stave", "nav.bank": "Denarnica", "nav.calc": "Kalkulator", "nav.hist": "Rezultati",
+    "nav.home": "Domov", "nav.today": "Kandidati", "nav.bank": "Denarnica", "nav.calc": "Kalkulator", "nav.hist": "Rezultati",
     live: "V živo · model", liveAria: "V živo", demoTag: "DEMO", demoTxt: "Testni način: prava imena klubov, izmišljeni podatki. Za prave stave preklopi na LIVE.", liveTxt: "Pravi podatki z dnevnim izborom modela.", liveErrT: "Live podatki niso dosegljivi", liveErrS: "Live podatkov ni bilo mogoče naložiti. V tem predogledu preklopi na DEMO; na tvoji GitHub strani se naložijo pravi.", toDemo: "Preklopi na DEMO",
     h1a: "Disciplina, ki se", h1b: "obrestuje.",
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
@@ -63,13 +63,19 @@ const T = {
     yourBank: "Tvoj bankroll", toRebal: "do rebalansa", unit: "1R", setBankCta: "Nastavi bankroll",
     rax: "Ideje, ki zaživijo na zaslonu.", raxBy: "Ustvarjeno pri", raxP: "Vsi projekti, igre in spletne strani", raxCta: "Obišči RAXDEV →", noTrack: "Brez sledenja in piškotkov", foot: "Model ne zagotavlja dobička. Samo za polnoletne; stavi odgovorno.",
     // stave
-    todayH: "Današnji izbor", pickH: d => `Izbor · ${d}`, of: (a, b) => `${a} od ${b}`,
+    todayH: "Današnji kandidati", pickH: d => `Kandidati · ${d}`, of: (a, b) => `${a} od ${b}`,
     scanned: s => `pregledanih ${s} tekem`,
     notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan zjutraj in zvečer.`,
     needBank: `Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.`,
     loading: "Nalagam predloge …", staleT: "Rezultati niso osveženi", staleS: "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.",
     newsH: "Novosti", newsS: "Zadnje posodobitve in obračunane tekme.", newsMode: m => m === "settle" ? "Obračun rezultatov" : "Rezultati + novi predlogi", newsNoRes: "Brez novih rezultatov.", newsPlayed: "igrano", newsTracked: "spremljano", allDoneT: "Vse rešeno za danes", allDoneS: "Vse predloge si odigral ali spremljaš. Novi kandidati pridejo jutri zjutraj. Odigrane in spremljane najdeš v zavihkih Bankroll in Rezultati.", zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
     nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: d => `Posodobljeno ${d}`,
+    bkH: "Kvote stavnic", bkSnap: t => `posnetek ob ${t} · pred stavo preveri kvoto pri stavnici`, bkCol: ["Stavnica", "Kvota", "Prednost"],
+    stPlay: o => `Za igro · najboljša ${o}`, stCand: "Samo kandidat", stCandS: (o, m) => `Najboljša ${o} je pod zahtevano ${m}. Spremljaj ali vpiši višjo kvoto svoje stavnice.`,
+    stNone: "Ni ponudbe – preveri pri stavnici", stNoneS: "Stavnice v našem viru danes ne ponujajo tega trga. Kvoto preveri pri svoji stavnici.",
+    stNotChk: "Kvote danes niso preverjene", stSus: "sumljivo", stSusS: "Kvota je nenavadno visoka (morda napačna linija ali zastarela) in ne šteje za najboljšo.",
+    bkN: n => n === 1 ? "1 stavnica" : n === 2 ? "2 stavnici" : n < 5 ? `${n} stavnice` : `${n} stavnic`, bkPlay: "Igral 1R", bkTrack: "Spremljaj", bkMore: n => `Pokaži vse stavnice (${n})`, bkPlayed: "Igrano ✓", bkTracked: "Spremljano ✓", bkNeedBank: "Za igro najprej nastavi Denarnico.",
+    csAlt: o => `Pri stavnici tudi kot: <b>${o}</b> clean sheet – Ne`,
     confirmed: "Potrjeno", checkOdds: "Preveri kvoto", bet: "Stava", g2: "2+ gola", g1: "vsaj 1 gol",
     fair: "poštena kvota", offered: "ponujena", required: "zahtevana", edge: "prednost", last5: "Zadnjih 5:", lamTxt: "Pričakovani goli λ",
     model: "model", market: "trg", prob: "verjetnost", enterOdds: "Vpiši kvoto svoje stavnice.",
@@ -142,7 +148,7 @@ const T = {
     mH: "Good morning!", mY: (n, w, r, k) => `Yesterday (model): played ${n}, hits ${w}, ${r}R · tracked ${k}.`, mY0: "No matches were settled yesterday.",
     mBank: (b, m) => `Your bankroll: ${b} · this month ${m}.`, mT: (n, o, u) => `Today: picks ${n}, required odds ${o}. Check your price and play only if it reaches the required odds, track the rest. Stake 1R${u ? ` = ${u}` : ""}.`, mT0: "No picks today – we don't bet.", mWait: "Today's picks are not ready yet.",
     mWin: "Good day. The stake stays 1R.", mLoss: "One day is noise.", mNone: "No edge, no bet.", mFlat: "Discipline counts every day.", marathon: "A marathon, not a sprint.",
-    "nav.home": "Home", "nav.today": "Picks", "nav.bank": "Wallet", "nav.calc": "Calculator", "nav.hist": "Results",
+    "nav.home": "Home", "nav.today": "Candidates", "nav.bank": "Wallet", "nav.calc": "Calculator", "nav.hist": "Results",
     live: "Live · model", liveAria: "Live", demoTag: "DEMO", demoTxt: "Test mode: real club names, made-up data. Switch to LIVE for real picks.", liveTxt: "Real data with the model's daily selection.", liveErrT: "Live data unavailable", liveErrS: "Live data couldn't be loaded. In this preview switch to DEMO; on your GitHub page the real data loads.", toDemo: "Switch to DEMO",
     h1a: "Discipline that", h1b: "compounds.",
     lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
@@ -156,13 +162,19 @@ const T = {
     todayPrev: "Today's selection", allPicks: "All picks →", noPicksPrev: "No bet passed the filters today. That's discipline too.",
     yourBank: "Your bankroll", toRebal: "to rebalance", unit: "1R", setBankCta: "Set bankroll",
     rax: "Ideas that come alive on screen.", raxBy: "Made at", raxP: "All projects, games and websites", raxCta: "Visit RAXDEV →", noTrack: "No tracking or cookies", foot: "The model does not guarantee profit. Adults only; bet responsibly.",
-    todayH: "Today's selection", pickH: d => `Selection · ${d}`, of: (a, b) => `${a} of ${b}`,
+    todayH: "Today's candidates", pickH: d => `Candidates · ${d}`, of: (a, b) => `${a} of ${b}`,
     scanned: s => `${s} matches scanned`,
     notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs every morning and evening.`,
     needBank: `Set your starting bankroll in the <b>Bankroll</b> tab to track bets in R and €.`,
     loading: "Loading picks …", staleT: "Results not refreshed", staleS: "The safety filter stopped the selection. No fresh data, no bets.",
     newsH: "What's new", newsS: "Latest updates and settled matches.", newsMode: m => m === "settle" ? "Results settled" : "Results + new picks", newsNoRes: "No new results.", newsPlayed: "played", newsTracked: "tracked", allDoneT: "All done for today", allDoneS: "You have played or tracked every pick. New candidates arrive tomorrow morning. Played and tracked bets are in the Bankroll and Results tabs.", zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
     nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: d => `Updated ${d}`,
+    bkH: "Bookmaker odds", bkSnap: t => `snapshot at ${t} · check the price at your bookmaker before betting`, bkCol: ["Bookmaker", "Odds", "Edge"],
+    stPlay: o => `Playable · best ${o}`, stCand: "Candidate only", stCandS: (o, m) => `Best price ${o} is below the required ${m}. Track it or enter a higher price from your bookmaker.`,
+    stNone: "No offer – check your bookmaker", stNoneS: "Bookmakers in our feed don't offer this market today. Check the price at your own bookmaker.",
+    stNotChk: "Odds not checked today", stSus: "suspicious", stSusS: "Unusually high price (maybe a wrong line or stale) – not counted as the best.",
+    bkN: n => `${n} bookmaker${n === 1 ? "" : "s"}`, bkPlay: "Played 1R", bkTrack: "Track", bkMore: n => `Show all bookmakers (${n})`, bkPlayed: "Played ✓", bkTracked: "Tracked ✓", bkNeedBank: "Set up your Wallet first to play.",
+    csAlt: o => `Also listed as: <b>${o}</b> clean sheet – No`,
     confirmed: "Confirmed", checkOdds: "Check odds", bet: "Bet", g2: "2+ goals", g1: "at least 1 goal",
     fair: "fair odds", offered: "offered", required: "required", edge: "edge", last5: "Last 5:", lamTxt: "Expected goals λ",
     model: "model", market: "market", prob: "probability", enterOdds: "Enter your bookmaker's odds.",
@@ -299,10 +311,10 @@ let shadow = (() => { try { return JSON.parse(localStorage.getItem("gc.shadow.v1
 const saveShadow = () => { try { localStorage.setItem("gc.shadow.v1", JSON.stringify(shadow)); } catch (e) { console.warn(e); } };
 const shadowHas = id => shadow.some(x => x.pickId === id);
 const shadowRof = h => { const x = shadow.find(y => y.pickId === h.id) || ((h.status === "tracked" || h.status === "check") && (h.odds || h.ref_odds) ? { odds: h.odds || h.ref_odds } : null); if (!x || (h.result !== "won" && h.result !== "lost")) return null; return h.result === "won" ? +(x.odds - 1).toFixed(2) : -1; };
-function addShadow(p, odds) {
+function addShadow(p, odds, book) {
   if (already(p.id)) return;
   if (shadowHas(p.id)) return;
-  shadow.push({ pickId: p.id, odds: +odds, minOdds: p.min_odds, date: p.date, label: `${p.home} – ${p.away}`, sel: `${p.team} · ${p.market_label || p.market}`, added: new Date().toISOString() });
+  shadow.push({ pickId: p.id, odds: +odds, minOdds: p.min_odds, date: p.date, label: `${p.home} – ${p.away}`, sel: `${p.team} · ${p.market_label || p.market}`, book: book || null, added: new Date().toISOString() });
   saveShadow();
 }
 function saveBank(b) { try { localStorage.setItem(LS_KEY, JSON.stringify(b)); } catch (e) { console.warn(e); } }
@@ -323,7 +335,7 @@ const already = id => !!bank?.bets.some(b => b.pickId === id);
 const handled = id => already(id) || shadowHas(id);          // odigrano ali spremljano = rešeno
 const openPicks = () => (S.picks?.picks || []).filter(p => !handled(p.id));
 
-function addBet(pick, odds) {
+function addBet(pick, odds, book) {
   ensureMonth();
   if (pick?.id && shadowHas(pick.id)) { shadow = shadow.filter(x => x.pickId !== pick.id); saveShadow(); }   // igrana stava ni več "samo spremljana"
   const u = unitNow();
@@ -332,7 +344,7 @@ function addBet(pick, odds) {
     pickId: pick?.id || null, date: pick?.date || localDate(),
     label: pick ? `${pick.home} – ${pick.away}` : t("manual"),
     sel: pick ? `${pick.team} · ${pick.market_label}` : "",
-    market: pick?.market || "", p: pick?.p ?? null, odds: +odds, closing: null,
+    market: pick?.market || "", p: pick?.p ?? null, odds: +odds, book: book || null, closing: null,
     stakeEur: u, unitEur: u, month: monthKey(), status: "pending", pl: null, settledMonth: null,
   });
   saveBank(bank);
@@ -607,6 +619,11 @@ function renderToday() {
       inp.value = Math.max(1.01, k + parseFloat(s.dataset.d)).toFixed(2); upd();
     }));
     btn.addEventListener("click", () => { const r = btn.getBoundingClientRect(); addBet(p, parseOdds(inp.value)); confetti(r.left + r.width / 2, r.top + r.height / 2); renderAll(); });
+    card.querySelectorAll(".bk-play").forEach(b => b.addEventListener("click", () => {
+      if (!bank || already(p.id)) return;
+      const r = b.getBoundingClientRect(); addBet(p, +b.dataset.o, b.dataset.bk); confetti(r.left + r.width / 2, r.top + r.height / 2); renderAll();
+    }));
+    card.querySelectorAll(".bk-trk").forEach(b => b.addEventListener("click", () => { addShadow(p, +b.dataset.o, b.dataset.bk); renderAll(); }));
   });
 }
 function whyBox(p) {
@@ -618,10 +635,43 @@ function whyBox(p) {
     <p>${goal} ${t("whyMix", fx(p.lam_model), lm)}</p><p>${form}</p><p>${t("fairIs", pc, ox(p.fair_odds))} ${price}</p>
     <p class="muted">${t("loseToo", 100 - pc)}</p></div></details>`;
 }
+/* Kvote stavnic (posnetek ob jutranjem zagonu): do 10 stavnic, prve 3 vidne, ostale pod »Pokaži vse«. */
+const bookOk = (p, x) => !x.sus && x.o >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
+function booksBox(p) {
+  const rows = p.books || [], done = already(p.id) ? "pl" : shadowHas(p.id) ? "tr" : "";
+  const opp = p.side === "H" ? p.away : p.home;
+  const cs = p.market === "UD05" ? `<div class="bk-alt">${t("csAlt", esc(opp))}</div>` : "";
+  const snap = p.odds_at || S.picks?.generated_at;
+  const at = snap ? new Date(snap).toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" }) : "08:08";
+  if (!rows.length) {
+    const msg = p.odds_state === "not_checked" ? t("stNotChk") : t("stNoneS");
+    return `<div class="bk none"><div class="bk-h"><b>${t("bkH")}</b><span class="chip warn">${p.odds_state === "not_checked" ? t("stNotChk") : t("stNone")}</span></div><p class="small muted">${msg}</p>${cs}</div>`;
+  }
+  const row = x => {
+    const e = x.e ?? p.p * x.o - 1, ok = bookOk(p, x);
+    const act = done || x.sus ? "<span></span>" : ok
+      ? `<button class="btn sm bk-play" data-bk="${esc(x.b)}" data-o="${x.o}" ${bank ? "" : `disabled title="${t("bkNeedBank")}"`}>${t("bkPlay")}</button>`
+      : `<button class="btn ghost sm bk-trk" data-bk="${esc(x.b)}" data-o="${x.o}">${t("bkTrack")}</button>`;
+    return `<div class="bk-r${ok ? " ok" : ""}${x.sus ? " sus" : ""}"><span class="bk-n">${esc(x.b)}${x.sus ? ` <i class="bk-sus" title="${t("stSusS")}">${t("stSus")}</i>` : ""}</span>
+      <b class="bk-o mono">${ox(x.o)}</b><span class="bk-e mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)}%</span>${act}</div>`;
+  };
+  const best = rows.find(x => !x.sus) || rows[0];
+  const head = `<span class="bk-c small muted">${t("bkN", rows.length)}</span>`;
+  const sub = p.status === "rejected" && !done ? `<p class="small muted bk-sub">${t("stCandS", ox(best.o), ox(p.min_odds))}</p>` : "";
+  const doneTag = done ? `<span class="tag ${done === "pl" ? "play" : "trk"}">${done === "pl" ? t("bkPlayed") : t("bkTracked")}</span>` : "";
+  return `<div class="bk${p.status === "confirmed" ? " is-ok" : ""}">
+    <div class="bk-h"><b>${t("bkH")}</b>${doneTag || head}</div>
+    <div class="bk-m small muted">${t("fair")} <b class="mono">${ox(p.fair_odds)}</b> · ${t("required")} <b class="mono">${ox(p.min_odds)}</b></div>${sub}
+    <div class="bk-t">${rows.slice(0, 3).map(row).join("")}</div>
+    ${rows.length > 3 ? `<details class="bk-more"><summary>${t("bkMore", rows.length)}</summary><div class="bk-t">${rows.slice(3).map(row).join("")}</div></details>` : ""}
+    <div class="bk-f">${t("bkSnap", at)}</div>${cs}</div>`;
+}
 function pickCard(p, i = 0) {
   const ko = new Date(p.kickoff).toLocaleTimeString(LOC(), { hour: "2-digit", minute: "2-digit" });
   const need = p.market === "TO15" ? 2 : 1;
-  const st = p.status === "confirmed" ? `<span class="chip ok">● ${t("confirmed")}${p.book ? " · " + esc(p.book) : ""}</span>` : `<span class="chip warn">● ${t("checkOdds")}</span>`;
+  const st = p.status === "confirmed" ? `<span class="chip ok">● ${t("stPlay", ox(p.odds))}</span>`
+    : p.status === "rejected" ? `<span class="chip">● ${t("stCand")}</span>`
+    : `<span class="chip warn">● ${p.odds_state === "not_checked" ? t("stNotChk") : t("checkOdds")}</span>`;
   const dots = (p.form?.team || []).map(sc => `<span class="dot${parseInt(sc, 10) >= need ? " hit" : ""}">${esc(sc)}</span>`).join("");
   const lamTxt = p.lam_market != null ? `${t("model")} ${fx(p.lam_model)} · ${t("market")} ${fx(p.lam_market)}` : `${t("model")} ${fx(p.lam_model)}`;
   return `<article class="card act" style="--i:${i}" data-pick="${esc(p.id)}">
@@ -636,6 +686,7 @@ function pickCard(p, i = 0) {
       <div class="kpi"><b class="gold">${p.odds ? ox(p.odds) : ox(p.min_odds)}</b><span>${p.odds ? t("offered") : t("required")}</span></div>
       <div class="kpi"><b class="${p.odds ? (p.edge_best >= 0 ? "pos" : "neg") : ""}">${p.odds ? sgn(p.edge_best * 100, 1) + "%" : "—"}</b><span>${t("edge")}</span></div>
     </div>
+    ${booksBox(p)}
     <div class="dots"><span>${t("last5")}</span>${dots}</div>
     <div class="small muted" style="margin-top:6px">${t("lamTxt")} = <span class="mono">${fx(p.lam)}</span> (${lamTxt})</div>
     ${whyBox(p)}

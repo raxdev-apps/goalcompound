@@ -52,7 +52,7 @@ const T = {
     live: "V živo · model", liveAria: "V živo", demoTag: "DEMO", demoTxt: "Testni način: prava imena klubov, izmišljeni podatki. Za prave stave preklopi na LIVE.", liveTxt: "Pravi podatki z dnevnim izborom modela.", liveErrT: "Live podatki niso dosegljivi", liveErrS: "Live podatkov ni bilo mogoče naložiti. V tem predogledu preklopi na DEMO; na tvoji GitHub strani se naložijo pravi.", toDemo: "Preklopi na DEMO",
     h1a: "Disciplina, ki se", h1b: "obrestuje.",
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
-    ctaToday: n => n ? `Poglej današnje stave (${n})` : "Poglej današnji izbor", ctaHow: "Kako deluje",
+    ctaToday: n => n ? `Preveri današnje kandidate (${n})` : "Preveri današnje kandidate", ctaHow: "Kako deluje",
     trust1: "Samo single stave", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
     modelRes: "Rezultat modela (igrane stave)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
     startTitle: "Začni v treh korakih",
@@ -154,7 +154,7 @@ const T = {
     live: "Live · model", liveAria: "Live", demoTag: "DEMO", demoTxt: "Test mode: real club names, made-up data. Switch to LIVE for real picks.", liveTxt: "Real data with the model's daily selection.", liveErrT: "Live data unavailable", liveErrS: "Live data couldn't be loaded. In this preview switch to DEMO; on your GitHub page the real data loads.", toDemo: "Switch to DEMO",
     h1a: "Discipline that", h1b: "compounds.",
     lead: "0–6 statistically selected goal bets a day. A fixed 1R stake, a monthly rebalance and long-term bankroll growth – no guesswork.",
-    ctaToday: n => n ? `See today's picks (${n})` : "See today's selection", ctaHow: "How it works",
+    ctaToday: n => n ? `Check today's candidates (${n})` : "Check today's candidates", ctaHow: "How it works",
     trust1: "Single bets only", trust2: "Stake = 1% of bankroll", trust3: "Every pick publicly logged",
     modelRes: "Model performance (played bets)", noQuote: "no price", allAtMin: (n, r) => `All ${n} picks at the required minimum odds would be ${r}R (picks without a confirmed price don't count).`, bets: "bets", hit: "hit rate", roi: "ROI", since: d => `since ${d}`,
     startTitle: "Get started in three steps",
@@ -1083,7 +1083,11 @@ function applyUI() {
 }
 matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => UI.mode === "auto" && applyUI());
 function renderSettings() {
-  const pv = k => { const c = THEMES[k]; return `<div class="pv" style="background:${c.bg}"><i style="width:60px;height:60px;left:-14px;top:-18px;background:${c.a};filter:blur(16px);opacity:.7"></i><i style="width:46px;height:46px;right:-8px;top:10px;background:${c.b};filter:blur(14px);opacity:.6"></i><i style="width:14px;height:14px;left:12px;bottom:10px;background:${c.c}"></i><i style="width:34px;height:8px;border-radius:4px;left:32px;bottom:13px;background:linear-gradient(90deg,${c.a},${c.b})"></i></div>`; };
+  /* predogled teme: pomanjšana kartica aplikacije v barvah teme (glava, obroč verjetnosti, kvota, gumb) */
+  const pv = k => { const c = THEMES[k]; return `<div class="pv" style="--pb:${c.bg};--pa:${c.a};--pc:${c.c};--pd:${c.b}">
+    <div class="pv-top"><i class="pv-logo"></i><i class="pv-ln"></i><i class="pv-tab"></i></div>
+    <div class="pv-card"><i class="pv-ring"></i><div class="pv-tx"><i></i><i></i></div><b class="pv-odd">1.56</b></div>
+    <div class="pv-row"><i class="pv-btn"></i><i class="pv-gh"></i></div></div>`; };
   const seg = (key, opts, two) => `<div class="seg${two ? " two" : ""}">${opts.map(([v, l]) => `<button data-set="${key}" data-v="${v}" class="${String(UI[key] ?? (key === "lang" ? LANG : "")) === String(v) ? "on" : ""}">${l}</button>`).join("")}</div>`;
   $("#setIn").innerHTML = `<div class="row"><h2>${t("setH")}</h2><button class="btn ghost sm" data-close>${t("close")}</button></div>
     <div class="setrow"><span class="lbl">${t("setDesign")}</span><div class="themes">${Object.keys(THEMES).map(k => `<button class="th${UI.theme === k ? " on" : ""}" data-th="${k}">${pv(k)}<b>${t("th_" + k)}</b><span>${t("thd_" + k)}</span></button>`).join("")}</div></div>
@@ -1300,7 +1304,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.5.0";
+const APP_VERSION = "1.5.1";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

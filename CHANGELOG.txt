@@ -90,3 +90,5 @@ GoalCompound v1.3.0  (12. 12. 2026)
 
 GoalCompound v1.2.0  (11. 12. 2026)
 - Dizajni Mat črna, Titan, Grafit, Terminal; trak »Kvote danes«; namestitev in obvestila; igrano/spremljano.
+
+v1.5.4 - Stave: igrane in spremljane stave igralca so zdaj v enakih razširljivih vrsticah kot pod Rezultati (kvota ob stavi, prednost, zahtevana kvota, ocena). Podatki se shranjujejo v Google račun (gc.bank.v1, gc.shadow.v1).

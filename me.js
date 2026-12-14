@@ -96,11 +96,11 @@ let betsPer = "today";
 function myBets(per) {
   const byId = new Map(S.history.map(h => [h.id, h]));
   const pl = (bank?.bets || []).filter(b => b.pickId !== undefined && inPeriod(b.date, per)).map(b => ({
-    label: b.label, sel: b.sel, book: b.book, odds: b.odds, date: b.date, res: b.status,
+    label: b.label, sel: b.sel, book: b.book, odds: b.odds, date: b.date, res: b.status, kind: "pl", h: byId.get(b.pickId),
     r: b.pl != null ? b.pl / b.unitEur : null, eur: b.pl }));
   const tr = shadow.filter(x => inPeriod(x.date, per)).map(x => {
     const res = byId.get(x.pickId)?.result || "pending";
-    return { label: x.label, sel: x.sel, book: x.book, odds: x.odds, date: x.date, res,
+    return { label: x.label, sel: x.sel, book: x.book, odds: x.odds, date: x.date, res, kind: "tr", h: byId.get(x.pickId),
       r: res === "won" ? x.odds - 1 : res === "lost" ? -1 : res === "void" ? 0 : null };
   });
   const sum = a => { const d = a.filter(v => v.res === "won" || v.res === "lost");
@@ -112,11 +112,19 @@ function renderBets() {
   const el = document.getElementById("tab-bets"); if (!el) return;
   const { pl, tr, sp, st } = myBets(betsPer);
   const pers = [["today", "perToday"], ["week", "perWeek"], ["month", "perMonth"], ["all", "perAll"]];
+  const det = v => {
+    const h = v.h, k = +v.odds, req = h ? Math.max(MIN_ODDS, h.min_odds || 0) : null;
+    if (!h || !h.p || !k) return `<div class="rcDet small muted">${t("detNoOdds", req ? ox(req) : "—")}</div>`;
+    const e = h.p * k - 1, ok = k >= req - 1e-9;
+    return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
+  };
   const row = v => {
-    const right = v.res === "pending" ? `<span class="tag trk">${t("openTag")}</span>`
+    const h = v.h, sc = h?.score ? ` · <b style="color:var(--${v.res === "won" ? "pos" : v.res === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : "";
+    const right = v.res === "pending" ? `<span class="chip">${t("openTag")}</span>`
       : v.res === "void" ? `<span class="chip">void</span>`
-      : `<b class="mono ${v.r >= 0 ? "pos" : "neg"}">${sgn(v.r, 2)}R</b>`;
-    return `<div class="item"><div class="row"><div><b>${esc(v.label)}</b><div class="small muted">${esc(noUD(v.sel || ""))} · <span class="mono">${ox(v.odds)}</span>${v.book ? " · " + esc(v.book) : ""} · ${esc(dShort(v.date))}</div></div>${right}</div></div>`;
+      : `<span style="text-align:right"><b class="mono ${v.r >= 0 ? "pos" : "neg"}">${sgn(v.r, 2)}R</b><div><span class="tag ${v.kind === "pl" ? "play" : "trk"}">${v.kind === "pl" ? "● " + t("playedTag") : t("observed")}</span></div></span>`;
+    return `<details class="item rc ${v.res === "pending" ? "i-op" : v.kind === "pl" ? "i-pl" : "i-tr"}"><summary><div class="row"><div style="display:flex;gap:10px;align-items:center">${h ? av(h.team, "sm") : ""}<div><b>${esc(h ? `${h.home} – ${h.away}` : v.label)}</b>
+      <div class="small muted">${esc(v.date)} · ${esc(noUD(v.sel || ""))} · <span class="mono">@${ox(v.odds)}</span>${v.book ? " · " + esc(v.book) : ""}${sc}</div></div></div>${right}</div></summary>${det(v)}</details>`;
   };
   const box = (cls, h, x, eurOn) => `<div class="card mb-s ${cls}"><div class="row"><b>${h}</b><span class="chip">${x.n}</span></div>
     <div class="grid3">

@@ -1379,5 +1379,46 @@
   "odds_at": "2026-12-14T11:35+01:00",
   "ref_src": "fair",
   "score": "0-0"
+ },
+ {
+  "id": "2026-12-15_E2_Barnsley_MiltonKeynesDons_UD05_H",
+  "date": "2026-12-15",
+  "kickoff": "2026-12-15T20:45:00+01:00",
+  "league": "E2",
+  "home": "Barnsley",
+  "away": "Milton Keynes Dons",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Barnsley",
+  "lam": 1.272,
+  "lam_model": 1.065,
+  "lam_market": 1.48,
+  "p": 0.7198,
+  "fair_odds": 1.39,
+  "min_odds": 1.43,
+  "form": {
+   "team": [
+    "1-2",
+    "0-3",
+    "0-2",
+    "2-2",
+    "0-0"
+   ],
+   "share_2plus": 0.25,
+   "share_scored": 0.7,
+   "avg_scored": 0.8
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "9894c1bf23b5220a008da04d44014051",
+  "odds_state": "not_checked",
+  "league_name": "League One",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.39,
+  "ref_src": "fair"
  }
 ]

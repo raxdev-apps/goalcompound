@@ -1,50 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 415,
- "last_run": "2026-12-14T23:30:49+01:00",
- "settled_last_run": 2,
- "odds_api_used": 85,
- "lookups_date": "2026-12-14",
- "lookups_n": 9,
+ "odds_api_remaining": 409,
+ "last_run": "2026-12-15T08:08:31+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 91,
+ "lookups_date": "2026-12-15",
+ "lookups_n": 0,
  "cb": {
-  "d": "2026-12-14",
-  "b": 21,
-  "p": 17,
+  "d": "2026-12-15",
+  "b": 22,
+  "p": 6,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-14T23:30:49+01:00",
-  "mode": "settle",
+  "at": "2026-12-15T08:08:31+01:00",
+  "mode": "picks",
   "trigger": "manual",
-  "candidates": 3,
-  "picks": 3,
-  "settled": 2,
+  "candidates": 1,
+  "picks": 1,
+  "settled": 0,
   "won": 0,
-  "lost": 2,
+  "lost": 0,
   "void": 0,
-  "open": 0,
-  "results": [
-   {
-    "id": "2026-12-14_I1_Juventus_Monza_TO15_H",
-    "home": "Juventus",
-    "away": "Monza",
-    "team": "Juventus",
-    "result": "lost",
-    "r": -1.0,
-    "score": "1-2"
-   },
-   {
-    "id": "2026-12-14_F2_Sochaux_Montpellier_UD05_H",
-    "home": "Sochaux",
-    "away": "Montpellier",
-    "team": "Sochaux",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-0"
-   }
-  ]
+  "open": 1,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-15T08:08:31+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 1,
+   "picks": 1,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 1,
+   "results": []
+  },
   {
    "at": "2026-12-14T23:30:49+01:00",
    "mode": "settle",
@@ -507,61 +501,15 @@
   }
  ],
  "odds_diag": {
-  "at": "2026-12-14T11:35:26+01:00",
-  "candidates": 3,
-  "credits_after": 415,
+  "at": "2026-12-15T08:08:31+01:00",
+  "candidates": 1,
+  "credits_after": 409,
   "items": [
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_italy_serie_a",
-    "event": "69e8360e54f526b39c6a48eb5082592d",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "betway"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_italy_serie_a",
-    "event": "69e8360e54f526b39c6a48eb5082592d",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_turkey_super_league",
-    "event": "8d9df539be577e09b30caf4c40cf429b",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_turkey_super_league",
-    "event": "8d9df539be577e09b30caf4c40cf429b",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_france_ligue_two",
-    "event": "eb91e627fd6bc10792ca57add554bf33",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_france_ligue_two",
-    "event": "eb91e627fd6bc10792ca57add554bf33",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_england_league1",
+    "event": "9894c1bf23b5220a008da04d44014051",
+    "result": "ni klica (krediti ali napaka)"
    }
   ]
  },
@@ -616,6 +564,10 @@
   "2026-12-14": {
    "odds": 4,
    "_calls": 6
+  },
+  "2026-12-15": {
+   "featured": 6,
+   "_calls": 3
   }
  }
 }

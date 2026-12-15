@@ -1416,9 +1416,10 @@
   "odds_api_id": "9894c1bf23b5220a008da04d44014051",
   "odds_state": "not_checked",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.39,
   "ref_odds": 1.39,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-1"
  }
 ]

@@ -1,31 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 407,
- "last_run": "2026-12-16T08:08:37+01:00",
+ "odds_api_remaining": 403,
+ "last_run": "2026-12-17T08:08:53+01:00",
  "settled_last_run": 0,
- "odds_api_used": 93,
- "lookups_date": "2026-12-16",
- "lookups_n": 0,
+ "odds_api_used": 97,
+ "lookups_date": "2026-12-17",
+ "lookups_n": 3,
  "cb": {
-  "d": "2026-12-16",
-  "b": 23,
-  "p": 2,
+  "d": "2026-12-17",
+  "b": 24,
+  "p": 4,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-16T08:08:37+01:00",
+  "at": "2026-12-17T08:08:53+01:00",
   "mode": "picks",
   "trigger": "manual",
-  "candidates": 0,
-  "picks": 0,
+  "candidates": 3,
+  "picks": 2,
   "settled": 0,
   "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 0,
+  "open": 2,
   "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-17T08:08:53+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 3,
+   "picks": 2,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 2,
+   "results": []
+  },
   {
    "at": "2026-12-16T08:08:37+01:00",
    "mode": "picks",
@@ -537,10 +550,43 @@
   }
  ],
  "odds_diag": {
-  "at": "2026-12-16T08:08:37+01:00",
-  "candidates": 0,
-  "credits_after": 407,
-  "items": []
+  "at": "2026-12-17T08:08:53+01:00",
+  "candidates": 3,
+  "credits_after": 403,
+  "items": [
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_uefa_europa_conference_league",
+    "event": "1357e9782cf16f6d9cc532bd9ce260bf",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_uefa_europa_conference_league",
+    "event": "1357e9782cf16f6d9cc532bd9ce260bf",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_uefa_europa_conference_league",
+    "event": "227b2860f45200bd1ffd98bf92f1b785",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_uefa_europa_conference_league",
+    "event": "227b2860f45200bd1ffd98bf92f1b785",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   }
+  ]
  },
  "probe": {
   "at": "2026-12-14T10:00:19",
@@ -601,6 +647,11 @@
   "2026-12-16": {
    "featured": 2,
    "_calls": 1
+  },
+  "2026-12-17": {
+   "featured": 4,
+   "_calls": 6,
+   "odds": 0
   }
  }
 }

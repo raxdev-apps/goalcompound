@@ -1460,10 +1460,11 @@
   "odds_state": "none",
   "odds_at": "2026-12-17T08:08+01:00",
   "league_name": "Konferenčna liga",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.46,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "2-0"
  },
  {
   "id": "2026-12-17_UECL_Ajax_Getafe_TO15_H",
@@ -1503,9 +1504,10 @@
   "odds_state": "none",
   "odds_at": "2026-12-17T08:08+01:00",
   "league_name": "Konferenčna liga",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.49,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-2"
  }
 ]

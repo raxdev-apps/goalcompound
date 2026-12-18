@@ -1567,9 +1567,10 @@
   "n_books": 2,
   "odds_at": "2026-12-18T08:08+01:00",
   "league_name": "Serie A",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.56
+  "result": "won",
+  "r": 0.56,
+  "ref_odds": 1.56,
+  "score": "2-6"
  },
  {
   "id": "2026-12-18_D1_BayernMunich_WerderBremen_UD05_A",

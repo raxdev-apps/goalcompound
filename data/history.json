@@ -1629,8 +1629,9 @@
   "n_books": 2,
   "odds_at": "2026-12-18T08:08+01:00",
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.42
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.42,
+  "score": "2-0"
  }
 ]

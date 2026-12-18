@@ -1,95 +1,133 @@
 {
- "date": "2026-12-17",
- "generated_at": "2026-12-17T08:08:53+01:00",
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T08:08:36+01:00",
  "model_version": "1.0.2",
  "status": "ok",
  "rules": {
   "min_odds": 1.35,
   "max_picks": 12
  },
- "scanned": 19,
+ "scanned": 9,
  "candidates": 3,
  "picks": [
   {
-   "id": "2026-12-17_UECL_Gent_SKBrann_UD05_A",
-   "date": "2026-12-17",
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "league": "UECL",
-   "home": "Gent",
-   "away": "SK Brann",
-   "market": "UD05",
-   "market_label": "Team Over 0.5",
-   "line": 0.5,
-   "side": "A",
-   "team": "SK Brann",
-   "lam": 1.156,
-   "lam_model": 1.102,
-   "lam_market": 1.18,
-   "p": 0.6854,
-   "fair_odds": 1.46,
-   "min_odds": 1.5,
-   "form": {
-    "team": [
-     "2-2",
-     "4-3",
-     "2-0",
-     "2-3",
-     "0-2"
-    ],
-    "share_2plus": 0.62,
-    "share_scored": 0.8,
-    "avg_scored": 1.8
-   },
-   "odds": null,
-   "edge": null,
-   "status": "check",
-   "odds_api_id": "1357e9782cf16f6d9cc532bd9ce260bf",
-   "books": [],
-   "odds_state": "none",
-   "odds_at": "2026-12-17T08:08+01:00",
-   "league_name": "Konferenčna liga"
-  },
-  {
-   "id": "2026-12-17_UECL_Ajax_Getafe_TO15_H",
-   "date": "2026-12-17",
-   "kickoff": "2026-12-17T21:00:00+01:00",
-   "league": "UECL",
-   "home": "Ajax",
-   "away": "Getafe",
+   "id": "2026-12-18_I1_Frosinone_Lazio_TO15_A",
+   "date": "2026-12-18",
+   "kickoff": "2026-12-18T18:30:00+01:00",
+   "league": "I1",
+   "home": "Frosinone",
+   "away": "Lazio",
    "market": "TO15",
    "market_label": "Team Over 1.5",
    "line": 1.5,
-   "side": "H",
-   "team": "Ajax",
-   "lam": 2.307,
-   "lam_model": 2.487,
-   "lam_market": 2.23,
-   "p": 0.6708,
-   "fair_odds": 1.49,
-   "min_odds": 1.54,
+   "side": "A",
+   "team": "Lazio",
+   "lam": 2.215,
+   "lam_model": 2.401,
+   "lam_market": 2.03,
+   "p": 0.6491,
+   "fair_odds": 1.54,
+   "min_odds": 1.59,
    "form": {
     "team": [
-     "2-2",
-     "3-0",
      "1-1",
-     "4-0",
+     "3-0",
+     "2-1",
+     "2-2",
      "2-1"
     ],
     "share_2plus": 0.62,
     "share_scored": 1.0,
-    "avg_scored": 2.3
+    "avg_scored": 2.6
    },
-   "odds": null,
-   "edge": null,
-   "status": "check",
-   "odds_api_id": "227b2860f45200bd1ffd98bf92f1b785",
-   "books": [],
-   "odds_state": "none",
-   "odds_at": "2026-12-17T08:08+01:00",
-   "league_name": "Konferenčna liga"
+   "odds": 1.56,
+   "edge": 0.0126,
+   "status": "rejected",
+   "odds_api_id": "a59c135ff20f24b122d68dc19653f8b5",
+   "books": [
+    {
+     "b": "Pinnacle",
+     "o": 1.56,
+     "m": "team_totals",
+     "t": "2026-12-18T06:55:37Z",
+     "e": 0.0126
+    },
+    {
+     "b": "Betway",
+     "o": 1.55,
+     "m": "alternate_team_totals",
+     "t": "2026-12-18T07:07:54Z",
+     "e": 0.0061
+    }
+   ],
+   "odds_state": "ok",
+   "book": "Pinnacle",
+   "odds_median": 1.56,
+   "edge_best": 0.0126,
+   "n_books": 2,
+   "odds_at": "2026-12-18T08:08+01:00",
+   "league_name": "Serie A"
+  },
+  {
+   "id": "2026-12-18_D1_BayernMunich_WerderBremen_UD05_A",
+   "date": "2026-12-18",
+   "kickoff": "2026-12-18T20:30:00+01:00",
+   "league": "D1",
+   "home": "Bayern Munich",
+   "away": "Werder Bremen",
+   "market": "UD05",
+   "market_label": "Team Over 0.5",
+   "line": 0.5,
+   "side": "A",
+   "team": "Werder Bremen",
+   "lam": 1.117,
+   "lam_model": 1.083,
+   "lam_market": 1.15,
+   "p": 0.6726,
+   "fair_odds": 1.49,
+   "min_odds": 1.53,
+   "form": {
+    "team": [
+     "0-1",
+     "4-0",
+     "3-3",
+     "1-2",
+     "0-3"
+    ],
+    "share_2plus": 0.25,
+    "share_scored": 0.8,
+    "avg_scored": 2.0
+   },
+   "odds": 1.42,
+   "edge": -0.0449,
+   "status": "rejected",
+   "odds_api_id": "026080c40e97796947786400a5843ec9",
+   "books": [
+    {
+     "b": "Pinnacle",
+     "o": 1.42,
+     "m": "team_totals",
+     "t": "2026-12-18T07:07:56Z",
+     "e": -0.0449
+    },
+    {
+     "b": "Betway",
+     "o": 1.4,
+     "m": "alternate_team_totals",
+     "t": "2026-12-18T07:08:17Z",
+     "e": -0.0584
+    }
+   ],
+   "odds_state": "ok",
+   "book": "Pinnacle",
+   "odds_median": 1.42,
+   "edge_best": -0.0449,
+   "n_books": 2,
+   "odds_at": "2026-12-18T08:08+01:00",
+   "league_name": "Bundesliga"
   }
  ],
  "last_results_date": "2026-12-16",
- "next_date": "2026-12-18",
- "credits_remaining": 403
+ "next_date": "2026-12-19",
+ "credits_remaining": 381
 }

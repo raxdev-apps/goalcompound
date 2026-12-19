@@ -1,8 +1,8 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 363,
- "last_run": "2026-12-19T18:01:03+01:00",
- "settled_last_run": 6,
+ "last_run": "2026-12-19T20:01:44+01:00",
+ "settled_last_run": 2,
  "odds_api_used": 137,
  "lookups_date": "2026-12-19",
  "lookups_n": 12,
@@ -13,74 +13,70 @@
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-19T18:01:03+01:00",
+  "at": "2026-12-19T20:01:44+01:00",
   "mode": "settle",
   "trigger": "manual",
   "candidates": 54,
   "picks": 12,
-  "settled": 6,
-  "won": 6,
-  "lost": 0,
+  "settled": 2,
+  "won": 1,
+  "lost": 1,
   "void": 0,
-  "open": 8,
+  "open": 6,
   "results": [
    {
-    "id": "2026-12-19_E2_Reading_Leicester_UD05_A",
-    "home": "Reading",
-    "away": "Leicester",
-    "team": "Leicester",
-    "result": "won",
-    "r": 0.33,
-    "score": "2-1"
-   },
-   {
-    "id": "2026-12-19_E2_Wycombe_Doncaster_UD05_A",
-    "home": "Wycombe",
-    "away": "Doncaster",
-    "team": "Doncaster",
-    "result": "won",
-    "r": 0.33,
-    "score": "0-1"
-   },
-   {
-    "id": "2026-12-19_E3_Grimsby_Barnet_UD05_A",
-    "home": "Grimsby",
-    "away": "Barnet",
-    "team": "Barnet",
-    "result": "won",
-    "r": 0.34,
+    "id": "2026-12-19_T1_Galatasaray_Alanyaspor_TO15_H",
+    "home": "Galatasaray",
+    "away": "Alanyaspor",
+    "team": "Galatasaray",
+    "result": "lost",
+    "r": -1.0,
     "score": "1-1"
    },
    {
-    "id": "2026-12-19_D1_Elversberg_Hamburg_UD05_A",
-    "home": "Elversberg",
-    "away": "Hamburg",
-    "team": "Hamburg",
+    "id": "2026-12-19_I1_Milan_Como_UD05_A",
+    "home": "Milan",
+    "away": "Como",
+    "team": "Como",
     "result": "won",
-    "r": 0.39,
+    "r": 0.35,
     "score": "1-1"
-   },
-   {
-    "id": "2026-12-19_D1_Leverkusen_EinFrankfurt_TO15_H",
-    "home": "Leverkusen",
-    "away": "Ein Frankfurt",
-    "team": "Leverkusen",
-    "result": "won",
-    "r": 0.25,
-    "score": "4-1"
-   },
-   {
-    "id": "2026-12-19_E2_Blackpool_Burton_UD05_A",
-    "home": "Blackpool",
-    "away": "Burton",
-    "team": "Burton",
-    "result": "won",
-    "r": 0.32,
-    "score": "0-1"
    }
   ]
  },
  "update_log": [
+  {
+   "at": "2026-12-19T20:01:44+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 54,
+   "picks": 12,
+   "settled": 2,
+   "won": 1,
+   "lost": 1,
+   "void": 0,
+   "open": 6,
+   "results": [
+    {
+     "id": "2026-12-19_T1_Galatasaray_Alanyaspor_TO15_H",
+     "home": "Galatasaray",
+     "away": "Alanyaspor",
+     "team": "Galatasaray",
+     "result": "lost",
+     "r": -1.0,
+     "score": "1-1"
+    },
+    {
+     "id": "2026-12-19_I1_Milan_Como_UD05_A",
+     "home": "Milan",
+     "away": "Como",
+     "team": "Como",
+     "result": "won",
+     "r": 0.35,
+     "score": "1-1"
+    }
+   ]
+  },
   {
    "at": "2026-12-19T18:01:03+01:00",
    "mode": "settle",

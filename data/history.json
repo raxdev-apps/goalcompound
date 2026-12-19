@@ -1684,9 +1684,10 @@
   "n_books": 1,
   "odds_at": "2026-12-19T08:08+01:00",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 2.5
+  "result": "won",
+  "r": 1.5,
+  "ref_odds": 2.5,
+  "score": "3-2"
  },
  {
   "id": "2026-12-19_D2_Bochum_Magdeburg_UD05_A",

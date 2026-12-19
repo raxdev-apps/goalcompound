@@ -2101,10 +2101,11 @@
   "odds_api_id": "d273149428777c91fb2e2caeea5e18d6",
   "odds_state": "not_checked",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.38,
   "ref_odds": 1.38,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-2"
  },
  {
   "id": "2026-12-19_SP1_Osasuna_Villarreal_UD05_H",

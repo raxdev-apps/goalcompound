@@ -1727,10 +1727,11 @@
   "odds_state": "none",
   "odds_at": "2026-12-19T08:08+01:00",
   "league_name": "2. Bundesliga",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.29,
   "ref_odds": 1.29,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "2-3"
  },
  {
   "id": "2026-12-19_SP2_SociedadB_Cordoba_UD05_H",

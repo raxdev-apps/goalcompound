@@ -2149,10 +2149,11 @@
   "odds_api_id": "031ed5df797e224f00ff459e454c7013",
   "odds_state": "not_checked",
   "league_name": "La Liga",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.43,
   "ref_odds": 1.43,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-3"
  },
  {
   "id": "2026-12-19_D1_Mainz_FCKoln_UD05_A",
@@ -2274,9 +2275,10 @@
   "n_books": 2,
   "odds_at": "2026-12-19T08:08+01:00",
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.23
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.23,
+  "score": "2-0"
  },
  {
   "id": "2026-12-19_D1_Leverkusen_EinFrankfurt_TO15_H",

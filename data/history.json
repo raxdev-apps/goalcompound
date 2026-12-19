@@ -1854,10 +1854,11 @@
   "odds_api_id": "3829d5014e843b5076d7bba0bd775e26",
   "odds_state": "not_checked",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.33,
   "ref_odds": 1.33,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "2-1"
  },
  {
   "id": "2026-12-19_E2_Wycombe_Doncaster_UD05_A",
@@ -1895,10 +1896,11 @@
   "odds_api_id": "9dd42e92d8bdd4f00d3e2edff87ca23b",
   "odds_state": "not_checked",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.33,
   "ref_odds": 1.33,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "0-1"
  },
  {
   "id": "2026-12-19_E3_Grimsby_Barnet_UD05_A",
@@ -1936,10 +1938,11 @@
   "odds_api_id": "7f9c50bf1efaefb33052ddb9bec2d2ba",
   "odds_state": "not_checked",
   "league_name": "League Two",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.34,
   "ref_odds": 1.34,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-1"
  },
  {
   "id": "2026-12-19_E3_Rochdale_BristolRvs_UD05_H",
@@ -2060,10 +2063,11 @@
   "odds_api_id": "49b6a52e56428849ae93399bf72cae75",
   "odds_state": "not_checked",
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.39,
   "ref_odds": 1.39,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-1"
  },
  {
   "id": "2026-12-19_I2_JuveStabia_Mantova_UD05_H",
@@ -2330,9 +2334,10 @@
   "n_books": 2,
   "odds_at": "2026-12-19T08:08+01:00",
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.25
+  "result": "won",
+  "r": 0.25,
+  "ref_odds": 1.25,
+  "score": "4-1"
  },
  {
   "id": "2026-12-19_E2_Blackpool_Burton_UD05_A",
@@ -2385,8 +2390,9 @@
   "n_books": 1,
   "odds_at": "2026-12-19T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.32
+  "result": "won",
+  "r": 0.32,
+  "ref_odds": 1.32,
+  "score": "0-1"
  }
 ]

@@ -1305,16 +1305,16 @@
  },
  "oddspapi": {
   "month": "2026-12",
-  "used": 4,
+  "used": 10,
   "limit": 250,
   "date": "2026-12-20",
-  "day": 4
+  "day": 10
  },
  "oddspapi_probe": {
-  "at": "2026-12-20T20:13+01:00",
+  "at": "2026-12-20T20:17+01:00",
   "key": true,
   "account": {
-   "used": 0,
+   "used": 4,
    "limit": 250
   },
   "markets": {
@@ -1394,7 +1394,7 @@
     "match": "Freiburg – Stuttgart",
     "found": true,
     "swapped": false,
-    "op": "SC Freiburg SRL – VfB Stuttgart Srl · Bundesliga SRL · Finished"
+    "op": "SC Freiburg – VfB Stuttgart · Bundesliga · Finished"
    },
    {
     "match": "Westerlo – Gent",
@@ -1420,9 +1420,9 @@
    },
    {
     "match": "La Coruna – Real Madrid",
-    "found": false,
+    "found": true,
     "swapped": false,
-    "op": null
+    "op": "RC Deportivo de A Coruna – Real Madrid · LaLiga · Upcoming"
    },
    {
     "match": "Hannover – Kaiserslautern",
@@ -1467,8 +1467,30 @@
     "op": "St. Truidense VV – KV Kortrijk · Pro League · Finished"
    }
   ],
+  "pregame": [
+   {
+    "match": "Hamilton Academical WFC – Livingston Wfc · Premier League 2, Women · 2026-12-20T14:30:00.000Z",
+    "err": null,
+    "n_bookmakers": 38,
+    "Hamilton Academical WFC over 0.5": [],
+    "Hamilton Academical WFC over 1.5": [],
+    "Livingston Wfc over 0.5": [],
+    "Livingston Wfc over 1.5": [],
+    "has_20bet": true
+   },
+   {
+    "match": "Falkirk FC – Boroughmuir Thistle FC · Premier League 2, Women · 2026-12-20T15:00:00.000Z",
+    "err": null,
+    "n_bookmakers": 24,
+    "Falkirk FC over 0.5": [],
+    "Falkirk FC over 1.5": [],
+    "Boroughmuir Thistle FC over 0.5": [],
+    "Boroughmuir Thistle FC over 1.5": [],
+    "has_20bet": true
+   }
+  ],
   "account_after": {
-   "used": 4,
+   "used": 10,
    "limit": 250
   },
   "diag": [

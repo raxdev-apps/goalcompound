@@ -252,7 +252,7 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", chkShort: o => `PREVERI KVOTO ≥ ${o}`, trkShort: "SPREMLJANO", scHi: "odlično", scMid: "dobro", scLo: "šibko", scAtReq: o => `Score pri ≥ ${o} · vpiši kvoto`, scP: "Verjetnost gola", scF: "Forma", scK: "Kvota proti zahtevani", scHow: "Score 0–100: 75+ odlično, 60–74 dobro, pod 60 šibko. Kakovost modela (verjetnost + forma) do 50, kvota do 50 – pod zahtevano kvoto hitro pade. Score je pomoč pri izbiri; igra se še vedno samo pri kvoti ≥ zahtevana.", scBandsH: "Uspešnost po score", scBandsS: "Vsi obračunani kandidati po score (igrani po najvišji kvoti, spremljani po ponujeni ali pošteni). Po nekaj mesecih pokaže, ali višji score res pomeni več zadetkov.", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", chkShort: o => `PREVERI KVOTO ≥ ${o}`, trkShort: "SPREMLJANO", scHi: "odlično", scMid: "dobro", scLo: "šibko", scAtReq: o => `Score pri ≥ ${o} · vpiši kvoto`, scMore: "Več o score →", scP: "Verjetnost gola", scF: "Forma", scK: "Kvota proti zahtevani", scHow: "Score 0–100: 75+ odlično, 60–74 dobro, pod 60 šibko. Kakovost modela (verjetnost + forma) do 50, kvota do 50 – pod zahtevano kvoto hitro pade. Score je pomoč pri izbiri; igra se še vedno samo pri kvoti ≥ zahtevana.", scBandsH: "Uspešnost po score", scBandsS: "Vsi obračunani kandidati po score (igrani po najvišji kvoti, spremljani po ponujeni ali pošteni). Po nekaj mesecih pokaže, ali višji score res pomeni več zadetkov.", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
   autoNote: "GoalCompound sam beleži vse kvalificirane kandidate: igrane po najvišji najdeni kvoti, spremljane po ponujeni ali pošteni kvoti. Tvoje osebne stave so v zavihkih Stave in Denarnica.", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
@@ -264,7 +264,7 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", chkShort: o => `CHECK ODDS ≥ ${o}`, trkShort: "TRACKED", scHi: "excellent", scMid: "good", scLo: "weak", scAtReq: o => `Score at ≥ ${o} · enter odds`, scP: "Goal probability", scF: "Form", scK: "Odds vs required", scHow: "Score 0–100: 75+ excellent, 60–74 good, below 60 weak. Model quality (probability + form) up to 50, odds up to 50 – drops fast below the required odds. Score helps you choose; you still only play at odds ≥ required.", scBandsH: "Performance by score", scBandsS: "All settled candidates by score (played at best odds, tracked at offered or fair odds). After a few months it shows whether a higher score really means more hits.", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", chkShort: o => `CHECK ODDS ≥ ${o}`, trkShort: "TRACKED", scHi: "excellent", scMid: "good", scLo: "weak", scAtReq: o => `Score at ≥ ${o} · enter odds`, scMore: "More about score →", scP: "Goal probability", scF: "Form", scK: "Odds vs required", scHow: "Score 0–100: 75+ excellent, 60–74 good, below 60 weak. Model quality (probability + form) up to 50, odds up to 50 – drops fast below the required odds. Score helps you choose; you still only play at odds ≥ required.", scBandsH: "Performance by score", scBandsS: "All settled candidates by score (played at best odds, tracked at offered or fair odds). After a few months it shows whether a higher score really means more hits.", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
   autoNote: "GoalCompound records every qualified candidate by itself: played at the best odds found, tracked at the offered or fair odds. Your own bets are in the Bets and Wallet tabs.", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
@@ -315,18 +315,42 @@ const helpBox = k => `<details class="help"><summary>${t("whatHere")}</summary><
 const GUIDE = {
   sl: `<div class="row"><h2>Kako deluje GoalCompound</h2><button class="btn ghost sm" data-close>Zapri</button></div>
   <div class="tourCta"><div><b>Vodič po korakih</b><span>11 kratkih korakov, 1 minuta</span></div><button class="btn sm" data-tour>Začni vodič</button></div>
-  <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 6 stav na dan, lahko tudi 0.</li><li>Igraš samo, ko kvota stavnice doseže zahtevano kvoto; sicer stavo spremljaš.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
+  <h3>Pravila</h3><ul><li>Samo posamične (single) stave, nikoli kombinacije.</li><li>Največ 12 stav na dan, lahko tudi 0.</li><li>Igraš samo, ko kvota stavnice doseže zahtevano kvoto; sicer stavo spremljaš.</li><li>Vsaka stava je 1R = 1 % bankrolla na začetku meseca.</li></ul>
   <h3>Kako nastane predlog</h3><p>Model vsak dan pregleda tekme v več ligah, oceni verjetnost gola na podlagi forme in trga ter izloči tekme z nezanesljivimi podatki. V izbor pridejo samo stave, kjer je ponujena kvota višja od poštene.</p>
   <h3>1R in mesečni rebalans</h3><p>Bankroll 500 € → 1R = 5 € ves mesec. Če stanje zraste na 540 €, je naslednji 1R 5,40 €; če pade na 470 €, je 4,70 €.</p>
+  <h3>Igrano, spremljano, preveri kvoto</h3><ul>
+    <li><b class="pos">● Za igro / Igrano</b> – motor je našel kvoto stavnice, ki je vsaj zahtevana. Šteje v rezultat modela.</li>
+    <li><b style="color:#F0B429">Preveri kvoto – igraj, če ≥ X</b> – v našem viru kvote ni bilo. Poglej pri svoji stavnici: če dobiš vsaj X, ob vpisu kvote dobiš »✓ ZA IGRO«.</li>
+    <li><b style="color:#4F8CFF">Spremljano</b> – kvota je bila prenizka ali je ni bilo. Ne igra se, a GoalCompound tekmo vseeno obračuna (po ponujeni ali pošteni kvoti), da dolgoročno vidimo, kje so prednosti.</li>
+    <li>Tvoje stave (kar odigraš ali daš na spremljanje) so v zavihkih Stave in Denarnica. Rezultati so skupna samodejna statistika modela – enaka za vse.</li></ul>
+  <h3>Score (0–100)</h3><p>Score na hitro pove, kako močan je kandidat. Sestavljen je iz dveh polovic:</p><ul>
+    <li><b>Kakovost modela do 50:</b> verjetnost gola glede na trg (do 25) + forma ekipe na zadnjih tekmah (do 25).</li>
+    <li><b>Kvota do 50:</b> kvota vsaj zahtevana = 35–50 (več za večjo prednost); pod zahtevano hitro pade proti 0.</li></ul>
+  <p><b class="pos">75+ odlično</b> · <b style="color:#F0B429">60–74 dobro</b> · <b class="neg">pod 60 šibko</b> (običajno ker je kvota pod zahtevano).</p>
+  <p><b>Score ne odloča, ali se igra.</b> Igra se vedno, ko je kvota ≥ zahtevana – tudi pri rumenem score (pomeni le manjšo prednost). Če imaš več kandidatov in ne želiš igrati vseh, vzemi najprej zelene. Kandidat brez kvote pokaže »Score pri ≥ X«; ko vpišeš svojo kvoto, se score sproti preračuna.</p>
+  <p class="muted small">Score je pripisan tudi starejšim stavam (za nazaj, iz shranjenih podatkov). V Rezultatih → »Uspešnost po score« se zbira, ali višji score res pomeni več zadetkov. Po ~100 igranih stavah bomo uteži po potrebi popravili.</p>
+  <h3>Poštena in zahtevana kvota</h3><p><b>Poštena kvota</b> = 1 / verjetnost modela (kvota brez marže). <b>Zahtevana kvota</b> je nekoliko višja – dovolj, da imamo vsaj ~3 % prednosti. Šele pri zahtevani kvoti se stava dolgoročno splača.</p>
   <h3>Slovar</h3><dl><dt>R</dt><dd>En vložek. +6,4R = dobiček 6,4 vložka.</dd><dt>EV</dt><dd>p × kvota − 1. Povprečni dobiček na 1R.</dd>
   <dt>λ</dt><dd>Pričakovano število golov ekipe.</dd><dt>Prag</dt><dd>1 / kvota. Delež zadetkov za ničlo.</dd><dt>ROI</dt><dd>Skupni R / število stav.</dd>
   <dt>CLV</dt><dd>Tvoja kvota / zaključna kvota − 1.</dd></dl>
   <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten.</p>`,
   en: `<div class="row"><h2>How GoalCompound works</h2><button class="btn ghost sm" data-close>Close</button></div>
   <div class="tourCta"><div><b>Step-by-step guide</b><span>11 short steps, 1 minute</span></div><button class="btn sm" data-tour>Start guide</button></div>
-  <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 6 bets a day, possibly 0.</li><li>You play only when the bookmaker reaches the required odds; otherwise you track the bet.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
+  <h3>Rules</h3><ul><li>Single bets only, never accumulators.</li><li>At most 12 bets a day, possibly 0.</li><li>You play only when the bookmaker reaches the required odds; otherwise you track the bet.</li><li>Each bet is 1R = 1% of the bankroll at the start of the month.</li></ul>
   <h3>How a pick is made</h3><p>Every day the model scans fixtures across many leagues, estimates the chance of a goal from form and the market, and drops matches with unreliable data. Only bets where the offered odds beat the fair odds make the cut.</p>
   <h3>1R and the monthly rebalance</h3><p>Bankroll €500 → 1R = €5 all month. If it grows to €540, next month's 1R is €5.40; if it drops to €470, it's €4.70.</p>
+  <h3>Played, tracked, check odds</h3><ul>
+    <li><b class="pos">● To play / Played</b> – the engine found bookmaker odds at least equal to the required odds. Counts in the model result.</li>
+    <li><b style="color:#F0B429">Check odds – play if ≥ X</b> – our feed had no odds. Check your bookmaker: if you get at least X, entering it shows “✓ PLAY”.</li>
+    <li><b style="color:#4F8CFF">Tracked</b> – odds too low or missing. Not played, but GoalCompound still settles it (at offered or fair odds) so we learn where the long-term edge is.</li>
+    <li>Your own bets (played or tracked) are in the Bets and Wallet tabs. Results are the model's automatic record – the same for everyone.</li></ul>
+  <h3>Score (0–100)</h3><p>Score quickly tells you how strong a candidate is. It has two halves:</p><ul>
+    <li><b>Model quality up to 50:</b> goal probability vs the market (up to 25) + team form over recent matches (up to 25).</li>
+    <li><b>Odds up to 50:</b> odds at least the required = 35–50 (more for a bigger edge); below required it drops fast towards 0.</li></ul>
+  <p><b class="pos">75+ excellent</b> · <b style="color:#F0B429">60–74 good</b> · <b class="neg">below 60 weak</b> (usually because odds are below required).</p>
+  <p><b>Score does not decide whether you play.</b> You always play when odds ≥ required – also with a yellow score (it just means a smaller edge). If you have several candidates and don't want to play all, start with the green ones. A candidate without odds shows “Score at ≥ X”; enter your odds and the score updates live.</p>
+  <p class="muted small">Older bets also get a score (computed afterwards from stored data). Results → “Performance by score” collects whether a higher score really means more hits. After ~100 played bets we'll tune the weights if needed.</p>
+  <h3>Fair and required odds</h3><p><b>Fair odds</b> = 1 / model probability (odds without margin). <b>Required odds</b> are a bit higher – enough for at least ~3% edge. Only at the required odds does the bet pay off long-term.</p>
   <h3>Glossary</h3><dl><dt>R</dt><dd>One stake. +6.4R = profit of 6.4 stakes.</dd><dt>EV</dt><dd>p × odds − 1. Average profit per 1R.</dd>
   <dt>λ</dt><dd>A team's expected goals.</dd><dt>Break-even</dt><dd>1 / odds. Hit rate needed to be at zero.</dd><dt>ROI</dt><dd>Total R / number of bets.</dd>
   <dt>CLV</dt><dd>Your odds / closing odds − 1.</dd></dl>
@@ -764,7 +788,7 @@ function scoreBadge(p, oddsIn) {           // na kartici kandidata
 }
 function scoreBars(p, oddsIn) {
   const sc = gcScore(p, oddsIn), bar = (l, v, m) => `<div class="scr"><span>${l}</span><i><em style="width:${v == null ? 0 : v / m * 100}%"></em></i><b class="mono">${v == null ? "—" : v}/${m}</b></div>`;
-  return `<div class="scBars">${bar(t("scP"), sc.P, 25)}${bar(t("scF"), sc.F, 25)}${bar(t("scK"), sc.K, 50)}<p class="small muted">${t("scHow")}</p></div>`;
+  return `<div class="scBars">${bar(t("scP"), sc.P, 25)}${bar(t("scF"), sc.F, 25)}${bar(t("scK"), sc.K, 50)}<p class="small muted">${t("scHow")} <button type="button" class="linkbtn" data-help-score>${t("scMore")}</button></p></div>`;
 }
 function whyBox(p) {
   const pc = Math.round(p.p * 100), lm = p.lam_market != null ? ` (${fx(p.lam_market)})` : "";
@@ -1785,6 +1809,11 @@ document.addEventListener("click", e => {
 });
 $("#homeBtn").addEventListener("click", () => showLanding());
 $("#guideBtn").addEventListener("click", () => openSheet("guide"));
+document.addEventListener("click", e => {          // »Več o score« → pomoč, odprta pri razdelku Score
+  if (!e.target.closest("[data-help-score]")) return;
+  e.preventDefault(); openSheet("guide");
+  setTimeout(() => { const h = [...document.querySelectorAll("#guideIn h3")].find(x => /^Score/.test(x.textContent)); h?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+});
 $("#setBtn").addEventListener("click", e => { e.stopPropagation(); openSheet("settings"); });
 $("#modeBtn").addEventListener("click", () => {      // en klik = svetlo / temno
   UI.mode = document.documentElement.dataset.mode === "light" ? "dark" : "light"; applyUI(); applyLook();

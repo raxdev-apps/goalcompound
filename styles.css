@@ -932,3 +932,5 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 @media (max-width:520px){.nc-r em{display:none}.pill.res,.pill.odd{min-width:64px;font-size:12.5px;padding:4px 8px}}
 .pill.fair{border-style:dashed;border-color:color-mix(in srgb,var(--trk) 55%,transparent);color:var(--trk)}
 @media (max-width:520px){.nc .nc-m{display:none}.nc{gap:8px;padding:10px}}
+.linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
+#guideIn h3{scroll-margin-top:70px}

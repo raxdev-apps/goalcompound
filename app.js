@@ -772,11 +772,7 @@ function pickCard(p, i = 0) {
       <div class="kpi"><b class="gold">${p.odds ? ox(p.odds) : ox(p.min_odds)}</b><span>${p.odds ? t("offered") : t("required")}</span></div>
       <div class="kpi"><b class="${p.odds ? (p.edge_best >= 0 ? "pos" : "neg") : ""}">${p.odds ? sgn(p.edge_best * 100, 1) + "%" : "—"}</b><span>${t("edge")}</span></div>
     </div>
-    ${booksBox(p)}
-    <div class="dots"><span>${t("last5")}</span>${dots}</div>
-    <div class="small muted" style="margin-top:6px">${t("lamTxt")} = <span class="mono">${fx(p.lam)}</span> (${lamTxt})</div>
-    ${whyBox(p)}
-    <div class="playbox"><div class="lb"><span>${ICON.play}</span>${t("playLbl")}</div>
+    <div class="playbox mid"><div class="lb"><span>${ICON.play}</span>${t("playLbl")}</div>
     <div class="oddsrow">
       <button class="step" data-d="-0.05" aria-label="−">−</button>
       <input inputmode="${UI.oddsFmt === "frac" || UI.oddsFmt === "us" ? "text" : "decimal"}" value="${p.odds ? ox(p.odds) : ""}" placeholder="${t("myOdds", ox(p.min_odds))}">
@@ -786,6 +782,10 @@ function pickCard(p, i = 0) {
     <div class="liveedge"></div>
     ${already(p.id) ? "" : `<button class="btn ghost sm obs" style="margin-top:8px">${shadowHas(p.id) ? t("observed") : t("observe")}</button>`}
     <div class="small muted" style="margin-top:4px">${t("observeHint")}</div></div>
+    ${booksBox(p)}
+    <div class="dots"><span>${t("last5")}</span>${dots}</div>
+    <div class="small muted" style="margin-top:6px">${t("lamTxt")} = <span class="mono">${fx(p.lam)}</span> (${lamTxt})</div>
+    ${whyBox(p)}
   </article>`;
 }
 

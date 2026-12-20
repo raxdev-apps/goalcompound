@@ -852,3 +852,5 @@ details.ah>summary::before,details.ah>summary::after{content:none;display:none}
   .nc-b b,.nc-b small{white-space:normal}
 }
 @media (max-width:560px){.nd-l>div{display:grid;gap:1px}.nd-l span{white-space:normal}}
+/* v1.6.1 vpis kvote takoj pod glavnimi podatki */
+.playbox.mid{margin:14px 0;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line2));border-radius:16px;padding:14px}

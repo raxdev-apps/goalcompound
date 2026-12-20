@@ -252,7 +252,7 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
   autoNote: "GoalCompound sam beleži vse kvalificirane kandidate: igrane po najvišji najdeni kvoti, spremljane po ponujeni ali pošteni kvoti. Tvoje osebne stave so v zavihkih Stave in Denarnica.", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
@@ -264,7 +264,7 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
   autoNote: "GoalCompound records every qualified candidate by itself: played at the best odds found, tracked at the offered or fair odds. Your own bets are in the Bets and Wallet tabs.", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
@@ -1145,10 +1145,14 @@ function recentBox() {
   return `<div class="ah-top"><h3>${t("autoH")}</h3><div class="perTabs" role="tablist">${pers.map(p => `<button class="perTab${p === recentPer ? " on" : ""}" data-per="${p}" role="tab" aria-selected="${p === recentPer}">${t(key[p])}</button>`).join("")}</div></div>
     <div class="ah-bar"><div class="seg">${seg.map(([k, l, n]) => `<button class="${k === recentGrp ? "on" : ""}" data-grp="${k}">${l} (${n})</button>`).join("")}</div><span class="small muted">${t("autoHint")}</span></div>
     <p class="small muted autoNote">${t("autoNote")}</p>
-    <div class="ah-k"><div><b class="mono">${pW} / ${pD.length - pW}</b><span>${t("kWL")}</span></div>
-      <div><b class="mono">${pD.length ? pct(pW / pD.length, 0) : "0 %"}</b><span>${t("kHit")}</span></div>
-      <div><b class="mono ${rPl >= 0 ? "pos" : "neg"}">${sgn(rPl, 2)} R</b><span>${t("kRpl")}</span></div>
-      <div><b class="mono ${rTr >= 0 ? "pos" : "neg"}">${sgn(rTr, 2)} R</b><span>${t("kRtr")}</span></div></div>
+    ${(() => {
+      const tile = (v, l, cls = "") => `<div><b class="mono ${cls}">${v}</b><span>${l}</span></div>`;
+      if (recentGrp === "all") return `<div class="ah-k">${tile(`${pW} / ${pD.length - pW}`, t("kWL"))}${tile(pD.length ? pct(pW / pD.length, 0) : "0 %", t("kHit"))}${tile(sgn(rPl, 2) + " R", t("kRpl"), rPl >= 0 ? "pos" : "neg")}${tile(sgn(rTr, 2) + " R", t("kRtr"), rTr >= 0 ? "pos" : "neg")}</div>`;
+      const pl = recentGrp === "played", arr = pl ? P : Tr, d = fin(arr), w = d.filter(h => h.result === "won").length;
+      const R = d.reduce((a, h) => a + (hR(h) ?? 0), 0), avgO = d.length ? d.reduce((a, h) => a + refOdds(h), 0) / d.length : null;
+      const sfx = pl ? t("kSfxPl") : t("kSfxTr");
+      return `<div class="ah-k ${pl ? "k-pl" : "k-tr"}">${tile(`${w} / ${d.length - w}`, `W / L (${sfx})`)}${tile(d.length ? pct(w / d.length, 0) : "0 %", `${t("kHitW")} (${sfx})`)}${tile(sgn(R, 2) + " R", pl ? t("kRpl") : t("kRtr"), R >= 0 ? "pos" : "neg")}${tile(d.length ? sgn(R / d.length * 100, 1) + " %" : "—", `ROI · ${t("avgOdds")} ${avgO ? ox(avgO) : "—"}`, R >= 0 ? "pos" : "neg")}</div>`;
+    })()}
     ${L.length ? (recentGrp !== "tracked" ? grp("g-pl", t("gPl"), P) : "") + (recentGrp !== "played" ? grp("g-tr", t("gTr"), Tr) : "") : `<p class="muted small">${t("noPer")}</p>`}`;
 }
 document.addEventListener("click", e => {

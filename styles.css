@@ -879,3 +879,5 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 .srcT{font-style:normal;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--panel2);border:1px solid var(--line2);color:var(--mut)}
 .srcT.fair{color:var(--trk);border-color:color-mix(in srgb,var(--trk) 40%,transparent)}
 .autoNote{margin:-4px 0 14px}
+.ah-k.k-pl>div{border-color:color-mix(in srgb,var(--pos) 40%,var(--line))}
+.ah-k.k-tr>div{border-color:color-mix(in srgb,var(--trk) 40%,var(--line))}

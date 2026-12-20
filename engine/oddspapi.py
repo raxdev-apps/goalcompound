@@ -14,6 +14,7 @@ Ključ: GitHub secret ODDSPAPI_KEY (okoljska spremenljivka). Brez ključa modul 
 """
 import json
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -144,25 +145,52 @@ def fixtures(today, budget):
     return js
 
 
+FAKE = re.compile(r"\b(srl|esoccer|e-soccer|esports?|cyber|virtual|simulated|fifa)\b|\(e\)", re.I)
+
+
+def is_fake(f):
+    """Simulirane / e-šport tekme (npr. »SC Freiburg SRL – VfB Stuttgart Srl · Bundesliga SRL«)."""
+    txt = " ".join(str(f.get(k) or "") for k in ("participant1Name", "participant2Name", "tournamentName", "categoryName"))
+    return bool(FAKE.search(txt))
+
+
 def match_fixture(fx, home, away, kickoff):
-    """Vrne (fixture, swapped). swapped=True, ko je participant1 gost (redko)."""
+    """Vrne (fixture, swapped). Obe ekipi se ujemata (± 3 h); rezerva: ena ekipa + začetek ± 30 min (enolično).
+    swapped=True, ko je participant1 gost (redko). Simulirane tekme so izključene."""
     try:
         ko = datetime.fromisoformat(kickoff)
     except (TypeError, ValueError):
         ko = None
-    for f in fx or []:
-        if ko and f.get("startTime"):
-            try:
-                t = datetime.fromisoformat(f["startTime"].replace("Z", "+00:00"))
-                if abs((t - ko).total_seconds()) > 3 * 3600:
-                    continue
-            except ValueError:
-                pass
+
+    def dt(f):
+        try:
+            return abs((datetime.fromisoformat(f["startTime"].replace("Z", "+00:00")) - ko).total_seconds())
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return None
+
+    real = [f for f in fx or [] if not is_fake(f)]
+    for f in real:
+        d = dt(f) if ko else None
+        if d is not None and d > 3 * 3600:
+            continue
         p1, p2 = f.get("participant1Name", ""), f.get("participant2Name", "")
         if team_close(p1, home) and team_close(p2, away):
             return f, False
         if team_close(p1, away) and team_close(p2, home):
             return f, True
+    if ko:                                                # rezerva: ena ekipa se ujema in začetek je skoraj enak
+        hit = []
+        for f in real:
+            d = dt(f)
+            if d is None or d > 30 * 60:
+                continue
+            p1, p2 = f.get("participant1Name", ""), f.get("participant2Name", "")
+            if team_close(p1, home) or team_close(p2, away):
+                hit.append((f, False))
+            elif team_close(p1, away) or team_close(p2, home):
+                hit.append((f, True))
+        if len(hit) == 1:
+            return hit[0]
     return None, False
 
 
@@ -230,8 +258,14 @@ def fill(cands, meta, today, data_dir, attach_odds):
             continue
         team_no = (1 if c["side"] == "H" else 2) if not swapped else (2 if c["side"] == "H" else 1)
         books = parse_odds(js, mk, team_no, c["line"])
-        DIAG.append(dict(kind="odds", match=f'{c["home"]} – {c["away"]}', n_books=len(books),
-                         best=(f'{books[0]["b"]} {books[0]["o"]}' if books else None)))
+        d = dict(kind="odds", match=f'{c["home"]} – {c["away"]}', n_bookmakers=len(js.get("bookmakerOdds") or {}),
+                 n_books=len(books), best=(f'{books[0]["b"]} {books[0]["o"]}' if books else None))
+        if not books:
+            ids = set()
+            for bk in (js.get("bookmakerOdds") or {}).values():
+                ids.update(int(k) for k in (bk.get("markets") or {}).keys() if str(k).isdigit())
+            d["tt_ids"] = sorted(i for i in ids if i in mk)[:12]
+        DIAG.append(d)
         if books:
             attach_odds(c, books[:C.MAX_BOOKS])
             c["odds_src"] = "oddspapi"
@@ -253,10 +287,7 @@ def probe(meta, today, data_dir, picks):
         return rep
     budget = Budget(meta, today)
     rep["account"] = dict(used=budget.st.get("used"), limit=budget.st.get("limit"))
-    path = os.path.join(data_dir, "oddspapi_markets.json")
-    if os.path.exists(path):
-        os.remove(path)                                   # vedno svež seznam trgov ob preizkusu
-    mk = load_markets(data_dir, budget) or {}
+    mk = load_markets(data_dir, budget) or {}            # shranjen seznam (0 zahtevkov) ali enkraten prenos
     periods = {}
     for m in mk.values():
         periods[m.get("period")] = periods.get(m.get("period"), 0) + 1
@@ -290,6 +321,24 @@ def probe(meta, today, data_dir, picks):
                 r["err"] = e2
         rows.append(r)
     rep["picks"] = rows
+    # preizkus branja kvot na tekmah, ki se še niso začele (večje lige, ima kvote)
+    up = [f for f in (js or []) if not is_fake(f) and f.get("statusId") == 0 and f.get("hasOdds") is not False
+          and any(x in str(f.get("tournamentName", "")) for x in ("Premier League", "Bundesliga", "LaLiga", "Serie A", "Ligue 1", "Super Lig", "Eredivisie"))]
+    up.sort(key=lambda f: f.get("startTime") or "")
+    pre = []
+    for f in up[:2]:
+        o, e2 = _get("/odds", {"fixtureId": f["fixtureId"], "oddsFormat": "decimal"}, cooldown=0.3)
+        budget.spend()
+        r = dict(match=f'{f.get("participant1Name")} – {f.get("participant2Name")} · {f.get("tournamentName")} · {f.get("startTime")}', err=e2)
+        if o:
+            r["n_bookmakers"] = len(o.get("bookmakerOdds") or {})
+            for tn, nm in ((1, f.get("participant1Name")), (2, f.get("participant2Name"))):
+                for ln in (0.5, 1.5):
+                    b = parse_odds(o, mk, tn, ln)
+                    r[f"{nm} over {ln}"] = [f'{x["b"]} {x["o"]}' for x in b[:6]] + ([f"… skupaj {len(b)}"] if len(b) > 6 else [])
+            r["has_20bet"] = any(k.split("+")[0].lower() == "20bet" for k in (o.get("bookmakerOdds") or {}))
+        pre.append(r)
+    rep["pregame"] = pre
     rep["account_after"] = dict(used=budget.st.get("used"), limit=budget.st.get("limit"))
     rep["diag"] = DIAG[:]
     meta["oddspapi_probe"] = rep

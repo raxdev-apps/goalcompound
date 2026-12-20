@@ -36,6 +36,16 @@ class TestOddsPapi(unittest.TestCase):
         f, _ = OP.match_fixture(fx, "Besiktas", "Rizespor", "2026-12-21T17:00:00+01:00")
         self.assertIsNone(f)
 
+    def test_skip_simulated_and_fallback(self):
+        fx = [{"fixtureId": "srl", "participant1Name": "SC Freiburg SRL", "participant2Name": "VfB Stuttgart Srl",
+               "tournamentName": "Bundesliga SRL", "startTime": "2026-12-20T14:30:00.000Z"},
+              {"fixtureId": "real", "participant1Name": "SC Freiburg", "participant2Name": "VfB Stuttgart",
+               "tournamentName": "Bundesliga", "startTime": "2026-12-20T14:30:00.000Z"},
+              {"fixtureId": "dep", "participant1Name": "RC Deportivo", "participant2Name": "Real Madrid",
+               "tournamentName": "LaLiga", "startTime": "2026-12-20T20:00:00.000Z"}]
+        self.assertEqual(OP.match_fixture(fx, "Freiburg", "Stuttgart", "2026-12-20T15:30:00+01:00")[0]["fixtureId"], "real")
+        self.assertEqual(OP.match_fixture(fx, "La Coruna", "Real Madrid", "2026-12-20T21:00:00+01:00")[0]["fixtureId"], "dep")
+
     def test_no_key_does_nothing(self):
         import os
         os.environ.pop("ODDSPAPI_KEY", None)

@@ -321,22 +321,60 @@ def probe(meta, today, data_dir, picks):
                 r["err"] = e2
         rows.append(r)
     rep["picks"] = rows
-    # preizkus branja kvot na tekmah, ki se še niso začele (večje lige, ima kvote)
-    up = [f for f in (js or []) if not is_fake(f) and f.get("statusId") == 0 and f.get("hasOdds") is not False
-          and any(x in str(f.get("tournamentName", "")) for x in ("Premier League", "Bundesliga", "LaLiga", "Serie A", "Ligue 1", "Super Lig", "Eredivisie"))]
-    up.sort(key=lambda f: f.get("startTime") or "")
-    pre = []
-    for f in up[:2]:
+    # preizkus branja kvot na tekmah, ki se še niso začele: najprej današnji kandidati, nato moške tekme večjih lig
+    now = datetime.now(timezone.utc)
+
+    def future(f, mins=20):
+        try:
+            return datetime.fromisoformat(f["startTime"].replace("Z", "+00:00")) > now + timedelta(minutes=mins)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
+    pool = []
+    for p in picks:
+        f, _ = match_fixture(js, p["home"], p["away"], p.get("kickoff"))
+        if f and future(f):
+            pool.append(f)
+    bad = re.compile(r"women|wfc|u1\d|u2\d|reserve|youth|ii\b|\bb\b", re.I)
+    top = ("Premier League", "Bundesliga", "LaLiga", "Serie A", "Ligue 1", "Super Lig", "Eredivisie", "Championship")
+    pool += sorted([f for f in (js or []) if not is_fake(f) and future(f) and f.get("tournamentName") in top
+                    and not bad.search(f"{f.get('tournamentName')} {f.get('participant1Name')} {f.get('participant2Name')}")],
+                   key=lambda f: f.get("startTime") or "")
+    seen, pre = set(), []
+    for f in pool:
+        if f["fixtureId"] in seen or len(pre) >= 2:
+            continue
+        seen.add(f["fixtureId"])
         o, e2 = _get("/odds", {"fixtureId": f["fixtureId"], "oddsFormat": "decimal"}, cooldown=0.3)
         budget.spend()
         r = dict(match=f'{f.get("participant1Name")} – {f.get("participant2Name")} · {f.get("tournamentName")} · {f.get("startTime")}', err=e2)
         if o:
-            r["n_bookmakers"] = len(o.get("bookmakerOdds") or {})
+            bks = o.get("bookmakerOdds") or {}
+            r["n_bookmakers"] = len(bks)
             for tn, nm in ((1, f.get("participant1Name")), (2, f.get("participant2Name"))):
                 for ln in (0.5, 1.5):
                     b = parse_odds(o, mk, tn, ln)
                     r[f"{nm} over {ln}"] = [f'{x["b"]} {x["o"]}' for x in b[:6]] + ([f"… skupaj {len(b)}"] if len(b) > 6 else [])
-            r["has_20bet"] = any(k.split("+")[0].lower() == "20bet" for k in (o.get("bookmakerOdds") or {}))
+            r["has_20bet"] = any(k.split("+")[0].lower() == "20bet" for k in bks)
+            tt, allk = {}, set()
+            for slug, bk in bks.items():
+                ks = list((bk.get("markets") or {}).keys())
+                allk.update(ks)
+                hit = [k for k in ks if str(k).isdigit() and int(k) in mk]
+                if hit:
+                    tt[slug] = len(hit)
+            r["books_with_tt"] = dict(list(tt.items())[:15])
+            r["market_key_sample"] = sorted(map(str, allk))[:25]
+            for slug, bk in bks.items():                    # surov vzorec enega trga gol ekipe (format)
+                for k, m in (bk.get("markets") or {}).items():
+                    if str(k).isdigit() and int(k) in mk:
+                        r["raw_sample"] = dict(slug=slug, market=k, meta=mk[int(k)], body=json.dumps(m)[:700])
+                        break
+                if "raw_sample" in r:
+                    break
+            if "raw_sample" not in r and bks:
+                slug, bk = next(iter(bks.items()))
+                k, m = next(iter((bk.get("markets") or {"-": {}}).items()))
+                r["raw_any"] = dict(slug=slug, market=k, body=json.dumps(m)[:500])
         pre.append(r)
     rep["pregame"] = pre
     rep["account_after"] = dict(used=budget.st.get("used"), limit=budget.st.get("limit"))

@@ -1302,5 +1302,180 @@
    "_calls": 16,
    "odds": 18
   }
+ },
+ "oddspapi": {
+  "month": "2026-12",
+  "used": 4,
+  "limit": 250,
+  "date": "2026-12-20",
+  "day": 4
+ },
+ "oddspapi_probe": {
+  "at": "2026-12-20T20:13+01:00",
+  "key": true,
+  "account": {
+   "used": 0,
+   "limit": 250
+  },
+  "markets": {
+   "n": 404,
+   "periods": {
+    "fulltime": 120,
+    "p1": 52,
+    "p2": 52,
+    "result": 120,
+    "overtime": 60
+   },
+   "sample": [
+    {
+     "id": 10224,
+     "team": 1,
+     "line": 0.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10226,
+     "team": 1,
+     "line": 1.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10228,
+     "team": 1,
+     "line": 2.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10230,
+     "team": 1,
+     "line": 3.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10232,
+     "team": 1,
+     "line": 4.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10234,
+     "team": 1,
+     "line": 5.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10236,
+     "team": 1,
+     "line": 6.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    },
+    {
+     "id": 10238,
+     "team": 1,
+     "line": 7.5,
+     "period": "fulltime",
+     "name": "Over Under Team 1"
+    }
+   ]
+  },
+  "fixtures": {
+   "n": 846,
+   "err": null
+  },
+  "picks": [
+   {
+    "match": "Freiburg – Stuttgart",
+    "found": true,
+    "swapped": false,
+    "op": "SC Freiburg SRL – VfB Stuttgart Srl · Bundesliga SRL · Finished"
+   },
+   {
+    "match": "Westerlo – Gent",
+    "found": true,
+    "swapped": false,
+    "op": "KVC Westerlo – KAA Gent · Pro League · Live",
+    "err": "HTTP 403 {\"error\":{\"message\":\"No bookmakers with live access found.\",\"code\":\"RESTRICTED_ACCESS\",\"details\":\"Fixture you have requested is live. Please check your account settings and ensure you have access to at least one bookmaker with live odds.\"}}"
+   },
+   {
+    "match": "Panathinaikos – Iraklis",
+    "found": true,
+    "swapped": false,
+    "op": "Panathinaikos Athens – POT Iraklis · Super League · Finished",
+    "n_bookmakers": 0,
+    "books": [],
+    "tt_market_ids_present": []
+   },
+   {
+    "match": "Arsenal – Man United",
+    "found": true,
+    "swapped": false,
+    "op": "Arsenal FC – Manchester United · Premier League · Finished"
+   },
+   {
+    "match": "La Coruna – Real Madrid",
+    "found": false,
+    "swapped": false,
+    "op": null
+   },
+   {
+    "match": "Hannover – Kaiserslautern",
+    "found": true,
+    "swapped": false,
+    "op": "Hannover 96 – 1 FC Kaiserslautern · 2. Bundesliga · Finished"
+   },
+   {
+    "match": "Sunderland – Crystal Palace",
+    "found": true,
+    "swapped": false,
+    "op": "Sunderland AFC – Crystal Palace · Premier League · Finished"
+   },
+   {
+    "match": "Go Ahead Eagles – Ajax",
+    "found": true,
+    "swapped": false,
+    "op": "Go Ahead Eagles – Ajax Amsterdam · Eredivisie · Finished"
+   },
+   {
+    "match": "Estrela – Maritimo",
+    "found": true,
+    "swapped": false,
+    "op": "Estrela Amadora – Maritimo Madeira · Liga Portugal · Live"
+   },
+   {
+    "match": "Besiktas – Rizespor",
+    "found": true,
+    "swapped": false,
+    "op": "Besiktas Istanbul – Caykur Rizespor · Super Lig · Finished"
+   },
+   {
+    "match": "Getafe – Levante",
+    "found": true,
+    "swapped": false,
+    "op": "Getafe CF – Levante UD · LaLiga · Live"
+   },
+   {
+    "match": "St Truiden – Kortrijk",
+    "found": true,
+    "swapped": false,
+    "op": "St. Truidense VV – KV Kortrijk · Pro League · Finished"
+   }
+  ],
+  "account_after": {
+   "used": 4,
+   "limit": 250
+  },
+  "diag": [
+   {
+    "kind": "markets",
+    "result": "404 trgov gol ekipe"
+   }
+  ]
  }
 }

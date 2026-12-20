@@ -51,7 +51,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--offline", help="mapa z vzorčnimi CSV/JSON (brez omrežja)")
-    ap.add_argument("--mode", choices=["picks", "settle", "probe"], default="picks",
+    ap.add_argument("--mode", choices=["picks", "settle", "probe", "opprobe"], default="picks",
                     help="picks = obračun + novi predlogi za naslednjih 24 ur; settle = samo obračun končanih tekem")
     a = ap.parse_args()
     tz = ZoneInfo(C.TZ)
@@ -64,6 +64,11 @@ def main():
     credits = Credits(meta)
     credits.start_day(today)
 
+    if a.mode == "opprobe":                          # preizkus OddsPapi (~4 zahtevki), predlogi ostanejo nespremenjeni
+        rep = oddspapi.probe(meta, today, C.DATA_DIR, jload("daily_picks.json", {}).get("picks") or [])
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        jsave("meta.json", meta)
+        return
     if a.mode == "probe":                            # enkraten preizkus pokritosti stavnic
         from .probe import run as probe_run
         probe_run(meta, credits, jload("daily_picks.json", {}).get("picks") or [], sport_key)

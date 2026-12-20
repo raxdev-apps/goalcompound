@@ -240,3 +240,57 @@ def fill(cands, meta, today, data_dir, attach_odds):
             c["odds_state"] = "none"
     meta["oddspapi_diag"] = DIAG[:]
     return n
+
+
+def probe(meta, today, data_dir, picks):
+    """Enkraten preizkus (način opprobe): stanje računa, trgi gol ekipe, seznam tekem, ujemanje današnjih
+    kandidatov brez kvote in kvote za največ 2 tekmi. Ne spreminja predlogov in zgodovine. ~4 zahtevki."""
+    DIAG.clear()
+    rep = dict(at=datetime.now(ZoneInfo(C.TZ)).isoformat(timespec="minutes"), key=bool(key()))
+    if not key():
+        rep["result"] = "ni ključa ODDSPAPI_KEY"
+        meta["oddspapi_probe"] = rep
+        return rep
+    budget = Budget(meta, today)
+    rep["account"] = dict(used=budget.st.get("used"), limit=budget.st.get("limit"))
+    path = os.path.join(data_dir, "oddspapi_markets.json")
+    if os.path.exists(path):
+        os.remove(path)                                   # vedno svež seznam trgov ob preizkusu
+    mk = load_markets(data_dir, budget) or {}
+    periods = {}
+    for m in mk.values():
+        periods[m.get("period")] = periods.get(m.get("period"), 0) + 1
+    rep["markets"] = dict(n=len(mk), periods=periods,
+                          sample=[dict(id=k, **{x: v[x] for x in ("team", "line", "period", "name")}) for k, v in list(mk.items())[:8]])
+    start = datetime(today.year, today.month, today.day, tzinfo=timezone.utc) - timedelta(hours=2)
+    js, err = _get("/fixtures", {"sportId": C.OP_SPORT_ID, "from": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                 "to": (start + timedelta(hours=40)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+    budget.spend()
+    rep["fixtures"] = dict(n=len(js) if js else 0, err=err)
+    rows = []
+    tried = 0
+    for p in picks:
+        f, sw = match_fixture(js, p["home"], p["away"], p.get("kickoff"))
+        r = dict(match=f'{p["home"]} – {p["away"]}', found=bool(f), swapped=sw,
+                 op=(f'{f.get("participant1Name")} – {f.get("participant2Name")} · {f.get("tournamentName")} · {f.get("statusName")}' if f else None))
+        if f and tried < 2 and not p.get("odds"):
+            tried += 1
+            o, e2 = _get("/odds", {"fixtureId": f["fixtureId"], "oddsFormat": "decimal"}, cooldown=0.3)
+            budget.spend()
+            if o:
+                team_no = (1 if p["side"] == "H" else 2) if not sw else (2 if p["side"] == "H" else 1)
+                b = parse_odds(o, mk, team_no, p["line"])
+                r.update(n_bookmakers=len(o.get("bookmakerOdds") or {}), books=[f'{x["b"]} {x["o"]}' for x in b[:8]])
+                if not b:                                     # diagnostika: kateri trgi gol ekipe sploh so
+                    ids = set()
+                    for bk in (o.get("bookmakerOdds") or {}).values():
+                        ids.update(int(k) for k in (bk.get("markets") or {}).keys() if str(k).isdigit())
+                    r["tt_market_ids_present"] = sorted(i for i in ids if i in mk)[:20]
+            else:
+                r["err"] = e2
+        rows.append(r)
+    rep["picks"] = rows
+    rep["account_after"] = dict(used=budget.st.get("used"), limit=budget.st.get("limit"))
+    rep["diag"] = DIAG[:]
+    meta["oddspapi_probe"] = rep
+    return rep

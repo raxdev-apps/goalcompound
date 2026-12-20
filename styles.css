@@ -888,3 +888,20 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 .verdict.ok{background:color-mix(in srgb,var(--pos) 16%,transparent);color:var(--pos);border:1.5px solid color-mix(in srgb,var(--pos) 50%,transparent)}
 .verdict.no{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);border:1.5px solid color-mix(in srgb,var(--bad) 35%,transparent)}
 .nd-chk{color:var(--gold);margin-top:6px}
+/* v1.8 GoalCompound Score */
+.scb{margin-left:auto;flex:none;min-width:84px;text-align:center;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line2);background:var(--solid)}
+.scb b{display:block;font-size:26px;line-height:1.05}.scb b i{font-style:normal;font-size:12px;color:var(--mut)}
+.scb span{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-top:3px;line-height:1.25;max-width:110px}
+.scb.hi{border-color:color-mix(in srgb,var(--pos) 60%,transparent);background:color-mix(in srgb,var(--pos) 12%,var(--solid))}.scb.hi b{color:var(--pos)}
+.scb.mid{border-color:color-mix(in srgb,#F0B429 60%,transparent);background:color-mix(in srgb,#F0B429 10%,var(--solid))}.scb.mid b{color:#F0B429}
+.scb.lo{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 9%,var(--solid))}.scb.lo b{color:var(--bad)}
+.scb.na b{color:var(--mut)}
+.sc-hi{color:var(--pos)}.sc-mid{color:#F0B429}.sc-lo{color:var(--bad)}
+.scTag{font:800 10.5px var(--mono);padding:1px 6px;border-radius:6px;border:1px solid currentColor}
+.scBars{margin-top:12px;padding-top:10px;border-top:1.5px dashed var(--line2);display:grid;gap:7px}
+.scr{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;font-size:13px}
+.scr i{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.scr em{display:block;height:100%;background:var(--acc);border-radius:99px}
+.scr b{text-align:right;font-size:12.5px}
+@media (max-width:560px){.scr{grid-template-columns:110px 1fr 46px}.scb{min-width:72px;padding:7px}.scb b{font-size:22px}.pk-main{flex-wrap:wrap}}
+.acc-b>.card.bands{padding:0 4px}

@@ -252,7 +252,7 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", scHi: "odlično", scMid: "dobro", scLo: "šibko", scAtReq: o => `Score pri ≥ ${o} · vpiši kvoto`, scP: "Verjetnost gola", scF: "Forma", scK: "Kvota proti zahtevani", scHow: "Score 0–100: 75+ odlično, 60–74 dobro, pod 60 šibko. Kakovost modela (verjetnost + forma) do 50, kvota do 50 – pod zahtevano kvoto hitro pade. Score je pomoč pri izbiri; igra se še vedno samo pri kvoti ≥ zahtevana.", scBandsH: "Uspešnost po score", scBandsS: "Vsi obračunani kandidati po score (igrani po najvišji kvoti, spremljani po ponujeni ali pošteni). Po nekaj mesecih pokaže, ali višji score res pomeni več zadetkov.", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
   autoNote: "GoalCompound sam beleži vse kvalificirane kandidate: igrane po najvišji najdeni kvoti, spremljane po ponujeni ali pošteni kvoti. Tvoje osebne stave so v zavihkih Stave in Denarnica.", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
@@ -264,7 +264,7 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", scHi: "excellent", scMid: "good", scLo: "weak", scAtReq: o => `Score at ≥ ${o} · enter odds`, scP: "Goal probability", scF: "Form", scK: "Odds vs required", scHow: "Score 0–100: 75+ excellent, 60–74 good, below 60 weak. Model quality (probability + form) up to 50, odds up to 50 – drops fast below the required odds. Score helps you choose; you still only play at odds ≥ required.", scBandsH: "Performance by score", scBandsS: "All settled candidates by score (played at best odds, tracked at offered or fair odds). After a few months it shows whether a higher score really means more hits.", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
   autoNote: "GoalCompound records every qualified candidate by itself: played at the best odds found, tracked at the offered or fair odds. Your own bets are in the Bets and Wallet tabs.", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
@@ -515,11 +515,12 @@ function nRow(h, extra = "") {                   // vrstica kandidata/rezultata 
   const right = res
     ? `<b class="mono ${rv > 0 ? "pos" : rv < 0 ? "neg" : ""}">${h.result === "void" ? "void" : rv != null ? sgn(rv, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>`
     : `<b class="mono gold">@ ${ox(o)}</b>`;
+  const scv = gcScore(h, res ? refOdds(h) : null), scTxt = scv.hasOdds ? ` · <b class="sc-${scCls(scv.s)}">Score ${scv.s}</b>` : "";
   const st = pl ? t("tPlay") : !h.odds && !res ? t("chkPlayIf", ox(h.min_odds)) : t("tTrack");
   return `<button type="button" class="nc ${pl ? "g-pl" : "g-tr"}${res ? " " + h.result : ""}" data-pid="${esc(h.id)}">
     <span class="nc-m mono">${h.market === "TO15" ? "1.5" : "0.5"}</span>
     <span class="nc-b"><b>${esc(h.home)} – ${esc(h.away)}${h.score ? ` <i class="nc-sc">${esc(h.score)}</i>` : ""}</b>
-    <small>${esc(h.league_name || h.league || "")} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="${pl ? "pos" : "nc-tr"}">${st}</span>${extra}</small></span>
+    <small>${esc(h.league_name || h.league || "")} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="${pl ? "pos" : "nc-tr"}">${st}</span>${scTxt}${extra}</small></span>
     <span class="nc-r">${right}<em>${t("nAnal")} ${ICON.arrow}</em></span></button>`;
 }
 function renderNews() {
@@ -582,6 +583,18 @@ const bandLbl = ([a, b]) => a === 0 ? `< ${fx(b)}` : b === Infinity ? `${fx(a)}+
 function pickOdds(h) {                       // skupna statistika: kvota modela (najboljša ponujena ali poštena), ne igralčeva
   if ((h.status === "confirmed" || h.status === "tracked" || h.status === "check") && (h.odds || h.ref_odds)) return +(h.odds || h.ref_odds);
   return null;                               // "check" = starejši predlogi brez kvote (spremljani po zahtevani kvoti)
+}
+function scoreBandsCard() {
+  const B = [["75+", 75, 101, "hi"], ["60–74", 60, 75, "mid"], ["< 60", 0, 60, "lo"]];
+  const done = S.history.filter(h => h.result === "won" || h.result === "lost");
+  const rows = B.map(([l, a, b, c]) => {
+    const it = done.filter(h => { const s = gcScore(h, refOdds(h)).s; return s >= a && s < b; });
+    const w = it.filter(h => h.result === "won").length, R = it.reduce((x, h) => x + (hR(h) ?? 0), 0);
+    const nP = it.filter(isPlayedH).length;
+    return it.length ? `<tr><td><b class="mono sc-${c}">${l}</b></td><td>${it.length}<div class="few">${t("gPl").toLowerCase()} ${nP}</div></td><td><b>${pct(w / it.length, 0)}</b><div class="few">${w} / ${it.length - w}</div></td><td class="mono ${R >= 0 ? "pos" : "neg"}">${sgn(R, 2)}</td></tr>` : "";
+  }).join("");
+  return `<div class="card bands"><p class="small muted" style="margin-top:0">${t("scBandsS")}</p>
+    ${rows ? `<table><tr><th>Score</th><th>${t("bN")}</th><th>${t("bHit")}</th><th>${t("bR")}</th></tr>${rows}</table>` : `<p class="muted small">${t("bEmpty")}</p>`}</div>`;
 }
 function bandsCard() {
   const rows = BANDS.map(bd => ({ bd, items: [] }));
@@ -699,6 +712,7 @@ function renderToday() {
     const upd = () => {
       const k = parseOdds(inp.value);
       const e = p.p * k - 1, ok = k >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
+      const sb = card.querySelector("[data-scb]"); if (sb) sb.outerHTML = scoreBadge(p, isNaN(k) ? null : k);
       ev.innerHTML = isNaN(k) ? t("enterOdds") : t("evAt", ox(k), e, ok, ox(p.min_odds)) + `<div class="verdict ${ok ? "ok" : "no"}">${ok ? t("vOk", sgn(e * 100, 1)) : t("vNo", ox(Math.max(MIN_ODDS, p.min_odds)))}</div>`;
       btn.disabled = !bank || !ok || already(p.id);
       if (obs) obs.disabled = isNaN(k) || k < 1.01 || shadowHas(p.id) || already(p.id);
@@ -717,6 +731,32 @@ function renderToday() {
     card.querySelectorAll(".bk-trk").forEach(b => b.addEventListener("click", () => { addShadow(p, +b.dataset.o, b.dataset.bk); renderAll(); }));
   });
 }
+/* ================================================================== GOALCOMPOUND SCORE (0–100)
+   Kakovost modela 50 (verjetnost gola glede na trg 25 + forma 25) + kvota 50 (≥ zahtevana: 35–50 po prednosti;
+   pod zahtevano: 0–35 glede na razliko). Brez kvote v viru: prikaz »pri zahtevani kvoti«. Samo prikaz, ne odloča. */
+const clamp01 = x => Math.max(0, Math.min(1, x));
+function gcScore(p, oddsIn) {
+  const to = p.market === "TO15";
+  const P = 25 * clamp01(to ? (p.p - 0.50) / 0.20 : (p.p - 0.62) / 0.20);
+  const f = p.form || {}, fs = to ? f.share_2plus : f.share_scored;
+  const F = fs == null ? 12 : 25 * clamp01(to ? (fs - 0.25) / 0.6 : (fs - 0.5) / 0.5);
+  const o = +oddsIn || +p.odds || null, req = Math.max(MIN_ODDS, p.min_odds || 0);
+  let K = null;
+  if (o) { const e = p.p * o - 1; K = o >= req - 1e-9 ? 35 + 15 * clamp01((e - 0.03) / 0.07) : 35 * clamp01(1 - (req - o) / 0.10); }
+  return { s: Math.round(P + F + (K ?? 0)), P: Math.round(P), F: Math.round(F), K: K == null ? null : Math.round(K), hasOdds: !!o };
+}
+const scCls = s => s >= 75 ? "hi" : s >= 60 ? "mid" : "lo";
+const scLbl = s => s >= 75 ? t("scHi") : s >= 60 ? t("scMid") : t("scLo");
+function scoreBadge(p, oddsIn) {           // na kartici kandidata
+  const sc = gcScore(p, oddsIn);
+  if (sc.hasOdds) return `<div class="scb ${scCls(sc.s)}" data-scb><b class="mono">${sc.s}</b><span>Score · ${scLbl(sc.s)}</span></div>`;
+  const at = gcScore(p, p.min_odds).s;
+  return `<div class="scb na" data-scb><b class="mono">${at}</b><span>${t("scAtReq", ox(p.min_odds))}</span></div>`;
+}
+function scoreBars(p, oddsIn) {
+  const sc = gcScore(p, oddsIn), bar = (l, v, m) => `<div class="scr"><span>${l}</span><i><em style="width:${v == null ? 0 : v / m * 100}%"></em></i><b class="mono">${v == null ? "—" : v}/${m}</b></div>`;
+  return `<div class="scBars">${bar(t("scP"), sc.P, 25)}${bar(t("scF"), sc.F, 25)}${bar(t("scK"), sc.K, 50)}<p class="small muted">${t("scHow")}</p></div>`;
+}
 function whyBox(p) {
   const pc = Math.round(p.p * 100), lm = p.lam_market != null ? ` (${fx(p.lam_market)})` : "";
   const goal = p.market === "TO15" ? t("whyTO", esc(p.team), fx(p.lam), pc) : t("whyUD", esc(p.team), fx(p.lam), pc);
@@ -724,7 +764,7 @@ function whyBox(p) {
   const price = p.status === "confirmed" ? t("priceC", ox(p.odds), esc(p.book || "—"), sgn(p.edge_best * 100, 1)) : t("priceX", ox(p.min_odds), ox(p.fair_odds));
   return `<details class="why"><summary>${t("why")}</summary><div>
     <p>${goal} ${t("whyMix", fx(p.lam_model), lm)}</p><p>${form}</p><p>${t("fairIs", pc, ox(p.fair_odds))} ${price}</p>
-    <p class="muted">${t("loseToo", 100 - pc)}</p></div></details>`;
+    <p class="muted">${t("loseToo", 100 - pc)}</p>${scoreBars(p)}</div></details>`;
 }
 /* Kvote stavnic (posnetek ob jutranjem zagonu): do 10 stavnic, prve 3 vidne, ostale pod »Pokaži vse«. */
 const bookOk = (p, x) => !x.sus && x.o >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
@@ -772,6 +812,7 @@ function pickCard(p, i = 0) {
     <div class="pk-main">
       <div class="ring sm" style="--p:${Math.round(p.p * 100)}"><div><b>${Math.round(p.p * 100)}%</b><span>${t("prob")}</span></div></div>
       <div class="pk-sel"><span class="small muted">${t("bet")}</span><b>${esc(p.team)} · ${p.market === "TO15" ? t("g2") : t("g1")}</b>${st}</div>
+      ${scoreBadge(p)}
     </div>
     <div class="grid3">
       <div class="kpi"><b>${ox(p.fair_odds)}</b><span>${t("fair")}</span></div>
@@ -1088,9 +1129,10 @@ function renderHist() {
     <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${ox(conf.odds)}</b><span>${t("avgOdds")}</span></div>
     <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
    </div></div>
-   <div class="accNav">${[["auto", t("autoS")], ["bands", t("bandsH")], ["split", t("mktMonth")]].filter(Boolean).map(([k, l]) => `<button type="button" class="accChip${HACC.has(k) ? " on" : ""}" data-accgo="${k}">${l}</button>`).join("")}</div>
+   <div class="accNav">${[["auto", t("autoS")], ["bands", t("bandsH")], ["score", t("scBandsH")], ["split", t("mktMonth")]].filter(Boolean).map(([k, l]) => `<button type="button" class="accChip${HACC.has(k) ? " on" : ""}" data-accgo="${k}">${l}</button>`).join("")}</div>
    ${acc("auto", t("autoH"), `${S.history.length} · ${t("gPl")} ${S.history.filter(isPlayedH).length}`, `<div class="card autoH" id="recentBox">${recentBox()}</div>`)}
    ${acc("bands", t("bandsH"), `${done.length} ${t("settled").toLowerCase()}`, bandsCard().replace(/^<h3 class="sec">[\s\S]*?<\/h3>/, ""))}
+   ${acc("score", t("scBandsH"), "", scoreBandsCard())}
    ${acc("split", t("mktMonth"), "", `<div class="split">
    <div><h3 class="sec">${t("byMarket")}</h3><div class="card"><table><tr><th>${t("mkt")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th><th>ROI</th></tr>
     ${Object.entries(byMk).map(([k, s]) => `<tr><td>${mkName(k)}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td><td>${roi(s)}</td></tr>`).join("")}
@@ -1104,7 +1146,7 @@ function renderHist() {
 let recentPer = "all", recentLim = 40, recentGrp = "all";
 const recentDet = h => {
   const k = refOdds(h), req = Math.max(MIN_ODDS, h.min_odds || 0), e = h.p ? h.p * k - 1 : null;
-  return `<div class="rcDet"><div><span>${t("detSettle")}</span><b class="mono">${ox(k)} <i class="muted">${esc(refSrc(h))}</i></b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${e == null ? "—" : sgn(e * 100, 1) + " %"}</b></div><div><span>${t("fair")}</span><b class="mono">${ox(h.fair_odds)}</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div><div><span>${t("prob")}</span><b class="mono">${h.p ? Math.round(h.p * 100) + " %" : "—"}</b></div><div><span>${t("detWhy")}</span><b class="${isPlayedH(h) ? "pos" : ""}" style="${isPlayedH(h) ? "" : "color:var(--trk)"}">${isPlayedH(h) ? t("whyPl") : h.odds ? t("whyLow") : t("whyNone")}</b></div></div>`;
+  return `<div class="rcDet"><div><span>${t("detSettle")}</span><b class="mono">${ox(k)} <i class="muted">${esc(refSrc(h))}</i></b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${e == null ? "—" : sgn(e * 100, 1) + " %"}</b></div><div><span>${t("fair")}</span><b class="mono">${ox(h.fair_odds)}</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div><div><span>${t("prob")}</span><b class="mono">${h.p ? Math.round(h.p * 100) + " %" : "—"}</b></div><div><span>Score</span><b class="mono sc-${scCls(gcScore(h, k).s)}">${gcScore(h, k).s} · ${scLbl(gcScore(h, k).s)}</b></div><div><span>${t("detWhy")}</span><b class="${isPlayedH(h) ? "pos" : ""}" style="${isPlayedH(h) ? "" : "color:var(--trk)"}">${isPlayedH(h) ? t("whyPl") : h.odds ? t("whyLow") : t("whyNone")}</b></div></div>`;
 };
 const refOdds = h => +(h.odds || h.ref_odds || h.fair_odds || h.min_odds);
 const refSrc = h => h.odds ? (h.book || t("srcBest")) : t("srcFair");   // najvišja ponujena (stavnica) ali poštena
@@ -1113,8 +1155,9 @@ const recentItem = h => {
   const pl = isPlayedH(h), done = h.result === "won" || h.result === "lost" || h.result === "void", r = done ? hR(h) : null;
   const when = h.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : h.date;
   const sc = h.score ? ` · <b class="${h.result === "won" ? "pos" : h.result === "lost" ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
+  const scv = gcScore(h, refOdds(h));
   return `<details class="ah ${pl ? "g-pl" : "g-tr"}" data-hid="${esc(h.id)}"><summary>${av(h.team, "sm")}
-    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(refOdds(h))}</span> <i class="srcT${h.odds ? "" : " fair"}"${h.odds ? "" : ` title="${t("noSrcOdds")}"`}>${esc(refSrc(h))}</i>${sc}</small></div>
+    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(refOdds(h))}</span> <b class="scTag sc-${scCls(scv.s)}">${scv.s}</b> <i class="srcT${h.odds ? "" : " fair"}"${h.odds ? "" : ` title="${t("noSrcOdds")}"`}>${esc(refSrc(h))}</i>${sc}</small></div>
     <div class="ah-r"><b class="mono ${r > 0 ? "pos" : r < 0 ? "neg" : "muted"}">${!done ? t("openTag") : h.result === "void" ? "void" : r != null ? sgn(r, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>
     <span class="ah-tag ${pl ? "g-pl" : "g-tr"}">${pl ? "● " + t("bPL") : t("bTR")}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${recentDet(h)}</details>`;
 };

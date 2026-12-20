@@ -1,41 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 363,
- "last_run": "2026-12-19T23:30:53+01:00",
- "settled_last_run": 1,
- "odds_api_used": 137,
- "lookups_date": "2026-12-19",
- "lookups_n": 12,
+ "odds_api_remaining": 345,
+ "last_run": "2026-12-20T08:08:30+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 155,
+ "lookups_date": "2026-12-20",
+ "lookups_n": 9,
  "cb": {
-  "d": "2026-12-19",
+  "d": "2026-12-20",
   "b": 26,
   "p": 18,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-19T23:30:53+01:00",
-  "mode": "settle",
+  "at": "2026-12-20T08:08:30+01:00",
+  "mode": "picks",
   "trigger": "manual",
-  "candidates": 54,
+  "candidates": 24,
   "picks": 12,
-  "settled": 1,
-  "won": 1,
+  "settled": 0,
+  "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 3,
-  "results": [
-   {
-    "id": "2026-12-19_D2_Bochum_Magdeburg_UD05_A",
-    "home": "Bochum",
-    "away": "Magdeburg",
-    "team": "Magdeburg",
-    "result": "won",
-    "r": 0.29,
-    "score": "2-3"
-   }
-  ]
+  "open": 19,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-20T08:08:30+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 24,
+   "picks": 12,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 19,
+   "results": []
+  },
   {
    "at": "2026-12-19T23:30:53+01:00",
    "mode": "settle",
@@ -865,25 +868,56 @@
   }
  ],
  "odds_diag": {
-  "at": "2026-12-19T08:08:45+01:00",
-  "candidates": 54,
-  "credits_after": 363,
+  "at": "2026-12-20T08:08:30+01:00",
+  "candidates": 24,
+  "credits_after": 345,
   "items": [
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_germany_bundesliga",
-    "event": "592b678b0f51776333175cc4990ca4fd",
+    "sport": "soccer_belgium_first_div",
+    "event": "ee7b5dfe96f21f199ef99fdf31d4ebf8",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_belgium_first_div",
+    "event": "ee7b5dfe96f21f199ef99fdf31d4ebf8",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_greece_super_league",
+    "event": "8a01a3531f00891e2ebb38fa795d56af",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_greece_super_league",
+    "event": "8a01a3531f00891e2ebb38fa795d56af",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league2",
+    "event": "f0291baf7a252152eb80e50fda5d8729",
     "cost": "2",
-    "n_books": 2,
+    "n_books": 1,
     "books": [
-     "pinnacle",
-     "betway"
+     "pinnacle"
     ]
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_germany_bundesliga",
-    "event": "592b678b0f51776333175cc4990ca4fd",
+    "sport": "soccer_england_league2",
+    "event": "f0291baf7a252152eb80e50fda5d8729",
     "cost": "2",
     "n_books": 1,
     "books": [
@@ -893,7 +927,7 @@
    {
     "kind": "alternate_team_totals",
     "sport": "soccer_germany_bundesliga",
-    "event": "97932228df42d4a81f22f3863058756c",
+    "event": "2e239394231e332cde58e71075761dab",
     "cost": "2",
     "n_books": 2,
     "books": [
@@ -904,7 +938,7 @@
    {
     "kind": "team_totals",
     "sport": "soccer_germany_bundesliga",
-    "event": "97932228df42d4a81f22f3863058756c",
+    "event": "2e239394231e332cde58e71075761dab",
     "cost": "2",
     "n_books": 1,
     "books": [
@@ -914,7 +948,7 @@
    {
     "kind": "alternate_team_totals",
     "sport": "soccer_germany_bundesliga2",
-    "event": "08766679f4ad8f95c34742dba38da9df",
+    "event": "3332f94bbeefbc2757081b37e8545774",
     "cost": "0",
     "n_books": 0,
     "books": []
@@ -922,67 +956,36 @@
    {
     "kind": "team_totals",
     "sport": "soccer_germany_bundesliga2",
-    "event": "08766679f4ad8f95c34742dba38da9df",
+    "event": "3332f94bbeefbc2757081b37e8545774",
     "cost": "0",
     "n_books": 0,
     "books": []
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "35a3e963cb6e430287abe6e6e2f8cb37",
+    "sport": "soccer_italy_serie_a",
+    "event": "3696f180e157affafd42bcf81e2e1f5f",
+    "cost": "2",
+    "n_books": 2,
+    "books": [
+     "pinnacle",
+     "betway"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_a",
+    "event": "3696f180e157affafd42bcf81e2e1f5f",
     "cost": "2",
     "n_books": 1,
     "books": [
      "pinnacle"
     ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "35a3e963cb6e430287abe6e6e2f8cb37",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_spain_segunda_division",
-    "event": "f3b6e395fb327ab70a2c83978303586a",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_spain_segunda_division",
-    "event": "f3b6e395fb327ab70a2c83978303586a",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_turkey_super_league",
-    "event": "e94f5c71026ade0f402b327edd012325",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_turkey_super_league",
-    "event": "e94f5c71026ade0f402b327edd012325",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
    },
    {
     "kind": "alternate_team_totals",
     "sport": "soccer_germany_bundesliga",
-    "event": "93366399c3dcfe51628430ae56bb543d",
+    "event": "ee0009f28c6f14f1b2a19ced97417757",
     "cost": "2",
     "n_books": 2,
     "books": [
@@ -993,7 +996,7 @@
    {
     "kind": "team_totals",
     "sport": "soccer_germany_bundesliga",
-    "event": "93366399c3dcfe51628430ae56bb543d",
+    "event": "ee0009f28c6f14f1b2a19ced97417757",
     "cost": "2",
     "n_books": 1,
     "books": [
@@ -1002,26 +1005,41 @@
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "4ece34fdb7bf7c9fd87ec4a5446db1ac",
+    "sport": "soccer_germany_bundesliga",
+    "event": "005d267794d4bac59dfb8b4e7231c828",
     "cost": "2",
-    "n_books": 1,
+    "n_books": 2,
     "books": [
-     "pinnacle"
+     "pinnacle",
+     "betway"
     ]
    },
    {
     "kind": "find_event",
-    "sport": "soccer_england_league2",
-    "match": "Rochdale – Bristol Rvs",
-    "n_events": 11,
+    "sport": "soccer_epl",
+    "match": "Arsenal – Man United",
+    "n_events": 0,
     "result": "tekma ni najdena"
    },
    {
     "kind": "find_event",
-    "sport": "soccer_turkey_super_league",
-    "match": "Buyuksehyr – Erzurumspor",
-    "n_events": 7,
+    "sport": "soccer_epl",
+    "match": "Sunderland – Crystal Palace",
+    "n_events": 0,
+    "result": "tekma ni najdena"
+   },
+   {
+    "kind": "find_event",
+    "sport": "soccer_belgium_first_div",
+    "match": "St Truiden – Kortrijk",
+    "n_events": 9,
+    "result": "tekma ni najdena"
+   },
+   {
+    "kind": "find_event",
+    "sport": "soccer_epl",
+    "match": "Nott'm Forest – Everton",
+    "n_events": 0,
     "result": "tekma ni najdena"
    }
   ]
@@ -1097,6 +1115,11 @@
    "odds": 8
   },
   "2026-12-19": {
+   "featured": 0,
+   "_calls": 16,
+   "odds": 18
+  },
+  "2026-12-20": {
    "featured": 0,
    "_calls": 16,
    "odds": 18

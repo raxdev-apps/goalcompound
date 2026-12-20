@@ -109,7 +109,7 @@ const T = {
     bankIntro: "Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.",
     eg: "npr. 500", startBtn: "Začni", localOnly: "Podatki ostanejo samo v tem brskalniku. Varnostno kopijo lahko kasneje izvoziš.",
     badAmt: "Vpiši pozitiven znesek", balance: "Stanje", total2: "skupaj", unitIn: m => `1R v ${m}`, totalR: "skupaj R", thisMonth: "ta mesec",
-    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", months: "Meseci (rebalans 1R)",
+    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", months: "Meseci (rebalans 1R)",
     month: "Mesec", startCol: "Začetek", closed: "Zaključene", noClosed: "Še ni zaključenih stav.", exp: "Izvozi JSON", imp: "Uvozi", rst: "Ponastavi",
     sure: "Res izbrišem?", rstQ: "Izbrišem bankroll in vse stave v tem brskalniku?", badFile: "Datoteka ni veljaven izvoz GoalCompound.",
     closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
@@ -208,7 +208,7 @@ const T = {
     bankIntro: "Enter your starting amount in euros. <b>1R</b> will be 1% of it and stays fixed until the end of the month.",
     eg: "e.g. 500", startBtn: "Start", localOnly: "Data stays in this browser only. You can export a backup later.",
     badAmt: "Enter a positive amount", balance: "Balance", total2: "total", unitIn: m => `1R in ${m}`, totalR: "total R", thisMonth: "this month",
-    hits: n => `hits (${n})`, avgClv: "avg CLV", open: n => `Open bets (${n})`, noOpen: "No open bets.", months: "Months (1R rebalance)",
+    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", open: n => `Open bets (${n})`, noOpen: "No open bets.", months: "Months (1R rebalance)",
     month: "Month", startCol: "Start", closed: "Settled", noClosed: "No settled bets yet.", exp: "Export JSON", imp: "Import", rst: "Reset",
     sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
     closing: "Closing odds (CLV)", manual: "Manual bet",
@@ -285,7 +285,7 @@ const HELP = {
     bank: `<ul><li><b>1R</b> = 1 % bankrolla na začetku meseca, ves mesec enak.</li>
       <li><b>Rebalans</b>: v novem mesecu se 1R izračuna znova.</li>
       <li><b>R in €</b>: R meri uspešnost neodvisno od velikosti vložka, € je dejanski denar.</li>
-      <li><b>CLV</b>: vpiši kvoto tik pred tekmo. Pozitiven CLV je najboljši zgodnji znak, da model najde vrednost.</li></ul>`,
+      <li><b>Zaključene</b>: odpri meni in izberi obdobje (danes, teden, mesec, leto, vse).</li></ul>`,
     hist: `<ul><li>Dobljena stava prinese (kvota − 1)R, izgubljena −1R, neveljavna 0.</li>
       <li><b>ROI</b> = skupni R / število stav. <b>Prag</b> = 1 / povprečna kvota.</li>
       <li>Ocena modela je smiselna šele po nekaj sto stavah.</li></ul>`,
@@ -303,7 +303,7 @@ const HELP = {
     bank: `<ul><li><b>1R</b> = 1% of the bankroll at the start of the month, fixed all month.</li>
       <li><b>Rebalance</b>: 1R is recalculated each new month.</li>
       <li><b>R and €</b>: R measures performance independent of stake size; € is real money.</li>
-      <li><b>CLV</b>: enter the price just before kick-off. Positive CLV is the best early sign the model finds value.</li></ul>`,
+      <li><b>Closed</b>: open the menu and pick a period (today, week, month, year, all).</li></ul>`,
     hist: `<ul><li>A win pays (odds − 1)R, a loss −1R, a void 0.</li>
       <li><b>ROI</b> = total R / number of bets. <b>Break-even</b> = 1 / average odds.</li>
       <li>The model can only be judged after several hundred bets.</li></ul>`,
@@ -332,7 +332,7 @@ const GUIDE = {
   <h3>Poštena in zahtevana kvota</h3><p><b>Poštena kvota</b> = 1 / verjetnost modela (kvota brez marže). <b>Zahtevana kvota</b> je nekoliko višja – dovolj, da imamo vsaj ~3 % prednosti. Šele pri zahtevani kvoti se stava dolgoročno splača.</p>
   <h3>Slovar</h3><dl><dt>R</dt><dd>En vložek. +6,4R = dobiček 6,4 vložka.</dd><dt>EV</dt><dd>p × kvota − 1. Povprečni dobiček na 1R.</dd>
   <dt>λ</dt><dd>Pričakovano število golov ekipe.</dd><dt>Prag</dt><dd>1 / kvota. Delež zadetkov za ničlo.</dd><dt>ROI</dt><dd>Skupni R / število stav.</dd>
-  <dt>CLV</dt><dd>Tvoja kvota / zaključna kvota − 1.</dd></dl>
+</dl>
   <p class="muted small" style="margin-top:22px">Model ne zagotavlja dobička. Stavi le, če je zakonito in si polnoleten.</p>`,
   en: `<div class="row"><h2>How GoalCompound works</h2><button class="btn ghost sm" data-close>Close</button></div>
   <div class="tourCta"><div><b>Step-by-step guide</b><span>11 short steps, 1 minute</span></div><button class="btn sm" data-tour>Start guide</button></div>
@@ -353,7 +353,7 @@ const GUIDE = {
   <h3>Fair and required odds</h3><p><b>Fair odds</b> = 1 / model probability (odds without margin). <b>Required odds</b> are a bit higher – enough for at least ~3% edge. Only at the required odds does the bet pay off long-term.</p>
   <h3>Glossary</h3><dl><dt>R</dt><dd>One stake. +6.4R = profit of 6.4 stakes.</dd><dt>EV</dt><dd>p × odds − 1. Average profit per 1R.</dd>
   <dt>λ</dt><dd>A team's expected goals.</dd><dt>Break-even</dt><dd>1 / odds. Hit rate needed to be at zero.</dd><dt>ROI</dt><dd>Total R / number of bets.</dd>
-  <dt>CLV</dt><dd>Your odds / closing odds − 1.</dd></dl>
+</dl>
   <p class="muted small" style="margin-top:22px">The model does not guarantee profit. Only bet where legal and if you are an adult.</p>`,
 };
 
@@ -1082,7 +1082,7 @@ function renderBank0() {
      <div class="kpi"><b>${settled.length ? pct(wins / settled.length, 0) : "—"}</b><span>${t("hits", settled.length)}</span></div>
      <div class="kpi"><b>${eur(mo.unitEur)}</b><span>${t("unitIn", mk)}</span></div>
      <div class="kpi"><b>${eur(bal)}</b><span>${t("total2")}</span></div>
-     <div class="kpi"><b class="${(avgClv ?? 0) >= 0 ? "pos" : "neg"}">${avgClv == null ? "—" : sgn(avgClv * 100, 1) + "%"}</b><span>${t("avgClv")}</span></div>
+     <div class="kpi"><b class="${bal - bank.startEur >= 0 ? "pos" : "neg"}">${bal - bank.startEur >= 0 ? "+" : ""}${eur(bal - bank.startEur)}</b><span>${t("profitTot")}</span></div>
     </div></div>
    <h3 class="sec">${t("open", pending.length)}</h3>
    <div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">${t("noOpen")}</p>`}</div>
@@ -1124,8 +1124,7 @@ function betRow(b) {
     ? `<span style="display:flex;gap:6px;flex-shrink:0"><button class="btn sm" data-st="won">✓</button><button class="btn ghost sm" data-st="lost">✗</button><button class="btn ghost sm" data-st="void">0</button></span>`
     : `<b class="mono ${r >= 0 ? "pos" : "neg"}">${sgn(r, 2)}R</b>`;
   return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(noUD(b.sel))} · <span class="mono">${ox(b.odds)}</span> · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div>
-    <div class="inline small"><span class="muted">${t("closing")}</span><input style="max-width:110px;padding:6px;height:38px" inputmode="decimal" value="${b.closing ?? ""}" placeholder="—">
-    ${b.closing > 1 ? `<span class="mono ${b.odds / b.closing - 1 >= 0 ? "pos" : "neg"}">${sgn((b.odds / b.closing - 1) * 100, 1)}%</span>` : ""}</div></div>`;
+    </div>`;
 }
 
 /* ================================================================== REZULTATI */

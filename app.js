@@ -1019,6 +1019,30 @@ function renderBank() {
   renderBank0();
   const el = $("#tab-bank"); if (el && !el.querySelector("[data-authcard]")) el.insertAdjacentHTML("beforeend", authCard());
 }
+/* Denarnica → Zaključene: zložljiv meni z obdobji (samo igralčeve odigrane stave) */
+let closedPer = "all", closedOpen = false;
+function closedBox() {
+  const all = bank.bets.filter(b => b.status !== "pending");
+  const L = all.filter(b => inPeriod(b.date || "", closedPer)).slice().reverse();
+  const d = L.filter(b => b.status === "won" || b.status === "lost"), w = d.filter(b => b.status === "won").length;
+  const R = L.reduce((s, b) => s + (b.pl ?? 0) / (b.unitEur || 1), 0), E = L.reduce((s, b) => s + (b.pl ?? 0), 0);
+  const totR = all.reduce((s, b) => s + (b.pl ?? 0) / (b.unitEur || 1), 0);
+  const pers = [["today", "perToday"], ["week", "perWeek"], ["month", "perMonth"], ["year", "perYear"], ["all", "perAll"]];
+  return `<details class="acc" id="closedAcc"${closedOpen ? " open" : ""}><summary><span class="acc-t">${t("closed")} (${all.length})</span>
+      <span class="acc-m mono">${all.length ? `<b class="${totR >= 0 ? "pos" : "neg"}">${sgn(totR, 2)}R</b>` : ""}</span><span class="acc-x" aria-hidden="true"></span></summary>
+    <div class="acc-b"><div class="perTabs" role="tablist">${pers.map(([k, l]) => `<button class="perTab${k === closedPer ? " on" : ""}" data-cper="${k}">${t(l)}</button>`).join("")}</div>
+      <div class="ah-k" style="margin:12px 0">
+        <div><b class="mono">${w} / ${d.length - w}</b><span>W / L</span></div>
+        <div><b class="mono">${d.length ? pct(w / d.length, 0) : "—"}</b><span>${t("kHitW")}</span></div>
+        <div><b class="mono ${R >= 0 ? "pos" : "neg"}">${sgn(R, 2)} R</b><span>R</span></div>
+        <div><b class="mono ${E >= 0 ? "pos" : "neg"}">${eur(E)}</b><span>€</span></div></div>
+      <div class="card list" style="margin:0">${L.length ? L.map(betRow).join("") : `<p class="muted small">${all.length ? t("noPer") : t("noClosed")}</p>`}</div></div></details>`;
+}
+document.addEventListener("toggle", e => { if (e.target.id === "closedAcc") closedOpen = e.target.open; }, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cper]"); if (!b) return;
+  closedPer = b.dataset.cper; closedOpen = true; renderBank();
+});
 function renderBank0() {
   const el = $("#tab-bank");
   if (!bank) {
@@ -1068,8 +1092,7 @@ function renderBank0() {
        const r = bank.bets.filter(b => b.settledMonth === k).reduce((s, b) => s + (b.pl ?? 0) / b.unitEur, 0);
        return `<tr><td>${k}</td><td>${eur(m.startEur)}</td><td>${eur(m.unitEur)}</td><td class="${r >= 0 ? "pos" : "neg"}">${sgn(r, 1)}</td></tr>`; }).join("")}
    </table></div>
-   <h3 class="sec">${t("closed")}</h3>
-   <div class="card list">${recent.length ? recent.map(betRow).join("") : `<p class="muted small">${t("noClosed")}</p>`}</div>
+   ${closedBox()}
    <div class="card"><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost sm" id="exp">${t("exp")}</button>
      <label class="btn ghost sm" style="cursor:pointer">${t("imp")}<input type="file" id="imp" accept="application/json" hidden></label>
      <button class="btn ghost sm" id="rst">${t("rst")}</button></div></div>`;

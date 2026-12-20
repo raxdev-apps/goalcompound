@@ -795,7 +795,7 @@ function pickCard(p, i = 0) {
 }
 
 /* ================================================================== RAST (kalkulator) */
-const CALC = { bank: 100, n: 60, win: 58, odds: 1.85, months: 12 };
+const CALC = { bank: 100, n: 60, win: 70, odds: 1.70, months: 12 };
 const CFMT = { bank: v => v + "R", n: v => v, win: v => v + " %", odds: v => Number(v).toFixed(2), months: v => v + " " + t("mo") };
 function renderCalc() {
   const el = $("#tab-calc");

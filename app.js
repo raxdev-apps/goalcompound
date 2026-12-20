@@ -252,7 +252,7 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
 });
@@ -263,7 +263,7 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoHint: "Click a row for odds and edge details",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
 });
@@ -562,7 +562,7 @@ function openPick(id) {
   }
   recentPer = "all"; recentGrp = "all"; recentLim = 9999;
   const box = document.getElementById("recentBox"); if (box) box.innerHTML = recentBox();
-  go("hist");
+  go("hist"); openAcc("auto", false);
   setTimeout(() => { const r = document.querySelector(`[data-hid="${CSS.escape(id)}"]`); if (!r) return; r.open = true; r.scrollIntoView({ behavior: "smooth", block: "center" }); r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1800); }, 60);
 }
 document.addEventListener("click", e => {
@@ -1026,6 +1026,21 @@ function betRow(b) {
 }
 
 /* ================================================================== REZULTATI */
+/* Rezultati: zložljivi oddelki (stanje se zapomni) */
+const HACC = new Set((() => { try { return JSON.parse(localStorage.getItem("gc.hacc")) || []; } catch { return []; } })());
+const saveHacc = () => { try { localStorage.setItem("gc.hacc", JSON.stringify([...HACC])); } catch {} };
+const acc = (k, title, meta, inner) => `<details class="acc" data-acc="${k}"${HACC.has(k) ? " open" : ""}><summary><span class="acc-t">${title}</span>${meta ? `<span class="acc-m mono">${meta}</span>` : ""}<span class="acc-x" aria-hidden="true"></span></summary><div class="acc-b">${inner}</div></details>`;
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.matches?.("details.acc")) return;
+  d.open ? HACC.add(d.dataset.acc) : HACC.delete(d.dataset.acc); saveHacc();
+  document.querySelectorAll(`[data-accgo="${d.dataset.acc}"]`).forEach(b => b.classList.toggle("on", d.open));
+}, true);
+function openAcc(k, only = true) {
+  document.querySelectorAll("details.acc").forEach(d => { if (d.dataset.acc === k) d.open = true; else if (only) d.open = false; });
+  const d = document.querySelector(`details.acc[data-acc="${k}"]`);
+  if (d) setTimeout(() => window.scrollTo({ top: d.getBoundingClientRect().top + scrollY - 90, behavior: "smooth" }), 30);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-accgo]"); if (b) openAcc(b.dataset.accgo); });
 function renderHist() {
   const el = $("#tab-hist"), H = S.history.slice();
   const done = H.filter(h => h.result === "won" || h.result === "lost");
@@ -1067,16 +1082,17 @@ function renderHist() {
     <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${ox(conf.odds)}</b><span>${t("avgOdds")}</span></div>
     <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
    </div></div>
-   ${bandsCard()}
-   ${shadowCard}
-   <div class="split">
+   <div class="accNav">${[["auto", t("autoS")], ["bands", t("bandsH")], shadow.length ? ["shadow", t("shadowH")] : null, ["split", t("mktMonth")]].filter(Boolean).map(([k, l]) => `<button type="button" class="accChip${HACC.has(k) ? " on" : ""}" data-accgo="${k}">${l}</button>`).join("")}</div>
+   ${acc("auto", t("autoH"), `${S.history.length} · ${t("gPl")} ${S.history.filter(isPlayedH).length}`, `<div class="card autoH" id="recentBox">${recentBox()}</div>`)}
+   ${acc("bands", t("bandsH"), `${done.length} ${t("settled").toLowerCase()}`, bandsCard().replace(/^<h3 class="sec">[\s\S]*?<\/h3>/, ""))}
+   ${shadow.length ? acc("shadow", t("shadowH"), `${shDone.length} · <b class="${shSum >= 0 ? "pos" : "neg"}">${sgn(shSum, 1)}R</b>`, shadowCard.replace(/^<h3 class="sec">[\s\S]*?<\/h3>/, "")) : ""}
+   ${acc("split", t("mktMonth"), "", `<div class="split">
    <div><h3 class="sec">${t("byMarket")}</h3><div class="card"><table><tr><th>${t("mkt")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th><th>ROI</th></tr>
     ${Object.entries(byMk).map(([k, s]) => `<tr><td>${mkName(k)}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td><td>${roi(s)}</td></tr>`).join("")}
    </table></div></div>
    <div><h3 class="sec">${t("byMonth")}</h3><div class="card"><table><tr><th>${t("month")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th></tr>
     ${Object.entries(byM).sort().reverse().map(([m, a]) => { const s = stat(a); return `<tr><td>${m}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td></tr>`; }).join("")}
-   </table></div></div></div>
-   <div class="card autoH" id="recentBox">${recentBox()}</div>`;
+   </table></div></div></div>`)}`;
 }
 
 /* ================================================================== ZADNJI PREDLOGI: obdobja + statistika */

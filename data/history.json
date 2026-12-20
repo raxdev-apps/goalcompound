@@ -2500,10 +2500,11 @@
   "odds_state": "none",
   "odds_at": "2026-12-20T08:08+01:00",
   "league_name": "Jupiler Pro League",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.26,
   "ref_odds": 1.26,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-2"
  },
  {
   "id": "2026-12-20_G1_Panathinaikos_Iraklis_TO15_H",
@@ -2798,10 +2799,11 @@
   "odds_api_id": "c19707b1c9aa31f54b1c19e3f646a8fe",
   "odds_state": "not_checked",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.44,
   "ref_odds": 1.44,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-1"
  },
  {
   "id": "2026-12-20_T1_Besiktas_Rizespor_UD05_A",
@@ -2881,10 +2883,11 @@
   "odds_api_id": "e37452b3e3fadd50727efd890672c99b",
   "odds_state": "not_checked",
   "league_name": "La Liga",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.5,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-0"
  },
  {
   "id": "2026-12-20_B1_StTruiden_Kortrijk_TO15_H",
@@ -3168,8 +3171,9 @@
   "n_books": 2,
   "odds_at": "2026-12-20T08:08+01:00",
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.25
+  "result": "won",
+  "r": 0.25,
+  "ref_odds": 1.25,
+  "score": "2-1"
  }
 ]

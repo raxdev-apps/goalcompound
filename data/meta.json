@@ -1305,16 +1305,16 @@
  },
  "oddspapi": {
   "month": "2026-12",
-  "used": 10,
+  "used": 16,
   "limit": 250,
   "date": "2026-12-20",
-  "day": 10
+  "day": 16
  },
  "oddspapi_probe": {
-  "at": "2026-12-20T20:17+01:00",
+  "at": "2026-12-20T20:19+01:00",
   "key": true,
   "account": {
-   "used": 4,
+   "used": 10,
    "limit": 250
   },
   "markets": {
@@ -1469,28 +1469,204 @@
   ],
   "pregame": [
    {
-    "match": "Hamilton Academical WFC – Livingston Wfc · Premier League 2, Women · 2026-12-20T14:30:00.000Z",
+    "match": "RC Deportivo de A Coruna – Real Madrid · LaLiga · 2026-12-20T20:00:00.000Z",
     "err": null,
-    "n_bookmakers": 38,
-    "Hamilton Academical WFC over 0.5": [],
-    "Hamilton Academical WFC over 1.5": [],
-    "Livingston Wfc over 0.5": [],
-    "Livingston Wfc over 1.5": [],
-    "has_20bet": true
+    "n_bookmakers": 300,
+    "RC Deportivo de A Coruna over 0.5": [
+     "Crypto.Com 1.754",
+     "Fanaticsmarkets 1.754",
+     "Admiralbet.Ba 1.75",
+     "Admiralbet.Me 1.75",
+     "Admiralbet.Rs 1.75",
+     "Atg.Se 1.75",
+     "… skupaj 245"
+    ],
+    "RC Deportivo de A Coruna over 1.5": [
+     "Crypto.Com 5.0",
+     "Fanaticsmarkets 5.0",
+     "Admiralbet.Ba 4.9",
+     "Admiralbet.Me 4.9",
+     "Admiralbet.Rs 4.9",
+     "Eurobet.It 4.9",
+     "… skupaj 222"
+    ],
+    "Real Madrid over 0.5": [
+     "Crypto.Com 1.042",
+     "Fanaticsmarkets 1.042",
+     "Betano 1.04",
+     "Betano.Bg 1.04",
+     "Betano.Ca 1.04",
+     "Betano.Cz 1.04",
+     "… skupaj 50"
+    ],
+    "Real Madrid over 1.5": [
+     "Coolbet 1.27",
+     "Bwin.De 1.23",
+     "Bwin.Dk 1.23",
+     "Duel 1.23",
+     "Betano 1.22",
+     "Betano.Bg 1.22",
+     "… skupaj 213"
+    ],
+    "has_20bet": true,
+    "books_with_tt": {
+     "18bet": 21,
+     "1xbet": 50,
+     "1xbit": 50,
+     "20bet": 21,
+     "22bet": 50,
+     "500.casino": 21,
+     "7bet.co.uk": 12,
+     "7bet.lt": 12,
+     "888sport": 26,
+     "888sport.ca": 26,
+     "888sport.de": 27,
+     "888sport.dk": 27,
+     "888sport.es": 27,
+     "888sport.it": 21,
+     "aceshigh.ag": 2
+    },
+    "market_key_sample": [
+     "101",
+     "1010",
+     "10100",
+     "101000",
+     "101002",
+     "10102",
+     "101022",
+     "101026",
+     "101028",
+     "101030",
+     "101032",
+     "101034",
+     "101038",
+     "10104",
+     "101042",
+     "101046",
+     "10106",
+     "101062",
+     "101066",
+     "101068",
+     "101070",
+     "1010705",
+     "1010713",
+     "1010721",
+     "1010729"
+    ],
+    "raw_sample": {
+     "slug": "18bet",
+     "market": "102234",
+     "meta": {
+      "team": 1,
+      "line": 0.5,
+      "period": "p2",
+      "over": 102234,
+      "name": "Over Under Team 1 Second Half"
+     },
+     "body": "{\"bookmakerMarketId\": \"1124344865\", \"marketActive\": true, \"outcomes\": {\"102234\": {\"players\": {\"0\": {\"active\": true, \"betslip\": null, \"bookmakerOutcomeId\": \"e_5153568060\", \"bookmakerChangedAt\": \"2026-12-20T19:09:11.029Z\", \"changedAt\": \"2026-12-20T19:09:11.952Z\", \"limit\": null, \"playerName\": null, \"price\": 2.36, \"priceAmerican\": \"136\", \"priceFractional\": \"34/25\", \"mainLine\": true, \"exchangeMeta\": null}}}, \"102235\": {\"players\": {\"0\": {\"active\": true, \"betslip\": null, \"bookmakerOutcomeId\": \"e_5153568061\", \"bookmakerChangedAt\": \"2026-12-20T19:09:11.029Z\", \"changedAt\": \"2026-12-20T19:09:11.952Z\", \"limit\": null, \"playerName\": null, \"price\": 1.48, \"priceAmerican\": \"-208\", \"priceFractional\": \"12/25\","
+    }
    },
    {
-    "match": "Falkirk FC – Boroughmuir Thistle FC · Premier League 2, Women · 2026-12-20T15:00:00.000Z",
+    "match": "Atalanta BC – SSC Napoli · Serie A · 2026-12-20T19:45:00.000Z",
     "err": null,
-    "n_bookmakers": 24,
-    "Falkirk FC over 0.5": [],
-    "Falkirk FC over 1.5": [],
-    "Boroughmuir Thistle FC over 0.5": [],
-    "Boroughmuir Thistle FC over 1.5": [],
-    "has_20bet": true
+    "n_bookmakers": 299,
+    "Atalanta BC over 0.5": [
+     "Coolbet 1.2",
+     "Duel 1.2",
+     "20Bet 1.18",
+     "Admiralbet.Ba 1.18",
+     "Admiralbet.Me 1.18",
+     "Admiralbet.Rs 1.18",
+     "… skupaj 219"
+    ],
+    "Atalanta BC over 1.5": [
+     "Coolbet 1.962",
+     "Duelbits 1.83",
+     "Mozzartbet 1.83",
+     "Caesars 1.826",
+     "William Hill 1.826",
+     "Williamhill Nj 1.826",
+     "… skupaj 244"
+    ],
+    "SSC Napoli over 0.5": [
+     "Admiralbet.Ba 1.2",
+     "Admiralbet.Me 1.2",
+     "Admiralbet.Rs 1.2",
+     "Duel 1.2",
+     "20Bet 1.19",
+     "Crypto.Com 1.19",
+     "… skupaj 219"
+    ],
+    "SSC Napoli over 1.5": [
+     "Duel 1.91",
+     "888Sport.Es 1.909",
+     "Crypto.Com 1.887",
+     "Fanaticsmarkets 1.887",
+     "1xBet 1.87",
+     "Betus 1.87",
+     "… skupaj 244"
+    ],
+    "has_20bet": true,
+    "books_with_tt": {
+     "18bet": 22,
+     "1xbet": 46,
+     "1xbit": 46,
+     "20bet": 24,
+     "22bet": 46,
+     "500.casino": 18,
+     "7bet.co.uk": 16,
+     "7bet.lt": 16,
+     "888sport": 28,
+     "888sport.ca": 28,
+     "888sport.de": 28,
+     "888sport.dk": 28,
+     "888sport.es": 28,
+     "888sport.it": 20,
+     "aceshigh.ag": 2
+    },
+    "market_key_sample": [
+     "101",
+     "1010",
+     "10100",
+     "101000",
+     "101002",
+     "101006",
+     "10102",
+     "101022",
+     "101026",
+     "101028",
+     "101030",
+     "101034",
+     "101038",
+     "10104",
+     "101042",
+     "101046",
+     "101062",
+     "101066",
+     "101068",
+     "101070",
+     "1010705",
+     "1010713",
+     "1010721",
+     "1010729",
+     "1010737"
+    ],
+    "raw_sample": {
+     "slug": "18bet",
+     "market": "10244",
+     "meta": {
+      "team": 2,
+      "line": 2.5,
+      "period": "fulltime",
+      "over": 10244,
+      "name": "Over Under Team 2"
+     },
+     "body": "{\"bookmakerMarketId\": \"1124343291\", \"marketActive\": true, \"outcomes\": {\"10244\": {\"players\": {\"0\": {\"active\": true, \"betslip\": null, \"bookmakerOutcomeId\": \"e_5153508912\", \"bookmakerChangedAt\": \"2026-12-20T19:09:03.848Z\", \"changedAt\": \"2026-12-20T19:09:05.007Z\", \"limit\": null, \"playerName\": null, \"price\": 3.41, \"priceAmerican\": \"241\", \"priceFractional\": \"241/100\", \"mainLine\": false, \"exchangeMeta\": null}}}, \"10245\": {\"players\": {\"0\": {\"active\": true, \"betslip\": null, \"bookmakerOutcomeId\": \"e_5153508913\", \"bookmakerChangedAt\": \"2026-12-20T19:09:03.848Z\", \"changedAt\": \"2026-12-20T19:09:05.007Z\", \"limit\": null, \"playerName\": null, \"price\": 1.24, \"priceAmerican\": \"-417\", \"priceFractional\": \"6/25\","
+    }
    }
   ],
   "account_after": {
-   "used": 10,
+   "used": 16,
    "limit": 250
   },
   "diag": [

@@ -252,7 +252,8 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
+  autoNote: "GoalCompound sam beleži vse kvalificirane kandidate: igrane po najvišji najdeni kvoti, spremljane po ponujeni ali pošteni kvoti. Tvoje osebne stave so v zavihkih Stave in Denarnica.", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
 });
@@ -263,7 +264,8 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
+  autoNote: "GoalCompound records every qualified candidate by itself: played at the best odds found, tracked at the offered or fair odds. Your own bets are in the Bets and Wallet tabs.", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
 });
@@ -1085,10 +1087,9 @@ function renderHist() {
     <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${ox(conf.odds)}</b><span>${t("avgOdds")}</span></div>
     <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
    </div></div>
-   <div class="accNav">${[["auto", t("autoS")], ["bands", t("bandsH")], shadow.length ? ["shadow", t("shadowH")] : null, ["split", t("mktMonth")]].filter(Boolean).map(([k, l]) => `<button type="button" class="accChip${HACC.has(k) ? " on" : ""}" data-accgo="${k}">${l}</button>`).join("")}</div>
+   <div class="accNav">${[["auto", t("autoS")], ["bands", t("bandsH")], ["split", t("mktMonth")]].filter(Boolean).map(([k, l]) => `<button type="button" class="accChip${HACC.has(k) ? " on" : ""}" data-accgo="${k}">${l}</button>`).join("")}</div>
    ${acc("auto", t("autoH"), `${S.history.length} · ${t("gPl")} ${S.history.filter(isPlayedH).length}`, `<div class="card autoH" id="recentBox">${recentBox()}</div>`)}
    ${acc("bands", t("bandsH"), `${done.length} ${t("settled").toLowerCase()}`, bandsCard().replace(/^<h3 class="sec">[\s\S]*?<\/h3>/, ""))}
-   ${shadow.length ? acc("shadow", t("shadowH"), `${shDone.length} · <b class="${shSum >= 0 ? "pos" : "neg"}">${sgn(shSum, 1)}R</b>`, shadowCard.replace(/^<h3 class="sec">[\s\S]*?<\/h3>/, "")) : ""}
    ${acc("split", t("mktMonth"), "", `<div class="split">
    <div><h3 class="sec">${t("byMarket")}</h3><div class="card"><table><tr><th>${t("mkt")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th><th>ROI</th></tr>
     ${Object.entries(byMk).map(([k, s]) => `<tr><td>${mkName(k)}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td><td>${roi(s)}</td></tr>`).join("")}
@@ -1101,18 +1102,18 @@ function renderHist() {
 /* ================================================================== ZADNJI PREDLOGI: obdobja + statistika */
 let recentPer = "all", recentLim = 40, recentGrp = "all";
 const recentDet = h => {
-  const k = h.status === "confirmed" || h.status === "tracked" ? (h.odds || h.ref_odds) : null, req = h.min_odds;
-  if (!k) return `<div class="rcDet small muted">${t("detNoOdds", ox(req))}</div>`;
-  const e = h.p * k - 1, ok = k >= Math.max(MIN_ODDS, req) - 1e-9;
-  return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}${h.book ? ` <i class="muted">${esc(h.book)}</i>` : ""}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("fair")}</span><b class="mono">${ox(h.fair_odds)}</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(Math.max(MIN_ODDS, req))}</b></div><div><span>${t("prob")}</span><b class="mono">${h.p ? Math.round(h.p * 100) + " %" : "—"}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
+  const k = refOdds(h), req = Math.max(MIN_ODDS, h.min_odds || 0), e = h.p ? h.p * k - 1 : null;
+  return `<div class="rcDet"><div><span>${t("detSettle")}</span><b class="mono">${ox(k)} <i class="muted">${esc(refSrc(h))}</i></b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${e == null ? "—" : sgn(e * 100, 1) + " %"}</b></div><div><span>${t("fair")}</span><b class="mono">${ox(h.fair_odds)}</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div><div><span>${t("prob")}</span><b class="mono">${h.p ? Math.round(h.p * 100) + " %" : "—"}</b></div><div><span>${t("detWhy")}</span><b class="${isPlayedH(h) ? "pos" : ""}" style="${isPlayedH(h) ? "" : "color:var(--trk)"}">${isPlayedH(h) ? t("whyPl") : h.odds ? t("whyLow") : t("whyNone")}</b></div></div>`;
 };
+const refOdds = h => +(h.odds || h.ref_odds || h.fair_odds || h.min_odds);
+const refSrc = h => h.odds ? (h.book || t("srcBest")) : t("srcFair");   // najvišja ponujena (stavnica) ali poštena
 const hR = h => h.result === "void" ? 0 : isPlayedH(h) ? (h.r ?? null) : modelRof(h);
 const recentItem = h => {
   const pl = isPlayedH(h), done = h.result === "won" || h.result === "lost" || h.result === "void", r = done ? hR(h) : null;
   const when = h.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : h.date;
   const sc = h.score ? ` · <b class="${h.result === "won" ? "pos" : h.result === "lost" ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
   return `<details class="ah ${pl ? "g-pl" : "g-tr"}" data-hid="${esc(h.id)}"><summary>${av(h.team, "sm")}
-    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(h.odds || h.ref_odds || h.min_odds)}</span>${sc}</small></div>
+    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(refOdds(h))}</span> <i class="srcT${h.odds ? "" : " fair"}">${esc(refSrc(h))}</i>${sc}</small></div>
     <div class="ah-r"><b class="mono ${r > 0 ? "pos" : r < 0 ? "neg" : "muted"}">${!done ? t("openTag") : h.result === "void" ? "void" : r != null ? sgn(r, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>
     <span class="ah-tag ${pl ? "g-pl" : "g-tr"}">${pl ? "● " + t("bPL") : t("bTR")}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${recentDet(h)}</details>`;
 };
@@ -1143,6 +1144,7 @@ function recentBox() {
   const seg = [["all", t("gAll"), L.length], ["played", t("gPl"), P.length], ["tracked", t("gTr"), Tr.length]];
   return `<div class="ah-top"><h3>${t("autoH")}</h3><div class="perTabs" role="tablist">${pers.map(p => `<button class="perTab${p === recentPer ? " on" : ""}" data-per="${p}" role="tab" aria-selected="${p === recentPer}">${t(key[p])}</button>`).join("")}</div></div>
     <div class="ah-bar"><div class="seg">${seg.map(([k, l, n]) => `<button class="${k === recentGrp ? "on" : ""}" data-grp="${k}">${l} (${n})</button>`).join("")}</div><span class="small muted">${t("autoHint")}</span></div>
+    <p class="small muted autoNote">${t("autoNote")}</p>
     <div class="ah-k"><div><b class="mono">${pW} / ${pD.length - pW}</b><span>${t("kWL")}</span></div>
       <div><b class="mono">${pD.length ? pct(pW / pD.length, 0) : "0 %"}</b><span>${t("kHit")}</span></div>
       <div><b class="mono ${rPl >= 0 ? "pos" : "neg"}">${sgn(rPl, 2)} R</b><span>${t("kRpl")}</span></div>

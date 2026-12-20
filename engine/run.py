@@ -11,6 +11,7 @@ from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
 
 from . import config as C
+from . import oddspapi
 from .sources import (DIAG, load_results, load_fixtures, Credits, odds_api_events, norm_team, odds_api_scores, espn_scores,
                       fetch_event_market, parse_books, merge_books, match_event)
 from .model import TeamTable
@@ -265,6 +266,9 @@ def lookup_odds(cands, meta, credits, today, offline=None, prev_picks=None):
         if old:                                      # že preverjeno danes
             attach_odds(c, old.get("books") if old.get("odds_state") == "ok" else [], old.get("odds_state"))
             c["odds_at"] = old.get("odds_at")
+            for k in ("op_checked", "odds_src"):
+                if old.get(k):
+                    c[k] = old[k]
             continue
         if offline_tt is not None:
             attach_odds(c, simulated_books(c, offline_tt.get("simulate_seed")) if offline_tt else None)
@@ -300,6 +304,19 @@ def lookup_odds(cands, meta, credits, today, offline=None, prev_picks=None):
                 books = merge_books(books, parse_books(d2, team_api, c["line"], C.TT_SECONDARY), limit=C.MAX_BOOKS)
         attach_odds(c, merge_books(books, limit=C.MAX_BOOKS))
         c["odds_at"] = datetime.now(ZoneInfo(C.TZ)).isoformat(timespec="minutes")
+
+    # rezervni vir: OddsPapi (300+ stavnic, tudi 20Bet) za kandidate, ki so ostali brez kvote
+    if offline_tt is None:
+        prev_op = {p["id"]: p for p in prev_picks if p.get("op_checked")}
+        for c in cands:
+            if c["id"] in prev_op and not c.get("op_checked"):
+                c["op_checked"] = True                 # danes že preverjeno v OddsPapi
+        try:
+            n = oddspapi.fill(cands, meta, today, C.DATA_DIR, attach_odds)
+            if n:
+                print(f"[oddspapi] preverjenih {n} kandidatov")
+        except Exception as e:                        # rezervni vir nikoli ne ustavi zagona
+            print(f"[oddspapi] napaka: {e}")
 
 
 if __name__ == "__main__":

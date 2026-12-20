@@ -1,0 +1,242 @@
+"""OddsPapi (oddspapi.io) – drugi vir kvot, samo kot rezerva.
+
+The Odds API ima ~40 stavnic in za manjše lige pogosto nima trga »gol ekipe«. OddsPapi združuje 300+ stavnic
+(med njimi 20Bet). Uporabimo ga SAMO za kandidate, ki po The Odds API ostanejo brez kvote
+(odds_state none / no_event / not_checked), zato porabimo malo zahtevkov.
+
+Brezplačni paket: 250 zahtevkov na mesec (vsak klic = 1 zahtevek, ne glede na velikost odgovora).
+Poraba na dan: 1 klic za seznam tekem + 1 klic na kandidata. Meje:
+  * dnevno: OP_DAY_CAP (med tednom) / OP_DAY_CAP_WEEKEND (sobota, nedelja)
+  * mesečno: ustavimo se pri request_limit − OP_RESERVE (stanje iz /v4/account, ki ne porabi kvote)
+Seznam trgov (/v4/markets) se prenese enkrat in shrani v data/oddspapi_markets.json.
+
+Ključ: GitHub secret ODDSPAPI_KEY (okoljska spremenljivka). Brez ključa modul ne naredi ničesar.
+"""
+import json
+import os
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from . import config as C
+from .sources import team_close
+
+BASE = "https://api.oddspapi.io/v4"
+UA = {"User-Agent": "GoalCompound/1.9 (+https://raxdev-apps.github.io/goalcompound/)"}
+EXCHANGES = ("betfair-ex", "polymarket", "kalshi", "matchbook", "smarkets", "sporttrade", "prophetx", "novig")
+NICE = {"20bet": "20Bet", "bet365": "bet365", "1xbet": "1xBet", "pinnacle": "Pinnacle", "betway": "Betway",
+        "unibet": "Unibet", "williamhill": "William Hill", "bwin": "bwin", "betfair": "Betfair", "22bet": "22Bet",
+        "betano": "Betano", "stake": "Stake", "ggbet": "GGBet", "melbet": "Melbet", "mostbet": "Mostbet"}
+DIAG = []
+_last_call = [0.0]
+
+
+def key():
+    return os.environ.get("ODDSPAPI_KEY", "").strip()
+
+
+def nice(slug):
+    base = slug.split("+")[0].lower()
+    return NICE.get(base, base.replace("-", " ").title())
+
+
+def _get(path, params, cooldown=0.6):
+    """Klic API; vrne (json | None, napaka | None). apiKey na koncu (ne gre v diagnostiko)."""
+    wait = cooldown - (time.time() - _last_call[0])
+    if wait > 0:
+        time.sleep(wait)
+    q = urllib.parse.urlencode({**params, "apiKey": key()})
+    try:
+        req = urllib.request.Request(f"{BASE}{path}?{q}", headers=UA)
+        with urllib.request.urlopen(req, timeout=40) as r:
+            _last_call[0] = time.time()
+            return json.loads(r.read().decode("utf-8")), None
+    except urllib.error.HTTPError as e:
+        _last_call[0] = time.time()
+        try:
+            body = e.read().decode("utf-8")[:300]
+        except Exception:
+            body = ""
+        return None, f"HTTP {e.code} {body}"
+    except Exception as e:                       # omrežje, JSON
+        _last_call[0] = time.time()
+        return None, str(e)[:200]
+
+
+class Budget:
+    """Mesečna in dnevna meja zahtevkov (stanje v meta['oddspapi'])."""
+
+    def __init__(self, meta, today):
+        self.st = meta.setdefault("oddspapi", {})
+        self.today = today
+        month = today.strftime("%Y-%m")
+        if self.st.get("month") != month:
+            self.st.update(month=month, used=0, limit=C.OP_MONTH_LIMIT)
+        if self.st.get("date") != today.isoformat():
+            self.st.update(date=today.isoformat(), day=0)
+        acc, err = _get("/account", {}, cooldown=0.2)       # ne porabi kvote
+        if acc:
+            a = acc[0] if isinstance(acc, list) and acc else acc
+            lim, cnt = a.get("request_limit"), a.get("request_count")
+            if isinstance(lim, (int, float)) and lim > 0:
+                self.st["limit"] = int(lim)
+            if isinstance(cnt, (int, float)):
+                self.st["used"] = int(cnt)
+        elif err:
+            DIAG.append(dict(kind="account", result=err))
+
+    def day_cap(self):
+        return C.OP_DAY_CAP_WEEKEND if self.today.weekday() >= 5 else C.OP_DAY_CAP
+
+    def left(self):
+        month_left = self.st.get("limit", C.OP_MONTH_LIMIT) - C.OP_RESERVE - self.st.get("used", 0)
+        return max(0, min(self.day_cap() - self.st.get("day", 0), month_left))
+
+    def spend(self):
+        self.st["used"] = self.st.get("used", 0) + 1
+        self.st["day"] = self.st.get("day", 0) + 1
+
+
+def load_markets(data_dir, budget):
+    """Trgi »gol ekipe« za nogomet: {marketId: {team: 1|2, line, period, over: outcomeId}}."""
+    path = os.path.join(data_dir, "oddspapi_markets.json")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return {int(k): v for k, v in json.load(f).items()}
+    if budget.left() < 1:
+        return None
+    js, err = _get("/markets", {"language": "en"})
+    budget.spend()
+    if not js:
+        DIAG.append(dict(kind="markets", result=err))
+        return None
+    out = {}
+    for m in js:
+        mt = str(m.get("marketType", ""))
+        if m.get("sportId") != C.OP_SPORT_ID or not mt.startswith("teamtotals-team") or m.get("playerProp"):
+            continue
+        over = next((o["outcomeId"] for o in m.get("outcomes", []) if str(o.get("outcomeName", "")).lower().startswith("over")), None)
+        if over is None:
+            continue
+        out[int(m["marketId"])] = dict(team=1 if mt.endswith("1") else 2, line=float(m.get("handicap") or 0),
+                                       period=m.get("period"), over=over, name=m.get("marketName"))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({str(k): v for k, v in sorted(out.items())}, f, ensure_ascii=False, indent=1)
+    DIAG.append(dict(kind="markets", result=f"{len(out)} trgov gol ekipe"))
+    return out
+
+
+def fixtures(today, budget):
+    """Tekme od danes do +36 h (en klic)."""
+    if budget.left() < 1:
+        return None
+    start = datetime(today.year, today.month, today.day, tzinfo=timezone.utc) - timedelta(hours=2)
+    end = start + timedelta(hours=40)
+    js, err = _get("/fixtures", {"sportId": C.OP_SPORT_ID, "from": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                 "to": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "statusId": 0})
+    budget.spend()
+    if js is None:
+        DIAG.append(dict(kind="fixtures", result=err))
+        return None
+    DIAG.append(dict(kind="fixtures", result=f"{len(js)} tekem"))
+    return js
+
+
+def match_fixture(fx, home, away, kickoff):
+    """Vrne (fixture, swapped). swapped=True, ko je participant1 gost (redko)."""
+    try:
+        ko = datetime.fromisoformat(kickoff)
+    except (TypeError, ValueError):
+        ko = None
+    for f in fx or []:
+        if ko and f.get("startTime"):
+            try:
+                t = datetime.fromisoformat(f["startTime"].replace("Z", "+00:00"))
+                if abs((t - ko).total_seconds()) > 3 * 3600:
+                    continue
+            except ValueError:
+                pass
+        p1, p2 = f.get("participant1Name", ""), f.get("participant2Name", "")
+        if team_close(p1, home) and team_close(p2, away):
+            return f, False
+        if team_close(p1, away) and team_close(p2, home):
+            return f, True
+    return None, False
+
+
+def parse_odds(js, markets, team_no, line):
+    """Seznam dict(b, o, m, t) za »ekipa over line« iz odgovora /v4/odds."""
+    out = []
+    want = {mid: m for mid, m in markets.items() if m["team"] == team_no and abs(m["line"] - line) < 1e-9
+            and m.get("period") in C.OP_PERIODS}
+    for slug, bk in (js.get("bookmakerOdds") or {}).items():
+        base = slug.split("+")[0].lower()
+        if base in EXCHANGES or not bk.get("bookmakerIsActive", True) or bk.get("suspended"):
+            continue
+        best = None
+        for mid, mk in (bk.get("markets") or {}).items():
+            try:
+                m = want.get(int(mid))
+            except ValueError:
+                m = None
+            if not m or mk.get("marketActive") is False:
+                continue
+            oc = (mk.get("outcomes") or {}).get(str(m["over"])) or (mk.get("outcomes") or {}).get(m["over"])
+            for pl in ((oc or {}).get("players") or {}).values():
+                pr = pl.get("price")
+                if pl.get("active") is False or not isinstance(pr, (int, float)) or pr <= 1.01:
+                    continue
+                if not best or pr > best["o"]:
+                    best = dict(b=nice(slug), o=round(float(pr), 3), m="oddspapi", t=pl.get("changedAt"))
+        if best:
+            out.append(best)
+    return sorted(out, key=lambda x: -x["o"])
+
+
+def fill(cands, meta, today, data_dir, attach_odds):
+    """Doda kvote iz OddsPapi kandidatom brez kvote. Vrne število preverjenih kandidatov."""
+    DIAG.clear()
+    need = [c for c in cands if c.get("odds_state") in ("none", "no_event", "not_checked") and not c.get("op_checked")]
+    if not key() or not need or os.environ.get("GC_NO_API"):
+        return 0
+    budget = Budget(meta, today)
+    if budget.left() < 2:
+        DIAG.append(dict(kind="budget", result=f"ni proračuna (dan {budget.st.get('day')}, mesec {budget.st.get('used')}/{budget.st.get('limit')})"))
+        meta["oddspapi_diag"] = DIAG[:]
+        return 0
+    mk = load_markets(data_dir, budget)
+    fx = fixtures(today, budget) if mk else None
+    n = 0
+    for c in need:
+        if fx is None or budget.left() < 1:
+            break
+        f, swapped = match_fixture(fx, c["home"], c["away"], c.get("kickoff"))
+        if not f:
+            c["op_checked"] = True
+            DIAG.append(dict(kind="match", match=f'{c["home"]} – {c["away"]}', result="tekma ni najdena"))
+            continue
+        if f.get("hasOdds") is False:
+            c["op_checked"] = True
+            DIAG.append(dict(kind="odds", match=f'{c["home"]} – {c["away"]}', result="brez kvot"))
+            continue
+        js, err = _get("/odds", {"fixtureId": f["fixtureId"], "oddsFormat": "decimal"}, cooldown=0.3)
+        budget.spend()
+        n += 1
+        c["op_checked"] = True
+        if js is None:
+            DIAG.append(dict(kind="odds", match=f'{c["home"]} – {c["away"]}', result=err))
+            continue
+        team_no = (1 if c["side"] == "H" else 2) if not swapped else (2 if c["side"] == "H" else 1)
+        books = parse_odds(js, mk, team_no, c["line"])
+        DIAG.append(dict(kind="odds", match=f'{c["home"]} – {c["away"]}', n_books=len(books),
+                         best=(f'{books[0]["b"]} {books[0]["o"]}' if books else None)))
+        if books:
+            attach_odds(c, books[:C.MAX_BOOKS])
+            c["odds_src"] = "oddspapi"
+            c["odds_at"] = datetime.now(ZoneInfo(C.TZ)).isoformat(timespec="minutes")
+        elif c.get("odds_state") == "not_checked":
+            c["odds_state"] = "none"
+    meta["oddspapi_diag"] = DIAG[:]
+    return n

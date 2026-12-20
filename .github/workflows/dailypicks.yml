@@ -52,6 +52,7 @@ jobs:
       - name: Izračun dnevnih predlogov
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
           GC_EXTRA: ${{ vars.GC_EXTRA || 'USA' }}
           GC_UEFA: ${{ vars.GC_UEFA || 'UCL,UEL,UECL' }}
           GC_TRIGGER: ${{ github.event_name }}
@@ -60,7 +61,7 @@ jobs:
           [ "${{ github.event.inputs.free }}" = "true" ] && export GC_NO_API=1
           MODE="${{ github.event.inputs.mode || 'picks' }}"
           # GitHubov urnik: vedno samo obračun rezultatov, brez API klicev (0 kreditov).
-          if [ -n "$SCHED" ]; then MODE="settle"; export GC_NO_API=1; export ODDS_API_KEY=""; fi
+          if [ -n "$SCHED" ]; then MODE="settle"; export GC_NO_API=1; export ODDS_API_KEY=""; export ODDSPAPI_KEY=""; fi
           if [ -n "${{ github.event.inputs.date }}" ]; then
             python -m engine.run --mode "$MODE" --date "${{ github.event.inputs.date }}"
           else

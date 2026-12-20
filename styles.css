@@ -905,3 +905,30 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 .scr b{text-align:right;font-size:12.5px}
 @media (max-width:560px){.scr{grid-template-columns:110px 1fr 46px}.scb{min-width:72px;padding:7px}.scb b{font-size:22px}.pk-main{flex-wrap:wrap}}
 .acc-b>.card.bands{padding:0 4px}
+/* v1.8.1 Novosti – urejene oznake (pills) */
+.nc{align-items:center;padding:11px 12px}
+.nc-b{gap:3px}
+.nc-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:4px;font:800 10.5px var(--mono);letter-spacing:.05em;padding:3px 8px;border-radius:7px;border:1.5px solid var(--line2);color:var(--mut);background:transparent;white-space:nowrap;line-height:1.2}
+.pill.st.play{background:var(--pos);border-color:var(--pos);color:var(--onacc)}
+.pill.st.trk{border-color:color-mix(in srgb,var(--trk) 65%,transparent);color:var(--trk);background:color-mix(in srgb,var(--trk) 8%,transparent)}
+.pill.st.chk{border-color:color-mix(in srgb,#F0B429 70%,transparent);color:#F0B429;background:color-mix(in srgb,#F0B429 8%,transparent)}
+.pill.sc.hi{border-color:var(--pos);color:var(--pos)}
+.pill.sc.mid{border-color:#F0B429;color:#F0B429}
+.pill.sc.lo{border-color:var(--bad);color:var(--bad)}
+.pill.sc.na{border-style:dashed}
+.pill.fs{color:var(--txt);border-color:var(--line2)}
+.pill.fs.won{border-color:color-mix(in srgb,var(--pos) 60%,transparent);color:var(--pos)}
+.pill.fs.lost{border-color:color-mix(in srgb,var(--bad) 60%,transparent);color:var(--bad)}
+.nc-r{flex-direction:column;align-items:flex-end;gap:6px}
+.pill.res,.pill.odd{font-size:13.5px;padding:5px 10px;border-radius:9px;min-width:78px;justify-content:center}
+.pill.res.won{border-color:var(--pos);color:var(--pos);background:color-mix(in srgb,var(--pos) 12%,transparent)}
+.pill.res.lost{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.pill.res.void{border-color:#F0B429;color:#F0B429}
+.pill.odd{color:var(--txt);border-color:var(--line2);background:var(--solid)}
+.pill.odd.req{color:#F0B429;border-color:color-mix(in srgb,#F0B429 55%,transparent);border-style:dashed}
+.nc.g-ck{border-color:color-mix(in srgb,#F0B429 35%,var(--line2))}
+.nc.won,.nc.lost,.nc.void{box-shadow:none}
+@media (max-width:520px){.nc-r em{display:none}.pill.res,.pill.odd{min-width:64px;font-size:12.5px;padding:4px 8px}}
+.pill.fair{border-style:dashed;border-color:color-mix(in srgb,var(--trk) 55%,transparent);color:var(--trk)}
+@media (max-width:520px){.nc .nc-m{display:none}.nc{gap:8px;padding:10px}}

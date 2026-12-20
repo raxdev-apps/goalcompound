@@ -252,7 +252,7 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", scHi: "odlično", scMid: "dobro", scLo: "šibko", scAtReq: o => `Score pri ≥ ${o} · vpiši kvoto`, scP: "Verjetnost gola", scF: "Forma", scK: "Kvota proti zahtevani", scHow: "Score 0–100: 75+ odlično, 60–74 dobro, pod 60 šibko. Kakovost modela (verjetnost + forma) do 50, kvota do 50 – pod zahtevano kvoto hitro pade. Score je pomoč pri izbiri; igra se še vedno samo pri kvoti ≥ zahtevana.", scBandsH: "Uspešnost po score", scBandsS: "Vsi obračunani kandidati po score (igrani po najvišji kvoti, spremljani po ponujeni ali pošteni). Po nekaj mesecih pokaže, ali višji score res pomeni več zadetkov.", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", chkShort: o => `PREVERI KVOTO ≥ ${o}`, trkShort: "SPREMLJANO", scHi: "odlično", scMid: "dobro", scLo: "šibko", scAtReq: o => `Score pri ≥ ${o} · vpiši kvoto`, scP: "Verjetnost gola", scF: "Forma", scK: "Kvota proti zahtevani", scHow: "Score 0–100: 75+ odlično, 60–74 dobro, pod 60 šibko. Kakovost modela (verjetnost + forma) do 50, kvota do 50 – pod zahtevano kvoto hitro pade. Score je pomoč pri izbiri; igra se še vedno samo pri kvoti ≥ zahtevana.", scBandsH: "Uspešnost po score", scBandsS: "Vsi obračunani kandidati po score (igrani po najvišji kvoti, spremljani po ponujeni ali pošteni). Po nekaj mesecih pokaže, ali višji score res pomeni več zadetkov.", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
   autoNote: "GoalCompound sam beleži vse kvalificirane kandidate: igrane po najvišji najdeni kvoti, spremljane po ponujeni ali pošteni kvoti. Tvoje osebne stave so v zavihkih Stave in Denarnica.", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
@@ -264,7 +264,7 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", scHi: "excellent", scMid: "good", scLo: "weak", scAtReq: o => `Score at ≥ ${o} · enter odds`, scP: "Goal probability", scF: "Form", scK: "Odds vs required", scHow: "Score 0–100: 75+ excellent, 60–74 good, below 60 weak. Model quality (probability + form) up to 50, odds up to 50 – drops fast below the required odds. Score helps you choose; you still only play at odds ≥ required.", scBandsH: "Performance by score", scBandsS: "All settled candidates by score (played at best odds, tracked at offered or fair odds). After a few months it shows whether a higher score really means more hits.", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", chkShort: o => `CHECK ODDS ≥ ${o}`, trkShort: "TRACKED", scHi: "excellent", scMid: "good", scLo: "weak", scAtReq: o => `Score at ≥ ${o} · enter odds`, scP: "Goal probability", scF: "Form", scK: "Odds vs required", scHow: "Score 0–100: 75+ excellent, 60–74 good, below 60 weak. Model quality (probability + form) up to 50, odds up to 50 – drops fast below the required odds. Score helps you choose; you still only play at odds ≥ required.", scBandsH: "Performance by score", scBandsS: "All settled candidates by score (played at best odds, tracked at offered or fair odds). After a few months it shows whether a higher score really means more hits.", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
   autoNote: "GoalCompound records every qualified candidate by itself: played at the best odds found, tracked at the offered or fair odds. Your own bets are in the Bets and Wallet tabs.", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
@@ -510,17 +510,26 @@ const ovTxt = m => m === "TO15" ? "over 1.5" : "over 0.5";
 const todayPicks = () => (S.picks && S.picks.date === localDate() ? S.picks.picks || [] : []);
 function nRow(h, extra = "") {                   // vrstica kandidata/rezultata v Novostih
   const res = h.result === "won" || h.result === "lost" || h.result === "void";
-  const pl = isPlayedH(h), o = h.odds || h.ref_odds || h.min_odds;
+  const pl = isPlayedH(h), noOdds = !h.odds;
   const rv = !res ? null : h.result === "void" ? 0 : pl ? h.r : modelRof(h);
+  // desno: rezultat (profit/izguba) ali kvota
   const right = res
-    ? `<b class="mono ${rv > 0 ? "pos" : rv < 0 ? "neg" : ""}">${h.result === "void" ? "void" : rv != null ? sgn(rv, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>`
-    : `<b class="mono gold">@ ${ox(o)}</b>`;
-  const scv = gcScore(h, res ? refOdds(h) : null), scTxt = scv.hasOdds ? ` · <b class="sc-${scCls(scv.s)}">Score ${scv.s}</b>` : "";
-  const st = pl ? t("tPlay") : !h.odds && !res ? t("chkPlayIf", ox(h.min_odds)) : t("tTrack");
-  return `<button type="button" class="nc ${pl ? "g-pl" : "g-tr"}${res ? " " + h.result : ""}" data-pid="${esc(h.id)}">
+    ? `<span class="pill res ${h.result === "void" ? "void" : rv >= 0 ? "won" : "lost"}">${h.result === "void" ? "VOID" : rv != null ? sgn(rv, 2) + " R" : h.result === "won" ? "✓" : "✗"}</span>`
+    : noOdds ? `<span class="pill odd req">≥ ${ox(h.min_odds)}</span>` : `<span class="pill odd">@ ${ox(h.odds)}</span>`;
+  // status
+  const st = pl ? `<span class="pill st play">● ${res ? t("bPL") : t("tPlay").toUpperCase()}</span>`
+    : noOdds && !res ? `<span class="pill st chk">${t("chkShort", ox(h.min_odds))}</span>`
+    : `<span class="pill st trk">${t("trkShort")}</span>${noOdds ? `<span class="pill fair" title="${t("noSrcOdds")}">${t("srcFair").toUpperCase()}</span>` : ""}`;
+  // score
+  const scv = gcScore(h, res ? refOdds(h) : null);
+  const sc = scv.hasOdds ? `<span class="pill sc ${scCls(scv.s)}">SCORE ${scv.s}</span>`
+    : `<span class="pill sc na" title="${t("scAtReq", ox(h.min_odds))}">SCORE ${gcScore(h, h.min_odds).s}*</span>`;
+  const scoreTxt = h.score ? `<span class="pill fs ${h.result}">${esc(h.score)}</span>` : "";
+  return `<button type="button" class="nc ${pl ? "g-pl" : noOdds && !res ? "g-ck" : "g-tr"}${res ? " " + h.result : ""}" data-pid="${esc(h.id)}">
     <span class="nc-m mono">${h.market === "TO15" ? "1.5" : "0.5"}</span>
-    <span class="nc-b"><b>${esc(h.home)} – ${esc(h.away)}${h.score ? ` <i class="nc-sc">${esc(h.score)}</i>` : ""}</b>
-    <small>${esc(h.league_name || h.league || "")} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="${pl ? "pos" : "nc-tr"}">${st}</span>${scTxt}${extra}</small></span>
+    <span class="nc-b"><b>${esc(h.home)} – ${esc(h.away)}</b>
+      <small>${esc(h.league_name || h.league || "")} · ${esc(h.team)} ${ovTxt(h.market)}${extra}</small>
+      <span class="nc-p">${st}${sc}${scoreTxt}</span></span>
     <span class="nc-r">${right}<em>${t("nAnal")} ${ICON.arrow}</em></span></button>`;
 }
 function renderNews() {

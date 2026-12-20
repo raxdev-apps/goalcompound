@@ -1,8 +1,8 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 345,
- "last_run": "2026-12-20T18:02:02+01:00",
- "settled_last_run": 3,
+ "last_run": "2026-12-20T20:01:01+01:00",
+ "settled_last_run": 5,
  "odds_api_used": 155,
  "lookups_date": "2026-12-20",
  "lookups_n": 9,
@@ -13,47 +13,124 @@
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-20T18:02:02+01:00",
+  "at": "2026-12-20T20:01:01+01:00",
   "mode": "settle",
   "trigger": "manual",
   "candidates": 24,
   "picks": 12,
-  "settled": 3,
+  "settled": 5,
   "won": 3,
-  "lost": 0,
+  "lost": 2,
   "void": 0,
-  "open": 14,
+  "open": 9,
   "results": [
    {
-    "id": "2026-12-20_D1_Freiburg_Stuttgart_TO15_H",
-    "home": "Freiburg",
-    "away": "Stuttgart",
-    "team": "Freiburg",
+    "id": "2026-12-20_G1_Panathinaikos_Iraklis_TO15_H",
+    "home": "Panathinaikos",
+    "away": "Iraklis",
+    "team": "Panathinaikos",
     "result": "won",
-    "r": 0.78,
-    "score": "2-1"
+    "r": 0.29,
+    "score": "3-1"
    },
    {
-    "id": "2026-12-20_E0_Sunderland_CrystalPalace_UD05_A",
-    "home": "Sunderland",
-    "away": "Crystal Palace",
-    "team": "Crystal Palace",
+    "id": "2026-12-20_E0_Arsenal_ManUnited_TO15_H",
+    "home": "Arsenal",
+    "away": "Man United",
+    "team": "Arsenal",
     "result": "won",
-    "r": 0.43,
-    "score": "2-2"
+    "r": 0.39,
+    "score": "3-2"
    },
    {
-    "id": "2026-12-20_I1_Venezia_Monza_UD05_A",
-    "home": "Venezia",
-    "away": "Monza",
-    "team": "Monza",
+    "id": "2026-12-20_N1_GoAheadEagles_Ajax_TO15_A",
+    "home": "Go Ahead Eagles",
+    "away": "Ajax",
+    "team": "Ajax",
+    "result": "lost",
+    "r": -1.0,
+    "score": "0-0"
+   },
+   {
+    "id": "2026-12-20_T1_Besiktas_Rizespor_UD05_A",
+    "home": "Besiktas",
+    "away": "Rizespor",
+    "team": "Rizespor",
+    "result": "lost",
+    "r": -1.0,
+    "score": "3-0"
+   },
+   {
+    "id": "2026-12-20_D1_UnionBerlin_Hoffenheim_UD05_H",
+    "home": "Union Berlin",
+    "away": "Hoffenheim",
+    "team": "Union Berlin",
     "result": "won",
-    "r": 0.3,
-    "score": "1-2"
+    "r": 0.29,
+    "score": "1-5"
    }
   ]
  },
  "update_log": [
+  {
+   "at": "2026-12-20T20:01:01+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 24,
+   "picks": 12,
+   "settled": 5,
+   "won": 3,
+   "lost": 2,
+   "void": 0,
+   "open": 9,
+   "results": [
+    {
+     "id": "2026-12-20_G1_Panathinaikos_Iraklis_TO15_H",
+     "home": "Panathinaikos",
+     "away": "Iraklis",
+     "team": "Panathinaikos",
+     "result": "won",
+     "r": 0.29,
+     "score": "3-1"
+    },
+    {
+     "id": "2026-12-20_E0_Arsenal_ManUnited_TO15_H",
+     "home": "Arsenal",
+     "away": "Man United",
+     "team": "Arsenal",
+     "result": "won",
+     "r": 0.39,
+     "score": "3-2"
+    },
+    {
+     "id": "2026-12-20_N1_GoAheadEagles_Ajax_TO15_A",
+     "home": "Go Ahead Eagles",
+     "away": "Ajax",
+     "team": "Ajax",
+     "result": "lost",
+     "r": -1.0,
+     "score": "0-0"
+    },
+    {
+     "id": "2026-12-20_T1_Besiktas_Rizespor_UD05_A",
+     "home": "Besiktas",
+     "away": "Rizespor",
+     "team": "Rizespor",
+     "result": "lost",
+     "r": -1.0,
+     "score": "3-0"
+    },
+    {
+     "id": "2026-12-20_D1_UnionBerlin_Hoffenheim_UD05_H",
+     "home": "Union Berlin",
+     "away": "Hoffenheim",
+     "team": "Union Berlin",
+     "result": "won",
+     "r": 0.29,
+     "score": "1-5"
+    }
+   ]
+  },
   {
    "at": "2026-12-20T18:02:02+01:00",
    "mode": "settle",

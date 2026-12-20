@@ -2543,10 +2543,11 @@
   "odds_state": "none",
   "odds_at": "2026-12-20T08:08+01:00",
   "league_name": "Super League Greece",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.29,
   "ref_odds": 1.29,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-1"
  },
  {
   "id": "2026-12-20_E0_Arsenal_ManUnited_TO15_H",
@@ -2585,10 +2586,11 @@
   "books": [],
   "odds_state": "no_event",
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.39,
   "ref_odds": 1.39,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-2"
  },
  {
   "id": "2026-12-20_SP1_LaCoruna_RealMadrid_TO15_A",
@@ -2754,10 +2756,11 @@
   "odds_api_id": "bfcd460f28a448ec83a6fc205ec7164d",
   "odds_state": "not_checked",
   "league_name": "Eredivisie",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.44,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "0-0"
  },
  {
   "id": "2026-12-20_P1_Estrela_Maritimo_UD05_A",
@@ -2836,10 +2839,11 @@
   "odds_api_id": "132facbf6ef2a7f8791d6a0b23353b2e",
   "odds_state": "not_checked",
   "league_name": "Süper Lig",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.46,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-0"
  },
  {
   "id": "2026-12-20_SP1_Getafe_Levante_UD05_A",
@@ -3038,9 +3042,10 @@
   "n_books": 2,
   "odds_at": "2026-12-20T08:08+01:00",
   "league_name": "Bundesliga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.29
+  "result": "won",
+  "r": 0.29,
+  "ref_odds": 1.29,
+  "score": "1-5"
  },
  {
   "id": "2026-12-20_I1_Venezia_Monza_UD05_A",

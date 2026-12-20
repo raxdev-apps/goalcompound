@@ -22,6 +22,15 @@ class TestOddsPapi(unittest.TestCase):
         b = OP.parse_odds(JS, MK, 2, 0.5)
         self.assertEqual([(x["b"], x["o"]) for x in b], [("20Bet", 1.52), ("Pinnacle", 1.47)])  # brez borz in zaprtih
 
+    def test_whitelist_and_regional_merge(self):
+        js = {"bookmakerOdds": {
+            "crypto.com": {"markets": {"102": {"outcomes": {"1": {"players": {"0": {"price": 1.9}}}}}}},
+            "888sport.es": {"markets": {"102": {"outcomes": {"1": {"players": {"0": {"price": 1.55}}}}}}},
+            "888sport": {"markets": {"102": {"outcomes": {"1": {"players": {"0": {"price": 1.50}}}}}}},
+            "williamhill-nj": {"markets": {"102": {"outcomes": {"1": {"players": {"0": {"price": 1.49}}}}}}}}}
+        b = OP.parse_odds(js, MK, 2, 0.5)
+        self.assertEqual([(x["b"], x["o"]) for x in b], [("888Sport", 1.55), ("William Hill", 1.49)])
+
     def test_parse_line_and_team(self):
         self.assertEqual(OP.parse_odds(JS, MK, 2, 1.5)[0]["o"], 2.9)
         self.assertEqual(OP.parse_odds(JS, MK, 1, 0.5), [])

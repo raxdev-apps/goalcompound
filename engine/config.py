@@ -99,6 +99,13 @@ OP_DAY_CAP = 6                         # zahtevkov na delovni dan (1 seznam teke
 OP_DAY_CAP_WEEKEND = 12                # zahtevkov ob sobotah in nedeljah
 OP_SPORT_ID = 10                       # nogomet
 OP_PERIODS = ("result", "fulltime")    # redni del tekme
+# Samo uveljavljene evropske stavnice, dostopne igralcem v Sloveniji/EU (regionalne različice, npr. 888sport.es, se združijo).
+# Izločeni so napovedni trgi in borze (Crypto.com, Fanatics Markets, Kalshi, Polymarket, Betfair Exchange) in obskurne stavnice,
+# da je »najvišja kvota« realna – taka, ki jo igralec res dobi.
+OP_BOOKS = ("20bet", "22bet", "1xbet", "bet365", "pinnacle", "williamhill", "unibet", "betway", "bwin", "betano", "888sport",
+            "tipico", "interwetten", "admiralbet", "mozzartbet", "betsson", "nordicbet", "marathonbet", "betvictor", "10bet",
+            "sportingbet", "stake", "ggbet", "melbet", "mostbet", "betclic", "bet-at-home", "superbet", "sisal", "snai",
+            "betfair", "paddypower", "ladbrokes", "coral", "skybet", "fonbet", "parimatch", "vbet", "efbet", "winamax")
 OTHER_CREDITS_PER_DAY = 2              # ocena ostalih klicev na dan (razpored/kvote lig); popravimo po meritvi (meta.usage)
 FALLBACK_ODDS_API = os.environ.get("GC_FALLBACK", "1") != "0"   # razpored iz Odds API za lige, ki jih football-data nima
 MAX_FALLBACK_LEAGUES = 6         # največ lig na zagon (2 kredita na ligo) – prednost imajo FOCUS_LEAGUES

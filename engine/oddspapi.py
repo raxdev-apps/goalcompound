@@ -38,8 +38,15 @@ def key():
     return os.environ.get("ODDSPAPI_KEY", "").strip()
 
 
+def base_book(slug):
+    """'888sport.es' -> '888sport', 'williamhill-nj' -> 'williamhill', 'pinnacle+30' -> 'pinnacle'."""
+    s = slug.lower().split("+")[0].split(".")[0]
+    head, _, tail = s.rpartition("-")
+    return head if head and len(tail) <= 3 and not s.endswith("-ex") else s
+
+
 def nice(slug):
-    base = slug.split("+")[0].lower()
+    base = base_book(slug)
     return NICE.get(base, base.replace("-", " ").title())
 
 
@@ -196,12 +203,14 @@ def match_fixture(fx, home, away, kickoff):
 
 def parse_odds(js, markets, team_no, line):
     """Seznam dict(b, o, m, t) za »ekipa over line« iz odgovora /v4/odds."""
-    out = []
+    seen = {}
     want = {mid: m for mid, m in markets.items() if m["team"] == team_no and abs(m["line"] - line) < 1e-9
             and m.get("period") in C.OP_PERIODS}
     for slug, bk in (js.get("bookmakerOdds") or {}).items():
-        base = slug.split("+")[0].lower()
-        if base in EXCHANGES or not bk.get("bookmakerIsActive", True) or bk.get("suspended"):
+        full = slug.split("+")[0].lower()
+        base = base_book(slug)
+        if full in EXCHANGES or full.endswith("-ex") or base not in C.OP_BOOKS \
+                or not bk.get("bookmakerIsActive", True) or bk.get("suspended"):
             continue
         best = None
         for mid, mk in (bk.get("markets") or {}).items():
@@ -218,9 +227,9 @@ def parse_odds(js, markets, team_no, line):
                     continue
                 if not best or pr > best["o"]:
                     best = dict(b=nice(slug), o=round(float(pr), 3), m="oddspapi", t=pl.get("changedAt"))
-        if best:
-            out.append(best)
-    return sorted(out, key=lambda x: -x["o"])
+        if best and (best["b"] not in seen or best["o"] > seen[best["b"]]["o"]):
+            seen[best["b"]] = best                       # regionalne različice iste stavnice -> ena, z najvišjo kvoto
+    return sorted(seen.values(), key=lambda x: -x["o"])
 
 
 def fill(cands, meta, today, data_dir, attach_odds):
@@ -354,7 +363,7 @@ def probe(meta, today, data_dir, picks):
                 for ln in (0.5, 1.5):
                     b = parse_odds(o, mk, tn, ln)
                     r[f"{nm} over {ln}"] = [f'{x["b"]} {x["o"]}' for x in b[:6]] + ([f"… skupaj {len(b)}"] if len(b) > 6 else [])
-            r["has_20bet"] = any(k.split("+")[0].lower() == "20bet" for k in bks)
+            r["has_20bet"] = any(base_book(k) == "20bet" for k in bks)
             tt, allk = {}, set()
             for slug, bk in bks.items():
                 ks = list((bk.get("markets") or {}).keys())

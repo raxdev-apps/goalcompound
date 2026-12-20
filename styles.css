@@ -875,3 +875,4 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 @media (max-width:560px){details.acc>summary{padding:14px;font-size:15px}.acc-b{padding:10px}.acc-m{display:none}}
 .acc-b>.card{border:0;padding:0;background:none;box-shadow:none;backdrop-filter:none}
 .acc-b>.card::before,.acc-b>.card::after{display:none}
+.tk .mine{font:800 11px var(--mono);color:var(--pos);margin-right:-4px}

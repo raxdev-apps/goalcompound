@@ -244,6 +244,29 @@ const T = {
     },
   },
 };
+/* v1.6 – Novosti in samodejna zgodovina (po vzoru Edge 1X2) */
+Object.assign(T.sl, {
+  newsS: "Zadnje posodobitve, pregledane tekme in obračunani rezultati.", nDanes: "Danes igraj", nOpenCand: "Odpri kandidate",
+  nQual: n => `${n} ${n === 1 ? "kvalificirana stava" : n === 2 ? "kvalificirani stavi" : n < 5 ? "kvalificirane stave" : "kvalificiranih stav"}`,
+  nAllDone: "Vse današnje stave so opravljene ✓", nNoneToday: "Danes ni kvalificiranih stav", nNotYet: "Današnji predlogi še niso objavljeni",
+  nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
+  nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
+  nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
+  gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
+  bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
+});
+Object.assign(T.en, {
+  newsS: "Latest updates, scanned matches and settled results.", nDanes: "Play today", nOpenCand: "Open candidates",
+  nQual: n => `${n} qualified bet${n === 1 ? "" : "s"}`,
+  nAllDone: "All of today's bets are done ✓", nNoneToday: "No qualified bets today", nNotYet: "Today's picks are not published yet",
+  nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
+  nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
+  nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoHint: "Click a row for odds and edge details",
+  gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
+  bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
+});
 const t = (k, ...a) => { const v = (T[LANG] && T[LANG][k]) ?? T.sl[k] ?? k; return typeof v === "function" ? v(...a) : v; };
 
 const HELP = {
@@ -374,7 +397,7 @@ function autoSettle() {
 
 /* ================================================================== SKUPNI GRADNIKI */
 const isDemo = () => UI.src === "demo";
-const demoStrip = () => `<div class="srcbar${isDemo() ? " demo" : ""}"><div class="seg two"><button data-src="live" class="${isDemo() ? "" : "on"}"><i></i>LIVE</button><button data-src="demo" class="${isDemo() ? "on" : ""}">DEMO</button></div>
+const demoStrip = () => !isDemo() ? "" : `<div class="srcbar${isDemo() ? " demo" : ""}"><div class="seg two"><button data-src="live" class="${isDemo() ? "" : "on"}"><i></i>LIVE</button><button data-src="demo" class="${isDemo() ? "on" : ""}">DEMO</button></div>
   <span>${isDemo() ? t("demoTxt") : S.liveErr ? t("liveErrS") : t("liveTxt")}</span></div>`;
 const noUD = s => String(s ?? "").replace(/Underdog\s*/gi, "");
 const mkName = m => (m === "TO15" ? "Team Over 1.5" : "Team Over 0.5");
@@ -477,20 +500,75 @@ function updBanner() {
   return `<div class="upd${old ? " old" : ""}" data-news role="button" tabindex="0"><span class="liveDot ${old ? "" : "live"}"></span><div><b>${t("updH")}: ${esc(when)}</b>${old ? ` <span class="chip warn">${t("updOld")}</span>` : ""}
     <div class="small muted">${parts.join(" · ")}</div></div><span class="upd-go" aria-hidden="true">${ICON.arrow}</span></div>`;
 }
+const isPlayedH = h => h.status === "confirmed";                     // skupna statistika: odločitev modela
+const ovTxt = m => m === "TO15" ? "over 1.5" : "over 0.5";
+const todayPicks = () => (S.picks && S.picks.date === localDate() ? S.picks.picks || [] : []);
+function nRow(h, extra = "") {                   // vrstica kandidata/rezultata v Novostih
+  const res = h.result === "won" || h.result === "lost" || h.result === "void";
+  const pl = isPlayedH(h), o = h.odds || h.ref_odds || h.min_odds;
+  const rv = !res ? null : h.result === "void" ? 0 : pl ? h.r : modelRof(h);
+  const right = res
+    ? `<b class="mono ${rv > 0 ? "pos" : rv < 0 ? "neg" : ""}">${h.result === "void" ? "void" : rv != null ? sgn(rv, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>`
+    : `<b class="mono gold">@ ${ox(o)}</b>`;
+  const st = pl ? t("tPlay") : t("tTrack");
+  return `<button type="button" class="nc ${pl ? "g-pl" : "g-tr"}${res ? " " + h.result : ""}" data-pid="${esc(h.id)}">
+    <span class="nc-m mono">${h.market === "TO15" ? "1.5" : "0.5"}</span>
+    <span class="nc-b"><b>${esc(h.home)} – ${esc(h.away)}${h.score ? ` <i class="nc-sc">${esc(h.score)}</i>` : ""}</b>
+    <small>${esc(h.league_name || h.league || "")} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="${pl ? "pos" : "nc-tr"}">${st}</span>${extra}</small></span>
+    <span class="nc-r">${right}<em>${t("nAnal")} ${ICON.arrow}</em></span></button>`;
+}
 function renderNews() {
   const log = (S.meta?.update_log?.length ? S.meta.update_log : S.meta?.last_update ? [S.meta.last_update] : []);
   const dtf = at => new Date(at).toLocaleString(LOC(), { weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
-  const kindOf = r => {
-    const h = S.history.find(x => (r.id && x.id === r.id) || (x.home === r.home && x.away === r.away && x.result === r.result)), id = r.id || h?.id;
-    return h?.status === "confirmed" ? "played" : "tracked";          // skupna statistika: samo model
-  };
-  const resLine = r => `<div class="nres ${r.result} ${kindOf(r)}"><span>${r.result === "won" ? "✓" : r.result === "lost" ? "✗" : "–"}</span><span>${esc(r.home)} – ${esc(r.away)}${r.score ? ` <i class="muted">${esc(r.score)}</i>` : ""}</span><b class="mono">${r.r != null ? sgn(r.r, 2) + "R" : ""}</b><em>${kindOf(r) === "played" ? t("newsPlayed") : t("newsTracked")}</em></div>`;
-  const items = log.map(u => `<div class="card nitem"><div class="row"><b>${esc(dtf(u.at))}</b></div>
-    <div class="small muted">${t("newsMode", u.mode)} · ${t("updPicks", u.picks)} · ${t("updOpen", u.open)}</div>
-    ${(u.results || []).length ? `<div class="nres-l">${u.results.map(resLine).join("")}</div>` : u.settled ? `<div class="small muted">${t("updSettled", u.settled, u.won || 0, u.lost || 0)}</div>` : `<div class="small muted">${t("newsNoRes")}</div>`}</div>`).join("");
+  const byId = new Map(S.history.map(h => [h.id, h]));
+  // DANES IGRAJ
+  const tp = todayPicks(), q = tp.filter(p => p.status === "confirmed"), qOpen = q.filter(p => !handled(p.id));
+  const cOnly = tp.filter(p => p.status !== "confirmed" && !handled(p.id)).length;
+  const head = !tp.length && !(S.picks && S.picks.date === localDate()) ? t("nNotYet") : qOpen.length ? t("nQual", qOpen.length) : q.length ? t("nAllDone") : t("nNoneToday");
+  const danes = `<button type="button" class="ndanes" data-opencand>
+    <div class="nd-top"><div><div class="nd-k mono">${t("nDanes")}</div><div class="nd-h">${head}</div></div>
+    <span class="btn sm nd-btn">${t("nOpenCand")} ${ICON.arrow}</span></div>
+    ${qOpen.length ? `<div class="nd-l">${qOpen.map(p => `<div><span>${esc(p.home)} – ${esc(p.away)}</span><b class="mono">${esc(p.team)} ${ovTxt(p.market)} @ ${ox(p.odds)} · 1R</b></div>`).join("")}</div>` : ""}
+    ${cOnly ? `<div class="nd-c small muted">${t("nCandOnly", cOnly)}</div>` : ""}</button>`;
+  // ZGODOVINA POSODOBITEV
+  const seenPickDay = new Set();
+  const items = log.map(u => {
+    const day = localDate(new Date(u.at)), picksRun = u.mode !== "settle";
+    let cands = [];
+    if (picksRun && !seenPickDay.has(day)) {            // kandidate pokažemo pri zadnjem jutranjem zagonu dneva
+      seenPickDay.add(day);
+      const src = day === localDate() && tp.length ? tp.map(p => byId.get(p.id) || p) : S.history.filter(h => h.date === day);
+      cands = src.slice().sort((a, b) => (isPlayedH(b) - isPlayedH(a)) || String(a.kickoff || "").localeCompare(String(b.kickoff || "")));
+    }
+    const res = (u.results || []).map(r => byId.get(r.id) || Object.assign({ league_name: "", market: "", status: "tracked" }, r, { id: r.id || "" }));
+    const sum = picksRun ? t("nRunPicks", u.picks ?? cands.length, u.candidates ?? cands.length) : t("nRunSettle");
+    return `<div class="nitem2"><div class="ni-h"><b>${esc(dtf(u.at))}</b><button type="button" class="ni-go" data-go="${picksRun ? "today" : "hist"}" data-close>${picksRun ? t("nOpenScan") : t("nOpenRes")} →</button></div>
+      <div class="small muted">${sum} · ${t("updOpen", u.open ?? 0)}${u.settled ? " · " + t("updSettled", u.settled, u.won || 0, u.lost || 0) : ""}</div>
+      ${cands.length ? `<div class="ni-k">${t("nFound")}</div><div class="ni-l">${cands.map(h => nRow(h)).join("")}</div>` : ""}
+      ${res.length ? `<div class="ni-k">${t("nSettledL")}</div><div class="ni-l">${res.map(h => nRow(h)).join("")}</div>` : !cands.length ? `<div class="small muted" style="margin-top:6px">${t("newsNoRes")}</div>` : ""}
+    </div>`;
+  }).join("");
   $("#newsIn").innerHTML = `<div class="row"><h2>${t("newsH")}</h2><button class="btn ghost sm" data-close>${t("close")}</button></div>
-    <p class="sub">${t("newsS")}</p>${items || `<p class="muted">${t("updNone")}</p>`}`;
+    <p class="sub">${t("newsS")}</p>${danes}<div class="ni-sec">${t("nHist")}</div><div class="ni-scroll">${items || `<p class="muted">${t("updNone")}</p>`}</div>`;
 }
+/* klik na kandidata v Novostih: odprt današnji → Kandidati; sicer → Rezultati z odprtimi podrobnostmi */
+function openPick(id) {
+  $("#news").hidden = true;
+  const tp = todayPicks().find(p => p.id === id);
+  if (tp && !handled(id)) {
+    go("today");
+    setTimeout(() => { const c = document.querySelector(`[data-pick="${CSS.escape(id)}"]`); if (!c) return; c.querySelector("details.why")?.setAttribute("open", ""); c.scrollIntoView({ behavior: "smooth", block: "start" }); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1800); }, 60);
+    return;
+  }
+  recentPer = "all"; recentGrp = "all"; recentLim = 9999;
+  const box = document.getElementById("recentBox"); if (box) box.innerHTML = recentBox();
+  go("hist");
+  setTimeout(() => { const r = document.querySelector(`[data-hid="${CSS.escape(id)}"]`); if (!r) return; r.open = true; r.scrollIntoView({ behavior: "smooth", block: "center" }); r.classList.add("flash"); setTimeout(() => r.classList.remove("flash"), 1800); }, 60);
+}
+document.addEventListener("click", e => {
+  const pc = e.target.closest("[data-pid]"); if (pc) { e.preventDefault(); if (pc.dataset.pid) openPick(pc.dataset.pid); return; }
+  if (e.target.closest("[data-opencand]")) { $("#news").hidden = true; go("today"); }
+});
 
 /* ================================================================== USPEŠNOST PO PASOVIH KVOT */
 const BANDS = [[0, 1.20], [1.20, 1.30], [1.30, 1.35], [1.35, 1.40], [1.40, 1.50], [1.50, 1.60], [1.60, 1.70], [1.70, 1.80], [1.80, 1.90], [1.90, 2.00], [2.00, Infinity]];
@@ -604,7 +682,9 @@ function renderToday() {
   if (S.liveErr) html += emptyCard("alert", t("liveErrT"), t("liveErrS") + `<br><br><button class="btn sm" data-src="demo">${t("toDemo")}</button>`);
   else if (d.status === "stale_data") html += emptyCard("alert", t("staleT"), t("staleS"));
   else if (!d.picks.length) html += emptyCard("calm", t("zeroT", isToday), t("zeroS", d.scanned) + (d.next_date ? "<br>" + t("nextFx", esc(dShort(d.next_date))) : ""));
-  html += `${d.picks.length && !d.picks.some(p => !handled(p.id)) ? emptyCard("calm", t("allDoneT"), t("allDoneS")) : ""}<div class="picks">${d.picks.filter(p => !handled(p.id)).map((p, i) => pickCard(p, i)).join("")}</div>`;
+  html += `${d.picks.length && !d.picks.some(p => !handled(p.id)) ? emptyCard("calm", t("allDoneT"), t("allDoneS")) : ""}${(() => { const op = d.picks.filter(p => !handled(p.id)), a = op.filter(p => p.status === "confirmed"), b = op.filter(p => p.status !== "confirmed");
+    const sec = (cls, lbl, arr, o) => arr.length ? `<div class="kgrp ${cls}"><i></i>${lbl} (${arr.length})</div><div class="picks">${arr.map((p, i) => pickCard(p, i + o)).join("")}</div>` : "";
+    return sec("g-pl", t("nPlayQ"), a, 0) + sec("g-tr", t("nTrkQ"), b, a.length); })()}`;
   html += `<p class="muted small" style="margin-top:14px">${t("updated", esc(new Date(d.generated_at).toLocaleString(LOC())))}</p>`;
   el.innerHTML = html;
   el.querySelectorAll("[data-pick]").forEach(card => {
@@ -996,23 +1076,27 @@ function renderHist() {
    <div><h3 class="sec">${t("byMonth")}</h3><div class="card"><table><tr><th>${t("month")}</th><th>N</th><th>${t("hitsCol")}</th><th>R</th></tr>
     ${Object.entries(byM).sort().reverse().map(([m, a]) => { const s = stat(a); return `<tr><td>${m}</td><td>${s.n}</td><td>${pct(s.hit, 0)}</td><td class="${s.R >= 0 ? "pos" : "neg"}">${sgn(s.R, 1)}</td></tr>`; }).join("")}
    </table></div></div></div>
-   <h3 class="sec">${t("recent")}</h3><div id="recentBox">${recentBox()}</div>`;
+   <div class="card autoH" id="recentBox">${recentBox()}</div>`;
 }
 
 /* ================================================================== ZADNJI PREDLOGI: obdobja + statistika */
-let recentPer = "week", recentLim = 40;
+let recentPer = "all", recentLim = 40, recentGrp = "all";
 const recentDet = h => {
   const k = h.status === "confirmed" || h.status === "tracked" ? (h.odds || h.ref_odds) : null, req = h.min_odds;
   if (!k) return `<div class="rcDet small muted">${t("detNoOdds", ox(req))}</div>`;
   const e = h.p * k - 1, ok = k >= Math.max(MIN_ODDS, req) - 1e-9;
-  return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(Math.max(MIN_ODDS, req))}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
+  return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}${h.book ? ` <i class="muted">${esc(h.book)}</i>` : ""}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("fair")}</span><b class="mono">${ox(h.fair_odds)}</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(Math.max(MIN_ODDS, req))}</b></div><div><span>${t("prob")}</span><b class="mono">${h.p ? Math.round(h.p * 100) + " %" : "—"}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
 };
-const recentItem = h => `<details class="item rc ${h.result === "pending" ? "i-op" : h.status === "confirmed" ? "i-pl" : h.status === "tracked" || (h.status === "check" && h.result !== "pending") ? "i-tr" : "i-nq"}"><summary><div class="row"><div style="display:flex;gap:10px;align-items:center">${av(h.team, "sm")}<div><b>${esc(h.home)} – ${esc(h.away)}</b>
-      <div class="small muted">${esc(h.date)} · ${esc(h.team)} ${h.market === "TO15" ? "over 1.5" : "over 0.5"} · <span class="mono">@${ox((shadow.find(y => y.pickId === h.id) || {}).odds || h.ref_odds)}</span>${h.score ? ` · <b style="color:var(--${h.result === "won" ? "pos" : h.result === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : ""}</div></div></div>
-      ${h.result === "pending" ? `<span class="chip">${t("openTag")}</span>` : h.result === "void" ? `<span class="chip">void</span>` :
-        h.status !== "confirmed" && modelRof(h) !== null ? `<span style="text-align:right"><b class="mono ${modelRof(h) >= 0 ? "pos" : "neg"}">${sgn(modelRof(h), 2)}R</b><div><span class="tag trk">${t("observed")}</span></div></span>` :
-        h.status !== "confirmed" ? `<span class="chip" title="${t("noQuote")}">${h.result === "won" ? "▲" : "▼"} ${t("noQuote")}</span>` :
-        `<span style="text-align:right"><b class="mono ${h.r >= 0 ? "pos" : "neg"}">${sgn(h.r, 2)}R</b><div><span class="tag play">● ${t("playedTag")}</span></div></span>`}</div></summary>${recentDet(h)}</details>`;
+const hR = h => h.result === "void" ? 0 : isPlayedH(h) ? (h.r ?? null) : modelRof(h);
+const recentItem = h => {
+  const pl = isPlayedH(h), done = h.result === "won" || h.result === "lost" || h.result === "void", r = done ? hR(h) : null;
+  const when = h.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : h.date;
+  const sc = h.score ? ` · <b class="${h.result === "won" ? "pos" : h.result === "lost" ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
+  return `<details class="ah ${pl ? "g-pl" : "g-tr"}" data-hid="${esc(h.id)}"><summary>${av(h.team, "sm")}
+    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(h.odds || h.ref_odds || h.min_odds)}</span>${sc}</small></div>
+    <div class="ah-r"><b class="mono ${r > 0 ? "pos" : r < 0 ? "neg" : "muted"}">${!done ? t("openTag") : h.result === "void" ? "void" : r != null ? sgn(r, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>
+    <span class="ah-tag ${pl ? "g-pl" : "g-tr"}">${pl ? "● " + t("bPL") : t("bTR")}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${recentDet(h)}</details>`;
+};
 function inPeriod(dateStr, per) {
   if (per === "all") return true;
   const today = localDate(), d = dateStr;
@@ -1025,21 +1109,32 @@ function inPeriod(dateStr, per) {
 function recentBox() {
   const pers = ["today", "week", "month", "year", "all"], key = { today: "perToday", week: "perWeek", month: "perMonth", year: "perYear", all: "perAll" };
   const L = S.history.filter(h => inPeriod(h.date, recentPer));
-  const done = L.filter(h => h.result === "won" || h.result === "lost"), w = done.filter(h => h.result === "won").length;
-  const rPl = done.filter(h => h.status === "confirmed").reduce((a, h) => a + (h.r || 0), 0);
-  const rTr = done.reduce((a, h) => { const x = h.status !== "confirmed" ? modelRof(h) : null; return a + (x ?? 0); }, 0);
-  const open = L.filter(h => h.result === "pending").length;
-  const shown = L.slice().reverse().slice(0, recentLim);
-  return `<div class="perTabs" role="tablist">${pers.map(p => `<button class="perTab${p === recentPer ? " on" : ""}" data-per="${p}" role="tab" aria-selected="${p === recentPer}">${t(key[p])}</button>`).join("")}</div>
-    <div class="grid3 perStats"><div class="kpi"><b>${done.length}</b><span>${t("pStav")}</span></div>
-     <div class="kpi"><b>${w} / ${done.length - w}</b><span>W / L</span></div>
-     <div class="kpi"><b>${done.length ? pct(w / done.length, 0) : "—"}</b><span>${t("pHit")}</span></div>
-     <div class="kpi"><b class="${rPl >= 0 ? "pos" : "neg"}">${sgn(rPl, 1)}R</b><span>${t("pR")}</span></div>
-     <div class="kpi"><b class="${rTr >= 0 ? "pos" : "neg"}">${sgn(rTr, 1)}R</b><span>${t("pTrkR")}</span></div>
-     <div class="kpi"><b>${open}</b><span>${t("pOpen")}</span></div></div>
-    <div class="card list">${shown.map(recentItem).join("") || `<p class="muted small">${t("noPer")}</p>`}
-    ${L.length > recentLim ? `<button class="btn ghost sm" data-more style="margin-top:10px">${t("more", L.length - recentLim)}</button>` : ""}</div>`;
+  const P = L.filter(isPlayedH), Tr = L.filter(h => !isPlayedH(h));
+  const fin = a => a.filter(h => h.result === "won" || h.result === "lost");
+  const pD = fin(P), pW = pD.filter(h => h.result === "won").length;
+  const rPl = pD.reduce((a, h) => a + (h.r || 0), 0), rTr = fin(Tr).reduce((a, h) => a + (modelRof(h) ?? 0), 0);
+  const sortD = a => a.slice().sort((x, y) => String(y.kickoff || y.date).localeCompare(String(x.kickoff || x.date)));
+  const grp = (cls, title, arr) => {
+    if (!arr.length) return "";
+    const d = fin(arr), w = d.filter(h => h.result === "won").length, R = d.reduce((a, h) => a + (hR(h) ?? 0), 0);
+    const shown = sortD(arr).slice(0, recentLim);
+    return `<section class="ahg ${cls}"><div class="ahg-h"><h4><i></i>${title} (${arr.length})</h4><span class="mono">${w} / ${d.length - w} · <b class="${R >= 0 ? "pos" : "neg"}">${sgn(R, 2)}R</b></span></div>
+      <div class="ahg-l">${shown.map(recentItem).join("")}</div>${arr.length > recentLim ? `<button class="btn ghost sm" data-more style="margin-top:10px">${t("more", arr.length - recentLim)}</button>` : ""}</section>`;
+  };
+  const seg = [["all", t("gAll"), L.length], ["played", t("gPl"), P.length], ["tracked", t("gTr"), Tr.length]];
+  return `<div class="ah-top"><h3>${t("autoH")}</h3><div class="perTabs" role="tablist">${pers.map(p => `<button class="perTab${p === recentPer ? " on" : ""}" data-per="${p}" role="tab" aria-selected="${p === recentPer}">${t(key[p])}</button>`).join("")}</div></div>
+    <div class="ah-bar"><div class="seg">${seg.map(([k, l, n]) => `<button class="${k === recentGrp ? "on" : ""}" data-grp="${k}">${l} (${n})</button>`).join("")}</div><span class="small muted">${t("autoHint")}</span></div>
+    <div class="ah-k"><div><b class="mono">${pW} / ${pD.length - pW}</b><span>${t("kWL")}</span></div>
+      <div><b class="mono">${pD.length ? pct(pW / pD.length, 0) : "0 %"}</b><span>${t("kHit")}</span></div>
+      <div><b class="mono ${rPl >= 0 ? "pos" : "neg"}">${sgn(rPl, 2)} R</b><span>${t("kRpl")}</span></div>
+      <div><b class="mono ${rTr >= 0 ? "pos" : "neg"}">${sgn(rTr, 2)} R</b><span>${t("kRtr")}</span></div></div>
+    ${L.length ? (recentGrp !== "tracked" ? grp("g-pl", t("gPl"), P) : "") + (recentGrp !== "played" ? grp("g-tr", t("gTr"), Tr) : "") : `<p class="muted small">${t("noPer")}</p>`}`;
 }
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-grp]"); if (!g) return;
+  recentGrp = g.dataset.grp; recentLim = 40;
+  const box = document.getElementById("recentBox"); if (box) box.innerHTML = recentBox();
+});
 document.addEventListener("click", e => {
   const pt = e.target.closest("[data-per]"), mo = e.target.closest("[data-more]");
   if (!pt && !mo) return;

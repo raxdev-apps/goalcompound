@@ -138,8 +138,20 @@ class TestLookup(unittest.TestCase):
 
     def test_daily_budget_shape(self):
         cr = FakeCredits(rem=460)
-        cr.state["cb"]["d"] = "2027-01-01"                           # 31 dni: (460−40)/31 − 5 ≈ 8.5 → ×1.4 ≈ 11
-        self.assertTrue(8 <= cr.odds_budget_left() <= C.ODDS_LOOKUP_CREDITS_MAX)
+        cr.state["cb"]["d"] = "2027-01-01"                           # petek: utežen delež delovnega dne
+        wd = cr.odds_budget_left()
+        cr.state["cb"]["d"] = "2027-01-02"                           # sobota: ~3 × več
+        we = cr.odds_budget_left()
+        self.assertTrue(5 <= wd <= C.ODDS_LOOKUP_CREDITS_MAX)
+        self.assertTrue(we >= 2.5 * wd and we <= C.ODDS_LOOKUP_CREDITS_MAX_WEEKEND)
+
+    def test_lookup_priority_covered_leagues_first(self):
+        cov = {"D1": 0.9, "T1": 0.25}
+        a = cand("a", "Besiktas", "Rizespor", "Rizespor", "A", 0.5, 0.68, league="T1")
+        b = cand("b", "Freiburg", "Stuttgart", "Freiburg", "H", 1.5, 0.60, league="D1")
+        c = cand("c", "X", "Y", "Y", "A", 0.5, 0.70, league="N1")    # neznana liga = 0,5
+        order = sorted([a, b, c], key=lambda k: R.lookup_priority(k, cov))
+        self.assertEqual([k["id"] for k in order], ["b", "c", "a"])
 
 
 if __name__ == "__main__":

@@ -212,6 +212,27 @@ def simulated_books(c, seed):
     return [dict(b=names[i], o=round(base * rnd.uniform(0.95, 1.04), 2), m="alternate_team_totals", t=None) for i in range(n)]
 
 
+def league_coverage(history=None):
+    """Delež preverjanj po ligah, ki so vrnila ponudbo (ok) – iz zgodovine. Laplace: neznana liga = 0,5."""
+    if history is None:
+        history = jload("history.json", [])
+    cov = {}
+    for h in history:
+        st = h.get("odds_state")
+        if st in ("ok", "none", "no_event"):
+            k = cov.setdefault(h.get("league"), [0, 0])
+            k[0] += st == "ok"
+            k[1] += 1
+    return {lg: (ok + 1) / (n + 2) for lg, (ok, n) in cov.items()}
+
+
+def lookup_priority(c, cov):
+    """Vrstni red preverjanja kvot: najprej lige, kjer vir res ima ponudbo, nato kandidati najbližje igri
+    (višja verjetnost modela), nazadnje nižja zahtevana kvota. Lige brez ponudbe so prazni odgovori (0 kreditov),
+    a pridejo na konec, da proračun ne poteče pred obetavnimi kandidati."""
+    return (-round(cov.get(c.get("league"), 0.5), 2), -c.get("p", 0), c["min_odds"])
+
+
 def lookup_odds(cands, meta, credits, today, offline=None, prev_picks=None):
     """Kvote stavnic za kandidate (urejene po zahtevani kvoti).
 
@@ -219,7 +240,8 @@ def lookup_odds(cands, meta, credits, today, offline=None, prev_picks=None):
     * TT_SECONDARY (team_totals) le, če je stavnic < TT_SECONDARY_IF_BOOKS_BELOW ali nobena ne doseže zahtevane kvote.
     * Vsak klic gre skozi Credits.can_spend (rezerva) in dnevni proračun za kvote (odds_budget_left).
     * Kandidat, ki ima kvote že od današnjega zagona, jih obdrži (ponovni zagon ne porabi kreditov)."""
-    cands.sort(key=lambda c: c["min_odds"])
+    cov = league_coverage()
+    cands.sort(key=lambda c: lookup_priority(c, cov))
     if meta.get("lookups_date") != today.isoformat():   # dnevna meja čez vse zagone
         meta.update(lookups_date=today.isoformat(), lookups_n=0)
     if prev_picks is None:
@@ -270,7 +292,9 @@ def lookup_odds(cands, meta, credits, today, offline=None, prev_picks=None):
             continue
         meta["lookups_n"] += 1
         books = parse_books(d1, team_api, c["line"], C.TT_PRIMARY)
-        if len(books) < C.TT_SECONDARY_IF_BOOKS_BELOW or not any(b["o"] >= c["min_odds"] for b in books):
+        # drugi klic (glavna linija ekipe) samo, ko lahko spremeni odločitev: nobena kvota še ne doseže zahtevane
+        # ali pa je stavnic premalo za zanesljivo najboljšo kvoto
+        if not any(b["o"] >= c["min_odds"] for b in books) or len(books) < C.TT_SECONDARY_IF_BOOKS_BELOW:
             d2 = get(sk, ev_id, C.TT_SECONDARY)
             if d2:
                 books = merge_books(books, parse_books(d2, team_api, c["line"], C.TT_SECONDARY), limit=C.MAX_BOOKS)

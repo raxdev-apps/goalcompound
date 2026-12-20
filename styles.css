@@ -881,3 +881,10 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 .autoNote{margin:-4px 0 14px}
 .ah-k.k-pl>div{border-color:color-mix(in srgb,var(--pos) 40%,var(--line))}
 .ah-k.k-tr>div{border-color:color-mix(in srgb,var(--trk) 40%,var(--line))}
+/* v1.7 Preveri kvoto */
+.chip.chk{white-space:normal;text-align:left;line-height:1.3}
+.kgrp.g-ck{color:var(--gold)}.kgrp.g-ck i{background:var(--gold)}
+.verdict{margin-top:8px;padding:9px 12px;border-radius:12px;font-weight:800;font-size:14px;letter-spacing:.02em}
+.verdict.ok{background:color-mix(in srgb,var(--pos) 16%,transparent);color:var(--pos);border:1.5px solid color-mix(in srgb,var(--pos) 50%,transparent)}
+.verdict.no{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad);border:1.5px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.nd-chk{color:var(--gold);margin-top:6px}

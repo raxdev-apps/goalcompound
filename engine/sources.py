@@ -333,9 +333,14 @@ class Credits:
             return d.get(key, 0)
         return sum(v for k, v in d.items() if not k.startswith("_"))
 
+    @staticmethod
+    def day_weight(d):
+        return C.WEEKEND_WEIGHT if d.weekday() >= 5 else 1.0
+
     def odds_budget_left(self):
         """Krediti, ki jih danes še smemo porabiti za kvote stavnic.
-        Dnevni delež = (stanje - rezerva) / preostali dnevi; na dan z veliko tekmami do ODDS_DAY_FACTOR ×.
+        Preostanek meseca (stanje - rezerva - ocena ostalih klicev) se razdeli po utežeh dni:
+        sobota in nedelja dobita WEEKEND_WEIGHT × delež delovnega dne (največ ponudbe).
         Proračun se vsak dan preračuna iz pravega stanja, zato mesec nikoli ne pade pod rezervo."""
         rem = self.state.get("odds_api_remaining")
         if not C.ODDS_API_KEY or rem is None:
@@ -343,12 +348,16 @@ class Credits:
         cb = self.state.get("cb") or {}
         try:
             d = date.fromisoformat(cb.get("d"))
-            left = calendar.monthrange(d.year, d.month)[1] - d.day + 1
         except (TypeError, ValueError):
-            left = 15
+            d = date.today()
+        last = calendar.monthrange(d.year, d.month)[1]
+        days = [d.replace(day=k) for k in range(d.day, last + 1)]
+        W = sum(self.day_weight(x) for x in days)
         spent = self.spent_today("odds")
-        share = (rem + spent - C.CREDIT_RESERVE) / max(1, left) - C.OTHER_CREDITS_PER_DAY   # delež na začetku dneva
-        cap = min(C.ODDS_LOOKUP_CREDITS_MAX, int(share * C.ODDS_DAY_FACTOR))
+        pool = rem + spent - C.CREDIT_RESERVE - C.OTHER_CREDITS_PER_DAY * len(days)
+        share = pool * self.day_weight(d) / max(1.0, W)                # delež tega dne na začetku dneva
+        hard = C.ODDS_LOOKUP_CREDITS_MAX_WEEKEND if d.weekday() >= 5 else C.ODDS_LOOKUP_CREDITS_MAX
+        cap = min(hard, int(share))
         return max(0, min(cap - spent, rem - C.CREDIT_RESERVE))
 
     def update(self, headers, kind=None):

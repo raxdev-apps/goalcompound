@@ -252,7 +252,7 @@ Object.assign(T.sl, {
   nCandOnly: n => `+ ${n} samo za spremljanje`, nHist: "Zgodovina posodobitev", nOpenScan: "Odpri skener", nOpenRes: "Rezultati",
   nFound: "Najdeni kandidati (klikni za analizo)", nSettledL: "Obračunane tekme", nAnal: "Analiza", nPlayQ: "Za igro", nTrkQ: "Samo spremljanje",
   nRunPicks: (n, c) => `Rezultati + sken tekem · ${c} kandidatov (${n} predlogov)`, nRunSettle: "Obračun rezultatov",
-  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
+  autoH: "Samodejna zgodovina GoalCompound (igrano & spremljano)", autoS: "Samodejna zgodovina", chkPlayIf: o => `Preveri kvoto – igraj, če ≥ ${o}`, nChkQ: "Preveri kvoto pri stavnici", nChkN: n => `+ ${n} preveri kvoto pri svoji stavnici (igraj, če ≥ zahtevana)`, vOk: e => `✓ ZA IGRO · prednost ${e} %`, vNo: o => `✗ Premalo – igraj šele pri ≥ ${o}, sicer samo spremljaj`, noSrcOdds: "V našem viru ni bilo kvote – spremljano po pošteni kvoti", kSfxPl: "igrano", kSfxTr: "spremljano", kHitW: "Zadetost", srcBest: "najvišja", srcFair: "poštena", detSettle: "Kvota obračuna", detWhy: "Zakaj", whyPl: "kvota ≥ zahtevana → igrano", whyLow: "kvota pod zahtevano → spremljano", whyNone: "ni ponudbe → spremljano po pošteni",
   autoNote: "GoalCompound sam beleži vse kvalificirane kandidate: igrane po najvišji najdeni kvoti, spremljane po ponujeni ali pošteni kvoti. Tvoje osebne stave so v zavihkih Stave in Denarnica.", mktMonth: "Po trgih in mesecih", autoHint: "Klikni vrstico za podrobnosti kvote in prednosti",
   gAll: "Vsi", gPl: "Igrano", gTr: "Spremljano", kWL: "W / L (igrano)", kHit: "Zadetost (igrano)", kRpl: "Igrano R", kRtr: "Spremljano R",
   bPL: "IGRANO", bTR: "SPREMLJANO ✓", tPlay: "Za igro", tTrack: "Samo spremljanje",
@@ -264,7 +264,7 @@ Object.assign(T.en, {
   nCandOnly: n => `+ ${n} track only`, nHist: "Update history", nOpenScan: "Open scanner", nOpenRes: "Results",
   nFound: "Found candidates (click to analyze)", nSettledL: "Settled matches", nAnal: "Analysis", nPlayQ: "To play", nTrkQ: "Track only",
   nRunPicks: (n, c) => `Results + match scan · ${c} candidates (${n} picks)`, nRunSettle: "Results settled",
-  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
+  autoH: "Automatic GoalCompound history (played & tracked)", autoS: "Automatic history", chkPlayIf: o => `Check odds – play if ≥ ${o}`, nChkQ: "Check odds at your bookmaker", nChkN: n => `+ ${n} check odds at your bookmaker (play if ≥ required)`, vOk: e => `✓ PLAY · edge ${e}%`, vNo: o => `✗ Too low – play only at ≥ ${o}, otherwise track`, noSrcOdds: "No odds in our feed – tracked at fair odds", kSfxPl: "played", kSfxTr: "tracked", kHitW: "Hit rate", srcBest: "best", srcFair: "fair", detSettle: "Settled at", detWhy: "Why", whyPl: "odds ≥ required → played", whyLow: "odds below required → tracked", whyNone: "no offer → tracked at fair odds",
   autoNote: "GoalCompound records every qualified candidate by itself: played at the best odds found, tracked at the offered or fair odds. Your own bets are in the Bets and Wallet tabs.", mktMonth: "By market and month", autoHint: "Click a row for odds and edge details",
   gAll: "All", gPl: "Played", gTr: "Tracked", kWL: "W / L (played)", kHit: "Hit rate (played)", kRpl: "Played R", kRtr: "Tracked R",
   bPL: "PLAYED", bTR: "TRACKED ✓", tPlay: "To play", tTrack: "Track only",
@@ -515,7 +515,7 @@ function nRow(h, extra = "") {                   // vrstica kandidata/rezultata 
   const right = res
     ? `<b class="mono ${rv > 0 ? "pos" : rv < 0 ? "neg" : ""}">${h.result === "void" ? "void" : rv != null ? sgn(rv, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>`
     : `<b class="mono gold">@ ${ox(o)}</b>`;
-  const st = pl ? t("tPlay") : t("tTrack");
+  const st = pl ? t("tPlay") : !h.odds && !res ? t("chkPlayIf", ox(h.min_odds)) : t("tTrack");
   return `<button type="button" class="nc ${pl ? "g-pl" : "g-tr"}${res ? " " + h.result : ""}" data-pid="${esc(h.id)}">
     <span class="nc-m mono">${h.market === "TO15" ? "1.5" : "0.5"}</span>
     <span class="nc-b"><b>${esc(h.home)} – ${esc(h.away)}${h.score ? ` <i class="nc-sc">${esc(h.score)}</i>` : ""}</b>
@@ -528,13 +528,14 @@ function renderNews() {
   const byId = new Map(S.history.map(h => [h.id, h]));
   // DANES IGRAJ
   const tp = todayPicks(), q = tp.filter(p => p.status === "confirmed"), qOpen = q.filter(p => !handled(p.id));
-  const cOnly = tp.filter(p => p.status !== "confirmed" && !handled(p.id)).length;
+  const cChk = tp.filter(p => p.status !== "confirmed" && !p.odds && !handled(p.id)).length;
+  const cOnly = tp.filter(p => p.status !== "confirmed" && p.odds && !handled(p.id)).length;
   const head = !tp.length && !(S.picks && S.picks.date === localDate()) ? t("nNotYet") : qOpen.length ? t("nQual", qOpen.length) : q.length ? t("nAllDone") : t("nNoneToday");
   const danes = `<button type="button" class="ndanes" data-opencand>
     <div class="nd-top"><div><div class="nd-k mono">${t("nDanes")}</div><div class="nd-h">${head}</div></div>
     <span class="btn sm nd-btn">${t("nOpenCand")} ${ICON.arrow}</span></div>
     ${qOpen.length ? `<div class="nd-l">${qOpen.map(p => `<div><span>${esc(p.home)} – ${esc(p.away)}</span><b class="mono">${esc(p.team)} ${ovTxt(p.market)} @ ${ox(p.odds)} · 1R</b></div>`).join("")}</div>` : ""}
-    ${cOnly ? `<div class="nd-c small muted">${t("nCandOnly", cOnly)}</div>` : ""}</button>`;
+    ${cChk ? `<div class="nd-c small nd-chk">${t("nChkN", cChk)}</div>` : ""}${cOnly ? `<div class="nd-c small muted">${t("nCandOnly", cOnly)}</div>` : ""}</button>`;
   // ZGODOVINA POSODOBITEV
   const seenPickDay = new Set();
   const items = log.map(u => {
@@ -687,9 +688,9 @@ function renderToday() {
   if (S.liveErr) html += emptyCard("alert", t("liveErrT"), t("liveErrS") + `<br><br><button class="btn sm" data-src="demo">${t("toDemo")}</button>`);
   else if (d.status === "stale_data") html += emptyCard("alert", t("staleT"), t("staleS"));
   else if (!d.picks.length) html += emptyCard("calm", t("zeroT", isToday), t("zeroS", d.scanned) + (d.next_date ? "<br>" + t("nextFx", esc(dShort(d.next_date))) : ""));
-  html += `${d.picks.length && !d.picks.some(p => !handled(p.id)) ? emptyCard("calm", t("allDoneT"), t("allDoneS")) : ""}${(() => { const op = d.picks.filter(p => !handled(p.id)), a = op.filter(p => p.status === "confirmed"), b = op.filter(p => p.status !== "confirmed");
+  html += `${d.picks.length && !d.picks.some(p => !handled(p.id)) ? emptyCard("calm", t("allDoneT"), t("allDoneS")) : ""}${(() => { const op = d.picks.filter(p => !handled(p.id)), a = op.filter(p => p.status === "confirmed"), c = op.filter(p => p.status !== "confirmed" && !p.odds), b = op.filter(p => p.status !== "confirmed" && p.odds);
     const sec = (cls, lbl, arr, o) => arr.length ? `<div class="kgrp ${cls}"><i></i>${lbl} (${arr.length})</div><div class="picks">${arr.map((p, i) => pickCard(p, i + o)).join("")}</div>` : "";
-    return sec("g-pl", t("nPlayQ"), a, 0) + sec("g-tr", t("nTrkQ"), b, a.length); })()}`;
+    return sec("g-pl", t("nPlayQ"), a, 0) + sec("g-ck", t("nChkQ"), c, a.length) + sec("g-tr", t("nTrkQ"), b, a.length + c.length); })()}`;
   html += `<p class="muted small" style="margin-top:14px">${t("updated", esc(new Date(d.generated_at).toLocaleString(LOC())))}</p>`;
   el.innerHTML = html;
   el.querySelectorAll("[data-pick]").forEach(card => {
@@ -698,7 +699,7 @@ function renderToday() {
     const upd = () => {
       const k = parseOdds(inp.value);
       const e = p.p * k - 1, ok = k >= Math.max(MIN_ODDS, p.min_odds - 1e-9);
-      ev.innerHTML = isNaN(k) ? t("enterOdds") : t("evAt", ox(k), e, ok, ox(p.min_odds));
+      ev.innerHTML = isNaN(k) ? t("enterOdds") : t("evAt", ox(k), e, ok, ox(p.min_odds)) + `<div class="verdict ${ok ? "ok" : "no"}">${ok ? t("vOk", sgn(e * 100, 1)) : t("vNo", ox(Math.max(MIN_ODDS, p.min_odds)))}</div>`;
       btn.disabled = !bank || !ok || already(p.id);
       if (obs) obs.disabled = isNaN(k) || k < 1.01 || shadowHas(p.id) || already(p.id);
     };
@@ -762,7 +763,7 @@ function pickCard(p, i = 0) {
   const need = p.market === "TO15" ? 2 : 1;
   const st = p.status === "confirmed" ? `<span class="chip ok">● ${t("stPlay", ox(p.odds))}</span>`
     : p.status === "rejected" ? `<span class="chip">● ${t("stCand")}</span>`
-    : `<span class="chip warn">● ${p.odds_state === "not_checked" ? t("stNotChk") : t("checkOdds")}</span>`;
+    : `<span class="chip warn chk">● ${t("chkPlayIf", ox(p.min_odds))}</span>`;
   const dots = (p.form?.team || []).map(sc => `<span class="dot${parseInt(sc, 10) >= need ? " hit" : ""}">${esc(sc)}</span>`).join("");
   const lamTxt = p.lam_market != null ? `${t("model")} ${fx(p.lam_model)} · ${t("market")} ${fx(p.lam_market)}` : `${t("model")} ${fx(p.lam_model)}`;
   return `<article class="card act" style="--i:${i}" data-pick="${esc(p.id)}">
@@ -1113,7 +1114,7 @@ const recentItem = h => {
   const when = h.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : h.date;
   const sc = h.score ? ` · <b class="${h.result === "won" ? "pos" : h.result === "lost" ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
   return `<details class="ah ${pl ? "g-pl" : "g-tr"}" data-hid="${esc(h.id)}"><summary>${av(h.team, "sm")}
-    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(refOdds(h))}</span> <i class="srcT${h.odds ? "" : " fair"}">${esc(refSrc(h))}</i>${sc}</small></div>
+    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(refOdds(h))}</span> <i class="srcT${h.odds ? "" : " fair"}"${h.odds ? "" : ` title="${t("noSrcOdds")}"`}>${esc(refSrc(h))}</i>${sc}</small></div>
     <div class="ah-r"><b class="mono ${r > 0 ? "pos" : r < 0 ? "neg" : "muted"}">${!done ? t("openTag") : h.result === "void" ? "void" : r != null ? sgn(r, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>
     <span class="ah-tag ${pl ? "g-pl" : "g-tr"}">${pl ? "● " + t("bPL") : t("bTR")}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${recentDet(h)}</details>`;
 };

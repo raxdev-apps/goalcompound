@@ -934,3 +934,7 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 @media (max-width:520px){.nc .nc-m{display:none}.nc{gap:8px;padding:10px}}
 .linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer}
 #guideIn h3{scroll-margin-top:70px}
+/* v1.9.4 Denarnica – zaključene stave kot v Rezultatih */
+.ah-tag.lost{background:color-mix(in srgb,var(--bad) 14%,transparent);border:1.5px solid var(--bad);color:var(--bad)}
+#closedAcc details.ah:last-child{border-bottom:0}
+details.ah.g-ls>summary{box-shadow:inset 3px 0 0 var(--bad)}

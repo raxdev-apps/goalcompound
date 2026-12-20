@@ -109,7 +109,7 @@ const T = {
     bankIntro: "Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.",
     eg: "npr. 500", startBtn: "Začni", localOnly: "Podatki ostanejo samo v tem brskalniku. Varnostno kopijo lahko kasneje izvoziš.",
     badAmt: "Vpiši pozitiven znesek", balance: "Stanje", total2: "skupaj", unitIn: m => `1R v ${m}`, totalR: "skupaj R", thisMonth: "ta mesec",
-    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", months: "Meseci (rebalans 1R)",
+    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", myOdds: "Tvoja kvota", stakeL: "Vložek", resultL: "Rezultat", modelL: "Model", finalL: "Končni izid", wonL: "DOBLJENA", lostL: "IZGUBLJENA", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", months: "Meseci (rebalans 1R)",
     month: "Mesec", startCol: "Začetek", closed: "Zaključene", noClosed: "Še ni zaključenih stav.", exp: "Izvozi JSON", imp: "Uvozi", rst: "Ponastavi",
     sure: "Res izbrišem?", rstQ: "Izbrišem bankroll in vse stave v tem brskalniku?", badFile: "Datoteka ni veljaven izvoz GoalCompound.",
     closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
@@ -208,7 +208,7 @@ const T = {
     bankIntro: "Enter your starting amount in euros. <b>1R</b> will be 1% of it and stays fixed until the end of the month.",
     eg: "e.g. 500", startBtn: "Start", localOnly: "Data stays in this browser only. You can export a backup later.",
     badAmt: "Enter a positive amount", balance: "Balance", total2: "total", unitIn: m => `1R in ${m}`, totalR: "total R", thisMonth: "this month",
-    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", open: n => `Open bets (${n})`, noOpen: "No open bets.", months: "Months (1R rebalance)",
+    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", myOdds: "Your odds", stakeL: "Stake", resultL: "Result", modelL: "Model", finalL: "Final score", wonL: "WON", lostL: "LOST", open: n => `Open bets (${n})`, noOpen: "No open bets.", months: "Months (1R rebalance)",
     month: "Month", startCol: "Start", closed: "Settled", noClosed: "No settled bets yet.", exp: "Export JSON", imp: "Import", rst: "Reset",
     sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
     closing: "Closing odds (CLV)", manual: "Manual bet",
@@ -1036,7 +1036,7 @@ function closedBox() {
         <div><b class="mono">${d.length ? pct(w / d.length, 0) : "—"}</b><span>${t("kHitW")}</span></div>
         <div><b class="mono ${R >= 0 ? "pos" : "neg"}">${sgn(R, 2)} R</b><span>R</span></div>
         <div><b class="mono ${E >= 0 ? "pos" : "neg"}">${eur(E)}</b><span>€</span></div></div>
-      <div class="card list" style="margin:0">${L.length ? L.map(betRow).join("") : `<p class="muted small">${all.length ? t("noPer") : t("noClosed")}</p>`}</div></div></details>`;
+      <div class="ahg-l">${L.length ? L.map(betRow).join("") : `<p class="muted small">${all.length ? t("noPer") : t("noClosed")}</p>`}</div></div></details>`;
 }
 document.addEventListener("toggle", e => { if (e.target.id === "closedAcc") closedOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
@@ -1120,11 +1120,36 @@ function renderBank0() {
 }
 function betRow(b) {
   const r = b.pl != null ? b.pl / b.unitEur : null;
-  const right = b.status === "pending"
-    ? `<span style="display:flex;gap:6px;flex-shrink:0"><button class="btn sm" data-st="won">✓</button><button class="btn ghost sm" data-st="lost">✗</button><button class="btn ghost sm" data-st="void">0</button></span>`
-    : `<b class="mono ${r >= 0 ? "pos" : "neg"}">${sgn(r, 2)}R</b>`;
-  return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(noUD(b.sel))} · <span class="mono">${ox(b.odds)}</span> · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div>
-    </div>`;
+  if (b.status === "pending") {
+    const right = `<span style="display:flex;gap:6px;flex-shrink:0"><button class="btn sm" data-st="won">✓</button><button class="btn ghost sm" data-st="lost">✗</button><button class="btn ghost sm" data-st="void">0</button></span>`;
+    return `<div class="item" data-bet="${esc(b.id)}"><div class="row"><div><b>${esc(b.label)}</b><div class="small muted">${esc(noUD(b.sel))} · <span class="mono">${ox(b.odds)}</span> · ${eur(b.stakeEur)} · ${esc(b.date)}</div></div>${right}</div></div>`;
+  }
+  // zaključena stava: kot vrstica v Rezultatih (grb, kvota, score, izid, R) – klik odpre podrobnosti
+  const h = b.pickId ? S.history.find(x => x.id === b.pickId) : null;
+  const team = h?.team || String(b.sel || "").split(" · ")[0] || b.label;
+  const won = b.status === "won", lost = b.status === "lost";
+  const fs = h?.score ? ` · <b class="${won ? "pos" : lost ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
+  const scv = h ? gcScore(h, b.odds) : null;
+  const sc = scv ? ` <b class="scTag sc-${scCls(scv.s)}">${scv.s}</b>` : "";
+  const bk = b.book ? ` <i class="srcT">${esc(b.book)}</i>` : "";
+  const sel = h ? `${esc(h.team)} ${ovTxt(h.market)}` : esc(noUD(b.sel));
+  const e = h?.p ? h.p * b.odds - 1 : null, req = h ? Math.max(MIN_ODDS, h.min_odds || 0) : null;
+  const det = `<div class="rcDet">
+    <div><span>${t("myOdds")}</span><b class="mono">${ox(b.odds)}${b.book ? ` <i class="muted">${esc(b.book)}</i>` : ""}</b></div>
+    <div><span>${t("detEdge")}</span><b class="mono ${e == null ? "" : e >= 0 ? "pos" : "neg"}">${e == null ? "—" : sgn(e * 100, 1) + " %"}</b></div>
+    <div><span>${t("stakeL")}</span><b class="mono">${eur(b.stakeEur)} · 1R</b></div>
+    <div><span>${t("resultL")}</span><b class="mono ${b.pl >= 0 ? "pos" : "neg"}">${b.pl >= 0 ? "+" : ""}${eur(b.pl ?? 0)}</b></div>
+    ${h ? `<div><span>${t("fair")}</span><b class="mono">${ox(h.fair_odds)}</b></div>
+    <div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div>
+    <div><span>${t("prob")}</span><b class="mono">${h.p ? Math.round(h.p * 100) + " %" : "—"}</b></div>
+    <div><span>Score</span><b class="mono sc-${scCls(scv.s)}">${scv.s} · ${scLbl(scv.s)}</b></div>
+    <div><span>${t("modelL")}</span><b class="${isPlayedH(h) ? "pos" : ""}" style="${isPlayedH(h) ? "" : "color:var(--trk)"}">${isPlayedH(h) ? t("bPL") : t("trkShort")}</b></div>
+    <div><span>${t("finalL")}</span><b class="mono ${won ? "pos" : lost ? "neg" : ""}">${esc(h.score || "—")}</b></div>` : ""}
+  </div>`;
+  return `<details class="ah${won ? " g-pl" : lost ? " g-ls" : ""}" data-bet="${esc(b.id)}"><summary>${av(team, "sm")}
+    <div class="ah-b"><b>${esc(b.label)}</b><small class="mono">${esc(h?.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : new Date(b.date).toLocaleDateString(LOC(), { day: "numeric", month: "numeric" }))} · ${sel} · <span class="gold">@${ox(b.odds)}</span>${sc}${bk}${fs}</small></div>
+    <div class="ah-r"><b class="mono ${r > 0 ? "pos" : r < 0 ? "neg" : "muted"}">${b.status === "void" ? "void" : sgn(r, 2) + "R"}</b>
+    <span class="ah-tag ${won ? "g-pl" : lost ? "lost" : "g-tr"}">${won ? "✓ " + t("wonL") : lost ? "✗ " + t("lostL") : "VOID"}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${det}</details>`;
 }
 
 /* ================================================================== REZULTATI */

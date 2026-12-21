@@ -3,6 +3,7 @@
    Jezik: SL / EN (gumb v glavi). */
 "use strict";
 
+const slN = (n, one, two, few, many) => n % 100 === 1 ? one : n % 100 === 2 ? two : n % 100 === 3 || n % 100 === 4 ? few : many;
 const LS_KEY = "gc.bank.v1", LS_LANG = "gc.lang";
 const MIN_ODDS = 1.35;
 const RAX_URL = "https://raxdev-apps.github.io/";
@@ -54,7 +55,7 @@ const T = {
     lead: "Vsak dan 0–6 statistično izbranih stav na gole. Fiksen vložek 1R, mesečni rebalans in rast bankrolla na dolgi rok – brez ugibanja.",
     ctaToday: n => n ? `Preveri današnje kandidate (${n})` : "Preveri današnje kandidate", ctaHow: "Kako deluje",
     trust1: "Samo single stave", trust2: "Vložek 1 % bankrolla", trust3: "Javno beležen vsak predlog",
-    modelRes: "Rezultat modela (igrane stave)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${d}`,
+    modelRes: "Rezultat modela (igrane stave)", noQuote: "brez kvote", allAtMin: (n, r) => `Vseh ${n} predlogov po zahtevani minimalni kvoti bi bilo ${r}R (brez potrjene kvote ne šteje).`, bets: "stav", hit: "zadetkov", roi: "ROI", since: d => `od ${+d.slice(8, 10)}. ${+d.slice(5, 7)}.`,
     startTitle: "Začni v treh korakih",
     s1t: "Nastavi bankroll", s1p: "Vpiši začetni znesek. 1R postane 1 % in ostane enak ves mesec.", s1go: "Nastavi →", s1done: b => `Nastavljeno · 1R = ${b}`,
     s2t: "Odigraj dnevne predloge", s2p: "Preveri kvoto pri svoji stavnici. Ko je dovolj visoka, klikni »Odigraj 1R«.", s2go: "Na stave →",
@@ -66,7 +67,7 @@ const T = {
     todayH: "Današnji kandidati", pickH: d => `Kandidati · ${d}`, of: (a, b) => `${a} od ${b}`,
     scanned: s => `pregledanih ${s} tekem`,
     notReady: d => `<b>Današnji izbor še ni pripravljen.</b> Prikazan je izbor za ${d}. Program teče vsak dan zjutraj in zvečer.`,
-    needBank: `Nastavi začetni bankroll v zavihku <b>Bankroll</b>, da lahko stave beležiš v R in €.`,
+    needBank: `Nastavi začetni bankroll v zavihku <b>Denarnica</b>, da lahko stave beležiš v R in €.`,
     loading: "Nalagam predloge …", staleT: "Rezultati niso osveženi", staleS: "Varnostni filter je ustavil izbor. Brez svežih podatkov ni stav.",
     newsH: "Novosti", newsS: "Zadnje posodobitve in obračunane tekme.", newsMode: m => m === "settle" ? "Obračun rezultatov" : "Rezultati + novi predlogi", newsNoRes: "Brez novih rezultatov.", newsPlayed: "igrano", newsTracked: "spremljano", allDoneT: "Vse rešeno za danes", allDoneS: "Vse predloge si odigral ali spremljaš. Novi kandidati pridejo jutri zjutraj. Odigrane in spremljane najdeš v zavihkih Bankroll in Rezultati.", zeroT: t => `${t ? "Danes" : "Ta dan"} 0 predlogov`, zeroS: n => `Pregledanih ${n} tekem, nobena ne izpolnjuje strogih kriterijev. Tudi to je disciplina.`,
     nextFx: d => `Naslednje tekme v razporedu: <b>${d}</b>.`, updated: d => `Posodobljeno ${d}`,
@@ -120,7 +121,7 @@ const T = {
     byMarket: "Po trgih", byMonth: "Po mesecih", recent: "Zadnji predlogi", perToday: "Danes", perWeek: "Ta teden", perMonth: "Ta mesec", perYear: "Letos", perAll: "Vsi", pStav: "Obračunanih", pHit: "Zadetki", pR: "R igrano", pOpen: "Odprte", pTrkR: "R spremljano", more: n => `Pokaži več (${n})`, noPer: "V tem obdobju ni predlogov.", mkt: "Trg", hitsCol: "Zadetki", openTag: "odprto", noData: "Ni podatkov.",
     whatHere: "Kaj vidim tukaj?", close: "Zapri",
     updH: "Zadnja posodobitev", updAuto: "samodejno", updManual: "ročno", updOld: "zastarelo",
-    updAt: d => d, updCand: n => `${n} kandidatov`, updPicks: n => `${n} predlogov`, updSettled: (n, w, l) => `zaključenih ${n} (${w} ✓ / ${l} ✗)`, updOpen: n => `${n} odprtih`, updNone: "Model še ni zabeležil zagona.",
+    updAt: d => d, updCand: n => `${n} ${slN(n, "kandidat", "kandidata", "kandidati", "kandidatov")}`, updPicks: n => `${n} ${slN(n, "predlog", "predloga", "predlogi", "predlogov")}`, updSettled: (n, w, l) => `zaključenih ${n} (${w} ✓ / ${l} ✗)`, updOpen: n => `${n} ${slN(n, "odprt", "odprta", "odprti", "odprtih")}`, updNone: "Model še ni zabeležil zagona.",
     bandsH: "Uspešnost po kvotah", bandsS: "Vsi obračunani kandidati GoalCompounda po kvoti modela (najboljša ponujena ali poštena), razdeljeni po pasovih. Zadetki so zeleni, ko so nad pragom za ničlo.",
     bCol: "Pas", bN: "Stav W/L", bWL: "W / L", bHit: "Zadetki", bNeed: "Potrebno", bR: "R", bTracked: "spremljano", bPlayed: "igrano", bFew: "malo podatkov", bWould: "bi bilo", bEmpty: "Še ni obračunanih predlogov z znano kvoto.",
     setH: "Nastavitve", setOdds: "Format kvot", oddsDec: "Decimalni 1.38", oddsFrac: "Ulomek 19/50", oddsUs: "Ameriški −263", oddsEx: "Primer", setData: "Moji podatki", dataS: "Shrani banko, igrane in spremljane stave v datoteko ali jih naloži nazaj (npr. na novo napravo).", dataExp: "Izvozi statistiko", dataImp: "Naloži statistiko", dataOk: "Datoteka je shranjena.", dataLoaded: "Statistika naložena ✓", glowT: "Osvetli kvote", instBar: "Namesti GoalCompound na začetni zaslon", instLater: "Kasneje", instH: "Namesti aplikacijo", instS: "Dodaj GoalCompound na začetni zaslon – odpre se kot prava aplikacija, brez brskalnika.", instBtn: "Namesti", instDone: "Aplikacija je nameščena ✓", instIos: "Na iPhonu: tapni <b>Deli</b> (kvadrat s puščico) → <b>Dodaj na začetni zaslon</b>.", instMan: "V brskalniku odpri meni <b>⋮</b> → <b>Namesti aplikacijo</b> / <b>Dodaj na začetni zaslon</b>.", notH: "Obvestila o rezultatih", notS: "Ko sistem zjutraj objavi nove predloge ali zvečer obračuna tekme, dobiš obvestilo.", notBtn: "Vklopi obvestila", notOn: "Obvestila so vklopljena ✓", notOff: "Obvestila so v brskalniku blokirana. Dovoli jih v nastavitvah strani.", notNo: "Ta brskalnik ne podpira obvestil.", notTest: "Testno obvestilo", notPicksT: "Novi predlogi za danes", notPicksB: "GoalCompound je objavil današnje stave. Preveri kvote.", notSetT: "Rezultati so obračunani", notSetB: "Večerni obračun je končan – poglej, kako so se odrezale stave.", notTip: "Najbolje deluje, ko je aplikacija nameščena na začetni zaslon (Android, Chrome).", th_mat: "Mat črna", th_titan: "Titan", thd_titan: "Antracit in signalno oranžna", thd_mat: "Črna, bela in nogometno zelena", authBtn: "Prijava z Googlom", authH: "RAXDEV račun", authS: "En račun za vse RAXDEV aplikacije.", authSoon: "Denarnica, igrane in spremljane stave se shranijo v oblak in so na voljo na vseh tvojih napravah. Brez prijave vse deluje, podatki pa ostanejo samo na tej napravi.", authSync: "Sinhroniziraj zdaj", authAcc: "Račun", authOut: "Odjava", authIn: "Prijavljen:", close: "Zapri", th_graphite: "Grafit", thd_graphite: "Srebrna in šampanjec", setSrc: "Podatki", setDesign: "Dizajn",
@@ -167,7 +168,7 @@ const T = {
     todayH: "Today's candidates", pickH: d => `Candidates · ${d}`, of: (a, b) => `${a} of ${b}`,
     scanned: s => `${s} matches scanned`,
     notReady: d => `<b>Today's selection isn't ready yet.</b> Showing the selection for ${d}. The program runs every morning and evening.`,
-    needBank: `Set your starting bankroll in the <b>Bankroll</b> tab to track bets in R and €.`,
+    needBank: `Set your starting bankroll in the <b>Wallet</b> tab to track bets in R and €.`,
     loading: "Loading picks …", staleT: "Results not refreshed", staleS: "The safety filter stopped the selection. No fresh data, no bets.",
     newsH: "What's new", newsS: "Latest updates and settled matches.", newsMode: m => m === "settle" ? "Results settled" : "Results + new picks", newsNoRes: "No new results.", newsPlayed: "played", newsTracked: "tracked", allDoneT: "All done for today", allDoneS: "You have played or tracked every pick. New candidates arrive tomorrow morning. Played and tracked bets are in the Bankroll and Results tabs.", zeroT: t => `${t ? "Today" : "This day"}: 0 picks`, zeroS: n => `${n} matches scanned, none met the strict criteria. That's discipline too.`,
     nextFx: d => `Next scheduled matches: <b>${d}</b>.`, updated: d => `Updated ${d}`,
@@ -1548,7 +1549,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.5.4";
+const APP_VERSION = "1.9.6";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

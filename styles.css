@@ -947,3 +947,24 @@ details.ah.g-ls>summary{box-shadow:inset 3px 0 0 var(--bad)}
   .oddsrow .step{height:58px;font-size:24px}
   .oddsrow .btn.play{grid-column:1/-1;width:100%;min-height:52px;font-size:16px}
 }
+
+/* Telefon: preglednejše kartice */
+@media (max-width:560px){
+  /* kandidati: verjetnost, stava in score v eni vrsti */
+  .picks .pk-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+  .picks .pk-main .pk-sel{min-width:0}
+  .picks .btn.obs{width:100%;min-height:46px}
+  /* stavnice: polno ime v prvi vrsti, kvota, prednost in gumb spodaj */
+  .bk-r{grid-template-columns:auto 1fr 104px;grid-template-areas:"n n b" "o e b";row-gap:4px;padding:10px 0}
+  .bk-r .bk-n{grid-area:n;white-space:normal}
+  .bk-r .bk-o{grid-area:o}
+  .bk-r>:nth-child(3){grid-area:e;justify-self:start}
+  .bk-r>:nth-child(4){grid-area:b}
+  .bk-r .btn.sm{height:40px}
+  /* rezultati: seznami spodaj so dovolj, podvojene bližnjice skrijemo */
+  .accNav{display:none}
+  /* denarnica: hitri zneski v enaki mreži */
+  .row:has(>[data-preset]){display:grid!important;grid-template-columns:repeat(2,1fr)}
+  [data-preset]{min-height:44px}
+  .banner .btn{display:block;width:100%;margin:10px 0 0}
+}

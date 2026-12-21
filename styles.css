@@ -988,4 +988,27 @@ details.ah .ah-x{grid-area:x}
   .rcDet>div>b{text-align:right;min-width:0}
 }
 @media (max-width:560px){#tab-bank .perTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#tab-bank .perTab{padding:0 2px;font-size:12px}}
-#tab-bank .perTabs.two{display:flex}#tab-bank .perTabs.two .perTab{padding:0 22px;font-size:14px}
+/* Denarnica: graf mojih stav */
+.card.wc{padding:18px 16px}
+.wc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.wc-head h3{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.wc-seg,.wc-per{display:flex;gap:4px;padding:3px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.wc-seg button,.wc-per button{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:700;border-radius:9px;height:32px;min-width:40px;cursor:pointer}
+.wc-seg button.on,.wc-per button.on{background:var(--acc);color:var(--onacc)}
+.wc-per{margin:12px 0}.wc-per button{flex:1;min-width:0;padding:0 2px;white-space:nowrap;font-size:12.5px}
+.wc-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:8px}.wc-hero>b{font-size:36px;line-height:1.1;letter-spacing:-.02em}
+.wc-delta{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line)}
+.wc-sub{margin:4px 0 0}
+.wc-plot{position:relative;min-height:250px}.wc-plot svg{display:block;touch-action:pan-y;cursor:crosshair;user-select:none}
+.wc-plot .gridln{stroke:var(--line);stroke-width:1}.wc-plot .axt{fill:var(--dim);font:10.5px var(--mono)}
+.wc-plot .wbase{stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4}
+.wc-plot .wline{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.wc-plot .wpos-s{stroke:var(--pos)}.wc-plot .wneg-s{stroke:var(--bad)}
+.wc-plot .wpos{fill:var(--pos)}.wc-plot .wneg{fill:var(--bad)}
+.wc-plot .wdot,.wc-plot .wend{stroke:var(--solid);stroke-width:1.5}.wc-plot .wend{stroke-width:2.5}
+.wc-plot .wcur line{stroke:var(--mut);stroke-width:1}.wc-plot .wcur circle{fill:none;stroke:var(--txt);stroke-width:2}
+.wc-tip{position:absolute;pointer-events:none;display:grid;gap:2px;min-width:118px;padding:8px 10px;border-radius:12px;background:var(--solid);border:1px solid var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.35);font-size:12.5px;z-index:3}
+.wc-tip[hidden]{display:none}.wc-tip small{color:var(--mut)}.wc-tip span{font:700 14px var(--mono)}.wc-tip em{font-style:normal;color:var(--soft);font-family:var(--mono)}
+.wc-hint{margin:4px 0 12px;text-align:center;font-size:11.5px;color:var(--dim)}
+.wc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wc-stats>div{padding:10px 6px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);text-align:center}
+.wc-stats b{display:block;font-size:15px;white-space:nowrap}.wc-stats span{font-size:11px;color:var(--mut)}
+@media (min-width:760px){.wc-stats{grid-template-columns:repeat(6,1fr)}.wc-per{max-width:420px}}

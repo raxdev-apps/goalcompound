@@ -110,7 +110,7 @@ const T = {
     bankIntro: "Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.",
     eg: "npr. 500", startBtn: "Začni", localOnly: "Podatki ostanejo samo v tem brskalniku. Varnostno kopijo lahko kasneje izvoziš.",
     badAmt: "Vpiši pozitiven znesek", balance: "Stanje", total2: "skupaj", unitIn: m => `1R v ${m}`, totalR: "skupaj R", thisMonth: "ta mesec",
-    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", myOdds: "Tvoja kvota", stakeL: "Vložek", resultL: "Rezultat", modelL: "Model", finalL: "Končni izid", wonL: "DOBLJENA", lostL: "IZGUBLJENA", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", chartH: "Graf mojih stav", chartNone: "Graf se pokaže po prvi zaključeni igrani stavi.", chartNow: "Zdaj", chartBest: "Najvišje", chartDD: "Največji padec", chartSub: "Samo tvoje odigrane stave, po tvojih kvotah.", months: "Meseci (rebalans 1R)",
+    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", myOdds: "Tvoja kvota", stakeL: "Vložek", resultL: "Rezultat", modelL: "Model", finalL: "Končni izid", wonL: "DOBLJENA", lostL: "IZGUBLJENA", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", chartH: "Graf mojih stav", chartNone: "Graf se pokaže po prvi zaključeni igrani stavi.", chartNow: "Zdaj", chartBest: "Najvišje", chartDD: "Največji padec", chartSub: "Samo tvoje odigrane stave, po tvojih kvotah.", cBets: "Stav", cHit: "Zadetki", cAvg: "Povp. kvota", cStreak: "Niz", cTip: "Povleci po grafu za podrobnosti", cNoPer: "V tem obdobju ni zaključenih stav.", cStart: "Začetek", months: "Meseci (rebalans 1R)",
     month: "Mesec", startCol: "Začetek", closed: "Zaključene", noClosed: "Še ni zaključenih stav.", exp: "Izvozi JSON", imp: "Uvozi", rst: "Ponastavi",
     sure: "Res izbrišem?", rstQ: "Izbrišem bankroll in vse stave v tem brskalniku?", badFile: "Datoteka ni veljaven izvoz GoalCompound.",
     closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
@@ -209,7 +209,7 @@ const T = {
     bankIntro: "Enter your starting amount in euros. <b>1R</b> will be 1% of it and stays fixed until the end of the month.",
     eg: "e.g. 500", startBtn: "Start", localOnly: "Data stays in this browser only. You can export a backup later.",
     badAmt: "Enter a positive amount", balance: "Balance", total2: "total", unitIn: m => `1R in ${m}`, totalR: "total R", thisMonth: "this month",
-    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", myOdds: "Your odds", stakeL: "Stake", resultL: "Result", modelL: "Model", finalL: "Final score", wonL: "WON", lostL: "LOST", open: n => `Open bets (${n})`, noOpen: "No open bets.", chartH: "My bets chart", chartNone: "The chart appears after your first settled bet.", chartNow: "Now", chartBest: "Peak", chartDD: "Max drawdown", chartSub: "Only the bets you played, at your odds.", months: "Months (1R rebalance)",
+    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", myOdds: "Your odds", stakeL: "Stake", resultL: "Result", modelL: "Model", finalL: "Final score", wonL: "WON", lostL: "LOST", open: n => `Open bets (${n})`, noOpen: "No open bets.", chartH: "My bets chart", chartNone: "The chart appears after your first settled bet.", chartNow: "Now", chartBest: "Peak", chartDD: "Max drawdown", chartSub: "Only the bets you played, at your odds.", cBets: "Bets", cHit: "Hit rate", cAvg: "Avg odds", cStreak: "Streak", cTip: "Drag across the chart for details", cNoPer: "No settled bets in this period.", cStart: "Start", months: "Months (1R rebalance)",
     month: "Month", startCol: "Start", closed: "Settled", noClosed: "No settled bets yet.", exp: "Export JSON", imp: "Import", rst: "Reset",
     sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
     closing: "Closing odds (CLV)", manual: "Manual bet",
@@ -1042,41 +1042,93 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-cper]"); if (!b) return;
   closedPer = b.dataset.cper; renderBank();
 });
-/* Denarnica → graf: rezultat igralčevih odigranih stav (po njegovih kvotah in vložkih) */
-let walletUnit = "R";
+/* Denarnica → graf na vrhu: rezultat igralčevih odigranih stav (po njegovih kvotah in vložkih) */
+let walletUnit = "R", walletPer = "all", walletData = null, walletRO = null;
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-wunit]"); if (!b) return;
-  walletUnit = b.dataset.wunit; renderBank();
+  const b = e.target.closest("[data-wunit],[data-wper]"); if (!b) return;
+  if (b.dataset.wunit) walletUnit = b.dataset.wunit; else walletPer = b.dataset.wper;
+  renderBank();
 });
+const wDay = d => d ? `${+d.slice(8, 10)}. ${+d.slice(5, 7)}.` : "";
 function chartBox() {
-  const L = bank.bets.filter(b => b.status === "won" || b.status === "lost")
+  walletData = null;
+  const all = bank.bets.filter(b => b.status === "won" || b.status === "lost")
     .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
-  if (!L.length) return acc("bchart", t("chartH"), "", `<p class="muted small">${t("chartNone")}</p>`);
+  const head = `<div class="wc-head"><h3>${t("chartH")}</h3>
+    <div class="wc-seg">${["R", "€"].map(u => `<button type="button" class="${u === walletUnit ? "on" : ""}" data-wunit="${u}" aria-pressed="${u === walletUnit}">${u}</button>`).join("")}</div></div>`;
+  if (!all.length) return `<div class="card wc">${head}<p class="muted small">${t("chartNone")}</p></div>`;
   const R = walletUnit === "R";
-  const vals = L.reduce((a, b) => (a.push(a.at(-1) + (R ? b.pl / b.unitEur : b.pl)), a), [R ? 0 : bank.startEur]);
-  const base = vals[0], now = vals.at(-1);
+  const val = b => R ? b.pl / b.unitEur : b.pl;
+  const L = all.filter(b => inPeriod(b.date || "", walletPer));
+  const pers = `<div class="wc-per">${[["week", "perWeek"], ["month", "perMonth"], ["year", "perYear"], ["all", "perAll"]].map(([k, l]) => `<button type="button" class="${k === walletPer ? "on" : ""}" data-wper="${k}">${t(l)}</button>`).join("")}</div>`;
+  if (!L.length) return `<div class="card wc">${head}${pers}<p class="muted small">${t("cNoPer")}</p></div>`;
+  const base = R ? 0 : bank.startEur + all.slice(0, all.indexOf(L[0])).reduce((s, b) => s + b.pl, 0);
+  const vals = L.reduce((a, b) => (a.push(a.at(-1) + val(b)), a), [base]);
   let peak = base, dd = 0; for (const v of vals) { peak = Math.max(peak, v); dd = Math.max(dd, peak - v); }
-  const show = v => R ? sgn(v, 2) + " R" : eur(v);
-  const W = 360, H = 200, P = 52, lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * .08 || 1;
-  const lo = lo0 - pad, hi = hi0 + pad;
-  const X = i => P + i / (vals.length - 1) * (W - P - 8), Y = v => 8 + (hi - v) / (hi - lo) * (H - 34);
-  const path = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
-  const ticks = [lo0, base, hi0].filter((v, i, a) => a.findIndex(u => Math.abs(Y(u) - Y(v)) < 14) === i)
-    .map(v => `<text x="0" y="${Y(v) + 4}" font-size="11" class="axt">${R ? sgn(v, 1) + "R" : Math.round(v) + " €"}</text>
-      <line x1="${P}" x2="${W - 8}" y1="${Y(v)}" y2="${Y(v)}" class="gridln" stroke-dasharray="${v === base ? "none" : "2 4"}"/>`).join("");
-  const day = d => d ? `${+d.slice(8, 10)}. ${+d.slice(5, 7)}.` : "";
-  const col = now >= base ? "var(--pos)" : "var(--bad)";
-  return acc("bchart", t("chartH"), "", `<p class="muted small">${t("chartSub")}</p>
-    <div class="perTabs two">${["R", "€"].map(u => `<button class="perTab${u === walletUnit ? " on" : ""}" data-wunit="${u}">${u}</button>`).join("")}</div>
-    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("chartH")}">${ticks}
-      <path d="${path}" fill="none" style="stroke:${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-      ${L.length <= 60 ? L.map((b, i) => `<circle cx="${X(i + 1)}" cy="${Y(vals[i + 1])}" r="3.5" style="fill:var(${b.status === "won" ? "--pos" : "--bad"})"/>`).join("") : ""}
-      <text x="${P}" y="${H - 4}" font-size="11" class="axt">${day(L[0].date)}</text>
-      <text x="${W - 8}" y="${H - 4}" font-size="11" text-anchor="end" class="axt">${day(L.at(-1).date)} · ${L.length}</text></svg>
-    <div class="grid3" style="margin-top:12px">
-      <div class="kpi"><b class="${now >= base ? "pos" : "neg"}">${show(now)}</b><span>${t("chartNow")}</span></div>
-      <div class="kpi"><b>${show(peak)}</b><span>${t("chartBest")}</span></div>
-      <div class="kpi"><b>${R ? fx(dd, 2) + " R" : eur(dd)}</b><span>${t("chartDD")}</span></div></div>`);
+  const now = vals.at(-1), diff = now - base, won = L.filter(b => b.status === "won").length;
+  const stake = L.reduce((s, b) => s + (b.stakeEur || b.unitEur), 0), roi = L.reduce((s, b) => s + b.pl, 0) / stake;
+  let k = 0; const last = L.at(-1).status; while (k < L.length && L[L.length - 1 - k].status === last) k++;
+  const money = v => R ? sgn(v, 2) + " R" : eur(v), delta = v => R ? sgn(v, 2) + " R" : (v > 0 ? "+" : "") + eur(v);
+  walletData = { L, vals, base, R, money, delta, val };
+  const stat = (v, l, cls = "") => `<div><b class="mono ${cls}">${v}</b><span>${l}</span></div>`;
+  return `<div class="card wc">${head}
+    <div class="wc-hero"><b class="mono ${R ? (now >= 0 ? "pos" : "neg") : ""}">${money(now)}</b>
+      <span class="wc-delta mono ${diff >= 0 ? "pos" : "neg"}">${diff >= 0 ? "▲" : "▼"} ${delta(diff)}</span></div>
+    <p class="muted small wc-sub">${t("chartSub")}</p>${pers}
+    <div class="wc-plot" id="wcPlot"></div>
+    <p class="wc-hint">${t("cTip")}</p>
+    <div class="wc-stats">
+      ${stat(L.length, t("cBets"))}${stat(pct(won / L.length, 0), t("cHit"))}${stat(sgn(roi * 100, 1) + " %", "ROI", roi >= 0 ? "pos" : "neg")}
+      ${stat(fx(L.reduce((s, b) => s + b.odds, 0) / L.length, 2), t("cAvg"))}${stat(R ? fx(dd, 2) + " R" : eur(dd), t("chartDD"))}${stat(k + (last === "won" ? " W" : " L"), t("cStreak"), last === "won" ? "pos" : "neg")}
+    </div></div>`;
+}
+/* Riše v dejanski širini okvirja, da so napise enako veliki na telefonu in računalniku. */
+function drawWallet(box) {
+  const d = walletData, W = Math.round(box.clientWidth); if (!d || !W) return;
+  const { L, vals, base, R, money, delta, val } = d;
+  const H = W < 520 ? 250 : 320, barH = 40, left = R ? 40 : 58, right = 10, top = 14, bottom = H - barH - 34;
+  let lo = Math.min(base, ...vals), hi = Math.max(base, ...vals); const span = (hi - lo) || 1; lo -= span * .1; hi += span * .1;
+  const n = vals.length - 1, X = i => left + i / n * (W - left - right), Y = v => top + (hi - v) / (hi - lo) * (bottom - top);
+  const raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].find(m => m * mag >= raw) * mag;
+  let grid = ""; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    const lbl = R ? (v > 1e-9 ? "+" : "") + +v.toFixed(2) + "R" : Math.round(v * 100) / 100 + " €";
+    grid += `<line class="gridln" x1="${left}" x2="${W - right}" y1="${Y(v)}" y2="${Y(v)}"/><text class="axt" x="${left - 6}" y="${Y(v) + 3.5}" text-anchor="end">${lbl}</text>`;
+  }
+  const line = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+  const area = `${line} L${X(n)} ${Y(base)} L${X(0)} ${Y(base)} Z`;
+  const by = Y(base), mid = H - 22 - barH / 2, maxAbs = Math.max(...L.map(b => Math.abs(val(b)))) || 1, bw = Math.max(1.5, Math.min(14, (W - left - right) / n * .55));
+  const bars = L.map((b, i) => { const h = Math.abs(val(b)) / maxAbs * barH / 2; return `<rect x="${Math.min(W - right - bw, X(i + 1) - bw / 2)}" y="${b.pl >= 0 ? mid - h : mid}" width="${bw}" height="${h}" rx="1.5" class="${b.pl >= 0 ? "wpos" : "wneg"}"/>`; }).join("");
+  const dots = n <= 40 ? L.map((b, i) => `<circle cx="${X(i + 1)}" cy="${Y(vals[i + 1])}" r="3.2" class="wdot ${b.pl >= 0 ? "wpos" : "wneg"}"/>`).join("") : "";
+  const ticks = [...new Set([0, Math.floor((n - 1) / 2), n - 1])].map((i, j, a) => `<text class="axt" x="${X(i + 1)}" y="${H - 4}" text-anchor="${j === a.length - 1 ? "end" : j ? "middle" : "start"}">${wDay(L[i].date)}</text>`).join("");
+  box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("chartH")}">
+      <defs><clipPath id="wcUp"><rect x="0" y="0" width="${W}" height="${by}"/></clipPath><clipPath id="wcDn"><rect x="0" y="${by}" width="${W}" height="${H}"/></clipPath></defs>
+      ${grid}
+      <path d="${area}" clip-path="url(#wcUp)" class="wpos" opacity=".16"/><path d="${area}" clip-path="url(#wcDn)" class="wneg" opacity=".16"/>
+      <line class="wbase" x1="${left}" x2="${W - right}" y1="${by}" y2="${by}"/>
+      <path d="${line}" class="wline wpos-s" clip-path="url(#wcUp)"/><path d="${line}" class="wline wneg-s" clip-path="url(#wcDn)"/>
+      ${dots}<circle cx="${X(n)}" cy="${Y(vals[n])}" r="5.5" class="wend ${vals[n] >= base ? "wpos" : "wneg"}"/>
+      <line class="gridln" x1="${left}" x2="${W - right}" y1="${mid}" y2="${mid}"/>${bars}${ticks}
+      <g class="wcur" style="display:none"><line y1="${top}" y2="${H - 22}"/><circle r="6"/></g></svg><div class="wc-tip" hidden></div>`;
+  const svg = box.firstElementChild, cur = svg.querySelector(".wcur"), tip = box.querySelector(".wc-tip");
+  const show = e => {
+    const r = svg.getBoundingClientRect(), i = Math.max(1, Math.min(n, Math.round((e.clientX - r.left - left) / (W - left - right) * n))), b = L[i - 1];
+    cur.style.display = ""; cur.querySelector("line").setAttribute("x1", X(i)); cur.querySelector("line").setAttribute("x2", X(i));
+    cur.querySelector("circle").setAttribute("cx", X(i)); cur.querySelector("circle").setAttribute("cy", Y(vals[i]));
+    tip.hidden = false;
+    tip.innerHTML = `<small>${wDay(b.date)} · @${fx(b.odds, 2)}</small>${b.team ? `<b>${esc(b.team)}</b>` : ""}<span class="${b.pl >= 0 ? "pos" : "neg"}">${b.pl >= 0 ? "✓" : "✗"} ${delta(val(b))}</span><em>= ${money(vals[i])}</em>`;
+    tip.style.left = `${Math.max(0, Math.min(W - tip.offsetWidth, X(i) - tip.offsetWidth / 2))}px`;
+    tip.style.top = `${Y(vals[i]) > H / 2 - 30 ? 0 : bottom - tip.offsetHeight}px`;
+  };
+  const hide = () => { cur.style.display = "none"; tip.hidden = true; };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show);
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+}
+function mountWallet() {
+  walletRO?.disconnect();
+  const box = $("#wcPlot"); if (!box) return;
+  let w = 0;
+  walletRO = new ResizeObserver(() => { if (box.clientWidth && box.clientWidth !== w) { w = box.clientWidth; drawWallet(box); } });
+  walletRO.observe(box);
 }
 function renderBank0() {
   const el = $("#tab-bank");
@@ -1106,7 +1158,7 @@ function renderBank0() {
   const avgClv = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
   const pending = bank.bets.filter(b => b.status === "pending");
   const recent = bank.bets.filter(b => b.status !== "pending").slice(-30).reverse();
-  el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS")}</p>${helpBox("bank")}${reportBox()}
+  el.innerHTML = `${demoStrip()}<h2>${t("bankH")}</h2><p class="sub">${t("bankS")}</p>${chartBox()}${helpBox("bank")}${reportBox()}
    ${myCard()}
    <div class="card act"><div class="bankHero"><div><div class="lbl">${t("balance")}</div><div class="bigN num">${eur(bal)}</div>
      <div class="pills"><span class="chip">${fx(bal / baseUnit(), 1)}R</span><span class="chip ok">1R = ${eur(mo.unitEur)}</span></div></div>
@@ -1121,7 +1173,6 @@ function renderBank0() {
     </div></div>
    ${acc("bopen", t("open", pending.length), "", `<div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">${t("noOpen")}</p>`}</div>`)}
    ${closedBox()}
-   ${chartBox()}
    ${acc("bmonths", t("months"), "", `<div class="card"><table><tr><th>${t("month")}</th><th>${t("startCol")}</th><th>1R</th><th>R</th></tr>
      ${Object.entries(bank.months).sort().reverse().map(([k, m]) => {
        const r = bank.bets.filter(b => b.settledMonth === k).reduce((s, b) => s + (b.pl ?? 0) / b.unitEur, 0);
@@ -1150,6 +1201,7 @@ function renderBank0() {
     if (b.dataset.sure) { try { localStorage.setItem("gc.seed.reset", new Date().toISOString()); localStorage.removeItem(LS_KEY); } catch {} bank = null; renderAll(); }
     else { b.dataset.sure = 1; b.textContent = t("sure"); }
   };
+  mountWallet();
   tickCountdown();
 }
 function betRow(b) {
@@ -1582,7 +1634,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.9.9";
+const APP_VERSION = "2.0.0";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

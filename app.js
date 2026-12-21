@@ -1021,7 +1021,7 @@ function renderBank() {
   const el = $("#tab-bank"); if (el && !el.querySelector("[data-authcard]")) el.insertAdjacentHTML("beforeend", authCard());
 }
 /* Denarnica → Zaključene: zložljiv meni z obdobji (samo igralčeve odigrane stave) */
-let closedPer = "all", closedOpen = false;
+let closedPer = "all";
 function closedBox() {
   const all = bank.bets.filter(b => b.status !== "pending");
   const L = all.filter(b => inPeriod(b.date || "", closedPer)).slice().reverse();
@@ -1029,20 +1029,18 @@ function closedBox() {
   const R = L.reduce((s, b) => s + (b.pl ?? 0) / (b.unitEur || 1), 0), E = L.reduce((s, b) => s + (b.pl ?? 0), 0);
   const totR = all.reduce((s, b) => s + (b.pl ?? 0) / (b.unitEur || 1), 0);
   const pers = [["today", "perToday"], ["week", "perWeek"], ["month", "perMonth"], ["year", "perYear"], ["all", "perAll"]];
-  return `<details class="acc" id="closedAcc"${closedOpen ? " open" : ""}><summary><span class="acc-t">${t("closed")} (${all.length})</span>
-      <span class="acc-m mono">${all.length ? `<b class="${totR >= 0 ? "pos" : "neg"}">${sgn(totR, 2)}R</b>` : ""}</span><span class="acc-x" aria-hidden="true"></span></summary>
-    <div class="acc-b"><div class="perTabs" role="tablist">${pers.map(([k, l]) => `<button class="perTab${k === closedPer ? " on" : ""}" data-cper="${k}">${t(l)}</button>`).join("")}</div>
+  return acc("bclosed", `${t("closed")} (${all.length})`, all.length ? `<b class="${totR >= 0 ? "pos" : "neg"}">${sgn(totR, 2)}R</b>` : "",
+    `<div class="perTabs" role="tablist">${pers.map(([k, l]) => `<button class="perTab${k === closedPer ? " on" : ""}" data-cper="${k}">${t(l)}</button>`).join("")}</div>
       <div class="ah-k" style="margin:12px 0">
         <div><b class="mono">${w} / ${d.length - w}</b><span>W / L</span></div>
         <div><b class="mono">${d.length ? pct(w / d.length, 0) : "—"}</b><span>${t("kHitW")}</span></div>
         <div><b class="mono ${R >= 0 ? "pos" : "neg"}">${sgn(R, 2)} R</b><span>R</span></div>
         <div><b class="mono ${E >= 0 ? "pos" : "neg"}">${eur(E)}</b><span>€</span></div></div>
-      <div class="ahg-l">${L.length ? L.map(betRow).join("") : `<p class="muted small">${all.length ? t("noPer") : t("noClosed")}</p>`}</div></div></details>`;
+      <div class="ahg-l">${L.length ? L.map(betRow).join("") : `<p class="muted small">${all.length ? t("noPer") : t("noClosed")}</p>`}</div>`);
 }
-document.addEventListener("toggle", e => { if (e.target.id === "closedAcc") closedOpen = e.target.open; }, true);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-cper]"); if (!b) return;
-  closedPer = b.dataset.cper; closedOpen = true; renderBank();
+  closedPer = b.dataset.cper; renderBank();
 });
 function renderBank0() {
   const el = $("#tab-bank");
@@ -1085,15 +1083,13 @@ function renderBank0() {
      <div class="kpi"><b>${eur(bal)}</b><span>${t("total2")}</span></div>
      <div class="kpi"><b class="${bal - bank.startEur >= 0 ? "pos" : "neg"}">${bal - bank.startEur >= 0 ? "+" : ""}${eur(bal - bank.startEur)}</b><span>${t("profitTot")}</span></div>
     </div></div>
-   <h3 class="sec">${t("open", pending.length)}</h3>
-   <div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">${t("noOpen")}</p>`}</div>
-   <h3 class="sec">${t("months")}</h3>
-   <div class="card"><table><tr><th>${t("month")}</th><th>${t("startCol")}</th><th>1R</th><th>R</th></tr>
+   ${acc("bopen", t("open", pending.length), "", `<div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">${t("noOpen")}</p>`}</div>`)}
+   ${closedBox()}
+   ${acc("bmonths", t("months"), "", `<div class="card"><table><tr><th>${t("month")}</th><th>${t("startCol")}</th><th>1R</th><th>R</th></tr>
      ${Object.entries(bank.months).sort().reverse().map(([k, m]) => {
        const r = bank.bets.filter(b => b.settledMonth === k).reduce((s, b) => s + (b.pl ?? 0) / b.unitEur, 0);
        return `<tr><td>${k}</td><td>${eur(m.startEur)}</td><td>${eur(m.unitEur)}</td><td class="${r >= 0 ? "pos" : "neg"}">${sgn(r, 1)}</td></tr>`; }).join("")}
-   </table></div>
-   ${closedBox()}
+   </table></div>`)}
    <div class="card"><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost sm" id="exp">${t("exp")}</button>
      <label class="btn ghost sm" style="cursor:pointer">${t("imp")}<input type="file" id="imp" accept="application/json" hidden></label>
      <button class="btn ghost sm" id="rst">${t("rst")}</button></div></div>`;
@@ -1549,7 +1545,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.9.7";
+const APP_VERSION = "1.9.8";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

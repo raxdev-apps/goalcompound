@@ -873,6 +873,7 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 .acc-b .card.autoH .ah-top h3{display:none}
 .acc-b .split h3.sec:first-child{margin-top:0}
 @media (max-width:560px){details.acc>summary{padding:14px;font-size:15px}.acc-b{padding:10px}.acc-m{display:none}}
+@media (max-width:560px){details.acc[data-acc="bclosed"] .acc-m{display:inline}}
 .acc-b>.card{border:0;padding:0;background:none;box-shadow:none;backdrop-filter:none}
 .acc-b>.card::before,.acc-b>.card::after{display:none}
 .tk .mine{font:800 11px var(--mono);color:var(--pos);margin-right:-4px}
@@ -986,3 +987,4 @@ details.ah .ah-x{grid-area:x}
   .rcDet>div>span{flex:none}
   .rcDet>div>b{text-align:right;min-width:0}
 }
+@media (max-width:560px){#tab-bank .perTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#tab-bank .perTab{padding:0 2px;font-size:12px}}

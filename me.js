@@ -14,7 +14,7 @@ function myStats() {
 function myCard() {
   const s = myStats(); if (!s) return "";
   const p = s.played, k = s.tracked;
-  return `<div class="card mine">${ch("wallet", t("mineH"), `<span class="chip mineChip">${t("since", dShort(s.since))}</span>`)}
+  return `<div class="card mine">${ch("wallet", t("mineH"), `<span class="chip mineChip">${t("since", s.since)}</span>`)}
     <div class="grid3">
       <div class="kpi"><b class="${p.R >= 0 ? "pos" : "neg"}">${p.n ? sgn(p.R, 2) + "R" : "—"}</b><span>${t("mineR", p.n)}</span></div>
       <div class="kpi"><b>${p.n ? pct(p.wins / p.n, 0) : "—"}</b><span>${t("hit")}</span></div>

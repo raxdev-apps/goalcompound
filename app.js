@@ -110,7 +110,7 @@ const T = {
     bankIntro: "Vpiši začetni znesek v evrih. <b>1R</b> bo 1 % tega zneska in ostane enak do konca meseca.",
     eg: "npr. 500", startBtn: "Začni", localOnly: "Podatki ostanejo samo v tem brskalniku. Varnostno kopijo lahko kasneje izvoziš.",
     badAmt: "Vpiši pozitiven znesek", balance: "Stanje", total2: "skupaj", unitIn: m => `1R v ${m}`, totalR: "skupaj R", thisMonth: "ta mesec",
-    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", myOdds: "Tvoja kvota", stakeL: "Vložek", resultL: "Rezultat", modelL: "Model", finalL: "Končni izid", wonL: "DOBLJENA", lostL: "IZGUBLJENA", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", months: "Meseci (rebalans 1R)",
+    hits: n => `zadetki (${n})`, avgClv: "povp. CLV", profitTot: "dobiček od začetka", myOdds: "Tvoja kvota", stakeL: "Vložek", resultL: "Rezultat", modelL: "Model", finalL: "Končni izid", wonL: "DOBLJENA", lostL: "IZGUBLJENA", open: n => `Odprte stave (${n})`, noOpen: "Ni odprtih stav.", chartH: "Graf mojih stav", chartNone: "Graf se pokaže po prvi zaključeni igrani stavi.", chartNow: "Zdaj", chartBest: "Najvišje", chartDD: "Največji padec", chartSub: "Samo tvoje odigrane stave, po tvojih kvotah.", months: "Meseci (rebalans 1R)",
     month: "Mesec", startCol: "Začetek", closed: "Zaključene", noClosed: "Še ni zaključenih stav.", exp: "Izvozi JSON", imp: "Uvozi", rst: "Ponastavi",
     sure: "Res izbrišem?", rstQ: "Izbrišem bankroll in vse stave v tem brskalniku?", badFile: "Datoteka ni veljaven izvoz GoalCompound.",
     closing: "Zaključna kvota (CLV)", manual: "Ročna stava",
@@ -209,7 +209,7 @@ const T = {
     bankIntro: "Enter your starting amount in euros. <b>1R</b> will be 1% of it and stays fixed until the end of the month.",
     eg: "e.g. 500", startBtn: "Start", localOnly: "Data stays in this browser only. You can export a backup later.",
     badAmt: "Enter a positive amount", balance: "Balance", total2: "total", unitIn: m => `1R in ${m}`, totalR: "total R", thisMonth: "this month",
-    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", myOdds: "Your odds", stakeL: "Stake", resultL: "Result", modelL: "Model", finalL: "Final score", wonL: "WON", lostL: "LOST", open: n => `Open bets (${n})`, noOpen: "No open bets.", months: "Months (1R rebalance)",
+    hits: n => `hits (${n})`, avgClv: "avg CLV", profitTot: "profit since start", myOdds: "Your odds", stakeL: "Stake", resultL: "Result", modelL: "Model", finalL: "Final score", wonL: "WON", lostL: "LOST", open: n => `Open bets (${n})`, noOpen: "No open bets.", chartH: "My bets chart", chartNone: "The chart appears after your first settled bet.", chartNow: "Now", chartBest: "Peak", chartDD: "Max drawdown", chartSub: "Only the bets you played, at your odds.", months: "Months (1R rebalance)",
     month: "Month", startCol: "Start", closed: "Settled", noClosed: "No settled bets yet.", exp: "Export JSON", imp: "Import", rst: "Reset",
     sure: "Really delete?", rstQ: "Delete the bankroll and all bets in this browser?", badFile: "Not a valid GoalCompound export.",
     closing: "Closing odds (CLV)", manual: "Manual bet",
@@ -1042,6 +1042,42 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-cper]"); if (!b) return;
   closedPer = b.dataset.cper; renderBank();
 });
+/* Denarnica → graf: rezultat igralčevih odigranih stav (po njegovih kvotah in vložkih) */
+let walletUnit = "R";
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-wunit]"); if (!b) return;
+  walletUnit = b.dataset.wunit; renderBank();
+});
+function chartBox() {
+  const L = bank.bets.filter(b => b.status === "won" || b.status === "lost")
+    .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+  if (!L.length) return acc("bchart", t("chartH"), "", `<p class="muted small">${t("chartNone")}</p>`);
+  const R = walletUnit === "R";
+  const vals = L.reduce((a, b) => (a.push(a.at(-1) + (R ? b.pl / b.unitEur : b.pl)), a), [R ? 0 : bank.startEur]);
+  const base = vals[0], now = vals.at(-1);
+  let peak = base, dd = 0; for (const v of vals) { peak = Math.max(peak, v); dd = Math.max(dd, peak - v); }
+  const show = v => R ? sgn(v, 2) + " R" : eur(v);
+  const W = 360, H = 200, P = 52, lo0 = Math.min(...vals), hi0 = Math.max(...vals), pad = (hi0 - lo0) * .08 || 1;
+  const lo = lo0 - pad, hi = hi0 + pad;
+  const X = i => P + i / (vals.length - 1) * (W - P - 8), Y = v => 8 + (hi - v) / (hi - lo) * (H - 34);
+  const path = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+  const ticks = [lo0, base, hi0].filter((v, i, a) => a.findIndex(u => Math.abs(Y(u) - Y(v)) < 14) === i)
+    .map(v => `<text x="0" y="${Y(v) + 4}" font-size="11" class="axt">${R ? sgn(v, 1) + "R" : Math.round(v) + " €"}</text>
+      <line x1="${P}" x2="${W - 8}" y1="${Y(v)}" y2="${Y(v)}" class="gridln" stroke-dasharray="${v === base ? "none" : "2 4"}"/>`).join("");
+  const day = d => d ? `${+d.slice(8, 10)}. ${+d.slice(5, 7)}.` : "";
+  const col = now >= base ? "var(--pos)" : "var(--bad)";
+  return acc("bchart", t("chartH"), "", `<p class="muted small">${t("chartSub")}</p>
+    <div class="perTabs two">${["R", "€"].map(u => `<button class="perTab${u === walletUnit ? " on" : ""}" data-wunit="${u}">${u}</button>`).join("")}</div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("chartH")}">${ticks}
+      <path d="${path}" fill="none" style="stroke:${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${L.length <= 60 ? L.map((b, i) => `<circle cx="${X(i + 1)}" cy="${Y(vals[i + 1])}" r="3.5" style="fill:var(${b.status === "won" ? "--pos" : "--bad"})"/>`).join("") : ""}
+      <text x="${P}" y="${H - 4}" font-size="11" class="axt">${day(L[0].date)}</text>
+      <text x="${W - 8}" y="${H - 4}" font-size="11" text-anchor="end" class="axt">${day(L.at(-1).date)} · ${L.length}</text></svg>
+    <div class="grid3" style="margin-top:12px">
+      <div class="kpi"><b class="${now >= base ? "pos" : "neg"}">${show(now)}</b><span>${t("chartNow")}</span></div>
+      <div class="kpi"><b>${show(peak)}</b><span>${t("chartBest")}</span></div>
+      <div class="kpi"><b>${R ? fx(dd, 2) + " R" : eur(dd)}</b><span>${t("chartDD")}</span></div></div>`);
+}
 function renderBank0() {
   const el = $("#tab-bank");
   if (!bank) {
@@ -1085,6 +1121,7 @@ function renderBank0() {
     </div></div>
    ${acc("bopen", t("open", pending.length), "", `<div class="card list">${pending.length ? pending.map(betRow).join("") : `<p class="muted small">${t("noOpen")}</p>`}</div>`)}
    ${closedBox()}
+   ${chartBox()}
    ${acc("bmonths", t("months"), "", `<div class="card"><table><tr><th>${t("month")}</th><th>${t("startCol")}</th><th>1R</th><th>R</th></tr>
      ${Object.entries(bank.months).sort().reverse().map(([k, m]) => {
        const r = bank.bets.filter(b => b.settledMonth === k).reduce((s, b) => s + (b.pl ?? 0) / b.unitEur, 0);
@@ -1545,7 +1582,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.9.8";
+const APP_VERSION = "1.9.9";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

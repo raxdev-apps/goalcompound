@@ -988,3 +988,4 @@ details.ah .ah-x{grid-area:x}
   .rcDet>div>b{text-align:right;min-width:0}
 }
 @media (max-width:560px){#tab-bank .perTabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#tab-bank .perTab{padding:0 2px;font-size:12px}}
+#tab-bank .perTabs.two{display:flex}#tab-bank .perTabs.two .perTab{padding:0 22px;font-size:14px}

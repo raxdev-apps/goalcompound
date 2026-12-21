@@ -1235,10 +1235,10 @@ const hR = h => h.result === "void" ? 0 : isPlayedH(h) ? (h.r ?? null) : modelRo
 const recentItem = h => {
   const pl = isPlayedH(h), done = h.result === "won" || h.result === "lost" || h.result === "void", r = done ? hR(h) : null;
   const when = h.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : h.date;
-  const sc = h.score ? ` · <b class="${h.result === "won" ? "pos" : h.result === "lost" ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
+  const sc = h.score ? `<b class="${h.result === "won" ? "pos" : h.result === "lost" ? "neg" : "gold"}">${esc(h.score)}</b>` : "";
   const scv = gcScore(h, refOdds(h));
   return `<details class="ah ${pl ? "g-pl" : "g-tr"}" data-hid="${esc(h.id)}"><summary>${av(h.team, "sm")}
-    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)} · <span class="gold">@${ox(refOdds(h))}</span> <b class="scTag sc-${scCls(scv.s)}">${scv.s}</b> <i class="srcT${h.odds ? "" : " fair"}"${h.odds ? "" : ` title="${t("noSrcOdds")}"`}>${esc(refSrc(h))}</i>${sc}</small></div>
+    <div class="ah-b"><b>${esc(h.home)} – ${esc(h.away)}</b><small class="mono ah-l1">${esc(when)} · ${esc(h.team)} ${ovTxt(h.market)}</small><small class="mono ah-l2"><b class="scTag sc-${scCls(scv.s)}">${scv.s}</b><span class="gold">@${ox(refOdds(h))}</span>${sc}</small></div>
     <div class="ah-r"><b class="mono ${r > 0 ? "pos" : r < 0 ? "neg" : "muted"}">${!done ? t("openTag") : h.result === "void" ? "void" : r != null ? sgn(r, 2) + "R" : h.result === "won" ? "✓" : "✗"}</b>
     <span class="ah-tag ${pl ? "g-pl" : "g-tr"}">${pl ? "● " + t("bPL") : t("bTR")}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${recentDet(h)}</details>`;
 };
@@ -1549,7 +1549,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "1.9.6";
+const APP_VERSION = "1.9.7";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

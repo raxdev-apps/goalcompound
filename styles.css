@@ -968,3 +968,21 @@ details.ah.g-ls>summary{box-shadow:inset 3px 0 0 var(--bad)}
   [data-preset]{min-height:44px}
   .banner .btn{display:block;width:100%;margin:10px 0 0}
 }
+
+/* Rezultati: vsaka tekma ima iste tri vrstice */
+details.ah>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"av title r x" "av l1 l1 x" "av l2 tag x";column-gap:10px;row-gap:5px;align-items:center}
+details.ah>summary>:first-child{grid-area:av}
+details.ah .ah-b,details.ah .ah-r{display:contents}
+details.ah .ah-b>b{grid-area:title;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.ah .ah-l1{grid-area:l1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.ah .ah-l2{grid-area:l2;display:flex;align-items:center;gap:10px;white-space:nowrap}
+details.ah .ah-l2 .scTag{min-width:34px;text-align:center;margin:0}
+details.ah .ah-r>b{grid-area:r;justify-self:end}
+details.ah .ah-tag{grid-area:tag;justify-self:end}
+details.ah .ah-x{grid-area:x}
+/* podrobnosti: na telefonu en stolpec, nič se ne prekriva */
+@media (max-width:560px){
+  .rcDet{grid-template-columns:1fr}
+  .rcDet>div>span{flex:none}
+  .rcDet>div>b{text-align:right;min-width:0}
+}

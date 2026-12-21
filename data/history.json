@@ -3175,5 +3175,185 @@
   "r": 0.25,
   "ref_odds": 1.25,
   "score": "2-1"
+ },
+ {
+  "id": "2026-12-21_SP1_AthBilbao_Betis_UD05_A",
+  "date": "2026-12-21",
+  "kickoff": "2026-12-21T21:00:00+01:00",
+  "league": "SP1",
+  "home": "Ath Bilbao",
+  "away": "Betis",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Betis",
+  "lam": 1.287,
+  "lam_model": 1.373,
+  "lam_market": 1.2,
+  "p": 0.7238,
+  "fair_odds": 1.38,
+  "min_odds": 1.42,
+  "form": {
+   "team": [
+    "2-0",
+    "1-1",
+    "0-1",
+    "6-5",
+    "1-1"
+   ],
+   "share_2plus": 0.5,
+   "share_scored": 0.8,
+   "avg_scored": 2.0
+  },
+  "odds": 1.36,
+  "edge": -0.0156,
+  "status": "tracked",
+  "odds_api_id": "757d17128db67ba3b3eb351149229ff8",
+  "books": [
+   {
+    "b": "Betway",
+    "o": 1.36,
+    "m": "alternate_team_totals",
+    "t": "2026-12-21T07:07:59Z",
+    "e": -0.0156
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.35,
+    "m": "alternate_team_totals",
+    "t": "2026-12-21T07:08:49Z",
+    "e": -0.0229
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Betway",
+  "odds_median": 1.36,
+  "edge_best": -0.0156,
+  "n_books": 2,
+  "odds_at": "2026-12-21T08:08+01:00",
+  "league_name": "La Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.36
+ },
+ {
+  "id": "2026-12-21_SP2_CeltaB_Eldense_UD05_H",
+  "date": "2026-12-21",
+  "kickoff": "2026-12-21T20:30:00+01:00",
+  "league": "SP2",
+  "home": "Celta B",
+  "away": "Eldense",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Celta B",
+  "lam": 1.381,
+  "lam_model": 1.413,
+  "lam_market": 1.35,
+  "p": 0.7488,
+  "fair_odds": 1.34,
+  "min_odds": 1.38,
+  "form": {
+   "team": [
+    "0-1",
+    "1-1",
+    "2-2",
+    "0-1",
+    "1-1"
+   ],
+   "share_2plus": 0.25,
+   "share_scored": 0.8,
+   "avg_scored": 1.3
+  },
+  "odds": 1.312,
+  "edge": -0.049,
+  "status": "tracked",
+  "odds_api_id": null,
+  "books": [
+   {
+    "b": "William Hill",
+    "o": 1.312,
+    "m": "oddspapi",
+    "t": "2026-12-16T10:52:15.610Z",
+    "e": -0.0176
+   },
+   {
+    "b": "Admiralbet",
+    "o": 1.29,
+    "m": "oddspapi",
+    "t": "2026-12-21T00:59:23.650Z",
+    "e": -0.034
+   },
+   {
+    "b": "Betano",
+    "o": 1.29,
+    "m": "oddspapi",
+    "t": "2026-12-21T04:00:22.573Z",
+    "e": -0.034
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2026-12-21T04:02:44.852Z",
+    "e": -0.049
+   },
+   {
+    "b": "Sisal",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2026-12-20T18:29:37.716Z",
+    "e": -0.049
+   },
+   {
+    "b": "Snai",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2026-12-20T18:29:37.716Z",
+    "e": -0.049
+   },
+   {
+    "b": "Stake",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2026-12-20T19:31:01.446Z",
+    "e": -0.049
+   },
+   {
+    "b": "Superbet",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2026-12-20T19:30:07.703Z",
+    "e": -0.049
+   },
+   {
+    "b": "Winamax",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2026-12-16T10:49:08.656Z",
+    "e": -0.049
+   },
+   {
+    "b": "1xBet",
+    "o": 1.26,
+    "m": "oddspapi",
+    "t": "2026-12-21T06:50:53.421Z",
+    "e": -0.0565
+   }
+  ],
+  "odds_state": "ok",
+  "op_checked": true,
+  "book": "William Hill",
+  "odds_median": 1.27,
+  "edge_best": -0.0176,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2026-12-21T08:08+01:00",
+  "league_name": "La Liga 2",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.312
  }
 ]

@@ -938,3 +938,12 @@ details.acc[open] .acc-x::after{transform:rotate(0)}
 .ah-tag.lost{background:color-mix(in srgb,var(--bad) 14%,transparent);border:1.5px solid var(--bad);color:var(--bad)}
 #closedAcc details.ah:last-child{border-bottom:0}
 details.ah.g-ls>summary{box-shadow:inset 3px 0 0 var(--bad)}
+
+/* Telefon: vnos kvote čez celo vrstico, gumb »Igral« pod njim */
+@media (max-width:560px){
+  .oddsrow{grid-template-columns:54px minmax(0,1fr) 54px;gap:10px}
+  .oddsrow input{height:58px;padding:0 8px;text-align:center;font-size:24px;font-weight:700}
+  .oddsrow input::placeholder{font-size:15px;font-weight:500}
+  .oddsrow .step{height:58px;font-size:24px}
+  .oddsrow .btn.play{grid-column:1/-1;width:100%;min-height:52px;font-size:16px}
+}

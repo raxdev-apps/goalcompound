@@ -3478,8 +3478,9 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.23
+  "result": "won",
+  "r": 0.23,
+  "ref_odds": 1.23,
+  "score": "3-1"
  }
 ]

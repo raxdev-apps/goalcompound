@@ -1,31 +1,64 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 337,
- "last_run": "2026-12-22T08:08:45+01:00",
- "settled_last_run": 0,
+ "last_run": "2026-12-23T00:01:12+01:00",
+ "settled_last_run": 1,
  "odds_api_used": 163,
  "lookups_date": "2026-12-22",
  "lookups_n": 1,
  "cb": {
-  "d": "2026-12-22",
-  "b": 30,
-  "p": 4,
+  "d": "2026-12-23",
+  "b": 33,
+  "p": 0,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-22T08:08:45+01:00",
-  "mode": "picks",
+  "at": "2026-12-23T00:01:12+01:00",
+  "mode": "settle",
   "trigger": "manual",
   "candidates": 1,
   "picks": 1,
-  "settled": 0,
-  "won": 0,
+  "settled": 1,
+  "won": 1,
   "lost": 0,
   "void": 0,
-  "open": 1,
-  "results": []
+  "open": 0,
+  "results": [
+   {
+    "id": "2026-12-22_P1_SportingLisbon_Estoril_TO15_H",
+    "home": "Sporting Lisbon",
+    "away": "Estoril",
+    "team": "Sporting Lisbon",
+    "result": "won",
+    "r": 0.23,
+    "score": "3-1"
+   }
+  ]
  },
  "update_log": [
+  {
+   "at": "2026-12-23T00:01:12+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 1,
+   "picks": 1,
+   "settled": 1,
+   "won": 1,
+   "lost": 0,
+   "void": 0,
+   "open": 0,
+   "results": [
+    {
+     "id": "2026-12-22_P1_SportingLisbon_Estoril_TO15_H",
+     "home": "Sporting Lisbon",
+     "away": "Estoril",
+     "team": "Sporting Lisbon",
+     "result": "won",
+     "r": 0.23,
+     "score": "3-1"
+    }
+   ]
+  },
   {
    "at": "2026-12-22T08:08:45+01:00",
    "mode": "picks",
@@ -1096,19 +1129,6 @@
   {
    "at": "2026-12-13T07:21:27+01:00",
    "mode": "settle",
-   "trigger": "auto",
-   "candidates": 29,
-   "picks": 12,
-   "settled": 0,
-   "won": 0,
-   "lost": 0,
-   "void": 0,
-   "open": 19,
-   "results": []
-  },
-  {
-   "at": "2026-12-13T02:57:39+01:00",
-   "mode": "picks",
    "trigger": "auto",
    "candidates": 29,
    "picks": 12,

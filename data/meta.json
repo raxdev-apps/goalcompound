@@ -1,95 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 341,
- "last_run": "2026-12-22T06:01:23+01:00",
- "settled_last_run": 7,
- "odds_api_used": 159,
- "lookups_date": "2026-12-21",
+ "odds_api_remaining": 337,
+ "last_run": "2026-12-22T08:08:45+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 163,
+ "lookups_date": "2026-12-22",
  "lookups_n": 1,
  "cb": {
   "d": "2026-12-22",
   "b": 30,
-  "p": 0,
+  "p": 4,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-22T06:01:23+01:00",
-  "mode": "settle",
+  "at": "2026-12-22T08:08:45+01:00",
+  "mode": "picks",
   "trigger": "manual",
-  "candidates": 2,
-  "picks": 2,
-  "settled": 7,
-  "won": 7,
+  "candidates": 1,
+  "picks": 1,
+  "settled": 0,
+  "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 0,
-  "results": [
-   {
-    "id": "2026-12-19_SP2_SociedadB_Cordoba_UD05_H",
-    "home": "Sociedad B",
-    "away": "Cordoba",
-    "team": "Sociedad B",
-    "result": "won",
-    "r": 0.3,
-    "score": "2-2"
-   },
-   {
-    "id": "2026-12-19_E3_Rochdale_BristolRvs_UD05_H",
-    "home": "Rochdale",
-    "away": "Bristol Rvs",
-    "team": "Rochdale",
-    "result": "won",
-    "r": 0.34,
-    "score": "1-0"
-   },
-   {
-    "id": "2026-12-19_D1_Mainz_FCKoln_UD05_A",
-    "home": "Mainz",
-    "away": "FC Koln",
-    "team": "FC Koln",
-    "result": "won",
-    "r": 0.27,
-    "score": "2-2"
-   },
-   {
-    "id": "2026-12-20_SP1_LaCoruna_RealMadrid_TO15_A",
-    "home": "La Coruna",
-    "away": "Real Madrid",
-    "team": "Real Madrid",
-    "result": "won",
-    "r": 0.39,
-    "score": "0-3"
-   },
-   {
-    "id": "2026-12-20_B1_StTruiden_Kortrijk_TO15_H",
-    "home": "St Truiden",
-    "away": "Kortrijk",
-    "team": "St Truiden",
-    "result": "won",
-    "r": 0.5,
-    "score": "5-1"
-   },
-   {
-    "id": "2026-12-21_SP1_AthBilbao_Betis_UD05_A",
-    "home": "Ath Bilbao",
-    "away": "Betis",
-    "team": "Betis",
-    "result": "won",
-    "r": 0.36,
-    "score": "2-1"
-   },
-   {
-    "id": "2026-12-21_SP2_CeltaB_Eldense_UD05_H",
-    "home": "Celta B",
-    "away": "Eldense",
-    "team": "Celta B",
-    "result": "won",
-    "r": 0.312,
-    "score": "1-3"
-   }
-  ]
+  "open": 1,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-22T08:08:45+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 1,
+   "picks": 1,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 1,
+   "results": []
+  },
   {
    "at": "2026-12-22T06:01:23+01:00",
    "mode": "settle",
@@ -1169,72 +1118,28 @@
    "void": 0,
    "open": 19,
    "results": []
-  },
-  {
-   "at": "2026-12-13T00:41:03+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 47,
-   "picks": 12,
-   "settled": 2,
-   "won": 2,
-   "lost": 0,
-   "void": 0,
-   "open": 7,
-   "results": [
-    {
-     "id": "2026-12-12_E0_ManCity_Chelsea_UD05_A",
-     "home": "Man City",
-     "away": "Chelsea",
-     "team": "Chelsea",
-     "result": "won",
-     "r": 0.44,
-     "score": "3-3"
-    },
-    {
-     "id": "2026-12-12_N1_Heerenveen_GoAheadEagles_TO15_H",
-     "home": "Heerenveen",
-     "away": "Go Ahead Eagles",
-     "team": "Heerenveen",
-     "result": "won",
-     "r": 0.44,
-     "score": "3-0"
-    }
-   ]
   }
  ],
  "odds_diag": {
-  "at": "2026-12-21T08:08:55+01:00",
-  "candidates": 2,
-  "credits_after": 341,
+  "at": "2026-12-22T08:08:45+01:00",
+  "candidates": 1,
+  "credits_after": 337,
   "items": [
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_spain_la_liga",
-    "event": "757d17128db67ba3b3eb351149229ff8",
-    "cost": "2",
-    "n_books": 2,
-    "books": [
-     "pinnacle",
-     "betway"
-    ]
+    "sport": "soccer_portugal_primeira_liga",
+    "event": "4f1841a9aef77583f8479fb1c91b014b",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_spain_la_liga",
-    "event": "757d17128db67ba3b3eb351149229ff8",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "find_event",
-    "sport": "soccer_spain_segunda_division",
-    "match": "Celta B – Eldense",
-    "n_events": 1,
-    "result": "tekma ni najdena"
+    "sport": "soccer_portugal_primeira_liga",
+    "event": "4f1841a9aef77583f8479fb1c91b014b",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
    }
   ]
  },
@@ -1322,13 +1227,18 @@
    "featured": 0,
    "_calls": 3,
    "odds": 4
+  },
+  "2026-12-22": {
+   "featured": 4,
+   "_calls": 5,
+   "odds": 0
   }
  },
  "oddspapi": {
   "month": "2026-12",
-  "used": 19,
+  "used": 22,
   "limit": 250,
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "day": 3
  },
  "oddspapi_probe": {
@@ -1704,14 +1614,14 @@
   },
   {
    "kind": "fixtures",
-   "result": "159 tekem"
+   "result": "167 tekem"
   },
   {
    "kind": "odds",
-   "match": "Celta B – Eldense",
-   "n_bookmakers": 279,
-   "n_books": 24,
-   "best": "William Hill 1.312"
+   "match": "Sporting Lisbon – Estoril",
+   "n_bookmakers": 289,
+   "n_books": 27,
+   "best": "Betano 1.23"
   }
  ]
 }

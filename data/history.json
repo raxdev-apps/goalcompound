@@ -3362,5 +3362,124 @@
   "r": 0.312,
   "ref_odds": 1.312,
   "score": "1-3"
+ },
+ {
+  "id": "2026-12-22_P1_SportingLisbon_Estoril_TO15_H",
+  "date": "2026-12-22",
+  "kickoff": "2026-12-22T21:45:00+01:00",
+  "league": "P1",
+  "home": "Sporting Lisbon",
+  "away": "Estoril",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "H",
+  "team": "Sporting Lisbon",
+  "lam": 2.734,
+  "lam_model": 2.628,
+  "lam_market": 2.84,
+  "p": 0.7574,
+  "fair_odds": 1.32,
+  "min_odds": 1.36,
+  "form": {
+   "team": [
+    "2-0",
+    "1-0",
+    "0-2",
+    "3-2",
+    "4-0"
+   ],
+   "share_2plus": 0.75,
+   "share_scored": 0.9,
+   "avg_scored": 1.9
+  },
+  "odds": 1.23,
+  "edge": -0.076,
+  "status": "tracked",
+  "odds_api_id": "4f1841a9aef77583f8479fb1c91b014b",
+  "books": [
+   {
+    "b": "Betano",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2026-12-22T07:05:31.613Z",
+    "e": -0.0684
+   },
+   {
+    "b": "bwin",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2026-12-22T07:04:28.013Z",
+    "e": -0.0684
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2026-12-22T06:47:44.906Z",
+    "e": -0.0684
+   },
+   {
+    "b": "William Hill",
+    "o": 1.222,
+    "m": "oddspapi",
+    "t": "2026-12-21T06:53:07.293Z",
+    "e": -0.0745
+   },
+   {
+    "b": "20Bet",
+    "o": 1.22,
+    "m": "oddspapi",
+    "t": "2026-12-22T07:05:14.463Z",
+    "e": -0.076
+   },
+   {
+    "b": "bet365",
+    "o": 1.22,
+    "m": "oddspapi",
+    "t": "2026-12-22T06:16:47.877Z",
+    "e": -0.076
+   },
+   {
+    "b": "Coral",
+    "o": 1.22,
+    "m": "oddspapi",
+    "t": "2026-12-21T23:52:54.488Z",
+    "e": -0.076
+   },
+   {
+    "b": "Ladbrokes",
+    "o": 1.22,
+    "m": "oddspapi",
+    "t": "2026-12-21T23:52:47.746Z",
+    "e": -0.076
+   },
+   {
+    "b": "Sportingbet",
+    "o": 1.22,
+    "m": "oddspapi",
+    "t": "2026-12-22T07:04:27.582Z",
+    "e": -0.076
+   },
+   {
+    "b": "Stake",
+    "o": 1.22,
+    "m": "oddspapi",
+    "t": "2026-12-22T07:04:55.263Z",
+    "e": -0.076
+   }
+  ],
+  "odds_state": "ok",
+  "odds_at": "2026-12-22T08:08+01:00",
+  "op_checked": true,
+  "book": "Betano",
+  "odds_median": 1.22,
+  "edge_best": -0.0684,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "league_name": "Primeira Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.23
  }
 ]

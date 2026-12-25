@@ -1,6 +1,6 @@
 {
- "date": "2026-12-24",
- "generated_at": "2026-12-24T08:09:15+01:00",
+ "date": "2026-12-25",
+ "generated_at": "2026-12-25T08:08:34+01:00",
  "model_version": "1.0.2",
  "status": "no_picks",
  "rules": {
@@ -10,7 +10,7 @@
  "scanned": 0,
  "candidates": 0,
  "picks": [],
- "last_results_date": "2026-12-21",
+ "last_results_date": "2026-12-23",
  "next_date": "2026-12-26",
  "credits_remaining": 337
 }

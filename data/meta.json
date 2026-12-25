@@ -1,19 +1,19 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 337,
- "last_run": "2026-12-24T08:09:15+01:00",
+ "last_run": "2026-12-25T08:08:34+01:00",
  "settled_last_run": 0,
  "odds_api_used": 163,
- "lookups_date": "2026-12-24",
+ "lookups_date": "2026-12-25",
  "lookups_n": 0,
  "cb": {
-  "d": "2026-12-24",
-  "b": 37,
+  "d": "2026-12-25",
+  "b": 42,
   "p": 0,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-24T08:09:15+01:00",
+  "at": "2026-12-25T08:08:34+01:00",
   "mode": "picks",
   "trigger": "manual",
   "candidates": 0,
@@ -26,6 +26,19 @@
   "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-25T08:08:34+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 0,
+   "picks": 0,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 0,
+   "results": []
+  },
   {
    "at": "2026-12-24T08:09:15+01:00",
    "mode": "picks",
@@ -1105,33 +1118,10 @@
      "score": "0-1"
     }
    ]
-  },
-  {
-   "at": "2026-12-13T08:15:28+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 29,
-   "picks": 12,
-   "settled": 1,
-   "won": 0,
-   "lost": 1,
-   "void": 0,
-   "open": 18,
-   "results": [
-    {
-     "id": "2026-12-13_USA_NewEnglandRevolution_CharlotteFC_UD05_A",
-     "home": "New England Revolution",
-     "away": "Charlotte FC",
-     "team": "Charlotte FC",
-     "result": "lost",
-     "r": -1.0,
-     "score": "2-0"
-    }
-   ]
   }
  ],
  "odds_diag": {
-  "at": "2026-12-24T08:09:15+01:00",
+  "at": "2026-12-25T08:08:34+01:00",
   "candidates": 0,
   "credits_after": 337,
   "items": []
@@ -1231,6 +1221,10 @@
    "_calls": 1
   },
   "2026-12-24": {
+   "featured": 0,
+   "_calls": 1
+  },
+  "2026-12-25": {
    "featured": 0,
    "_calls": 1
   }

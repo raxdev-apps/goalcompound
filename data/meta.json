@@ -1,8 +1,8 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 299,
- "last_run": "2026-12-26T08:09:13+01:00",
- "settled_last_run": 0,
+ "last_run": "2026-12-26T16:01:12+01:00",
+ "settled_last_run": 2,
  "odds_api_used": 201,
  "lookups_date": "2026-12-26",
  "lookups_n": 12,
@@ -13,19 +13,70 @@
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-26T08:09:13+01:00",
-  "mode": "picks",
+  "at": "2026-12-26T16:01:12+01:00",
+  "mode": "settle",
   "trigger": "manual",
   "candidates": 34,
   "picks": 12,
-  "settled": 0,
-  "won": 0,
+  "settled": 2,
+  "won": 2,
   "lost": 0,
   "void": 0,
-  "open": 25,
-  "results": []
+  "open": 23,
+  "results": [
+   {
+    "id": "2026-12-26_B1_ClubBrugge_Charleroi_UD05_A",
+    "home": "Club Brugge",
+    "away": "Charleroi",
+    "team": "Charleroi",
+    "result": "won",
+    "r": 0.45,
+    "score": "2-2"
+   },
+   {
+    "id": "2026-12-26_E1_Bolton_Burnley_UD05_A",
+    "home": "Bolton",
+    "away": "Burnley",
+    "team": "Burnley",
+    "result": "won",
+    "r": 0.24,
+    "score": "2-1"
+   }
+  ]
  },
  "update_log": [
+  {
+   "at": "2026-12-26T16:01:12+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 34,
+   "picks": 12,
+   "settled": 2,
+   "won": 2,
+   "lost": 0,
+   "void": 0,
+   "open": 23,
+   "results": [
+    {
+     "id": "2026-12-26_B1_ClubBrugge_Charleroi_UD05_A",
+     "home": "Club Brugge",
+     "away": "Charleroi",
+     "team": "Charleroi",
+     "result": "won",
+     "r": 0.45,
+     "score": "2-2"
+    },
+    {
+     "id": "2026-12-26_E1_Bolton_Burnley_UD05_A",
+     "home": "Bolton",
+     "away": "Burnley",
+     "team": "Burnley",
+     "result": "won",
+     "r": 0.24,
+     "score": "2-1"
+    }
+   ]
+  },
   {
    "at": "2026-12-26T08:09:13+01:00",
    "mode": "picks",
@@ -1050,19 +1101,6 @@
      "score": "4-2"
     }
    ]
-  },
-  {
-   "at": "2026-12-13T09:32:30+01:00",
-   "mode": "picks",
-   "trigger": "manual",
-   "candidates": 28,
-   "picks": 12,
-   "settled": 0,
-   "won": 0,
-   "lost": 0,
-   "void": 0,
-   "open": 12,
-   "results": []
   }
  ],
  "odds_diag": {

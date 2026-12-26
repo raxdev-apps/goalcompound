@@ -3975,10 +3975,11 @@
   "odds_api_id": null,
   "odds_state": "not_checked",
   "league_name": "Jupiler Pro League",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.45,
   "ref_odds": 1.45,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "2-2"
  },
  {
   "id": "2026-12-26_SC0_Kilmarnock_Rangers_UD05_H",
@@ -4195,9 +4196,10 @@
   "n_books": 1,
   "odds_at": "2026-12-26T08:08+01:00",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.24
+  "result": "won",
+  "r": 0.24,
+  "ref_odds": 1.24,
+  "score": "2-1"
  },
  {
   "id": "2026-12-26_E2_Burton_SheffieldWeds_UD05_H",

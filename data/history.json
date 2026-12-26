@@ -4022,10 +4022,11 @@
   "odds_api_id": null,
   "odds_state": "not_checked",
   "league_name": "Scottish Premiership",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.54,
   "ref_odds": 1.54,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-4"
  },
  {
   "id": "2026-12-26_E3_Exeter_NewportCounty_UD05_A",

@@ -1,8 +1,8 @@
 {
  "credits_month": "2026-12",
  "odds_api_remaining": 299,
- "last_run": "2026-12-26T18:01:08+01:00",
- "settled_last_run": 20,
+ "last_run": "2026-12-26T22:01:07+01:00",
+ "settled_last_run": 1,
  "odds_api_used": 201,
  "lookups_date": "2026-12-26",
  "lookups_n": 12,
@@ -13,200 +13,52 @@
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-26T18:01:08+01:00",
+  "at": "2026-12-26T22:01:07+01:00",
   "mode": "settle",
   "trigger": "manual",
   "candidates": 34,
   "picks": 12,
-  "settled": 20,
-  "won": 9,
-  "lost": 11,
+  "settled": 1,
+  "won": 1,
+  "lost": 0,
   "void": 0,
-  "open": 3,
+  "open": 2,
   "results": [
    {
-    "id": "2026-12-26_E1_Lincoln_WestBrom_TO15_A",
-    "home": "Lincoln",
-    "away": "West Brom",
-    "team": "West Brom",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-0"
-   },
-   {
-    "id": "2026-12-26_E2_Luton_Bromley_UD05_A",
-    "home": "Luton",
-    "away": "Bromley",
-    "team": "Bromley",
-    "result": "lost",
-    "r": -1.0,
-    "score": "5-0"
-   },
-   {
-    "id": "2026-12-26_E2_Peterboro_Wycombe_TO15_A",
-    "home": "Peterboro",
-    "away": "Wycombe",
-    "team": "Wycombe",
-    "result": "lost",
-    "r": -1.0,
-    "score": "2-1"
-   },
-   {
-    "id": "2026-12-26_B1_Kortrijk_CercleBrugge_UD05_A",
-    "home": "Kortrijk",
-    "away": "Cercle Brugge",
-    "team": "Cercle Brugge",
+    "id": "2026-12-26_SC0_Kilmarnock_Rangers_UD05_H",
+    "home": "Kilmarnock",
+    "away": "Rangers",
+    "team": "Kilmarnock",
     "result": "won",
-    "r": 0.3,
-    "score": "0-1"
-   },
-   {
-    "id": "2026-12-26_E0_Tottenham_Bournemouth_UD05_A",
-    "home": "Tottenham",
-    "away": "Bournemouth",
-    "team": "Bournemouth",
-    "result": "lost",
-    "r": -1.0,
-    "score": "1-0"
-   },
-   {
-    "id": "2026-12-26_E3_Exeter_NewportCounty_UD05_A",
-    "home": "Exeter",
-    "away": "Newport County",
-    "team": "Newport County",
-    "result": "won",
-    "r": 0.59,
-    "score": "0-2"
-   },
-   {
-    "id": "2026-12-26_E0_Ipswich_Brentford_TO15_A",
-    "home": "Ipswich",
-    "away": "Brentford",
-    "team": "Brentford",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-0"
-   },
-   {
-    "id": "2026-12-26_SC0_Celtic_Motherwell_UD05_A",
-    "home": "Celtic",
-    "away": "Motherwell",
-    "team": "Motherwell",
-    "result": "won",
-    "r": 0.68,
-    "score": "1-1"
-   },
-   {
-    "id": "2026-12-26_E2_Burton_SheffieldWeds_UD05_H",
-    "home": "Burton",
-    "away": "Sheffield Weds",
-    "team": "Burton",
-    "result": "won",
-    "r": 0.35,
-    "score": "1-1"
-   },
-   {
-    "id": "2026-12-26_E2_Doncaster_Wigan_UD05_A",
-    "home": "Doncaster",
-    "away": "Wigan",
-    "team": "Wigan",
-    "result": "lost",
-    "r": -1.0,
-    "score": "2-0"
-   },
-   {
-    "id": "2026-12-26_E1_Blackburn_Birmingham_UD05_H",
-    "home": "Blackburn",
-    "away": "Birmingham",
-    "team": "Blackburn",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-2"
-   },
-   {
-    "id": "2026-12-26_E2_MiltonKeynesDons_LeytonOrient_UD05_A",
-    "home": "Milton Keynes Dons",
-    "away": "Leyton Orient",
-    "team": "Leyton Orient",
-    "result": "won",
-    "r": 0.46,
-    "score": "3-1"
-   },
-   {
-    "id": "2026-12-26_E2_Leicester_AFCWimbledon_TO15_H",
-    "home": "Leicester",
-    "away": "AFC Wimbledon",
-    "team": "Leicester",
-    "result": "won",
-    "r": 0.27,
-    "score": "4-1"
-   },
-   {
-    "id": "2026-12-26_E1_Wolves_Swansea_UD05_A",
-    "home": "Wolves",
-    "away": "Swansea",
-    "team": "Swansea",
-    "result": "won",
-    "r": 0.51,
-    "score": "2-2"
-   },
-   {
-    "id": "2026-12-26_E2_Bradford_Stockport_UD05_H",
-    "home": "Bradford",
-    "away": "Stockport",
-    "team": "Bradford",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-2"
-   },
-   {
-    "id": "2026-12-26_E2_Oxford_Plymouth_TO15_H",
-    "home": "Oxford",
-    "away": "Plymouth",
-    "team": "Oxford",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-2"
-   },
-   {
-    "id": "2026-12-26_SC0_Falkirk_DundeeUnited_UD05_H",
-    "home": "Falkirk",
-    "away": "Dundee United",
-    "team": "Falkirk",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-1"
-   },
-   {
-    "id": "2026-12-26_E3_CrawleyTown_Gillingham_UD05_H",
-    "home": "Crawley Town",
-    "away": "Gillingham",
-    "team": "Crawley Town",
-    "result": "won",
-    "r": 0.34,
-    "score": "2-2"
-   },
-   {
-    "id": "2026-12-26_E3_Salford_Grimsby_UD05_A",
-    "home": "Salford",
-    "away": "Grimsby",
-    "team": "Grimsby",
-    "result": "won",
-    "r": 0.28,
-    "score": "1-1"
-   },
-   {
-    "id": "2026-12-26_E3_Tranmere_Accrington_UD05_A",
-    "home": "Tranmere",
-    "away": "Accrington",
-    "team": "Accrington",
-    "result": "lost",
-    "r": -1.0,
-    "score": "3-0"
+    "r": 0.54,
+    "score": "1-4"
    }
   ]
  },
  "update_log": [
+  {
+   "at": "2026-12-26T22:01:07+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 34,
+   "picks": 12,
+   "settled": 1,
+   "won": 1,
+   "lost": 0,
+   "void": 0,
+   "open": 2,
+   "results": [
+    {
+     "id": "2026-12-26_SC0_Kilmarnock_Rangers_UD05_H",
+     "home": "Kilmarnock",
+     "away": "Rangers",
+     "team": "Kilmarnock",
+     "result": "won",
+     "r": 0.54,
+     "score": "1-4"
+    }
+   ]
+  },
   {
    "at": "2026-12-26T18:01:08+01:00",
    "mode": "settle",
@@ -1388,29 +1240,6 @@
      "home": "Granada",
      "away": "Girona",
      "team": "Granada",
-     "result": "lost",
-     "r": -1.0,
-     "score": "0-0"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-13T18:00:57+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 28,
-   "picks": 12,
-   "settled": 1,
-   "won": 0,
-   "lost": 1,
-   "void": 0,
-   "open": 8,
-   "results": [
-    {
-     "id": "2026-12-13_N1_WillemII_DenHaag_UD05_H",
-     "home": "Willem II",
-     "away": "Den Haag",
-     "team": "Willem II",
      "result": "lost",
      "r": -1.0,
      "score": "0-0"

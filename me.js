@@ -194,14 +194,14 @@ function calInner(src) {
   const byD = {}; all.forEach(v => (byD[v.date] ||= []).push(v));
   const first = new Date(Y, M - 1, 1), days = new Date(Y, M, 0).getDate(), lead = (first.getDay() + 6) % 7;
   const cnt = { play: all.filter(v => v.kind === "pl").length, track: all.filter(v => v.kind === "tr").length, all: all.length };
-  let cells = `<div class="cd cd-x"></div>`.repeat(lead);
+  let cells = `<div class="cday cday-x"></div>`.repeat(lead);
   for (let dn = 1; dn <= days; dn++) {
     const d = `${mk}-${String(dn).padStart(2, "0")}`, A = byD[d] || [], L = A.filter(v => inCal(v, mode)), x = calSum(L);
     const s = !A.length ? "NONE" : !L.length ? "OTHER" : x.open ? "PENDING" : x.R > 0 ? "WIN" : x.R < 0 ? "LOSS" : "VOID";
     const big = s === "PENDING" && !x.done ? `<em class="pend">${L.length}×</em>` : s === "VOID" && !x.done ? `<em>void</em>` : L.length ? `<em class="${calCls(x.R)}">${calR(x.R)}</em>` : "";
     const bar = x.done ? `<i class="cbar"><s style="width:${x.w / x.done * 100}%"></s></i>` : "", tag = A.length ? "button" : "div";
     const dot = L.length && mode === "all" ? (L.some(v => v.kind === "pl") ? " k-play" : " k-trk") : "";
-    cells += `<${tag} class="cd s-${s}${d === td ? " today" : ""}${dot}"${A.length ? ` type="button" data-calday="${d}" aria-label="${esc(dLong(d))}${L.length ? ` ${sgn(x.R)}R` : ""}"` : ""}><span class="cdn">${dn}</span>${big}${x.done ? `<span class="cpk">${x.w}/${x.done}</span>` : ""}${bar}</${tag}>`;
+    cells += `<${tag} class="cday s-${s}${d === td ? " today" : ""}${dot}"${A.length ? ` type="button" data-calday="${d}" aria-label="${esc(dLong(d))}${L.length ? ` ${sgn(x.R)}R` : ""}"` : ""}><span class="cdn">${dn}</span>${big}${x.done ? `<span class="cpk">${x.w}/${x.done}</span>` : ""}${bar}</${tag}>`;
   }
   const mo = all.filter(v => v.date.slice(0, 7) === mk && inCal(v, mode)), m = calSum(mo);
   const mName = first.toLocaleDateString(LOC(), { month: "long", year: "numeric" });

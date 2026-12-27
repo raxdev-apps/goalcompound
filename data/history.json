@@ -5443,9 +5443,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.632
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.632,
+  "score": "4-0"
  },
  {
   "id": "2026-12-27_E0_CrystalPalace_Arsenal_UD05_H",

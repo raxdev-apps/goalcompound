@@ -5630,9 +5630,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.526
+  "result": "won",
+  "r": 0.526,
+  "ref_odds": 1.526,
+  "score": "1-1"
  },
  {
   "id": "2026-12-27_B1_Gent_Antwerp_UD05_A",
@@ -5792,9 +5793,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.44
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.44,
+  "score": "0-0"
  },
  {
   "id": "2026-12-27_B1_Genk_LommelSK_UD05_A",
@@ -6149,9 +6151,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.628
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.628,
+  "score": "1-0"
  },
  {
   "id": "2026-12-27_I2_Cremonese_Ascoli_UD05_A",
@@ -6268,9 +6271,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.38
+  "result": "won",
+  "r": 0.38,
+  "ref_odds": 1.38,
+  "score": "1-1"
  },
  {
   "id": "2026-12-27_I2_Sudtirol_Carrarese_UD05_H",
@@ -6387,8 +6391,9 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.42
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.42,
+  "score": "0-3"
  }
 ]

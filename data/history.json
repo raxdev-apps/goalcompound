@@ -5323,9 +5323,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Serie B",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 2.2
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 2.2,
+  "score": "1-1"
  },
  {
   "id": "2026-12-27_P1_SantaClara_Estrela_UD05_A",

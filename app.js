@@ -289,6 +289,7 @@ const HELP = {
       <li><b>Zaključene</b>: odpri meni in izberi obdobje (danes, teden, mesec, leto, vse).</li></ul>`,
     hist: `<ul><li>Dobljena stava prinese (kvota − 1)R, izgubljena −1R, neveljavna 0.</li>
       <li><b>ROI</b> = skupni R / število stav. <b>Prag</b> = 1 / povprečna kvota.</li>
+      <li><b>Koledar</b>: vsak dan pokaže dobiček ali izgubo v R. Klikni dan za seznam tekem.</li>
       <li>Ocena modela je smiselna šele po nekaj sto stavah.</li></ul>`,
   },
   en: {
@@ -307,6 +308,7 @@ const HELP = {
       <li><b>Closed</b>: open the menu and pick a period (today, week, month, year, all).</li></ul>`,
     hist: `<ul><li>A win pays (odds − 1)R, a loss −1R, a void 0.</li>
       <li><b>ROI</b> = total R / number of bets. <b>Break-even</b> = 1 / average odds.</li>
+      <li><b>Calendar</b>: each day shows profit or loss in R. Tap a day for its matches.</li>
       <li>The model can only be judged after several hundred bets.</li></ul>`,
   },
 };
@@ -1295,6 +1297,7 @@ function renderHist() {
     <div class="kpi"><b>${roi(conf)}</b><span>ROI</span></div><div class="kpi"><b>${ox(conf.odds)}</b><span>${t("avgOdds")}</span></div>
     <div class="kpi"><b>${conf.odds ? pct(1 / conf.odds, 0) : "—"}</b><span>${t("be")}</span></div><div class="kpi"><b>${all.n}</b><span>${t("settled")}</span></div>
    </div></div>
+   ${calBox("hist")}
    <div class="accNav">${[["auto", t("autoS")], ["bands", t("bandsH")], ["score", t("scBandsH")], ["split", t("mktMonth")]].filter(Boolean).map(([k, l]) => `<button type="button" class="accChip${HACC.has(k) ? " on" : ""}" data-accgo="${k}">${l}</button>`).join("")}</div>
    ${acc("auto", t("autoH"), `${S.history.length} · ${t("gPl")} ${S.history.filter(isPlayedH).length}`, `<div class="card autoH" id="recentBox">${recentBox()}</div>`)}
    ${acc("bands", t("bandsH"), `${done.length} ${t("settled").toLowerCase()}`, bandsCard().replace(/^<h3 class="sec">[\s\S]*?<\/h3>/, ""))}
@@ -1634,7 +1637,7 @@ function maybeToast() {
 
 
 /* ================================================================== PREDSTRAN (landing) */
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.1.0";
 const LT = {
   sl: {
     badge: "100 % brezplačno · brez registracije", h1a: "Nogomet kot", h1b: "naložba.",

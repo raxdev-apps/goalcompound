@@ -108,24 +108,24 @@ function myBets(per) {
       R: a.reduce((s, v) => s + (v.r ?? 0), 0), eur: a.reduce((s, v) => s + (v.eur ?? 0), 0) }; };
   return { pl, tr, sp: sum(pl), st: sum(tr) };
 }
+const betDet = v => {
+  const h = v.h, k = +v.odds, req = h ? Math.max(MIN_ODDS, h.min_odds || 0) : null;
+  if (!h || !h.p || !k) return `<div class="rcDet small muted">${t("detNoOdds", req ? ox(req) : "—")}</div>`;
+  const e = h.p * k - 1, ok = k >= req - 1e-9;
+  return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
+};
+const betItem = v => {
+  const h = v.h, sc = h?.score ? ` · <b style="color:var(--${v.res === "won" ? "pos" : v.res === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : "";
+  const right = v.res === "pending" ? `<span class="chip">${t("openTag")}</span>`
+    : v.res === "void" ? `<span class="chip">void</span>`
+    : `<span style="text-align:right"><b class="mono ${v.r >= 0 ? "pos" : "neg"}">${sgn(v.r, 2)}R</b><div><span class="tag ${v.kind === "pl" ? "play" : "trk"}">${v.kind === "pl" ? "● " + t("playedTag") : t("observed")}</span></div></span>`;
+  return `<details class="item rc ${v.res === "pending" ? "i-op" : v.kind === "pl" ? "i-pl" : "i-tr"}"><summary><div class="row"><div style="display:flex;gap:10px;align-items:center">${h ? av(h.team, "sm") : ""}<div><b>${esc(h ? `${h.home} – ${h.away}` : v.label)}</b>
+    <div class="small muted">${esc(v.date)} · ${esc(noUD(v.sel || ""))} · <span class="mono">@${ox(v.odds)}</span>${v.book ? " · " + esc(v.book) : ""}${sc}</div></div></div>${right}</div></summary>${betDet(v)}</details>`;
+};
 function renderBets() {
   const el = document.getElementById("tab-bets"); if (!el) return;
   const { pl, tr, sp, st } = myBets(betsPer);
   const pers = [["today", "perToday"], ["week", "perWeek"], ["month", "perMonth"], ["all", "perAll"]];
-  const det = v => {
-    const h = v.h, k = +v.odds, req = h ? Math.max(MIN_ODDS, h.min_odds || 0) : null;
-    if (!h || !h.p || !k) return `<div class="rcDet small muted">${t("detNoOdds", req ? ox(req) : "—")}</div>`;
-    const e = h.p * k - 1, ok = k >= req - 1e-9;
-    return `<div class="rcDet"><div><span>${t("detOdds")}</span><b class="mono">${ox(k)}</b></div><div><span>${t("detEdge")}</span><b class="mono ${e >= 0 ? "pos" : "neg"}">${sgn(e * 100, 1)} %</b></div><div><span>${t("detReq")}</span><b class="mono">${ox(req)}</b></div><div><span>${t("detVerdict")}</span><b class="${ok ? "pos" : "neg"}">${ok ? t("detOk") : t("detNo")}</b></div></div>`;
-  };
-  const row = v => {
-    const h = v.h, sc = h?.score ? ` · <b style="color:var(--${v.res === "won" ? "pos" : v.res === "lost" ? "bad" : "gold"})">${esc(h.score)}</b>` : "";
-    const right = v.res === "pending" ? `<span class="chip">${t("openTag")}</span>`
-      : v.res === "void" ? `<span class="chip">void</span>`
-      : `<span style="text-align:right"><b class="mono ${v.r >= 0 ? "pos" : "neg"}">${sgn(v.r, 2)}R</b><div><span class="tag ${v.kind === "pl" ? "play" : "trk"}">${v.kind === "pl" ? "● " + t("playedTag") : t("observed")}</span></div></span>`;
-    return `<details class="item rc ${v.res === "pending" ? "i-op" : v.kind === "pl" ? "i-pl" : "i-tr"}"><summary><div class="row"><div style="display:flex;gap:10px;align-items:center">${h ? av(h.team, "sm") : ""}<div><b>${esc(h ? `${h.home} – ${h.away}` : v.label)}</b>
-      <div class="small muted">${esc(v.date)} · ${esc(noUD(v.sel || ""))} · <span class="mono">@${ox(v.odds)}</span>${v.book ? " · " + esc(v.book) : ""}${sc}</div></div></div>${right}</div></summary>${det(v)}</details>`;
-  };
   const box = (cls, h, x, eurOn) => `<div class="card mb-s ${cls}"><div class="row"><b>${h}</b><span class="chip">${x.n}</span></div>
     <div class="grid3">
       <div class="kpi"><b class="${x.R >= 0 ? "pos" : "neg"}">${x.done ? sgn(x.R, 2) + "R" : "—"}</b><span>${eurOn && x.done ? eur(x.eur) : t("mbR")}</span></div>
@@ -136,13 +136,109 @@ function renderBets() {
     <div class="perTabs" role="tablist">${pers.map(([k, l]) => `<button class="perTab${k === betsPer ? " on" : ""}" data-bper="${k}" role="tab" aria-selected="${k === betsPer}">${t(l)}</button>`).join("")}</div>
     ${!bank ? `<div class="banner">${t("needBank")} <button class="btn sm" data-go="bank" style="margin-left:8px">${t("nav.bank")}</button></div>` : ""}
     <div class="mb-g">${box("is-pl", t("mbPl"), sp, true)}${box("is-tr", t("mbTr"), st, false)}</div>
+    ${calBox("bets")}
     ${reportBox()}
     ${!pl.length && !tr.length ? emptyCard("calm", t("mbNone"), `<button class="btn sm" data-go="today">${t("mbGo")}</button>`) : ""}
-    ${pl.length ? `<h3 class="sec">${t("mbPl")} (${pl.length})</h3><div class="card list">${pl.slice().reverse().map(row).join("")}</div>` : ""}
-    ${tr.length ? `<h3 class="sec">${t("mbTr")} (${tr.length})</h3><div class="card list">${tr.slice().reverse().map(row).join("")}</div>` : ""}
+    ${pl.length ? `<h3 class="sec">${t("mbPl")} (${pl.length})</h3><div class="card list">${pl.slice().reverse().map(betItem).join("")}</div>` : ""}
+    ${tr.length ? `<h3 class="sec">${t("mbTr")} (${tr.length})</h3><div class="card list">${tr.slice().reverse().map(betItem).join("")}</div>` : ""}
     <p class="muted small" style="margin-top:14px">${t("mbNote")}</p>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-bper]"); if (b) { betsPer = b.dataset.bper; renderBets(); } });
+
+/* ---------- Koledar (kot pri DailyFold): dobiček/izguba in tekme po dnevih ----------
+   hist = statistika modela (Rezultati), bets = samo igralčeve stave (Stave). Nikoli se ne mešata. */
+const CAL_T = {
+  sl: { h: { hist: "Koledar modela", bets: "Moj koledar" }, play: "Igrani", track: "Spremljani", all: "Vsi", n: n => `${n} ${slN(n, "stava", "stavi", "stave", "stav")}`,
+    hint: { play: "Samo igrane stave (1R vsaka).", track: "Samo spremljane stave (brez vložka).", all: "Igrane in spremljane skupaj." },
+    wd: ["Po", "To", "Sr", "Če", "Pe", "So", "Ne"], prev: "Prejšnji mesec", next: "Naslednji mesec",
+    lg: ["v plusu", "v minusu", "odprt", "brez teh stav"], lgT: "+0.60 = R dneva · 3/5 = zadete stave", tap: "Klikni dan in poglej, katere tekme so bile igrane.",
+    day: "Razlaga dneva", win: r => `Dan v plusu · ${r}R`, loss: r => `Dan v minusu · ${r}R`, zero: "Dan na ničli · 0R", wait: "Čaka na rezultate", trk: r => `Samo spremljanje · ${r}R`,
+    won: n => `${n} ${slN(n, "zadeta", "zadeti", "zadete", "zadetih")}`, lost: n => `${n} ${slN(n, "nezadeta", "nezadeti", "nezadete", "nezadetih")}`, voidN: n => `${n} void`, openN: n => `${n} ${slN(n, "odprta", "odprti", "odprte", "odprtih")}`,
+    hP: "Igrano", hT: "Spremljano", noP: "Ta dan ni bila igrana nobena stava.", tapP: "Klikni stavo za podrobnosti." },
+  en: { h: { hist: "Model calendar", bets: "My calendar" }, play: "Played", track: "Tracked", all: "All", n: n => `${n} bet${n === 1 ? "" : "s"}`,
+    hint: { play: "Played bets only (1R each).", track: "Tracked bets only (no stake).", all: "Played and tracked together." },
+    wd: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], prev: "Previous month", next: "Next month",
+    lg: ["in profit", "at a loss", "open", "none of these"], lgT: "+0.60 = R of the day · 3/5 = bets won", tap: "Tap a day to see which matches were played.",
+    day: "Day explained", win: r => `Day in profit · ${r}R`, loss: r => `Day at a loss · ${r}R`, zero: "Break-even day · 0R", wait: "Waiting for results", trk: r => `Tracking only · ${r}R`,
+    won: n => `${n} won`, lost: n => `${n} lost`, voidN: n => `${n} void`, openN: n => `${n} open`,
+    hP: "Played", hT: "Tracked", noP: "No bet was played that day.", tapP: "Tap a bet for details." },
+};
+const ct = () => CAL_T[LANG] || CAL_T.sl;
+const CAL = { hist: { mode: "play", mon: null }, bets: { mode: "play", mon: null } };
+const calCls = x => (x > 0 ? "pos" : x < 0 ? "neg" : "");
+const calDone = v => v.res === "won" || v.res === "lost";
+/* igralčeva stava v oknu dneva: ista vrstica kot v Rezultatih, z igralčevo kvoto */
+function calBetRow(v) {
+  const h = v.h, pl = v.kind === "pl", col = v.res === "won" ? "pos" : v.res === "lost" ? "neg" : "gold";
+  const when = h?.kickoff ? new Date(h.kickoff).toLocaleString(LOC(), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : dShort(v.date);
+  const sel = h ? `${h.team} ${ovTxt(h.market)}` : noUD(v.sel || ""), team = h?.team || String(v.sel || "").split(" · ")[0] || v.label;
+  return `<details class="ah ${pl ? "g-pl" : "g-tr"}"><summary>${av(team, "sm")}
+    <div class="ah-b"><b>${esc(h ? `${h.home} – ${h.away}` : v.label)}</b><small class="mono ah-l1">${esc(when)}${sel ? " · " + esc(sel) : ""}</small><small class="mono ah-l2"><span class="gold">@${ox(v.odds)}</span>${v.book ? `<i class="srcT">${esc(v.book)}</i>` : ""}${h?.score ? `<b class="${col}">${esc(h.score)}</b>` : ""}</small></div>
+    <div class="ah-r"><b class="mono ${v.r > 0 ? "pos" : v.r < 0 ? "neg" : "muted"}">${calDone(v) ? sgn(v.r, 2) + "R" : v.res === "void" ? "void" : t("openTag")}</b>
+    <span class="ah-tag ${pl ? "g-pl" : "g-tr"}">${pl ? "● " + t("bPL") : t("bTR")}</span></div><span class="ah-x" aria-hidden="true"></span></summary>${betDet(v)}</details>`;
+}
+/* enotna oblika: date, res, kind (pl/tr), r, html vrstice */
+function calItems(src) {
+  if (src === "bets") { const { pl, tr } = myBets("all"); return [...pl, ...tr].map(v => ({ ...v, res: v.res || "pending", row: () => calBetRow(v) })); }
+  return S.history.map(h => ({ date: h.date, res: ["won", "lost", "void"].includes(h.result) ? h.result : "pending", kind: isPlayedH(h) ? "pl" : "tr", h,
+    r: h.result === "won" || h.result === "lost" || h.result === "void" ? hR(h) : null, row: () => recentItem(h) }));
+}
+const calSum = a => { const d = a.filter(calDone), w = d.filter(v => v.res === "won").length;
+  return { n: a.length, done: d.length, w, l: d.length - w, open: a.filter(v => v.res === "pending").length, voids: a.filter(v => v.res === "void").length,
+    R: round2(a.reduce((s, v) => s + (v.r ?? 0), 0)), eur: a.reduce((s, v) => s + (v.eur ?? 0), 0) }; };
+const inCal = (v, mode) => mode === "all" || (mode === "play") === (v.kind === "pl");
+const calR = x => (Math.abs(x) >= 10 ? sgn(x, 1) : sgn(x, 2));
+const calBox = src => `<section class="calbox" data-cal="${src}">${calInner(src)}</section>`;
+function calInner(src) {
+  const c = ct(), st = CAL[src], mode = st.mode, all = calItems(src), td = localDate(), mk = st.mon || td.slice(0, 7), [Y, M] = mk.split("-").map(Number);
+  const byD = {}; all.forEach(v => (byD[v.date] ||= []).push(v));
+  const first = new Date(Y, M - 1, 1), days = new Date(Y, M, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const cnt = { play: all.filter(v => v.kind === "pl").length, track: all.filter(v => v.kind === "tr").length, all: all.length };
+  let cells = `<div class="cd cd-x"></div>`.repeat(lead);
+  for (let dn = 1; dn <= days; dn++) {
+    const d = `${mk}-${String(dn).padStart(2, "0")}`, A = byD[d] || [], L = A.filter(v => inCal(v, mode)), x = calSum(L);
+    const s = !A.length ? "NONE" : !L.length ? "OTHER" : x.open ? "PENDING" : x.R > 0 ? "WIN" : x.R < 0 ? "LOSS" : "VOID";
+    const big = s === "PENDING" && !x.done ? `<em class="pend">${L.length}×</em>` : s === "VOID" && !x.done ? `<em>void</em>` : L.length ? `<em class="${calCls(x.R)}">${calR(x.R)}</em>` : "";
+    const bar = x.done ? `<i class="cbar"><s style="width:${x.w / x.done * 100}%"></s></i>` : "", tag = A.length ? "button" : "div";
+    const dot = L.length && mode === "all" ? (L.some(v => v.kind === "pl") ? " k-play" : " k-trk") : "";
+    cells += `<${tag} class="cd s-${s}${d === td ? " today" : ""}${dot}"${A.length ? ` type="button" data-calday="${d}" aria-label="${esc(dLong(d))}${L.length ? ` ${sgn(x.R)}R` : ""}"` : ""}><span class="cdn">${dn}</span>${big}${x.done ? `<span class="cpk">${x.w}/${x.done}</span>` : ""}${bar}</${tag}>`;
+  }
+  const mo = all.filter(v => v.date.slice(0, 7) === mk && inCal(v, mode)), m = calSum(mo);
+  const mName = first.toLocaleDateString(LOC(), { month: "long", year: "numeric" });
+  const shift = k => localDate(new Date(Y, M - 1 + k, 1)).slice(0, 7), minM = Object.keys(byD).sort()[0]?.slice(0, 7) || td.slice(0, 7);
+  return `<h3 class="sec">${c.h[src]}</h3>
+    <div class="mseg" role="tablist">${["play", "track", "all"].map(k => `<button type="button" role="tab" aria-selected="${k === mode}" class="${k === mode ? "on " + k : ""}" data-calmode="${k}"><b>${c[k]}</b><span>${c.n(cnt[k])}</span></button>`).join("")}</div><p class="small muted mseg-p">${c.hint[mode]}</p>
+    <div class="card calc"><div class="cal-h"><button type="button" class="ib cnav" data-calmon="${shift(-1)}" ${mk > minM ? "" : "disabled"} aria-label="${c.prev}">‹</button>
+      <div><b class="cal-m">${esc(mName)}</b><div class="small muted mono">${m.w}W · ${m.l}L · <b class="${calCls(m.R)}">${sgn(m.R)}R</b>${src === "bets" && mode === "play" && m.done ? ` · <b class="${calCls(m.eur)}">${m.eur > 0 ? "+" : ""}${eur(m.eur)}</b>` : ""}</div></div>
+      <button type="button" class="ib cnav" data-calmon="${shift(1)}" ${mk < td.slice(0, 7) ? "" : "disabled"} aria-label="${c.next}">›</button></div>
+    <div class="cgrid">${c.wd.map(w => `<div class="cwd">${w}</div>`).join("")}${cells}</div>
+    <div class="clegend">${["w", "l", "p", "n"].map((k, i) => `<span><i class="lg-${k}"></i>${c.lg[i]}</span>`).join("")}<span class="mono">${c.lgT}</span></div>
+    <p class="small muted" style="margin:8px 0 0">${c.tap}</p></div>`;
+}
+function calStory(src, d) {
+  const c = ct(), A = calItems(src).filter(v => v.date === d).sort((a, b) => String(a.h?.kickoff || "").localeCompare(String(b.h?.kickoff || "")));
+  const P = A.filter(v => v.kind === "pl"), Tr = A.filter(v => v.kind === "tr"), p = calSum(P), k = calSum(Tr), x = P.length ? p : k;
+  const [ic, cl, h] = x.open ? ["…", "v-wait", c.wait + (x.done ? ` · ${sgn(x.R)}R` : "")] : !P.length ? ["–", "v-wait", c.trk(sgn(k.R))] : p.R > 0 ? ["✓", "v-win", c.win(sgn(p.R))] : p.R < 0 ? ["✕", "v-loss", c.loss(sgn(p.R))] : ["–", "v-wait", c.zero];
+  const line = (ti, y) => `${ti}: <b>${y.n}</b> (${[y.done && c.won(y.w), y.done && c.lost(y.l), y.voids && c.voidN(y.voids), y.open && c.openN(y.open)].filter(Boolean).join(", ")})${y.done ? ` → <b class="${calCls(y.R)}">${sgn(y.R)}R</b>` : ""}`;
+  const lines = [P.length ? line(c.hP, p) + (src === "bets" && p.done ? ` · ${p.eur > 0 ? "+" : ""}${eur(p.eur)}` : "") : c.noP];
+  if (Tr.length) lines.push(line(c.hT, k));
+  const sec = (cls, ti, l) => (l.length ? `<h4 class="csub-h ${cls}"><i></i>${ti} · ${l.length}</h4><div class="ahg-l">${l.map(v => v.row()).join("")}</div>` : "");
+  return `<div class="row"><div><small class="muted">${c.h[src]} · ${c.day}</small><h2 style="margin:2px 0 0">${esc(dLong(d))}</h2></div><button type="button" class="btn ghost sm" data-close>${t("close")}</button></div>
+    <div class="card verdict ${cl}"><div class="vi">${ic}</div><div class="vt"><h2>${h}</h2>${lines.map(l => `<p>${l}</p>`).join("")}</div></div>
+    ${sec("play", c.hP, P)}${sec("trk", c.hT, Tr)}<p class="small muted" style="margin-top:12px">${c.tapP}</p>`;
+}
+function openCalDay(src, d) {
+  let sh = document.getElementById("day");
+  if (!sh) { document.body.insertAdjacentHTML("beforeend", `<div class="sheet" id="day" hidden role="dialog" aria-modal="true"><div class="in dayin" id="dayIn"></div></div>`); sh = document.getElementById("day"); }
+  document.getElementById("dayIn").innerHTML = calStory(src, d); sh.hidden = false; sh.scrollTop = 0;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-calmode],[data-calmon],[data-calday]"), box = b?.closest("[data-cal]"); if (!box) return;
+  const src = box.dataset.cal;
+  if (b.dataset.calday) return openCalDay(src, b.dataset.calday);
+  if (b.dataset.calmode) CAL[src].mode = b.dataset.calmode; else CAL[src].mon = b.dataset.calmon;
+  box.innerHTML = calInner(src);              // samo koledar: odprti oddelki in drsenje ostanejo
+});
 
 /* ---------- Mesečno poročilo (PDF, zaklenjeno): samo igralčevi podatki, ustvari se na napravi ---------- */
 const RPT_T = {

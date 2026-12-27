@@ -1,41 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 299,
- "last_run": "2026-12-26T23:30:54+01:00",
- "settled_last_run": 1,
- "odds_api_used": 201,
- "lookups_date": "2026-12-26",
+ "odds_api_remaining": 295,
+ "last_run": "2026-12-27T08:08:51+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 205,
+ "lookups_date": "2026-12-27",
  "lookups_n": 12,
  "cb": {
-  "d": "2026-12-26",
-  "b": 49,
-  "p": 38,
+  "d": "2026-12-27",
+  "b": 51,
+  "p": 4,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-26T23:30:54+01:00",
-  "mode": "settle",
+  "at": "2026-12-27T08:08:51+01:00",
+  "mode": "picks",
   "trigger": "manual",
-  "candidates": 34,
-  "picks": 12,
-  "settled": 1,
-  "won": 1,
+  "candidates": 12,
+  "picks": 11,
+  "settled": 0,
+  "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 1,
-  "results": [
-   {
-    "id": "2026-12-26_E0_Newcastle_ManCity_UD05_H",
-    "home": "Newcastle",
-    "away": "Man City",
-    "team": "Newcastle",
-    "result": "won",
-    "r": 0.34,
-    "score": "1-2"
-   }
-  ]
+  "open": 12,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-27T08:08:51+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 12,
+   "picks": 11,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 12,
+   "results": []
+  },
   {
    "at": "2026-12-26T23:30:54+01:00",
    "mode": "settle",
@@ -1195,233 +1198,194 @@
      "score": "1-1"
     }
    ]
-  },
-  {
-   "at": "2026-12-13T22:00:59+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 28,
-   "picks": 12,
-   "settled": 1,
-   "won": 1,
-   "lost": 0,
-   "void": 0,
-   "open": 3,
-   "results": [
-    {
-     "id": "2026-12-13_N1_Ajax_Cambuur_UD05_A",
-     "home": "Ajax",
-     "away": "Cambuur",
-     "team": "Cambuur",
-     "result": "won",
-     "r": 0.4,
-     "score": "2-1"
-    }
-   ]
   }
  ],
  "odds_diag": {
-  "at": "2026-12-26T08:09:13+01:00",
-  "candidates": 34,
-  "credits_after": 299,
+  "at": "2026-12-27T08:08:51+01:00",
+  "candidates": 12,
+  "credits_after": 295,
   "items": [
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "a85c893b7b5227423127b9fdfaa08c8c",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "a85c893b7b5227423127b9fdfaa08c8c",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "32d328b76818dc0f00efa0b1ecd37e18",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "32d328b76818dc0f00efa0b1ecd37e18",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "43fa7650ff125831a111598d79f0e644",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "43fa7650ff125831a111598d79f0e644",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "3998996b8d02ea480fbdd9535c5ba3e4",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "3998996b8d02ea480fbdd9535c5ba3e4",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "328eadc860cab9e8fb910ea92bc52281",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "328eadc860cab9e8fb910ea92bc52281",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "979b7e8121315bc681757f3856426d58",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "979b7e8121315bc681757f3856426d58",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "ca6a4b229dcd0334375cec5c0f041345",
+    "sport": "soccer_portugal_primeira_liga",
+    "event": "054964c59ca26de663dc123ca3d6f0c5",
     "cost": "0",
     "n_books": 0,
     "books": []
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "ca6a4b229dcd0334375cec5c0f041345",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
+    "sport": "soccer_portugal_primeira_liga",
+    "event": "054964c59ca26de663dc123ca3d6f0c5",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "2caa9b855ce533c02bbd92cf2045e0b7",
+    "sport": "soccer_italy_serie_b",
+    "event": "d82b64ce7620886067e5225b534eaf21",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "d82b64ce7620886067e5225b534eaf21",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "da0fa9622f3aa2d6a16348bef7819c92",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "da0fa9622f3aa2d6a16348bef7819c92",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "f33d44439415cb0af0e83757a222d3fe",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "f33d44439415cb0af0e83757a222d3fe",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "5b77e0ab68cd14c04418de52484a4195",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "5b77e0ab68cd14c04418de52484a4195",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "ed51126bb981ccdc5f5eb1ce0a811f95",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "ed51126bb981ccdc5f5eb1ce0a811f95",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "ef2a18ca2b80e773c4191b515527af5e",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "ef2a18ca2b80e773c4191b515527af5e",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "32a32463c9642d094b2b9904ac953a75",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_b",
+    "event": "32a32463c9642d094b2b9904ac953a75",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_belgium_first_div",
+    "event": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_belgium_first_div",
+    "event": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_epl",
+    "event": "66cb0f1b125af7ca4659af3183762b24",
     "cost": "2",
-    "n_books": 1,
+    "n_books": 2,
     "books": [
-     "pinnacle"
+     "pinnacle",
+     "betway"
     ]
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "2caa9b855ce533c02bbd92cf2045e0b7",
+    "sport": "soccer_epl",
+    "event": "66cb0f1b125af7ca4659af3183762b24",
     "cost": "2",
-    "n_books": 1,
+    "n_books": 2,
     "books": [
-     "pinnacle"
+     "pinnacle",
+     "betonlineag"
     ]
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "9f478edaec4fc063be0265735992857e",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
+    "sport": "soccer_belgium_first_div",
+    "event": "8e03f0fcdadeb3b84faedaf069b4bad5",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_efl_champ",
-    "event": "9f478edaec4fc063be0265735992857e",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "8e8133e2ec3a82a9a7d031f065df1279",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
-   },
-   {
-    "kind": "team_totals",
-    "sport": "soccer_england_league1",
-    "event": "8e8133e2ec3a82a9a7d031f065df1279",
-    "cost": "2",
-    "n_books": 1,
-    "books": [
-     "pinnacle"
-    ]
+    "sport": "soccer_belgium_first_div",
+    "event": "8e03f0fcdadeb3b84faedaf069b4bad5",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
    }
   ]
  },
@@ -1531,13 +1495,18 @@
    "featured": 0,
    "_calls": 21,
    "odds": 38
+  },
+  "2026-12-27": {
+   "featured": 0,
+   "_calls": 23,
+   "odds": 4
   }
  },
  "oddspapi": {
   "month": "2026-12",
-  "used": 34,
+  "used": 46,
   "limit": 250,
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "day": 12
  },
  "oddspapi_probe": {
@@ -1913,77 +1882,77 @@
   },
   {
    "kind": "fixtures",
-   "result": "394 tekem"
+   "result": "161 tekem"
   },
   {
    "kind": "odds",
-   "match": "Luton – Bromley",
-   "n_bookmakers": 273,
-   "n_books": 27,
-   "best": "1xBet 1.3"
-  },
-  {
-   "kind": "odds",
-   "match": "Oxford – Plymouth",
-   "n_bookmakers": 273,
-   "n_books": 27,
-   "best": "Pinnacle 1.684"
-  },
-  {
-   "kind": "odds",
-   "match": "Peterboro – Wycombe",
-   "n_bookmakers": 273,
-   "n_books": 26,
-   "best": "Pinnacle 2.02"
-  },
-  {
-   "kind": "odds",
-   "match": "Lincoln – West Brom",
-   "n_bookmakers": 286,
-   "n_books": 27,
-   "best": "Pinnacle 2.33"
-  },
-  {
-   "kind": "odds",
-   "match": "Falkirk – Dundee United",
+   "match": "Santa Clara – Estrela",
    "n_bookmakers": 285,
    "n_books": 25,
-   "best": "William Hill 1.222"
+   "best": "Pinnacle 1.632"
   },
   {
    "kind": "odds",
-   "match": "Celtic – Motherwell",
-   "n_bookmakers": 285,
+   "match": "Sampdoria – Verona",
+   "n_bookmakers": 279,
    "n_books": 24,
-   "best": "William Hill 1.222"
+   "best": "William Hill 1.385"
   },
   {
    "kind": "odds",
-   "match": "Crawley Town – Gillingham",
-   "n_bookmakers": 268,
-   "n_books": 25,
-   "best": "Admiralbet 1.34"
+   "match": "Cremonese – Ascoli",
+   "n_bookmakers": 279,
+   "n_books": 24,
+   "best": "Admiralbet 1.38"
   },
   {
    "kind": "odds",
-   "match": "Salford – Grimsby",
-   "n_bookmakers": 269,
+   "match": "Catanzaro – Empoli",
+   "n_bookmakers": 279,
    "n_books": 26,
-   "best": "Admiralbet 1.28"
+   "best": "Admiralbet 1.44"
   },
   {
    "kind": "odds",
-   "match": "Tranmere – Accrington",
-   "n_bookmakers": 269,
-   "n_books": 25,
-   "best": "Unibet 1.41"
-  },
-  {
-   "kind": "odds",
-   "match": "Kilmarnock – Rangers",
-   "n_bookmakers": 285,
+   "match": "Arezzo – Vicenza",
+   "n_bookmakers": 278,
    "n_books": 27,
-   "best": "1xBet 1.35"
+   "best": "William Hill 1.526"
+  },
+  {
+   "kind": "odds",
+   "match": "Sudtirol – Carrarese",
+   "n_bookmakers": 278,
+   "n_books": 27,
+   "best": "Admiralbet 1.42"
+  },
+  {
+   "kind": "odds",
+   "match": "Mantova – Padova",
+   "n_bookmakers": 279,
+   "n_books": 27,
+   "best": "Pinnacle 1.628"
+  },
+  {
+   "kind": "odds",
+   "match": "Mantova – Padova",
+   "n_bookmakers": 279,
+   "n_books": 27,
+   "best": "Pinnacle 1.588"
+  },
+  {
+   "kind": "odds",
+   "match": "Modena – Palermo",
+   "n_bookmakers": 279,
+   "n_books": 27,
+   "best": "888Sport 2.2"
+  },
+  {
+   "kind": "odds",
+   "match": "Genk – Lommel SK",
+   "n_bookmakers": 279,
+   "n_books": 26,
+   "best": "Betsson 1.53"
   }
  ]
 }

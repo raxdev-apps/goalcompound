@@ -6634,9 +6634,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.58
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.58,
+  "score": "0-2"
  },
  {
   "id": "2026-12-28_P1_GilVicente_Arouca_UD05_A",
@@ -6753,8 +6754,9 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.512
+  "result": "won",
+  "r": 0.512,
+  "ref_odds": 1.512,
+  "score": "1-1"
  }
 ]

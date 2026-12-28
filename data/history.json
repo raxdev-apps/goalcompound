@@ -6399,5 +6399,362 @@
   "r": -1.0,
   "ref_odds": 1.42,
   "score": "0-3"
+ },
+ {
+  "id": "2026-12-28_P1_Porto_Nacional_UD05_A",
+  "date": "2026-12-28",
+  "kickoff": "2026-12-28T21:45:00+01:00",
+  "league": "P1",
+  "home": "Porto",
+  "away": "Nacional",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Nacional",
+  "lam": 0.681,
+  "lam_model": 0.771,
+  "lam_market": 0.59,
+  "p": 0.4937,
+  "fair_odds": 2.03,
+  "min_odds": 2.09,
+  "form": {
+   "team": [
+    "1-0",
+    "2-1",
+    "0-4",
+    "1-0",
+    "1-1"
+   ],
+   "share_2plus": 0.38,
+   "share_scored": 0.7,
+   "avg_scored": 0.9
+  },
+  "odds": 2.5,
+  "edge": 0.1849,
+  "status": "confirmed",
+  "odds_api_id": "fdb2a62776da25e9c6cfea171b08cec0",
+  "books": [
+   {
+    "b": "Paddypower",
+    "o": 2.5,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:32:11.871Z",
+    "e": 0.2343
+   },
+   {
+    "b": "Sisal",
+    "o": 2.5,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:20:34.117Z",
+    "e": 0.2343
+   },
+   {
+    "b": "Snai",
+    "o": 2.5,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:20:34.117Z",
+    "e": 0.2343
+   },
+   {
+    "b": "Unibet",
+    "o": 2.43,
+    "m": "oddspapi",
+    "t": "2026-12-27T18:51:03.965Z",
+    "e": 0.1997
+   },
+   {
+    "b": "888Sport",
+    "o": 2.4,
+    "m": "oddspapi",
+    "t": "2026-12-27T18:51:00.516Z",
+    "e": 0.1849
+   },
+   {
+    "b": "Winamax",
+    "o": 2.35,
+    "m": "oddspapi",
+    "t": "2026-12-27T21:53:45.209Z",
+    "e": 0.1602
+   },
+   {
+    "b": "Admiralbet",
+    "o": 2.32,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:20:58.402Z",
+    "e": 0.1454
+   },
+   {
+    "b": "Betano",
+    "o": 2.3,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:13:26.617Z",
+    "e": 0.1355
+   },
+   {
+    "b": "Betsson",
+    "o": 2.3,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:17:52.277Z",
+    "e": 0.1355
+   },
+   {
+    "b": "Nordicbet",
+    "o": 2.3,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:17:52.277Z",
+    "e": 0.1355
+   }
+  ],
+  "odds_state": "ok",
+  "odds_at": "2026-12-28T08:09+01:00",
+  "op_checked": true,
+  "book": "Paddypower",
+  "odds_median": 2.4,
+  "edge_best": 0.2343,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "league_name": "Primeira Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 2.5
+ },
+ {
+  "id": "2026-12-28_P1_Maritimo_SpBraga_UD05_H",
+  "date": "2026-12-28",
+  "kickoff": "2026-12-28T19:00:00+01:00",
+  "league": "P1",
+  "home": "Maritimo",
+  "away": "Sp Braga",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Maritimo",
+  "lam": 0.977,
+  "lam_model": 1.044,
+  "lam_market": 0.91,
+  "p": 0.6236,
+  "fair_odds": 1.6,
+  "min_odds": 1.65,
+  "form": {
+   "team": [
+    "0-2",
+    "1-2",
+    "2-3",
+    "1-2",
+    "1-1"
+   ],
+   "share_2plus": 0.14,
+   "share_scored": 0.7,
+   "avg_scored": 0.8
+  },
+  "odds": 1.58,
+  "edge": -0.0297,
+  "status": "tracked",
+  "odds_api_id": "85f79b3f855635cf843b25a46139b0d8",
+  "books": [
+   {
+    "b": "Admiralbet",
+    "o": 1.58,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:20:57.416Z",
+    "e": -0.0147
+   },
+   {
+    "b": "Unibet",
+    "o": 1.58,
+    "m": "oddspapi",
+    "t": "2026-12-28T05:36:41.531Z",
+    "e": -0.0147
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.574,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:52:17.780Z",
+    "e": -0.0185
+   },
+   {
+    "b": "Winamax",
+    "o": 1.56,
+    "m": "oddspapi",
+    "t": "2026-12-28T07:06:58.453Z",
+    "e": -0.0272
+   },
+   {
+    "b": "William Hill",
+    "o": 1.556,
+    "m": "oddspapi",
+    "t": "2026-12-27T15:57:19.530Z",
+    "e": -0.0297
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.55,
+    "m": "oddspapi",
+    "t": "2026-12-28T03:44:04.475Z",
+    "e": -0.0334
+   },
+   {
+    "b": "888Sport",
+    "o": 1.533,
+    "m": "oddspapi",
+    "t": "2026-12-28T04:13:49.627Z",
+    "e": -0.044
+   },
+   {
+    "b": "Betway",
+    "o": 1.533,
+    "m": "oddspapi",
+    "t": "2026-12-27T16:22:02.344Z",
+    "e": -0.044
+   },
+   {
+    "b": "Betano",
+    "o": 1.53,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:43:23.455Z",
+    "e": -0.0459
+   },
+   {
+    "b": "Betsson",
+    "o": 1.53,
+    "m": "oddspapi",
+    "t": "2026-12-28T05:41:09.331Z",
+    "e": -0.0459
+   }
+  ],
+  "odds_state": "ok",
+  "odds_at": "2026-12-28T08:09+01:00",
+  "op_checked": true,
+  "book": "Admiralbet",
+  "odds_median": 1.556,
+  "edge_best": -0.0147,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "league_name": "Primeira Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.58
+ },
+ {
+  "id": "2026-12-28_P1_GilVicente_Arouca_UD05_A",
+  "date": "2026-12-28",
+  "kickoff": "2026-12-28T19:45:00+01:00",
+  "league": "P1",
+  "home": "Gil Vicente",
+  "away": "Arouca",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Arouca",
+  "lam": 0.992,
+  "lam_model": 0.945,
+  "lam_market": 1.04,
+  "p": 0.6293,
+  "fair_odds": 1.59,
+  "min_odds": 1.64,
+  "form": {
+   "team": [
+    "0-1",
+    "0-0",
+    "2-3",
+    "1-1",
+    "1-1"
+   ],
+   "share_2plus": 0.25,
+   "share_scored": 0.8,
+   "avg_scored": 1.0
+  },
+  "odds": 1.512,
+  "edge": -0.0686,
+  "status": "tracked",
+  "odds_api_id": "c8d41176481689263151f32863984f04",
+  "books": [
+   {
+    "b": "Pinnacle",
+    "o": 1.512,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:51:09.383Z",
+    "e": -0.0485
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.5,
+    "m": "oddspapi",
+    "t": "2026-12-28T05:36:48.202Z",
+    "e": -0.0561
+   },
+   {
+    "b": "Admiralbet",
+    "o": 1.49,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:54:35.954Z",
+    "e": -0.0623
+   },
+   {
+    "b": "Coral",
+    "o": 1.48,
+    "m": "oddspapi",
+    "t": "2026-12-28T05:36:15.250Z",
+    "e": -0.0686
+   },
+   {
+    "b": "Ladbrokes",
+    "o": 1.48,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:53:32.523Z",
+    "e": -0.0686
+   },
+   {
+    "b": "William Hill",
+    "o": 1.476,
+    "m": "oddspapi",
+    "t": "2026-12-22T11:13:43.933Z",
+    "e": -0.0712
+   },
+   {
+    "b": "Betway",
+    "o": 1.475,
+    "m": "oddspapi",
+    "t": "2026-12-25T06:08:26.662Z",
+    "e": -0.0718
+   },
+   {
+    "b": "Betano",
+    "o": 1.47,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:51:15.671Z",
+    "e": -0.0749
+   },
+   {
+    "b": "Betsson",
+    "o": 1.47,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:50:42.567Z",
+    "e": -0.0749
+   },
+   {
+    "b": "bwin",
+    "o": 1.47,
+    "m": "oddspapi",
+    "t": "2026-12-28T06:51:12.444Z",
+    "e": -0.0749
+   }
+  ],
+  "odds_state": "ok",
+  "odds_at": "2026-12-28T08:09+01:00",
+  "op_checked": true,
+  "book": "Pinnacle",
+  "odds_median": 1.48,
+  "edge_best": -0.0485,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "league_name": "Primeira Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.512
  }
 ]

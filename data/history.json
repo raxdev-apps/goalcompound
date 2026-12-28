@@ -6515,9 +6515,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 2.5
+  "result": "won",
+  "r": 1.5,
+  "ref_odds": 2.5,
+  "score": "3-1"
  },
  {
   "id": "2026-12-28_P1_Maritimo_SpBraga_UD05_H",

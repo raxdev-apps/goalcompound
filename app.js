@@ -6,7 +6,7 @@
 const slN = (n, one, two, few, many) => n % 100 === 1 ? one : n % 100 === 2 ? two : n % 100 === 3 || n % 100 === 4 ? few : many;
 const LS_KEY = "gc.bank.v1", LS_LANG = "gc.lang";
 const MIN_ODDS = 1.35;
-const RAX_URL = "https://raxdev-apps.github.io/";
+const RAX_URL = "https://raxdevlab.com/";
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fx = (x, d = 2) => (x == null || isNaN(x) ? "—" : Number(x).toFixed(d));
@@ -1897,7 +1897,7 @@ async function getJSON(path) {
   if (!r.ok) throw new Error(path + " " + r.status);
   return r.json();
 }
-const LIVE_BASE = window.GC_DATA ? "https://raxdev-apps.github.io/goalcompound/" : "";
+const LIVE_BASE = window.GC_DATA ? "https://raxdevlab.com/goalcompound/" : "";
 /* demo: predloge prestavi na današnji dan, da je izbor vedno »današnji« */
 function demoShift(p) {
   const td = localDate(), hh = ["18:30", "19:00", "20:45", "21:00", "21:00", "22:00"];

@@ -25,7 +25,7 @@ from . import config as C
 from .sources import team_close
 
 BASE = "https://api.oddspapi.io/v4"
-UA = {"User-Agent": "GoalCompound/1.9 (+https://raxdev-apps.github.io/goalcompound/)"}
+UA = {"User-Agent": "GoalCompound/1.9 (+https://raxdevlab.com/goalcompound/)"}
 EXCHANGES = ("betfair-ex", "polymarket", "kalshi", "matchbook", "smarkets", "sporttrade", "prophetx", "novig")
 NICE = {"20bet": "20Bet", "bet365": "bet365", "1xbet": "1xBet", "pinnacle": "Pinnacle", "betway": "Betway",
         "unibet": "Unibet", "williamhill": "William Hill", "bwin": "bwin", "betfair": "Betfair", "22bet": "22Bet",

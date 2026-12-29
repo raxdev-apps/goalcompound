@@ -1,50 +1,44 @@
 {
  "credits_month": "2026-12",
- "odds_api_remaining": 295,
- "last_run": "2026-12-29T02:01:36+01:00",
- "settled_last_run": 2,
- "odds_api_used": 205,
- "lookups_date": "2026-12-28",
- "lookups_n": 4,
+ "odds_api_remaining": 267,
+ "last_run": "2026-12-29T08:09:05+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 233,
+ "lookups_date": "2026-12-29",
+ "lookups_n": 6,
  "cb": {
   "d": "2026-12-29",
   "b": 85,
-  "p": 0,
+  "p": 28,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-29T02:01:36+01:00",
-  "mode": "settle",
+  "at": "2026-12-29T08:09:05+01:00",
+  "mode": "picks",
   "trigger": "manual",
-  "candidates": 4,
-  "picks": 3,
-  "settled": 2,
-  "won": 1,
-  "lost": 1,
+  "candidates": 7,
+  "picks": 6,
+  "settled": 0,
+  "won": 0,
+  "lost": 0,
   "void": 0,
-  "open": 0,
-  "results": [
-   {
-    "id": "2026-12-26_B1_Oud-HeverleeLeuven_Westerlo_UD05_A",
-    "home": "Oud-Heverlee Leuven",
-    "away": "Westerlo",
-    "team": "Westerlo",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-0"
-   },
-   {
-    "id": "2026-12-27_B1_Genk_LommelSK_UD05_A",
-    "home": "Genk",
-    "away": "Lommel SK",
-    "team": "Lommel SK",
-    "result": "won",
-    "r": 0.53,
-    "score": "0-1"
-   }
-  ]
+  "open": 6,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2026-12-29T08:09:05+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 7,
+   "picks": 6,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 6,
+   "results": []
+  },
   {
    "at": "2026-12-29T02:01:36+01:00",
    "mode": "settle",
@@ -1279,83 +1273,102 @@
    "void": 0,
    "open": 0,
    "results": []
-  },
-  {
-   "at": "2026-12-15T23:31:10+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 1,
-   "picks": 1,
-   "settled": 1,
-   "won": 1,
-   "lost": 0,
-   "void": 0,
-   "open": 0,
-   "results": [
-    {
-     "id": "2026-12-15_E2_Barnsley_MiltonKeynesDons_UD05_H",
-     "home": "Barnsley",
-     "away": "Milton Keynes Dons",
-     "team": "Barnsley",
-     "result": "won",
-     "r": 0.39,
-     "score": "1-1"
-    }
-   ]
   }
  ],
  "odds_diag": {
-  "at": "2026-12-28T08:09:03+01:00",
-  "candidates": 4,
-  "credits_after": 295,
+  "at": "2026-12-29T08:09:05+01:00",
+  "candidates": 7,
+  "credits_after": 267,
   "items": [
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_portugal_primeira_liga",
-    "event": "fdb2a62776da25e9c6cfea171b08cec0",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_england_league1",
+    "event": "a56b6d52e248a9b7b2acaa56c5ce6654",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_portugal_primeira_liga",
-    "event": "fdb2a62776da25e9c6cfea171b08cec0",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_england_league1",
+    "event": "a56b6d52e248a9b7b2acaa56c5ce6654",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_portugal_primeira_liga",
-    "event": "c8d41176481689263151f32863984f04",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_england_league1",
+    "event": "a2fe10836e22b8611da84a956a8f0564",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_portugal_primeira_liga",
-    "event": "c8d41176481689263151f32863984f04",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_england_league1",
+    "event": "a2fe10836e22b8611da84a956a8f0564",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_portugal_primeira_liga",
-    "event": "85f79b3f855635cf843b25a46139b0d8",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_efl_champ",
+    "event": "3cbc4bf7f4501bec1088b15aa1fd19e7",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
    },
    {
     "kind": "team_totals",
-    "sport": "soccer_portugal_primeira_liga",
-    "event": "85f79b3f855635cf843b25a46139b0d8",
-    "cost": "0",
-    "n_books": 0,
-    "books": []
+    "sport": "soccer_efl_champ",
+    "event": "3cbc4bf7f4501bec1088b15aa1fd19e7",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league2",
+    "event": "a2ccf5d97ad7b0395f8057e50d290323",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_england_league2",
+    "event": "a2ccf5d97ad7b0395f8057e50d290323",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league2",
+    "event": "067db1607abc4ca9e287b59fcabbcc3f",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
    }
   ]
  },
@@ -1407,10 +1420,6 @@
   ]
  },
  "usage": {
-  "2026-12-15": {
-   "featured": 6,
-   "_calls": 3
-  },
   "2026-12-16": {
    "featured": 2,
    "_calls": 1
@@ -1471,14 +1480,19 @@
    "featured": 0,
    "_calls": 7,
    "odds": 0
+  },
+  "2026-12-29": {
+   "featured": 10,
+   "_calls": 15,
+   "odds": 18
   }
  },
  "oddspapi": {
   "month": "2026-12",
-  "used": 52,
+  "used": 57,
   "limit": 250,
-  "date": "2026-12-28",
-  "day": 6
+  "date": "2026-12-29",
+  "day": 5
  },
  "oddspapi_probe": {
   "at": "2026-12-20T20:19+01:00",
@@ -1853,35 +1867,28 @@
   },
   {
    "kind": "fixtures",
-   "result": "151 tekem"
+   "result": "184 tekem"
   },
   {
    "kind": "odds",
-   "match": "Porto – Nacional",
-   "n_bookmakers": 286,
-   "n_books": 22,
-   "best": "Betano 1.18"
+   "match": "Walsall – Chesterfield FC",
+   "n_bookmakers": 259,
+   "n_books": 26,
+   "best": "Pinnacle 2.11"
   },
   {
    "kind": "odds",
-   "match": "Gil Vicente – Arouca",
-   "n_bookmakers": 285,
+   "match": "Walsall – Chesterfield FC",
+   "n_bookmakers": 259,
+   "n_books": 26,
+   "best": "Paddypower 2.1"
+  },
+  {
+   "kind": "odds",
+   "match": "Everton – Manchester City",
+   "n_bookmakers": 291,
    "n_books": 27,
-   "best": "Pinnacle 1.512"
-  },
-  {
-   "kind": "odds",
-   "match": "Maritimo – Sp Braga",
-   "n_bookmakers": 285,
-   "n_books": 27,
-   "best": "Admiralbet 1.58"
-  },
-  {
-   "kind": "odds",
-   "match": "Porto – Nacional",
-   "n_bookmakers": 286,
-   "n_books": 27,
-   "best": "Paddypower 2.5"
+   "best": "Admiralbet 1.53"
   }
  ]
 }

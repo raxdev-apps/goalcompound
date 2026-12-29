@@ -3898,10 +3898,11 @@
   "odds_api_id": null,
   "odds_state": "not_checked",
   "league_name": "Jupiler Pro League",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.37,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "0-0"
  },
  {
   "id": "2026-12-26_E0_Tottenham_Bournemouth_UD05_A",
@@ -5916,9 +5917,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Jupiler Pro League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.53
+  "result": "won",
+  "r": 0.53,
+  "ref_odds": 1.53,
+  "score": "0-1"
  },
  {
   "id": "2026-12-27_I2_Sampdoria_Verona_UD05_H",

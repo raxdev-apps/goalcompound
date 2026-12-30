@@ -7279,9 +7279,10 @@
   "n_books": 2,
   "odds_at": "2026-12-30T08:08+01:00",
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.38
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.38,
+  "score": "0-2"
  },
  {
   "id": "2026-12-30_SC0_Rangers_Dundee_UD05_A",
@@ -7321,10 +7322,11 @@
   "odds_state": "none",
   "odds_at": "2026-12-30T08:08+01:00",
   "league_name": "Scottish Premiership",
-  "result": "pending",
-  "r": null,
+  "result": "lost",
+  "r": -1.0,
   "ref_odds": 1.94,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-0"
  },
  {
   "id": "2026-12-30_E0_Fulham_Arsenal_UD05_H",
@@ -7397,9 +7399,10 @@
   "n_books": 4,
   "odds_at": "2026-12-30T08:08+01:00",
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.76
+  "result": "won",
+  "r": 0.76,
+  "ref_odds": 1.76,
+  "score": "1-2"
  },
  {
   "id": "2026-12-30_E0_Coventry_Brentford_TO15_A",
@@ -7472,9 +7475,10 @@
   "n_books": 4,
   "odds_at": "2026-12-30T08:08+01:00",
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.65
+  "result": "won",
+  "r": 0.65,
+  "ref_odds": 1.65,
+  "score": "1-3"
  },
  {
   "id": "2026-12-30_E0_Ipswich_Chelsea_TO15_A",
@@ -7547,9 +7551,10 @@
   "n_books": 4,
   "odds_at": "2026-12-30T08:08+01:00",
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.73
+  "result": "won",
+  "r": 0.73,
+  "ref_odds": 1.73,
+  "score": "0-4"
  },
  {
   "id": "2026-12-30_P1_Estoril_Alverca_UD05_A",
@@ -7666,9 +7671,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Primeira Liga",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.31
+  "result": "won",
+  "r": 0.31,
+  "ref_odds": 1.31,
+  "score": "1-1"
  },
  {
   "id": "2026-12-30_SC0_Aberdeen_Motherwell_UD05_A",
@@ -7785,9 +7791,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Scottish Premiership",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.34
+  "result": "won",
+  "r": 0.34,
+  "ref_odds": 1.34,
+  "score": "1-1"
  },
  {
   "id": "2026-12-30_SC0_DundeeUnited_Celtic_UD05_H",
@@ -7904,9 +7911,10 @@
   "n_books": 10,
   "odds_src": "oddspapi",
   "league_name": "Scottish Premiership",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.4
+  "result": "won",
+  "r": 0.4,
+  "ref_odds": 1.4,
+  "score": "1-2"
  },
  {
   "id": "2026-12-30_E0_Newcastle_Nott'mForest_TO15_H",
@@ -7979,8 +7987,9 @@
   "n_books": 4,
   "odds_at": "2026-12-30T08:08+01:00",
   "league_name": "Premier League",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 2.06
+  "result": "won",
+  "r": 1.06,
+  "ref_odds": 2.06,
+  "score": "2-2"
  }
 ]

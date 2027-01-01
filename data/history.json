@@ -8233,10 +8233,11 @@
   "odds_api_id": "3db4d9ab526996b32653b5a59ab623f0",
   "odds_state": "not_checked",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.46,
   "ref_odds": 1.46,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "2-0"
  },
  {
   "id": "2027-01-01_E3_Colchester_Rotherham_UD05_A",

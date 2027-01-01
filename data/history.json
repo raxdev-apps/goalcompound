@@ -9084,8 +9084,9 @@
   "odds_src": "oddspapi",
   "odds_at": "2027-01-01T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.475
+  "result": "won",
+  "r": 0.475,
+  "ref_odds": 1.475,
+  "score": "1-2"
  }
 ]

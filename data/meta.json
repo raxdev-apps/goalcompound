@@ -1,8 +1,8 @@
 {
  "credits_month": "2027-01",
  "odds_api_remaining": 494,
- "last_run": "2027-01-01T18:01:00+01:00",
- "settled_last_run": 13,
+ "last_run": "2027-01-01T19:59:32+01:00",
+ "settled_last_run": 1,
  "odds_api_used": 6,
  "lookups_date": "2027-01-01",
  "lookups_n": 2,
@@ -13,137 +13,52 @@
   "s": 0
  },
  "last_update": {
-  "at": "2027-01-01T18:01:00+01:00",
+  "at": "2027-01-01T19:59:32+01:00",
   "mode": "settle",
-  "trigger": "manual",
+  "trigger": "auto",
   "candidates": 22,
   "picks": 12,
-  "settled": 13,
-  "won": 11,
-  "lost": 2,
+  "settled": 1,
+  "won": 1,
+  "lost": 0,
   "void": 0,
-  "open": 4,
+  "open": 3,
   "results": [
    {
-    "id": "2027-01-01_E3_NewportCounty_Barnet_UD05_H",
-    "home": "Newport County",
-    "away": "Barnet",
-    "team": "Newport County",
+    "id": "2027-01-01_E2_Bromley_Stevenage_UD05_H",
+    "home": "Bromley",
+    "away": "Stevenage",
+    "team": "Bromley",
     "result": "won",
-    "r": 0.35,
-    "score": "2-0"
-   },
-   {
-    "id": "2027-01-01_E1_Derby_Blackburn_UD05_A",
-    "home": "Derby",
-    "away": "Blackburn",
-    "team": "Blackburn",
-    "result": "won",
-    "r": 0.44,
-    "score": "1-1"
-   },
-   {
-    "id": "2027-01-01_E3_Grimsby_Tranmere_UD05_A",
-    "home": "Grimsby",
-    "away": "Tranmere",
-    "team": "Tranmere",
-    "result": "won",
-    "r": 0.46,
-    "score": "3-2"
-   },
-   {
-    "id": "2027-01-01_E1_Wrexham_Bolton_UD05_A",
-    "home": "Wrexham",
-    "away": "Bolton",
-    "team": "Bolton",
-    "result": "won",
-    "r": 0.5,
+    "r": 0.475,
     "score": "1-2"
-   },
-   {
-    "id": "2027-01-01_E3_PortVale_FleetwoodTown_UD05_A",
-    "home": "Port Vale",
-    "away": "Fleetwood Town",
-    "team": "Fleetwood Town",
-    "result": "won",
-    "r": 0.51,
-    "score": "0-1"
-   },
-   {
-    "id": "2027-01-01_E2_Wigan_Bradford_UD05_H",
-    "home": "Wigan",
-    "away": "Bradford",
-    "team": "Wigan",
-    "result": "won",
-    "r": 0.6,
-    "score": "1-1"
-   },
-   {
-    "id": "2027-01-01_E1_Swansea_Charlton_UD05_A",
-    "home": "Swansea",
-    "away": "Charlton",
-    "team": "Charlton",
-    "result": "won",
-    "r": 0.62,
-    "score": "3-1"
-   },
-   {
-    "id": "2027-01-01_E3_Walsall_Cheltenham_TO15_H",
-    "home": "Walsall",
-    "away": "Cheltenham",
-    "team": "Walsall",
-    "result": "won",
-    "r": 0.73,
-    "score": "3-2"
-   },
-   {
-    "id": "2027-01-01_E2_Wycombe_Leicester_UD05_H",
-    "home": "Wycombe",
-    "away": "Leicester",
-    "team": "Wycombe",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-2"
-   },
-   {
-    "id": "2027-01-01_E2_SheffieldWeds_Huddersfield_UD05_H",
-    "home": "Sheffield Weds",
-    "away": "Huddersfield",
-    "team": "Sheffield Weds",
-    "result": "won",
-    "r": 0.3,
-    "score": "1-1"
-   },
-   {
-    "id": "2027-01-01_E2_LeytonOrient_Oxford_UD05_H",
-    "home": "Leyton Orient",
-    "away": "Oxford",
-    "team": "Leyton Orient",
-    "result": "won",
-    "r": 0.25,
-    "score": "1-0"
-   },
-   {
-    "id": "2027-01-01_E2_Reading_MiltonKeynesDons_UD05_A",
-    "home": "Reading",
-    "away": "Milton Keynes Dons",
-    "team": "Milton Keynes Dons",
-    "result": "won",
-    "r": 0.4,
-    "score": "0-1"
-   },
-   {
-    "id": "2027-01-01_E2_AFCWimbledon_Peterboro_UD05_H",
-    "home": "AFC Wimbledon",
-    "away": "Peterboro",
-    "team": "AFC Wimbledon",
-    "result": "lost",
-    "r": -1.0,
-    "score": "0-3"
    }
   ]
  },
  "update_log": [
+  {
+   "at": "2027-01-01T19:59:32+01:00",
+   "mode": "settle",
+   "trigger": "auto",
+   "candidates": 22,
+   "picks": 12,
+   "settled": 1,
+   "won": 1,
+   "lost": 0,
+   "void": 0,
+   "open": 3,
+   "results": [
+    {
+     "id": "2027-01-01_E2_Bromley_Stevenage_UD05_H",
+     "home": "Bromley",
+     "away": "Stevenage",
+     "team": "Bromley",
+     "result": "won",
+     "r": 0.475,
+     "score": "1-2"
+    }
+   ]
+  },
   {
    "at": "2027-01-01T18:01:00+01:00",
    "mode": "settle",
@@ -1592,29 +1507,6 @@
      "result": "won",
      "r": 0.38,
      "score": "1-2"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-19T16:01:01+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 54,
-   "picks": 12,
-   "settled": 1,
-   "won": 1,
-   "lost": 0,
-   "void": 0,
-   "open": 15,
-   "results": [
-    {
-     "id": "2026-12-19_E1_Watford_Bolton_TO15_A",
-     "home": "Watford",
-     "away": "Bolton",
-     "team": "Bolton",
-     "result": "won",
-     "r": 1.5,
-     "score": "3-2"
     }
    ]
   }

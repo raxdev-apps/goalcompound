@@ -8111,10 +8111,11 @@
   "odds_api_id": "034a89f890744ec2a0a8d455e3990c1f",
   "odds_state": "not_checked",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.36,
   "ref_odds": 1.36,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "4-2"
  },
  {
   "id": "2027-01-01_E1_Derby_Blackburn_UD05_A",

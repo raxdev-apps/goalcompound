@@ -1,7 +1,7 @@
 {
  "credits_month": "2027-01",
  "odds_api_remaining": 494,
- "last_run": "2027-01-01T19:59:32+01:00",
+ "last_run": "2027-01-01T22:00:58+01:00",
  "settled_last_run": 1,
  "odds_api_used": 6,
  "lookups_date": "2027-01-01",
@@ -13,29 +13,52 @@
   "s": 0
  },
  "last_update": {
-  "at": "2027-01-01T19:59:32+01:00",
+  "at": "2027-01-01T22:00:58+01:00",
   "mode": "settle",
-  "trigger": "auto",
+  "trigger": "manual",
   "candidates": 22,
   "picks": 12,
   "settled": 1,
   "won": 1,
   "lost": 0,
   "void": 0,
-  "open": 3,
+  "open": 2,
   "results": [
    {
-    "id": "2027-01-01_E2_Bromley_Stevenage_UD05_H",
-    "home": "Bromley",
-    "away": "Stevenage",
-    "team": "Bromley",
+    "id": "2027-01-01_E1_Burnley_SheffieldUnited_UD05_H",
+    "home": "Burnley",
+    "away": "Sheffield United",
+    "team": "Burnley",
     "result": "won",
-    "r": 0.475,
-    "score": "1-2"
+    "r": 0.36,
+    "score": "4-2"
    }
   ]
  },
  "update_log": [
+  {
+   "at": "2027-01-01T22:00:58+01:00",
+   "mode": "settle",
+   "trigger": "manual",
+   "candidates": 22,
+   "picks": 12,
+   "settled": 1,
+   "won": 1,
+   "lost": 0,
+   "void": 0,
+   "open": 2,
+   "results": [
+    {
+     "id": "2027-01-01_E1_Burnley_SheffieldUnited_UD05_H",
+     "home": "Burnley",
+     "away": "Sheffield United",
+     "team": "Burnley",
+     "result": "won",
+     "r": 0.36,
+     "score": "4-2"
+    }
+   ]
+  },
   {
    "at": "2027-01-01T19:59:32+01:00",
    "mode": "settle",
@@ -1484,29 +1507,6 @@
      "result": "won",
      "r": 0.32,
      "score": "0-1"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-19T17:01:32+01:00",
-   "mode": "settle",
-   "trigger": "auto",
-   "candidates": 54,
-   "picks": 12,
-   "settled": 1,
-   "won": 1,
-   "lost": 0,
-   "void": 0,
-   "open": 14,
-   "results": [
-    {
-     "id": "2026-12-19_I2_JuveStabia_Mantova_UD05_H",
-     "home": "Juve Stabia",
-     "away": "Mantova",
-     "team": "Juve Stabia",
-     "result": "won",
-     "r": 0.38,
-     "score": "1-2"
     }
    ]
   }

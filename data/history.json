@@ -8069,10 +8069,11 @@
   "odds_api_id": "9efcfab98311d6391e2fb8971c859cfe",
   "odds_state": "not_checked",
   "league_name": "League Two",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.35,
   "ref_odds": 1.35,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "2-0"
  },
  {
   "id": "2027-01-01_E1_Burnley_SheffieldUnited_UD05_H",
@@ -8151,10 +8152,11 @@
   "odds_api_id": "9db614aa2f2d00917bc7e7b8f09b820c",
   "odds_state": "not_checked",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.44,
   "ref_odds": 1.44,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-1"
  },
  {
   "id": "2027-01-01_E3_Grimsby_Tranmere_UD05_A",
@@ -8192,10 +8194,11 @@
   "odds_api_id": "d44890986d8189499206ebf9f5527a07",
   "odds_state": "not_checked",
   "league_name": "League Two",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.46,
   "ref_odds": 1.46,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-2"
  },
  {
   "id": "2027-01-01_E1_Millwall_Wolves_UD05_H",
@@ -8316,10 +8319,11 @@
   "odds_api_id": "f965485de2969e890fa437e73a1855f3",
   "odds_state": "not_checked",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.5,
   "ref_odds": 1.5,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-2"
  },
  {
   "id": "2027-01-01_E3_PortVale_FleetwoodTown_UD05_A",
@@ -8357,10 +8361,11 @@
   "odds_api_id": "d8fa6d1a3ad38aa0d07a4241b5407b60",
   "odds_state": "not_checked",
   "league_name": "League Two",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.51,
   "ref_odds": 1.51,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "0-1"
  },
  {
   "id": "2027-01-01_E2_Wigan_Bradford_UD05_H",
@@ -8398,10 +8403,11 @@
   "odds_api_id": "f33d4a8301b7682960a6334a4842e206",
   "odds_state": "not_checked",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.6,
   "ref_odds": 1.6,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-1"
  },
  {
   "id": "2027-01-01_E1_Swansea_Charlton_UD05_A",
@@ -8439,10 +8445,11 @@
   "odds_api_id": "5fb2429c81f14e98a729e6f7f5019f53",
   "odds_state": "not_checked",
   "league_name": "Championship",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.62,
   "ref_odds": 1.62,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-1"
  },
  {
   "id": "2027-01-01_E3_Walsall_Cheltenham_TO15_H",
@@ -8480,10 +8487,11 @@
   "odds_api_id": "58583cd5087562661872175869e8ae3b",
   "odds_state": "not_checked",
   "league_name": "League Two",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.73,
   "ref_odds": 1.73,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "3-2"
  },
  {
   "id": "2027-01-01_E2_Wycombe_Leicester_UD05_H",
@@ -8536,9 +8544,10 @@
   "n_books": 1,
   "odds_at": "2027-01-01T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.2
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.2,
+  "score": "0-2"
  },
  {
   "id": "2027-01-01_E2_SheffieldWeds_Huddersfield_UD05_H",
@@ -8591,9 +8600,10 @@
   "n_books": 1,
   "odds_at": "2027-01-01T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.3
+  "result": "won",
+  "r": 0.3,
+  "ref_odds": 1.3,
+  "score": "1-1"
  },
  {
   "id": "2027-01-01_E2_LeytonOrient_Oxford_UD05_H",
@@ -8711,9 +8721,10 @@
   "odds_src": "oddspapi",
   "odds_at": "2027-01-01T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.25
+  "result": "won",
+  "r": 0.25,
+  "ref_odds": 1.25,
+  "score": "1-0"
  },
  {
   "id": "2027-01-01_E2_Reading_MiltonKeynesDons_UD05_A",
@@ -8831,9 +8842,10 @@
   "odds_src": "oddspapi",
   "odds_at": "2027-01-01T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.4
+  "result": "won",
+  "r": 0.4,
+  "ref_odds": 1.4,
+  "score": "0-1"
  },
  {
   "id": "2027-01-01_E2_AFCWimbledon_Peterboro_UD05_H",
@@ -8951,9 +8963,10 @@
   "odds_src": "oddspapi",
   "odds_at": "2027-01-01T08:08+01:00",
   "league_name": "League One",
-  "result": "pending",
-  "r": null,
-  "ref_odds": 1.31
+  "result": "lost",
+  "r": -1.0,
+  "ref_odds": 1.31,
+  "score": "0-3"
  },
  {
   "id": "2027-01-01_E2_Bromley_Stevenage_UD05_H",

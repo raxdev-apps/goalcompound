@@ -1,31 +1,44 @@
 {
- "credits_month": "2026-12",
- "odds_api_remaining": 249,
- "last_run": "2026-12-31T08:09:13+01:00",
+ "credits_month": "2027-01",
+ "odds_api_remaining": 494,
+ "last_run": "2027-01-01T08:08:34+01:00",
  "settled_last_run": 0,
- "odds_api_used": 251,
- "lookups_date": "2026-12-31",
- "lookups_n": 0,
+ "odds_api_used": 6,
+ "lookups_date": "2027-01-01",
+ "lookups_n": 2,
  "cb": {
-  "d": "2026-12-31",
-  "b": 209,
-  "p": 0,
+  "d": "2027-01-01",
+  "b": 14,
+  "p": 6,
   "s": 0
  },
  "last_update": {
-  "at": "2026-12-31T08:09:13+01:00",
+  "at": "2027-01-01T08:08:34+01:00",
   "mode": "picks",
   "trigger": "manual",
-  "candidates": 0,
-  "picks": 0,
+  "candidates": 22,
+  "picks": 12,
   "settled": 0,
   "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 0,
+  "open": 18,
   "results": []
  },
  "update_log": [
+  {
+   "at": "2027-01-01T08:08:34+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 22,
+   "picks": 12,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 18,
+   "results": []
+  },
   {
    "at": "2026-12-31T08:09:13+01:00",
    "mode": "picks",
@@ -1368,36 +1381,44 @@
      "score": "2-0"
     }
    ]
-  },
-  {
-   "at": "2026-12-18T22:01:22+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 3,
-   "picks": 2,
-   "settled": 1,
-   "won": 1,
-   "lost": 0,
-   "void": 0,
-   "open": 1,
-   "results": [
-    {
-     "id": "2026-12-18_I1_Frosinone_Lazio_TO15_A",
-     "home": "Frosinone",
-     "away": "Lazio",
-     "team": "Lazio",
-     "result": "won",
-     "r": 0.56,
-     "score": "2-6"
-    }
-   ]
   }
  ],
  "odds_diag": {
-  "at": "2026-12-31T08:09:13+01:00",
-  "candidates": 0,
-  "credits_after": 249,
-  "items": []
+  "at": "2027-01-01T08:08:34+01:00",
+  "candidates": 22,
+  "credits_after": 494,
+  "items": [
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league1",
+    "event": "69cac53d669bdd8b4f232c9a95a51e4a",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_england_league1",
+    "event": "69cac53d669bdd8b4f232c9a95a51e4a",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league1",
+    "event": "44c45ef04c6b0ca97cd9db16c37d8f5a",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   }
+  ]
  },
  "probe": {
   "at": "2026-12-14T10:00:19",
@@ -1447,11 +1468,6 @@
   ]
  },
  "usage": {
-  "2026-12-18": {
-   "featured": 14,
-   "_calls": 11,
-   "odds": 8
-  },
   "2026-12-19": {
    "featured": 0,
    "_calls": 16,
@@ -1512,13 +1528,18 @@
   "2026-12-31": {
    "featured": 0,
    "_calls": 1
+  },
+  "2027-01-01": {
+   "featured": 0,
+   "_calls": 4,
+   "odds": 6
   }
  },
  "oddspapi": {
-  "month": "2026-12",
-  "used": 63,
+  "month": "2027-01",
+  "used": 6,
   "limit": 250,
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "day": 6
  },
  "oddspapi_probe": {
@@ -1894,35 +1915,35 @@
   },
   {
    "kind": "fixtures",
-   "result": "146 tekem"
+   "result": "244 tekem"
   },
   {
    "kind": "odds",
-   "match": "Estoril – Alverca",
-   "n_bookmakers": 285,
+   "match": "Leyton Orient – Oxford",
+   "n_bookmakers": 261,
+   "n_books": 25,
+   "best": "bet365 1.25"
+  },
+  {
+   "kind": "odds",
+   "match": "Reading – Milton Keynes Dons",
+   "n_bookmakers": 261,
    "n_books": 27,
+   "best": "bet365 1.4"
+  },
+  {
+   "kind": "odds",
+   "match": "AFC Wimbledon – Peterboro",
+   "n_bookmakers": 261,
+   "n_books": 26,
    "best": "Admiralbet 1.31"
   },
   {
    "kind": "odds",
-   "match": "Aberdeen – Motherwell",
-   "n_bookmakers": 263,
-   "n_books": 16,
-   "best": "Admiralbet 1.34"
-  },
-  {
-   "kind": "odds",
-   "match": "Dundee United – Celtic",
-   "n_bookmakers": 280,
-   "n_books": 27,
-   "best": "Admiralbet 1.4"
-  },
-  {
-   "kind": "odds",
-   "match": "Dundee United – Celtic",
-   "n_bookmakers": 280,
-   "n_books": 27,
-   "best": "Fonbet 1.42"
+   "match": "Bromley – Stevenage",
+   "n_bookmakers": 258,
+   "n_books": 26,
+   "best": "Betway 1.475"
   }
  ]
 }

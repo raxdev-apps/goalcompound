@@ -9783,10 +9783,11 @@
   "odds_api_id": "ff08e916069f446df13d7d0f27d89022",
   "odds_state": "not_checked",
   "league_name": "La Liga",
-  "result": "pending",
-  "r": null,
+  "result": "won",
+  "r": 0.68,
   "ref_odds": 1.68,
-  "ref_src": "fair"
+  "ref_src": "fair",
+  "score": "1-2"
  },
  {
   "id": "2027-01-02_SP2_Eibar_SociedadB_UD05_A",

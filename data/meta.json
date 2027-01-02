@@ -1,41 +1,44 @@
 {
  "credits_month": "2027-01",
- "odds_api_remaining": 494,
- "last_run": "2027-01-01T22:00:58+01:00",
- "settled_last_run": 1,
- "odds_api_used": 6,
- "lookups_date": "2027-01-01",
- "lookups_n": 2,
+ "odds_api_remaining": 472,
+ "last_run": "2027-01-02T08:08:56+01:00",
+ "settled_last_run": 0,
+ "odds_api_used": 28,
+ "lookups_date": "2027-01-02",
+ "lookups_n": 8,
  "cb": {
-  "d": "2027-01-01",
-  "b": 14,
-  "p": 6,
+  "d": "2027-01-02",
+  "b": 15,
+  "p": 22,
   "s": 0
  },
  "last_update": {
-  "at": "2027-01-01T22:00:58+01:00",
-  "mode": "settle",
+  "at": "2027-01-02T08:08:56+01:00",
+  "mode": "picks",
   "trigger": "manual",
-  "candidates": 22,
+  "candidates": 27,
   "picks": 12,
-  "settled": 1,
-  "won": 1,
+  "settled": 0,
+  "won": 0,
   "lost": 0,
   "void": 0,
-  "open": 2,
-  "results": [
-   {
-    "id": "2027-01-01_E1_Burnley_SheffieldUnited_UD05_H",
-    "home": "Burnley",
-    "away": "Sheffield United",
-    "team": "Burnley",
-    "result": "won",
-    "r": 0.36,
-    "score": "4-2"
-   }
-  ]
+  "open": 23,
+  "results": []
  },
  "update_log": [
+  {
+   "at": "2027-01-02T08:08:56+01:00",
+   "mode": "picks",
+   "trigger": "manual",
+   "candidates": 27,
+   "picks": 12,
+   "settled": 0,
+   "won": 0,
+   "lost": 0,
+   "void": 0,
+   "open": 23,
+   "results": []
+  },
   {
    "at": "2027-01-01T22:00:58+01:00",
    "mode": "settle",
@@ -1441,85 +1444,35 @@
      "score": "1-1"
     }
    ]
-  },
-  {
-   "at": "2026-12-19T18:01:03+01:00",
-   "mode": "settle",
-   "trigger": "manual",
-   "candidates": 54,
-   "picks": 12,
-   "settled": 6,
-   "won": 6,
-   "lost": 0,
-   "void": 0,
-   "open": 8,
-   "results": [
-    {
-     "id": "2026-12-19_E2_Reading_Leicester_UD05_A",
-     "home": "Reading",
-     "away": "Leicester",
-     "team": "Leicester",
-     "result": "won",
-     "r": 0.33,
-     "score": "2-1"
-    },
-    {
-     "id": "2026-12-19_E2_Wycombe_Doncaster_UD05_A",
-     "home": "Wycombe",
-     "away": "Doncaster",
-     "team": "Doncaster",
-     "result": "won",
-     "r": 0.33,
-     "score": "0-1"
-    },
-    {
-     "id": "2026-12-19_E3_Grimsby_Barnet_UD05_A",
-     "home": "Grimsby",
-     "away": "Barnet",
-     "team": "Barnet",
-     "result": "won",
-     "r": 0.34,
-     "score": "1-1"
-    },
-    {
-     "id": "2026-12-19_D1_Elversberg_Hamburg_UD05_A",
-     "home": "Elversberg",
-     "away": "Hamburg",
-     "team": "Hamburg",
-     "result": "won",
-     "r": 0.39,
-     "score": "1-1"
-    },
-    {
-     "id": "2026-12-19_D1_Leverkusen_EinFrankfurt_TO15_H",
-     "home": "Leverkusen",
-     "away": "Ein Frankfurt",
-     "team": "Leverkusen",
-     "result": "won",
-     "r": 0.25,
-     "score": "4-1"
-    },
-    {
-     "id": "2026-12-19_E2_Blackpool_Burton_UD05_A",
-     "home": "Blackpool",
-     "away": "Burton",
-     "team": "Burton",
-     "result": "won",
-     "r": 0.32,
-     "score": "0-1"
-    }
-   ]
   }
  ],
  "odds_diag": {
-  "at": "2027-01-01T08:08:34+01:00",
-  "candidates": 22,
-  "credits_after": 494,
+  "at": "2027-01-02T08:08:56+01:00",
+  "candidates": 27,
+  "credits_after": 472,
   "items": [
    {
     "kind": "alternate_team_totals",
     "sport": "soccer_england_league1",
-    "event": "69cac53d669bdd8b4f232c9a95a51e4a",
+    "event": "c08b9c7c02b0505d0dfdbd15dbec618f",
+    "cost": "0",
+    "n_books": 0,
+    "books": []
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_england_league1",
+    "event": "c08b9c7c02b0505d0dfdbd15dbec618f",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league1",
+    "event": "0276df663d26b2c7adf88cba58ec14d6",
     "cost": "2",
     "n_books": 1,
     "books": [
@@ -1529,7 +1482,7 @@
    {
     "kind": "team_totals",
     "sport": "soccer_england_league1",
-    "event": "69cac53d669bdd8b4f232c9a95a51e4a",
+    "event": "0276df663d26b2c7adf88cba58ec14d6",
     "cost": "2",
     "n_books": 1,
     "books": [
@@ -1538,13 +1491,94 @@
    },
    {
     "kind": "alternate_team_totals",
-    "sport": "soccer_england_league1",
-    "event": "44c45ef04c6b0ca97cd9db16c37d8f5a",
+    "sport": "soccer_italy_serie_a",
+    "event": "548e3a827dcbe0ca258fc8b87c6cf651",
+    "cost": "2",
+    "n_books": 2,
+    "books": [
+     "pinnacle",
+     "betway"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_a",
+    "event": "548e3a827dcbe0ca258fc8b87c6cf651",
     "cost": "2",
     "n_books": 1,
     "books": [
      "pinnacle"
     ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_italy_serie_a",
+    "event": "c56867f3f674ea9250a42bfb53903091",
+    "cost": "2",
+    "n_books": 2,
+    "books": [
+     "pinnacle",
+     "betway"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_italy_serie_a",
+    "event": "c56867f3f674ea9250a42bfb53903091",
+    "cost": "2",
+    "n_books": 2,
+    "books": [
+     "pinnacle",
+     "mybookieag"
+    ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_england_league2",
+    "event": "39c1a250d86349b3724f0c6c111d5219",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_england_league2",
+    "event": "39c1a250d86349b3724f0c6c111d5219",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "alternate_team_totals",
+    "sport": "soccer_epl",
+    "event": "abc1f8407d11fdad443f46c5e26ae3ed",
+    "cost": "2",
+    "n_books": 2,
+    "books": [
+     "pinnacle",
+     "betway"
+    ]
+   },
+   {
+    "kind": "team_totals",
+    "sport": "soccer_epl",
+    "event": "abc1f8407d11fdad443f46c5e26ae3ed",
+    "cost": "2",
+    "n_books": 1,
+    "books": [
+     "pinnacle"
+    ]
+   },
+   {
+    "kind": "find_event",
+    "sport": "soccer_spain_la_liga",
+    "match": "Espanol – Barcelona",
+    "n_events": 20,
+    "result": "tekma ni najdena"
    }
   ]
  },
@@ -1596,11 +1630,6 @@
   ]
  },
  "usage": {
-  "2026-12-19": {
-   "featured": 0,
-   "_calls": 16,
-   "odds": 18
-  },
   "2026-12-20": {
    "featured": 0,
    "_calls": 16,
@@ -1661,14 +1690,19 @@
    "featured": 0,
    "_calls": 4,
    "odds": 6
+  },
+  "2027-01-02": {
+   "featured": 0,
+   "_calls": 13,
+   "odds": 22
   }
  },
  "oddspapi": {
   "month": "2027-01",
-  "used": 6,
+  "used": 18,
   "limit": 250,
-  "date": "2027-01-01",
-  "day": 6
+  "date": "2027-01-02",
+  "day": 12
  },
  "oddspapi_probe": {
   "at": "2026-12-20T20:19+01:00",
@@ -2043,35 +2077,77 @@
   },
   {
    "kind": "fixtures",
-   "result": "244 tekem"
+   "result": "467 tekem"
   },
   {
    "kind": "odds",
-   "match": "Leyton Orient – Oxford",
-   "n_bookmakers": 261,
-   "n_books": 25,
-   "best": "bet365 1.25"
-  },
-  {
-   "kind": "odds",
-   "match": "Reading – Milton Keynes Dons",
-   "n_bookmakers": 261,
+   "match": "Stockport – Burton",
+   "n_bookmakers": 262,
    "n_books": 27,
-   "best": "bet365 1.4"
+   "best": "Betano 1.42"
   },
   {
    "kind": "odds",
-   "match": "AFC Wimbledon – Peterboro",
-   "n_bookmakers": 261,
-   "n_books": 26,
-   "best": "Admiralbet 1.31"
+   "match": "Arsenal – Ipswich",
+   "n_bookmakers": 281,
+   "n_books": 27,
+   "best": "bwin 1.27"
   },
   {
    "kind": "odds",
-   "match": "Bromley – Stevenage",
-   "n_bookmakers": 258,
-   "n_books": 26,
-   "best": "Betway 1.475"
+   "match": "Liverpool – Coventry",
+   "n_bookmakers": 284,
+   "n_books": 27,
+   "best": "bwin 1.26"
+  },
+  {
+   "kind": "odds",
+   "match": "Sunderland – Hull",
+   "n_bookmakers": 281,
+   "n_books": 27,
+   "best": "Fonbet 1.75"
+  },
+  {
+   "kind": "odds",
+   "match": "Nott'm Forest – Fulham",
+   "n_bookmakers": 281,
+   "n_books": 27,
+   "best": "Admiralbet 1.59"
+  },
+  {
+   "kind": "odds",
+   "match": "Liverpool – Coventry",
+   "n_bookmakers": 281,
+   "n_books": 27,
+   "best": "Admiralbet 1.78"
+  },
+  {
+   "kind": "odds",
+   "match": "Motherwell – St Johnstone",
+   "n_bookmakers": 266,
+   "n_books": 27,
+   "best": "Admiralbet 1.45"
+  },
+  {
+   "kind": "odds",
+   "match": "Hearts – Kilmarnock",
+   "n_bookmakers": 268,
+   "n_books": 27,
+   "best": "William Hill 1.333"
+  },
+  {
+   "kind": "odds",
+   "match": "Sociedad – Osasuna",
+   "n_bookmakers": 286,
+   "n_books": 22,
+   "best": "Admiralbet 1.5"
+  },
+  {
+   "kind": "odds",
+   "match": "Sociedad – Osasuna",
+   "n_bookmakers": 286,
+   "n_books": 24,
+   "best": "Betano 1.6"
   }
  ]
 }

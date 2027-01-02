@@ -9089,5 +9089,1527 @@
   "r": 0.475,
   "ref_odds": 1.475,
   "score": "1-2"
+ },
+ {
+  "id": "2027-01-02_E0_Sunderland_Hull_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E0",
+  "home": "Sunderland",
+  "away": "Hull",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Hull",
+  "lam": 1.115,
+  "lam_model": 1.27,
+  "lam_market": 0.96,
+  "p": 0.6721,
+  "fair_odds": 1.49,
+  "min_odds": 1.53,
+  "form": {
+   "team": [
+    "2-0",
+    "2-0",
+    "1-2",
+    "1-1",
+    "0-5"
+   ],
+   "share_2plus": 0.38,
+   "share_scored": 0.8,
+   "avg_scored": 1.4
+  },
+  "odds": 1.75,
+  "edge": 0.1426,
+  "status": "confirmed",
+  "odds_api_id": "ffc65ae8ead9100f9beb4b2f1733b70f",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "Fonbet",
+    "o": 1.75,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:53:25.762Z",
+    "e": 0.1762
+   },
+   {
+    "b": "bet365",
+    "o": 1.72,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:07:13.369Z",
+    "e": 0.156
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.714,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:05:15.137Z",
+    "e": 0.152
+   },
+   {
+    "b": "bwin",
+    "o": 1.71,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:49:37.839Z",
+    "e": 0.1493
+   },
+   {
+    "b": "Admiralbet",
+    "o": 1.7,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:34:43.731Z",
+    "e": 0.1426
+   },
+   {
+    "b": "Winamax",
+    "o": 1.7,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:51:18.664Z",
+    "e": 0.1426
+   },
+   {
+    "b": "Stake",
+    "o": 1.69,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:02:50.267Z",
+    "e": 0.1358
+   },
+   {
+    "b": "Superbet",
+    "o": 1.69,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:49:05.803Z",
+    "e": 0.1358
+   },
+   {
+    "b": "Betsson",
+    "o": 1.68,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:49:59.981Z",
+    "e": 0.1291
+   },
+   {
+    "b": "Nordicbet",
+    "o": 1.68,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:49:59.981Z",
+    "e": 0.1291
+   }
+  ],
+  "book": "Fonbet",
+  "odds_median": 1.7,
+  "edge_best": 0.1762,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Premier League",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.75
+ },
+ {
+  "id": "2027-01-02_E2_Stockport_Burton_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E2",
+  "home": "Stockport",
+  "away": "Burton",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Burton",
+  "lam": 0.852,
+  "lam_model": 0.895,
+  "lam_market": 0.81,
+  "p": 0.5736,
+  "fair_odds": 1.74,
+  "min_odds": 1.8,
+  "form": {
+   "team": [
+    "1-1",
+    "2-5",
+    "1-0",
+    "1-1",
+    "1-4"
+   ],
+   "share_2plus": 0.38,
+   "share_scored": 0.9,
+   "avg_scored": 1.4
+  },
+  "odds": 1.98,
+  "edge": 0.1357,
+  "status": "confirmed",
+  "odds_api_id": "c08b9c7c02b0505d0dfdbd15dbec618f",
+  "books": [
+   {
+    "b": "Pinnacle",
+    "o": 1.98,
+    "m": "team_totals",
+    "t": "2027-01-02T07:08:10Z",
+    "e": 0.1357
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Pinnacle",
+  "odds_median": 1.98,
+  "edge_best": 0.1357,
+  "n_books": 1,
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "League One",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.98
+ },
+ {
+  "id": "2027-01-02_SP1_Sociedad_Osasuna_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T18:30:00+01:00",
+  "league": "SP1",
+  "home": "Sociedad",
+  "away": "Osasuna",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Osasuna",
+  "lam": 1.216,
+  "lam_model": 1.363,
+  "lam_market": 1.07,
+  "p": 0.7037,
+  "fair_odds": 1.42,
+  "min_odds": 1.46,
+  "form": {
+   "team": [
+    "1-0",
+    "1-1",
+    "2-0",
+    "0-5",
+    "1-3"
+   ],
+   "share_2plus": 0.38,
+   "share_scored": 0.8,
+   "avg_scored": 1.1
+  },
+  "odds": 1.5,
+  "edge": 0.0133,
+  "status": "confirmed",
+  "odds_api_id": "34def6f4750119856258d02831d6c9ea",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "Admiralbet",
+    "o": 1.5,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:21:03.793Z",
+    "e": 0.0555
+   },
+   {
+    "b": "Unibet",
+    "o": 1.46,
+    "m": "oddspapi",
+    "t": "2027-01-01T10:25:47.821Z",
+    "e": 0.0274
+   },
+   {
+    "b": "Betano",
+    "o": 1.45,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:39:13.843Z",
+    "e": 0.0204
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.444,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:45:20.043Z",
+    "e": 0.0161
+   },
+   {
+    "b": "bet365",
+    "o": 1.44,
+    "m": "oddspapi",
+    "t": "2027-01-01T20:09:46.277Z",
+    "e": 0.0133
+   },
+   {
+    "b": "bwin",
+    "o": 1.44,
+    "m": "oddspapi",
+    "t": "2027-01-01T10:46:07.142Z",
+    "e": 0.0133
+   },
+   {
+    "b": "Stake",
+    "o": 1.44,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:38:47.301Z",
+    "e": 0.0133
+   },
+   {
+    "b": "Winamax",
+    "o": 1.44,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:37:12.832Z",
+    "e": 0.0133
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.43,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:39:49.092Z",
+    "e": 0.0063
+   },
+   {
+    "b": "Superbet",
+    "o": 1.43,
+    "m": "oddspapi",
+    "t": "2027-01-02T00:33:16.622Z",
+    "e": 0.0063
+   }
+  ],
+  "book": "Admiralbet",
+  "odds_median": 1.44,
+  "edge_best": 0.0555,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "La Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.5
+ },
+ {
+  "id": "2027-01-02_SC0_Motherwell_StJohnstone_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "SC0",
+  "home": "Motherwell",
+  "away": "St Johnstone",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "St Johnstone",
+  "lam": 1.327,
+  "lam_model": 1.494,
+  "lam_market": 1.16,
+  "p": 0.7347,
+  "fair_odds": 1.36,
+  "min_odds": 1.4,
+  "form": {
+   "team": [
+    "1-4",
+    "1-5",
+    "2-2",
+    "2-3",
+    "0-0"
+   ],
+   "share_2plus": 0.38,
+   "share_scored": 0.9,
+   "avg_scored": 2.0
+  },
+  "odds": 1.45,
+  "edge": 0.0433,
+  "status": "confirmed",
+  "odds_api_id": "2b46d2f6fe50020298c21de9a828c4d5",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "Admiralbet",
+    "o": 1.45,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:51:37.717Z",
+    "e": 0.0653
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.45,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:47:27.467Z",
+    "e": 0.0653
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.45,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:02:30.516Z",
+    "e": 0.0653
+   },
+   {
+    "b": "Betano",
+    "o": 1.42,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:49:06.513Z",
+    "e": 0.0433
+   },
+   {
+    "b": "Betsson",
+    "o": 1.42,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:55:45.965Z",
+    "e": 0.0433
+   },
+   {
+    "b": "Nordicbet",
+    "o": 1.42,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:55:45.965Z",
+    "e": 0.0433
+   },
+   {
+    "b": "William Hill",
+    "o": 1.417,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:23:16.640Z",
+    "e": 0.0411
+   },
+   {
+    "b": "bwin",
+    "o": 1.41,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:47:45.274Z",
+    "e": 0.0359
+   },
+   {
+    "b": "Stake",
+    "o": 1.41,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:55:47.148Z",
+    "e": 0.0359
+   },
+   {
+    "b": "Winamax",
+    "o": 1.41,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:55:04.813Z",
+    "e": 0.0359
+   }
+  ],
+  "book": "Admiralbet",
+  "odds_median": 1.42,
+  "edge_best": 0.0653,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Scottish Premiership",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.45
+ },
+ {
+  "id": "2027-01-02_F1_Brest_Marseille_UD05_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T17:00:00+01:00",
+  "league": "F1",
+  "home": "Brest",
+  "away": "Marseille",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Brest",
+  "lam": 1.323,
+  "lam_model": 1.216,
+  "lam_market": 1.43,
+  "p": 0.7337,
+  "fair_odds": 1.36,
+  "min_odds": 1.4,
+  "form": {
+   "team": [
+    "2-0",
+    "1-0",
+    "1-0",
+    "3-4",
+    "0-1"
+   ],
+   "share_2plus": 0.38,
+   "share_scored": 0.9,
+   "avg_scored": 1.7
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "c44277ff0597923c6275930c59af3302",
+  "odds_state": "not_checked",
+  "league_name": "Ligue 1",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.36,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_F2_Dijon_Nantes_UD05_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T19:00:00+01:00",
+  "league": "F2",
+  "home": "Dijon",
+  "away": "Nantes",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Dijon",
+  "lam": 1.288,
+  "lam_model": 1.296,
+  "lam_market": 1.28,
+  "p": 0.7242,
+  "fair_odds": 1.38,
+  "min_odds": 1.42,
+  "form": {
+   "team": [
+    "3-1",
+    "1-0",
+    "0-1",
+    "0-0",
+    "1-0"
+   ],
+   "share_2plus": 0.43,
+   "share_scored": 0.8,
+   "avg_scored": 1.7
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "dfb7f9c3ba3d6e3293e6efd9f2b99f39",
+  "odds_state": "not_checked",
+  "league_name": "Ligue 2",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.38,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_F1_Monaco_Nice_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T21:00:00+01:00",
+  "league": "F1",
+  "home": "Monaco",
+  "away": "Nice",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Nice",
+  "lam": 1.259,
+  "lam_model": 1.277,
+  "lam_market": 1.24,
+  "p": 0.716,
+  "fair_odds": 1.4,
+  "min_odds": 1.44,
+  "form": {
+   "team": [
+    "2-0",
+    "2-3",
+    "4-1",
+    "0-1",
+    "1-2"
+   ],
+   "share_2plus": 0.25,
+   "share_scored": 0.9,
+   "avg_scored": 2.1
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "21f498137d04d93d35bf418f2a99467a",
+  "odds_state": "not_checked",
+  "league_name": "Ligue 1",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.4,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_F2_Dunkerque_Boulogne_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T19:00:00+01:00",
+  "league": "F2",
+  "home": "Dunkerque",
+  "away": "Boulogne",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Boulogne",
+  "lam": 1.215,
+  "lam_model": 1.12,
+  "lam_market": 1.31,
+  "p": 0.7033,
+  "fair_odds": 1.42,
+  "min_odds": 1.46,
+  "form": {
+   "team": [
+    "0-1",
+    "3-0",
+    "1-2",
+    "4-3",
+    "3-2"
+   ],
+   "share_2plus": 0.12,
+   "share_scored": 0.8,
+   "avg_scored": 1.6
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "d8051bb907b9f11955ff821b81bfe3d8",
+  "odds_state": "not_checked",
+  "league_name": "Ligue 2",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.42,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_F2_Clermont_PauFC_UD05_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T19:00:00+01:00",
+  "league": "F2",
+  "home": "Clermont",
+  "away": "Pau FC",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Clermont",
+  "lam": 1.192,
+  "lam_model": 1.225,
+  "lam_market": 1.16,
+  "p": 0.6965,
+  "fair_odds": 1.44,
+  "min_odds": 1.48,
+  "form": {
+   "team": [
+    "1-1",
+    "1-0",
+    "2-4",
+    "0-3",
+    "1-1"
+   ],
+   "share_2plus": 0.12,
+   "share_scored": 0.7,
+   "avg_scored": 1.1
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "9027e1f325e60469973013606934fe95",
+  "odds_state": "not_checked",
+  "league_name": "Ligue 2",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.44,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_F1_Toulouse_Angers_TO15_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T21:00:00+01:00",
+  "league": "F1",
+  "home": "Toulouse",
+  "away": "Angers",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "H",
+  "team": "Toulouse",
+  "lam": 2.154,
+  "lam_model": 2.197,
+  "lam_market": 2.11,
+  "p": 0.634,
+  "fair_odds": 1.58,
+  "min_odds": 1.62,
+  "form": {
+   "team": [
+    "3-1",
+    "1-1",
+    "3-2",
+    "0-2",
+    "1-1"
+   ],
+   "share_2plus": 0.5,
+   "share_scored": 0.7,
+   "avg_scored": 1.6
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
+  "odds_state": "not_checked",
+  "league_name": "Ligue 1",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.58,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_SP1_Vallecano_AthMadrid_TO15_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T14:00:00+01:00",
+  "league": "SP1",
+  "home": "Vallecano",
+  "away": "Ath Madrid",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "A",
+  "team": "Ath Madrid",
+  "lam": 2.003,
+  "lam_model": 2.146,
+  "lam_market": 1.86,
+  "p": 0.5948,
+  "fair_odds": 1.68,
+  "min_odds": 1.73,
+  "form": {
+   "team": [
+    "3-2",
+    "1-2",
+    "5-6",
+    "2-2",
+    "2-0"
+   ],
+   "share_2plus": 0.75,
+   "share_scored": 1.0,
+   "avg_scored": 2.1
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "ff08e916069f446df13d7d0f27d89022",
+  "odds_state": "not_checked",
+  "league_name": "La Liga",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.68,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_SP2_Eibar_SociedadB_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T14:00:00+01:00",
+  "league": "SP2",
+  "home": "Eibar",
+  "away": "Sociedad B",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Sociedad B",
+  "lam": 0.902,
+  "lam_model": 0.734,
+  "lam_market": 1.07,
+  "p": 0.5942,
+  "fair_odds": 1.68,
+  "min_odds": 1.73,
+  "form": {
+   "team": [
+    "0-3",
+    "1-3",
+    "2-0",
+    "1-2",
+    "2-2"
+   ],
+   "share_2plus": 0.25,
+   "share_scored": 0.7,
+   "avg_scored": 1.1
+  },
+  "odds": null,
+  "edge": null,
+  "status": "tracked",
+  "odds_api_id": "0ea1d0cd4cc12174f3633f2004ce3747",
+  "odds_state": "not_checked",
+  "league_name": "La Liga 2",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.68,
+  "ref_src": "fair"
+ },
+ {
+  "id": "2027-01-02_E2_Plymouth_Luton_TO15_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E2",
+  "home": "Plymouth",
+  "away": "Luton",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "A",
+  "team": "Luton",
+  "lam": 1.905,
+  "lam_model": 2.009,
+  "lam_market": 1.8,
+  "p": 0.5676,
+  "fair_odds": 1.76,
+  "min_odds": 1.81,
+  "form": {
+   "team": [
+    "2-0",
+    "1-3",
+    "1-1",
+    "5-0",
+    "3-1"
+   ],
+   "share_2plus": 0.62,
+   "share_scored": 1.0,
+   "avg_scored": 2.2
+  },
+  "odds": 1.8,
+  "edge": 0.0217,
+  "status": "tracked",
+  "focus_bonus": 0.0,
+  "odds_api_id": "0276df663d26b2c7adf88cba58ec14d6",
+  "books": [
+   {
+    "b": "Pinnacle",
+    "o": 1.8,
+    "m": "team_totals",
+    "t": "2027-01-02T07:08:14Z",
+    "e": 0.0217
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Pinnacle",
+  "odds_median": 1.8,
+  "edge_best": 0.0217,
+  "n_books": 1,
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "League One",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.8
+ },
+ {
+  "id": "2027-01-02_I1_Roma_Frosinone_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T18:00:00+01:00",
+  "league": "I1",
+  "home": "Roma",
+  "away": "Frosinone",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Frosinone",
+  "lam": 1.561,
+  "lam_model": 1.721,
+  "lam_market": 1.4,
+  "p": 0.79,
+  "fair_odds": 1.27,
+  "min_odds": 1.35,
+  "form": {
+   "team": [
+    "1-5",
+    "3-0",
+    "4-4",
+    "3-2",
+    "2-6"
+   ],
+   "share_2plus": 0.43,
+   "share_scored": 0.9,
+   "avg_scored": 2.8
+  },
+  "odds": 1.25,
+  "edge": -0.0125,
+  "status": "tracked",
+  "focus_bonus": 0.0,
+  "odds_api_id": "548e3a827dcbe0ca258fc8b87c6cf651",
+  "books": [
+   {
+    "b": "Betway",
+    "o": 1.25,
+    "m": "alternate_team_totals",
+    "t": "2027-01-02T07:07:35Z",
+    "e": -0.0125
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.24,
+    "m": "alternate_team_totals",
+    "t": "2027-01-02T07:08:09Z",
+    "e": -0.0204
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Betway",
+  "odds_median": 1.25,
+  "edge_best": -0.0125,
+  "n_books": 2,
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Serie A",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.25
+ },
+ {
+  "id": "2027-01-02_I1_Monza_Milan_UD05_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T20:45:00+01:00",
+  "league": "I1",
+  "home": "Monza",
+  "away": "Milan",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "H",
+  "team": "Monza",
+  "lam": 1.188,
+  "lam_model": 1.326,
+  "lam_market": 1.05,
+  "p": 0.6952,
+  "fair_odds": 1.44,
+  "min_odds": 1.48,
+  "form": {
+   "team": [
+    "3-0",
+    "0-4",
+    "2-0",
+    "2-1",
+    "2-1"
+   ],
+   "share_2plus": 0.71,
+   "share_scored": 0.8,
+   "avg_scored": 1.7
+  },
+  "odds": 1.48,
+  "edge": 0.0219,
+  "status": "tracked",
+  "focus_bonus": 0.0,
+  "odds_api_id": "c56867f3f674ea9250a42bfb53903091",
+  "books": [
+   {
+    "b": "Pinnacle",
+    "o": 1.48,
+    "m": "team_totals",
+    "t": "2027-01-02T07:08:09Z",
+    "e": 0.0289
+   },
+   {
+    "b": "MyBookie.ag",
+    "o": 1.47,
+    "m": "team_totals",
+    "t": "2027-01-02T07:08:10Z",
+    "e": 0.0219
+   },
+   {
+    "b": "Betway",
+    "o": 1.45,
+    "m": "alternate_team_totals",
+    "t": "2027-01-02T07:07:17Z",
+    "e": 0.008
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Pinnacle",
+  "odds_median": 1.47,
+  "edge_best": 0.0289,
+  "n_books": 3,
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Serie A",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.48
+ },
+ {
+  "id": "2027-01-02_E3_Gillingham_Exeter_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E3",
+  "home": "Gillingham",
+  "away": "Exeter",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Exeter",
+  "lam": 1.08,
+  "lam_model": 1.02,
+  "lam_market": 1.14,
+  "p": 0.6605,
+  "fair_odds": 1.51,
+  "min_odds": 1.56,
+  "form": {
+   "team": [
+    "0-1",
+    "3-2",
+    "2-2",
+    "0-2",
+    "1-0"
+   ],
+   "share_2plus": 0.12,
+   "share_scored": 0.7,
+   "avg_scored": 1.1
+  },
+  "odds": 1.45,
+  "edge": -0.0423,
+  "status": "tracked",
+  "focus_bonus": 0.0,
+  "odds_api_id": "39c1a250d86349b3724f0c6c111d5219",
+  "books": [
+   {
+    "b": "Pinnacle",
+    "o": 1.45,
+    "m": "team_totals",
+    "t": "2027-01-02T07:07:51Z",
+    "e": -0.0423
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Pinnacle",
+  "odds_median": 1.45,
+  "edge_best": -0.0423,
+  "n_books": 1,
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "League Two",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.45
+ },
+ {
+  "id": "2027-01-02_E0_Bournemouth_AstonVilla_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T18:30:00+01:00",
+  "league": "E0",
+  "home": "Bournemouth",
+  "away": "Aston Villa",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Aston Villa",
+  "lam": 1.484,
+  "lam_model": 1.539,
+  "lam_market": 1.43,
+  "p": 0.7733,
+  "fair_odds": 1.29,
+  "min_odds": 1.35,
+  "form": {
+   "team": [
+    "3-3",
+    "6-0",
+    "2-0",
+    "2-0",
+    "2-5"
+   ],
+   "share_2plus": 0.62,
+   "share_scored": 0.9,
+   "avg_scored": 2.4
+  },
+  "odds": 1.25,
+  "edge": -0.0334,
+  "status": "tracked",
+  "focus_bonus": 0.01,
+  "odds_api_id": "abc1f8407d11fdad443f46c5e26ae3ed",
+  "books": [
+   {
+    "b": "Betway",
+    "o": 1.25,
+    "m": "alternate_team_totals",
+    "t": "2027-01-02T07:07:33Z",
+    "e": -0.0334
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.24,
+    "m": "alternate_team_totals",
+    "t": "2027-01-02T07:08:30Z",
+    "e": -0.0411
+   }
+  ],
+  "odds_state": "ok",
+  "book": "Betway",
+  "odds_median": 1.25,
+  "edge_best": -0.0334,
+  "n_books": 2,
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Premier League",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.25
+ },
+ {
+  "id": "2027-01-02_E0_Arsenal_Ipswich_TO15_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E0",
+  "home": "Arsenal",
+  "away": "Ipswich",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "H",
+  "team": "Arsenal",
+  "lam": 2.82,
+  "lam_model": 2.869,
+  "lam_market": 2.77,
+  "p": 0.7722,
+  "fair_odds": 1.29,
+  "min_odds": 1.35,
+  "form": {
+   "team": [
+    "1-1",
+    "4-1",
+    "3-2",
+    "1-1",
+    "2-1"
+   ],
+   "share_2plus": 0.88,
+   "share_scored": 1.0,
+   "avg_scored": 1.8
+  },
+  "odds": 1.27,
+  "edge": -0.0348,
+  "status": "tracked",
+  "focus_bonus": 0.01,
+  "odds_api_id": "b8a1f873d3951ef7d81eac51e422e5e3",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "bwin",
+    "o": 1.27,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:40:15.506Z",
+    "e": -0.0193
+   },
+   {
+    "b": "Betano",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:41:41.018Z",
+    "e": -0.0348
+   },
+   {
+    "b": "Coral",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:40:11.554Z",
+    "e": -0.0348
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:45:44.119Z",
+    "e": -0.0348
+   },
+   {
+    "b": "Ladbrokes",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:40:11.534Z",
+    "e": -0.0348
+   },
+   {
+    "b": "Sportingbet",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:40:10.720Z",
+    "e": -0.0348
+   },
+   {
+    "b": "Stake",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:02:57.768Z",
+    "e": -0.0348
+   },
+   {
+    "b": "Superbet",
+    "o": 1.24,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:39:11.541Z",
+    "e": -0.0425
+   },
+   {
+    "b": "1xBet",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:46:26.255Z",
+    "e": -0.0502
+   },
+   {
+    "b": "22Bet",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:46:43.886Z",
+    "e": -0.0502
+   }
+  ],
+  "book": "bwin",
+  "odds_median": 1.25,
+  "edge_best": -0.0193,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Premier League",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.27
+ },
+ {
+  "id": "2027-01-02_E0_Liverpool_Coventry_TO15_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E0",
+  "home": "Liverpool",
+  "away": "Coventry",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "H",
+  "team": "Liverpool",
+  "lam": 2.523,
+  "lam_model": 2.256,
+  "lam_market": 2.79,
+  "p": 0.7174,
+  "fair_odds": 1.39,
+  "min_odds": 1.44,
+  "form": {
+   "team": [
+    "0-3",
+    "0-0",
+    "2-1",
+    "1-1",
+    "5-2"
+   ],
+   "share_2plus": 0.5,
+   "share_scored": 0.7,
+   "avg_scored": 1.8
+  },
+  "odds": 1.26,
+  "edge": -0.1032,
+  "status": "tracked",
+  "focus_bonus": 0.01,
+  "odds_api_id": "0adfaae378e6b3c226a470a9b771409e",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "bwin",
+    "o": 1.26,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:07:17.219Z",
+    "e": -0.0961
+   },
+   {
+    "b": "1xBet",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:46:02.326Z",
+    "e": -0.1032
+   },
+   {
+    "b": "22Bet",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:46:04.139Z",
+    "e": -0.1032
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:20:56.880Z",
+    "e": -0.1032
+   },
+   {
+    "b": "Melbet",
+    "o": 1.25,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:46:04.139Z",
+    "e": -0.1032
+   },
+   {
+    "b": "Betano",
+    "o": 1.24,
+    "m": "oddspapi",
+    "t": "2027-01-01T20:38:53.687Z",
+    "e": -0.1104
+   },
+   {
+    "b": "Sportingbet",
+    "o": 1.24,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:07:12.870Z",
+    "e": -0.1104
+   },
+   {
+    "b": "Superbet",
+    "o": 1.24,
+    "m": "oddspapi",
+    "t": "2027-01-02T04:40:29.735Z",
+    "e": -0.1104
+   },
+   {
+    "b": "Admiralbet",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:03:49.342Z",
+    "e": -0.1176
+   },
+   {
+    "b": "Stake",
+    "o": 1.23,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:22:16.678Z",
+    "e": -0.1176
+   }
+  ],
+  "book": "bwin",
+  "odds_median": 1.25,
+  "edge_best": -0.0961,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Premier League",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.26
+ },
+ {
+  "id": "2027-01-02_E0_Nott'mForest_Fulham_UD05_A",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "E0",
+  "home": "Nott'm Forest",
+  "away": "Fulham",
+  "market": "UD05",
+  "market_label": "Team Over 0.5",
+  "line": 0.5,
+  "side": "A",
+  "team": "Fulham",
+  "lam": 0.934,
+  "lam_model": 0.869,
+  "lam_market": 1.0,
+  "p": 0.6072,
+  "fair_odds": 1.65,
+  "min_odds": 1.7,
+  "form": {
+   "team": [
+    "2-2",
+    "0-2",
+    "0-3",
+    "0-4",
+    "1-2"
+   ],
+   "share_2plus": 0.12,
+   "share_scored": 0.7,
+   "avg_scored": 0.8
+  },
+  "odds": 1.59,
+  "edge": -0.0467,
+  "status": "tracked",
+  "focus_bonus": 0.01,
+  "odds_api_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "Admiralbet",
+    "o": 1.59,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:20:32.609Z",
+    "e": -0.0346
+   },
+   {
+    "b": "Pinnacle",
+    "o": 1.581,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:57:04.807Z",
+    "e": -0.04
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.58,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:30:07.407Z",
+    "e": -0.0406
+   },
+   {
+    "b": "Betway",
+    "o": 1.571,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:23:36.503Z",
+    "e": -0.0461
+   },
+   {
+    "b": "bwin",
+    "o": 1.57,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:30:58.694Z",
+    "e": -0.0467
+   },
+   {
+    "b": "Superbet",
+    "o": 1.56,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:28:44.472Z",
+    "e": -0.0528
+   },
+   {
+    "b": "Betano",
+    "o": 1.55,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:55:59.897Z",
+    "e": -0.0588
+   },
+   {
+    "b": "Betsson",
+    "o": 1.55,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:35:07.735Z",
+    "e": -0.0588
+   },
+   {
+    "b": "Nordicbet",
+    "o": 1.55,
+    "m": "oddspapi",
+    "t": "2027-01-02T05:35:07.735Z",
+    "e": -0.0588
+   },
+   {
+    "b": "Sportingbet",
+    "o": 1.55,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:30:51.943Z",
+    "e": -0.0588
+   }
+  ],
+  "book": "Admiralbet",
+  "odds_median": 1.57,
+  "edge_best": -0.0346,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Premier League",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.59
+ },
+ {
+  "id": "2027-01-02_SC0_Hearts_Kilmarnock_TO15_H",
+  "date": "2027-01-02",
+  "kickoff": "2027-01-02T16:00:00+01:00",
+  "league": "SC0",
+  "home": "Hearts",
+  "away": "Kilmarnock",
+  "market": "TO15",
+  "market_label": "Team Over 1.5",
+  "line": 1.5,
+  "side": "H",
+  "team": "Hearts",
+  "lam": 2.48,
+  "lam_model": 2.429,
+  "lam_market": 2.53,
+  "p": 0.7085,
+  "fair_odds": 1.41,
+  "min_odds": 1.45,
+  "form": {
+   "team": [
+    "5-0",
+    "3-0",
+    "1-4",
+    "1-0",
+    "0-0"
+   ],
+   "share_2plus": 0.88,
+   "share_scored": 0.9,
+   "avg_scored": 2.9
+  },
+  "odds": 1.333,
+  "edge": -0.0577,
+  "status": "tracked",
+  "focus_bonus": 0.0,
+  "odds_api_id": "04357cc76f851e944bfa1720de056416",
+  "odds_state": "ok",
+  "op_checked": true,
+  "books": [
+   {
+    "b": "William Hill",
+    "o": 1.333,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:24:56.562Z",
+    "e": -0.0556
+   },
+   {
+    "b": "Betano",
+    "o": 1.33,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:37:02.428Z",
+    "e": -0.0577
+   },
+   {
+    "b": "Coral",
+    "o": 1.33,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:16:45.494Z",
+    "e": -0.0577
+   },
+   {
+    "b": "Fonbet",
+    "o": 1.33,
+    "m": "oddspapi",
+    "t": "2027-01-02T07:06:56.873Z",
+    "e": -0.0577
+   },
+   {
+    "b": "Ladbrokes",
+    "o": 1.33,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:19:22.147Z",
+    "e": -0.0577
+   },
+   {
+    "b": "1xBet",
+    "o": 1.32,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:41:24.090Z",
+    "e": -0.0648
+   },
+   {
+    "b": "22Bet",
+    "o": 1.32,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:40:58.649Z",
+    "e": -0.0648
+   },
+   {
+    "b": "Admiralbet",
+    "o": 1.32,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:25:50.886Z",
+    "e": -0.0648
+   },
+   {
+    "b": "bwin",
+    "o": 1.32,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:16:23.599Z",
+    "e": -0.0648
+   },
+   {
+    "b": "Melbet",
+    "o": 1.32,
+    "m": "oddspapi",
+    "t": "2027-01-02T06:40:58.649Z",
+    "e": -0.0648
+   }
+  ],
+  "book": "William Hill",
+  "odds_median": 1.33,
+  "edge_best": -0.0556,
+  "n_books": 10,
+  "odds_src": "oddspapi",
+  "odds_at": "2027-01-02T08:08+01:00",
+  "league_name": "Scottish Premiership",
+  "result": "pending",
+  "r": null,
+  "ref_odds": 1.333
  }
 ]
